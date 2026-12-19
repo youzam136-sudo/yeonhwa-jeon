@@ -55,6 +55,9 @@ for n, k in [('한양_저녁','map_한양_저녁'), ('조선팔도_저녁','map_
 for f in _g.glob('/home/claude/proto2/ui4/*.png'):
     n=os.path.basename(f)[:-4]; mw = 1500 if n.startswith('B08') else 700 if n[0] in 'AE' else 120
     imgs['u_' + n] = uri(f, mw, q=86)
+
+for f in _g.glob('/home/claude/proto2/ui3d/*.png'):
+    imgs['u3_' + os.path.basename(f)[3:-4]] = uri(f, 300, q=88)
 for f in _g.glob('/home/claude/proto2/ui/ic_*.png'): imgs[os.path.basename(f)[:-4]] = uri(f, 260, alpha=False, q=84)
 R = '/home/claude/res_in/15_결과/'
 for k, n in [('great','대성공'),('ok','성공'),('fail','실패'),('rest','휴식'),('sick','병')]: imgs['res_' + k] = uri(R + '결과_' + n + '.png', 320, q=88)
