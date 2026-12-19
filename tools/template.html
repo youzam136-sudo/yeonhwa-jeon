@@ -552,6 +552,37 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .pill .ic{width:2.9em!important;height:2.9em!important;left:-1.25em!important;filter:drop-shadow(0 3px 4px rgba(0,0,0,.65))!important}
 .pill{padding-left:2.2em!important}
 .ri.i3{background:none!important;width:1.9em!important;height:1.9em!important}.ri.i3 img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+
+/* v10 modular parts */
+.side .ring::before{display:none}
+.side .ring img{width:2.9em!important;height:2.9em!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.75))!important}
+.side button[aria-current="true"] .ring img{filter:drop-shadow(0 0 6px rgba(255,214,140,.85)) drop-shadow(0 2px 3px rgba(0,0,0,.7)) brightness(1.12)!important}
+.side button:not([aria-current="true"]) .ring img{opacity:.88}
+.icbtn img{width:2.1em!important;height:2.1em!important}
+.medal{background:var(--u_m_hud_medal) center/100% 100% no-repeat!important;border:0!important;box-shadow:0 4px 10px rgba(0,0,0,.35)!important}
+.plate{background:none!important;border-style:solid!important;border-color:transparent!important;border-width:.2em 2.2em .2em 1.2em!important;
+  border-image:var(--u_m_hud_nameplate) 20 110 20 30 fill / .2em 2.2em .2em 1.2em stretch!important;padding:.55em 1em .55em 1.4em!important;border-radius:0!important}
+.plate::before,.plate::after{display:none!important}
+.pill{background:none!important;box-shadow:none!important;border-style:solid!important;border-color:transparent!important;border-width:0 1.2em 0 1.2em!important;
+  border-image:var(--u_m_hud_capsule_plain) 0 60 0 60 fill / 0 1.2em 0 1.2em stretch!important;padding:0 .2em 0 1.1em!important;height:2.1em!important;border-radius:0!important}
+.pill.money{border-right-width:2.3em!important;border-image:var(--u_m_hud_capsule) 0 120 0 60 fill / 0 2.3em 0 1.2em stretch!important}
+.notice{background:none!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45));
+  border-style:solid!important;border-color:transparent!important;border-width:3.2em 1.6em 1.6em!important;border-image:var(--u_m_pop_body) 160 60 60 fill / 3.2em 1.6em 1.6em stretch!important;padding:0 1.4em .4em!important}
+.notice::before{display:none!important}
+.notice .crest{top:-4.4em!important;width:9.5em!important;filter:none!important}
+.notice .seal{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;width:2.8em!important;height:2.8em!important;top:-3.9em!important;right:-2.6em!important;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.notice .seal img{width:100%;height:100%}
+.notice .cn{width:2.4em!important;height:2.4em!important;background:var(--u_m_pop_corner) center/contain no-repeat}
+.notice .cn::before,.notice .cn::after{display:none!important}
+.notice .c1{left:-.9em!important;top:-2.2em!important}.notice .c2{right:-.9em!important;top:-2.2em!important;transform:scaleX(-1)}
+.notice .c3{left:-.9em!important;bottom:-.9em!important;transform:scaleY(-1)}.notice .c4{right:-.9em!important;bottom:-.9em!important;transform:scale(-1)}
+.notice .sep{background:linear-gradient(90deg,transparent,rgba(168,130,62,.5) 15%,rgba(168,130,62,.5) 85%,transparent)!important;margin:0 0 1.1em!important}
+.notice .sep img{position:absolute;left:50%;top:50%;width:11em;transform:translate(-50%,-50%)}
+.notice .btns button{clip-path:none!important;background-color:transparent!important;padding:.75em 2.4em!important;min-width:9.5em;box-shadow:none!important}
+.notice .btns button::before,.notice .btns button::after{display:none!important}
+.notice .b-no{background:var(--u_m_btn_beige_L) left/auto 100% no-repeat,var(--u_m_btn_beige_R) right/auto 100% no-repeat,var(--u_m_btn_beige_M) center/calc(100% - 2.4em) 100% no-repeat!important}
+.notice .b-ok{background:var(--u_m_btn_wine_L) left/auto 100% no-repeat,var(--u_m_btn_wine_R) right/auto 100% no-repeat,var(--u_m_btn_wine_M) center/calc(100% - 2.4em) 100% no-repeat!important}
+.pill{padding-left:1.7em!important}.pill .ic{left:-1.9em!important}
 </style>
 </head>
 <body>
@@ -565,19 +596,19 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
     <div class="plate"><div class="nm">연화</div><div class="date" id="date"></div></div></div>
 
   <div class="rsc">
-    <div class="pill"><span class="ic"><img data-u3="coin" alt=""></span><span id="money"></span><em class="plus">+</em></div>
+    <div class="pill money"><span class="ic"><img data-u3="coin" alt=""></span><span id="money"></span></div>
     <div class="pill"><span class="ic"><img data-u3="health" alt=""></span><span class="bar"><i id="hpBar" style="background:#7fc39a"></i></span><span id="hpNum"></span></div>
     <div class="pill"><span class="ic"><img data-u3="anger" alt=""></span><span class="bar"><i id="ulBar" style="background:#e0675d"></i></span><span id="ulNum"></span></div>
-    <button class="icbtn" id="setBtn" aria-label="설정"><img data-u="D06_settings" alt=""></button>
+    <button class="icbtn" id="setBtn" aria-label="설정"><img data-u="m_menu_settings" alt=""></button>
   </div>
 
   <nav class="side" id="menu">
-    <button data-v="home" aria-current="true"><span class="ring"><img data-u="D01_home" alt=""></span><span class="lbl">집</span></button>
-    <button data-v="hanyang"><span class="ring"><img data-u="D02_hanyang" alt=""></span><span class="lbl">한양</span></button>
-    <button data-v="paldo"><span class="ring"><img data-u="D03_travel" alt=""></span><span class="lbl">팔도 유람</span></button>
+    <button data-v="home" aria-current="true"><span class="ring"><img data-u="m_menu_home" alt=""></span><span class="lbl">집</span></button>
+    <button data-v="hanyang"><span class="ring"><img data-u="m_menu_hanyang" alt=""></span><span class="lbl">한양</span></button>
+    <button data-v="paldo"><span class="ring"><img data-u="m_menu_travel" alt=""></span><span class="lbl">팔도 유람</span></button>
     <hr>
-    <button data-x="stats"><span class="ring"><img data-u="D04_stats" alt=""></span><span class="lbl">능력</span></button>
-    <button data-x="shop"><span class="ring"><img data-u="D05_shop" alt=""></span><span class="lbl">상점</span></button>
+    <button data-x="stats"><span class="ring"><img data-u="m_menu_stats" alt=""></span><span class="lbl">능력</span></button>
+    <button data-x="shop"><span class="ring"><img data-u="m_menu_shop" alt=""></span><span class="lbl">상점</span></button>
   </nav>
 
   <div class="kk"><img id="kkBody" alt="깨비"></div>
@@ -625,9 +656,9 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
   </div>
 
   <div class="modal" id="modal"><div class="notice">
-    <svg class="crest" viewBox="0 0 120 40"><g fill="none" stroke="#b08a4a" stroke-width="1.6" stroke-linecap="round"><path d="M60 6c-6 6-6 14 0 20 6-6 6-14 0-20z" fill="#d8bd86" stroke="#9a7638"/><path d="M60 26c-10-2-18-8-22-16M60 26c10-2 18-8 22-16"/><path d="M38 10c-6 0-10 4-10 9M82 10c6 0 10 4 10 9"/><path d="M14 30h32M74 30h32"/><circle cx="60" cy="31" r="2.2" fill="#b08a4a"/><circle cx="24" cy="19" r="1.6" fill="#b08a4a"/><circle cx="96" cy="19" r="1.6" fill="#b08a4a"/></g></svg><button class="seal" id="mX" aria-label="닫기"><svg viewBox="0 0 24 24"><g fill="#fbe9d6"><circle cx="12" cy="6.5" r="3.2"/><circle cx="17.2" cy="10.3" r="3.2"/><circle cx="15.2" cy="16.4" r="3.2"/><circle cx="8.8" cy="16.4" r="3.2"/><circle cx="6.8" cy="10.3" r="3.2"/></g><circle cx="12" cy="12" r="2.6" fill="#a8323a"/><circle cx="12" cy="12" r="1.1" fill="#f3d27a"/></svg></button><i class="cn c1"></i><i class="cn c2"></i><i class="cn c3"></i><i class="cn c4"></i>
+    <img class="crest" data-u="m_pop_crest" alt=""><button class="seal" id="mX" aria-label="닫기"><img data-u="m_pop_close" alt=""></button><i class="cn c1"></i><i class="cn c2"></i><i class="cn c3"></i><i class="cn c4"></i>
     <h3 id="mT">알림</h3><div class="en">NOTICE</div><p id="mP"></p>
-    <div class="sep"><i></i></div><div class="btns"><button class="b-no" id="mNo">취소</button><button class="b-ok" id="mOk">확인</button></div>
+    <div class="sep"><img data-u="m_pop_divider_knot" alt=""></div><div class="btns"><button class="b-no" id="mNo">취소</button><button class="b-ok" id="mOk">확인</button></div>
   </div></div>
 
   <div class="play" id="play">

@@ -58,6 +58,9 @@ for f in _g.glob('/home/claude/proto2/ui4/*.png'):
 
 for f in _g.glob('/home/claude/proto2/ui3d/*.png'):
     imgs['u3_' + os.path.basename(f)[3:-4]] = uri(f, 300, q=88)
+
+for f in _g.glob('/home/claude/proto2/uimod/*.png'):
+    imgs['u_m_' + os.path.basename(f)[:-4]] = uri(f, 700, q=90)
 for f in _g.glob('/home/claude/proto2/ui/ic_*.png'): imgs[os.path.basename(f)[:-4]] = uri(f, 260, alpha=False, q=84)
 R = '/home/claude/res_in/15_결과/'
 for k, n in [('great','대성공'),('ok','성공'),('fail','실패'),('rest','휴식'),('sick','병')]: imgs['res_' + k] = uri(R + '결과_' + n + '.png', 320, q=88)
