@@ -1,0 +1,101 @@
+연화전 UI · 아이콘 프롬프트 v2 (게임 로비 스타일 · 옻칠+금+연지)
+=====================================================
+
+[사용 방법]
+1. 챗지피티에 맨 아래 "공통 스타일" 문장을 먼저 붙여넣고, 그 뒤에 원하는 항목 한 줄을 붙여서 요청하세요.
+2. 한 번에 한 개씩 만드세요. 여러 개를 한 장에 넣으면 작고 흐려져요.
+3. 마음에 드는 첫 아이콘이 나오면, 다음부터는 그 이미지를 첨부하고
+   "Match the exact style, line weight, gold color and lighting of the attached icon." 을 덧붙이세요. 그래야 전부 한 세트처럼 맞아요.
+4. 파일 이름은 항목 앞의 번호와 이름 그대로 저장해 주세요 (예: A01_집.png). 폴더 이름: 12_UI
+
+-----------------------------------------------------
+공통 스타일 (모든 요청 앞에 붙이기)
+-----------------------------------------------------
+Premium Korean subculture mobile game UI asset, Joseon dynasty theme. Semi-realistic painted style like high-end gacha game interfaces, NOT flat, NOT cartoon, NOT clip art. Deep black-brown lacquer (ottchil, #2e1a12) base with subtle mother-of-pearl (najeon) shimmer, cinnabar red accents (#a8323a) with antique gold filigree trim (#d9b874), subtle hanji paper texture, delicate dancheong-inspired ornament and engraved metal details, soft inner glow, crisp clean edges, rich but restrained colors. Single isolated object, centered, transparent background, no text, no letters, no watermark, square 1:1, high resolution 1024x1024.
+
+-----------------------------------------------------
+A. 왼쪽 메뉴 아이콘 (원형 메달 안에 들어갈 그림)
+   공통 추가 문장: "Golden engraved line-art emblem inside a round dark lacquer medallion with a thin gold double ring, front view."
+-----------------------------------------------------
+A01_집        : a traditional Korean hanok house with curved giwa roof
+A02_한양      : the Sungnyemun city gate with layered roof
+A03_팔도유람  : layered mountain peaks with a small pavilion and drifting clouds
+A04_능력      : an open folded Joseon book with a brush lying on it
+A05_상점      : a silk pouch (bokjumeoni) tied with a knotted cord
+A06_일기장    : a stitched bound diary with a plum blossom on the cover
+A07_서찰      : a rolled letter tied with a red string and a wax-like seal
+A08_설정      : an ornate gear shaped like a lotus rosette
+A09_지도      : a rolled old map scroll partly open
+
+-----------------------------------------------------
+B. 위쪽 자원 아이콘 (작게 쓰여도 알아보기 쉽게, 형태 단순하게)
+-----------------------------------------------------
+B01_엽전   : a shiny Joseon brass coin (sangpyeong tongbo) with square hole, slight 3D tilt
+B02_체력   : a glowing red ginseng root in a small gold dish
+B03_울화   : a small flickering flame inside a gold lotus cup, warm red-orange
+B04_호감   : a jade norigae pendant with a red tassel
+B05_보석   : a cluster of faceted jade and amethyst gems
+
+-----------------------------------------------------
+C. 큰 버튼 · 틀 (속은 비워 두기 — 글씨는 제가 코드로 넣어요)
+-----------------------------------------------------
+C01_이번달시작 틀 : Large octagonal ceremonial frame, dark lacquer center with subtle mother-of-pearl cloud pattern, layered gold borders, a gold lotus crest on top, small hanging tassels at the bottom corners, empty center for text, 4:5 portrait.
+C02_일정칸 틀     : Horizontal ticket-shaped panel like an aged hanji label, ivory paper with thin gold border, a small red seal circle on the right end, empty center, 4:1 wide.
+C03_알림 팝업 틀  : Wide notice window, ivory hanji paper, top edge gently arched, thin double gold line inner border, a small gold diamond ornament at top center, empty inside, 16:9.
+C04_금색 버튼     : Pill-shaped button, polished gold gradient with engraved edge and small diamond tips at both ends, empty, 4:1 wide.
+C05_연지 버튼     : Same pill button shape, cinnabar red with gold rim, empty, 4:1 wide.
+C06_한지 버튼     : Same pill button shape, beige hanji with muted gold rim, empty, 4:1 wide.
+C07_닫기 버튼     : Small round red seal button with a gold rim and a white X-shaped plum petal mark.
+C08_화살표        : An ornate gold diamond-shaped arrow pointing right, slim and elegant.
+C09_화면 제목 문장 : A gold compass-rose emblem crossed by a thin horizontal line ornament, used next to screen titles.
+
+-----------------------------------------------------
+D. 할 일 아이콘 (수업 · 알바 · 휴식)
+   공통 추가 문장: "Object icon painted in rich detail, sitting on a round dark lacquer medallion with gold rim, slight top-down 3/4 view."
+-----------------------------------------------------
+[수업]
+D01_서당     : a low wooden desk with an open book, ink stone and brush
+D02_규방예절 : a folded silk bojagi wrapping cloth with a small teacup
+D03_가야금   : a gayageum zither with silk strings and carved bridges
+D04_그림     : a brush resting on rice paper with a plum blossom ink painting
+D05_의술     : a bundle of dried herbs beside a brass mortar and pestle
+D06_활쏘기   : a curved Korean horn bow (gakgung) with one arrow
+D07_무예     : a wooden practice sword with a red cord on the hilt
+D08_서예     : a brush mid-stroke on paper with an ink stone
+D09_춤       : a pair of flowing silk dance sleeves (hansam)
+D10_요리     : an earthenware pot with a wooden ladle and steam
+D11_바느질   : a needle, thread spool and a small embroidered patch
+D12_천문     : a small armillary sphere made of brass rings
+
+[알바]
+D13_약방심부름 : a cloth-wrapped medicine packet tied with string
+D14_장터장사   : a small wooden market stall basket with fruit
+D15_주막일     : a makgeolli bowl and a small earthenware jug
+D16_빨래터     : a wooden laundry paddle and a folded white cloth
+D17_서책필사   : a stack of hand-bound books with a brush
+D18_찻집       : a celadon teapot with two small cups
+D19_비단가게   : rolled bolts of colorful silk
+D20_대장간     : an anvil and a small hammer with sparks
+D21_뱃사공     : a small wooden oar with a coiled rope
+
+[휴식 · 기타]
+D22_휴식     : a folded quilt (ibul) with a round pillow
+D23_산책     : a pair of straw sandals (jipsin) on a stone path
+D24_바캉스   : a round fan with a small wave pattern
+D25_궁궐나들이 : a small palace gate with red pillars
+D26_축제     : a paper lantern glowing warm
+D27_빈칸     : an empty round dark lacquer medallion with only the gold rim and a faint lotus watermark
+
+-----------------------------------------------------
+E. 일정 확인 도장 (결과 표시용, 붉은 인주 질감)
+-----------------------------------------------------
+E01_대성공 : Square red cinnabar seal stamp, ink texture, slightly uneven edges, rotated, with a carved lotus mark only (no text).
+E02_성공   : Same seal, deep green ink.
+E03_실패   : Same seal, faded gray ink, partly smudged.
+E04_휴식   : Same seal, dark brown ink.
+
+-----------------------------------------------------
+[참고] 잘 안 될 때 덧붙일 문장
+- 너무 귀엽거나 납작하게 나오면: "more ornate, more detailed, game UI quality, metallic gold highlights, avoid flat vector style"
+- 배경이 흰색으로 나오면: "transparent background PNG, nothing behind the object"
+- 글씨가 들어가면: "absolutely no text or letters anywhere"

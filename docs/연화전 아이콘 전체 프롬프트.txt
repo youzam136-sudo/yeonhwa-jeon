@@ -1,0 +1,61 @@
+연화전 · 아이콘 전체 프롬프트 (지금 한자로 나오는 것 전부)
+====================================================================
+화면에서 한자 도장(筆, 宮, 鍼, 錢, 學 …)으로 임시 표시된 것들을 모두 그림으로 바꿔요.
+전부 19개예요.  A. 할 일 9개  /  B. 능력치·자원 10개
+
+[만드는 법]
+1. 이미 만든 아이콘 하나(예: 수업_서당.png)를 꼭 첨부하세요. 그래야 한 세트로 보여요.
+2. "공통 문장" + 항목 한 줄을 붙여넣고, 한 번에 한 개씩 만드세요.
+3. 파일 이름 그대로 저장해서 12_UI/아이콘 폴더에 넣어 주세요.
+4. 게임에서는 동그랗게 잘라서 보여 주니, 그림은 가운데에 크게 모아 주세요.
+※ B(능력치·자원)는 아주 작게 쓰여요. 물건 하나만, 단순하고 굵직하게!
+
+--------------------------------------------------------------------
+공통 문장 (매번 맨 앞에)
+--------------------------------------------------------------------
+Create ONE new icon that belongs to the same set as the attached icon: exactly the same art style, same soft watercolor painting, same hanji paper background, same border, same size and framing. Keep the main object large and centered so it still reads well when cropped into a circle. Korean Joseon style, not Chinese. No people unless described, no text, no letters, no Chinese characters, no numbers, no watermark. Square 1:1, high resolution.
+Subject:
+
+====================================================================
+A. 할 일 아이콘 9개 (할 일 목록 왼쪽 동그라미)
+====================================================================
+[수업]
+수업_서예.png      : a calligraphy brush mid-stroke on rice paper leaving one bold black abstract ink stroke (not a real letter), an ink stone beside it
+수업_궁중예법.png  : a neatly folded green court robe (dangui) with gold trim on a small lacquer tray, a pair of small embroidered shoes beside it
+수업_침술.png      : an open cloth acupuncture needle roll with thin silver needles, and a small brass moxa bowl
+수업_병법.png      : an unrolled strategy scroll with simple mountain and river lines, a small wooden command flag lying across it
+
+[알바]
+알바_포목점.png    : rolled bolts of silk in soft pink, blue and green stacked together, one bolt slightly unrolled
+알바_객주장부.png  : a stitched ledger book lying open beside a wooden abacus (jupan) and a few brass coins
+
+[휴식]
+휴식_저잣거리.png  : a stick of golden yeot taffy and a small colorful norigae pendant on a little straw mat
+휴식_뱃놀이.png    : a small wooden boat on calm river water with a willow branch hanging above
+휴식_바닷가.png    : a seashell and a pair of straw sandals on golden sand with a small blue wave edge
+
+====================================================================
+B. 능력치 · 자원 아이콘 10개 (결과 창, 위쪽 자원 바, 능력치 패널)
+   추가 문장: "Very simple single object, bold shape, readable at very small size."
+====================================================================
+능력_학문.png  : a stitched Joseon book with a blue cover, closed
+능력_예절.png  : a small pair of hands folded politely in a gongsu gesture inside a white hanbok sleeve (no face)
+능력_기예.png  : a gayageum bridge and a short stretch of silk strings (close-up)
+능력_의술.png  : a bundle of dried herbs tied with red string
+능력_무예.png  : a short wooden practice sword with a red cord on the hilt
+능력_상재.png  : a small wooden abacus (jupan)
+능력_매력.png  : a jade norigae pendant with a red tassel
+자원_엽전.png  : a Joseon brass coin (sangpyeong tongbo) with a square hole, front view
+자원_체력.png  : a red ginseng root
+자원_울화.png  : a small red-orange flame with a wisp of dark smoke
+
+--------------------------------------------------------------------
+[다 만들면]
+폴더째 보내 주세요. 할 일 9개는 목록과 일정 칸에, 능력치·자원 10개는
+결과 창 · 위쪽 자원 바 · 능력치 패널의 한자 자리에 모두 바꿔 넣을게요.
+
+[잘 안 될 때]
+- 그림체가 달라지면: "match the attached icon's style, border and paper color exactly"
+- 물건이 너무 작으면: "make the object bigger, filling the center"
+- 글씨·한자가 들어가면: "absolutely no text, no Chinese characters"
+- 중국풍이 나오면: "Korean Joseon style, simple and restrained"

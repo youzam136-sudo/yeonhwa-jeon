@@ -1,0 +1,179 @@
+연화전 - UI 요소 프롬프트 (ChatGPT용)
+==================================================
+
+[디자인 방향]
+레퍼런스(프린세스 메이커 스탯 화면)의 구조는 그대로 가져가고, 재질과 문양만 조선식으로 바꿉니다.
+- 프레임: 검은 옻칠 나무 + 자개(나전) 상감 + 놋쇠 장식  → 자개장 느낌
+- 포인트: 단청 색 (주홍, 옥색, 남색)
+- 안쪽 면: 한지 질감
+- 결과 표시: 붉은 낙관 도장
+
+색상 (코드에서 쓸 값)
+  흑칠 #2a1a12 / 나무 #4a2e1f / 금·놋쇠 #c9a24a / 단청 주홍 #9b2c2c
+  옥색 #4f8a7b / 남색 #2f3e5c / 한지 #f4ead6 / 먹 #2b1d14
+
+[화면 구성 - 레퍼런스와 1:1 대응]
+- 맨 위 체력 바        → 체력 게이지 (인삼 아이콘)
+- 위 오른쪽 계절 원판   → 사계절 해시계 원판 + 날짜 패
+- 왼쪽 스탯 묶음        → 능력(학문·예절·기예·의술·무예·상재·매력) / 상태(체력·울화) / 평판(명성·품성)
+- 오른쪽 평가 배지 4개  → 학문·무예·예절·예술 평가 (점수에 따라 칭호가 바뀜)
+  칭호 예: 학문 → 글 읽는 아이 / 서당 신동 / 장원감 / 조선의 문장가
+          예술 → 동네 재주꾼 / 장터의 자랑 / 한양의 명인 / 조선 제일 예인
+
+[아주 중요한 규칙]
+1. 글자는 절대 넣지 마세요. AI는 한글을 잘 못 써요. 글자는 제가 코드로 얹어요.
+2. 한 번에 한 개씩, 흰 배경으로 받으세요. 배경 지우기는 제가 해요.
+3. 프레임이나 버튼처럼 늘어나야 하는 요소는 "모서리만 장식, 가운데는 비움"으로 받아야 크기를 자유롭게 바꿀 수 있어요. (프롬프트에 이미 넣어 뒀어요.)
+4. 첫 요소(1번 스탯 패널)를 확정한 뒤, 그 이미지를 첨부하고 맨 앞에
+   Match the materials, colors and style of the attached image.
+   을 붙이면 나머지가 같은 세트처럼 나와요.
+
+[공통 스타일 문장 - 모든 프롬프트 앞에 붙이기]
+Game UI asset for a Joseon Dynasty Korean raising simulation game. Dark black lacquered wood with mother-of-pearl (najeon) inlay and brass fittings, subtle dancheong color accents in deep red, jade green and navy, hanji paper texture where noted. Elegant, readable, matching a soft watercolor anime art style. Flat front view, centered, plain white background, no text, no letters, no numbers, no watermark.
+
+
+==================================================
+1. 큰 프레임
+==================================================
+
+★ 1-1 스탯 패널 프레임 (세로형)
+[공통 스타일 문장]
+A tall rectangular panel frame like a small najeon lacquer cabinet door. Ornate corners with mother-of-pearl flowers and brass corner caps, thin brass inner border. The center is a flat, plain dark lacquer area, completely empty, for placing content later. Edges are simple and continuous so the frame can be stretched. Portrait 2:3.
+
+★ 1-2 가로 패널 프레임 (스케줄, 결과창용)
+[공통 스타일 문장]
+A wide horizontal panel frame. Ornate corners with mother-of-pearl inlay and brass caps, a thin dancheong-colored inner line. The center is plain hanji paper, completely empty. Edges are simple and continuous so the frame can be stretched. Landscape 16:9.
+
+★ 1-3 깨비 말풍선
+[공통 스타일 문장]
+A speech bubble made of hanji paper with a thin brass and red lacquer border, small cloud pattern (gureum) at two corners, a short tail pointing down-left. The center is completely empty. Landscape.
+
+1-4 이름표 (대화창 위 인물 이름 자리)
+[공통 스타일 문장]
+A small horizontal name plate like a wooden hanging sign (hyeonpan), deep red lacquer with a gold thin border, empty center. Wide landscape.
+
+
+==================================================
+2. 게이지 (스탯 바)
+==================================================
+
+★ 2-1 빈 게이지 틀
+[공통 스타일 문장]
+An empty horizontal gauge bar frame, long and thin, dark lacquer groove with a thin brass rim and small rounded brass caps at both ends. The inside is empty and dark. Very wide landscape, about 8:1.
+
+★ 2-2 채움 게이지 3색 (각각 따로 받기)
+[공통 스타일 문장]
+The fill for a horizontal gauge bar, a smooth glossy bar with soft highlight on top, color: [금색 warm gold / 옥색 jade green / 주홍 deep vermilion red]. Plain, no frame, rounded ends. Very wide landscape, about 8:1.
+  (금색 = 능력 스탯, 옥색 = 체력, 주홍 = 울화)
+
+★ 2-3 체력 바 (화면 맨 위)
+[공통 스타일 문장]
+A long horizontal health gauge frame with a small round medallion on the left end holding a ginseng root emblem. Brass rim, dark lacquer inside, empty. Very wide landscape.
+
+
+==================================================
+3. 평가 배지 (오른쪽 4개)
+==================================================
+각각 따로 받으세요. 모양은 같고 가운데 그림만 다르게.
+
+★ 3-1 학문 평가: an ink brush crossed over a rolled book
+★ 3-2 무예 평가: a Korean bow (gakgung) crossed with an arrow
+★ 3-3 예절 평가: a folded silk fan with a tassel
+★ 3-4 예술 평가: a gayageum zither seen from above
+
+[프롬프트]  ← [그림] 부분만 바꾸세요
+[공통 스타일 문장]
+A square emblem badge with cut corners like a traditional window frame, mother-of-pearl border and brass frame, dark lacquer background inside, with a golden [그림] in the center. Square.
+
+3-5 평가 배지 비활성 버전 (아직 평가 없음)
+Using the attached badge, make the same badge but dull and faded: grayish metal, no shine, the center emblem dimmed. Square, plain white background, no text.
+
+
+==================================================
+4. 스탯 아이콘 (작은 아이콘 12개)
+==================================================
+[프롬프트]  ← [아이콘] 부분만 바꾸세요. 하나씩 받기
+Small game stat icon, Joseon Dynasty Korean style, golden brass line art on a dark round lacquer coin with a thin brass rim, simple and readable at small size, [아이콘]. Square, plain white background, no text.
+
+  학문: an ink brush        예절: a folded fan          기예: a gayageum
+  의술: a bundle of herbs   무예: a bow and arrow        상재: an old Korean coin (yeopjeon)
+  매력: a plum blossom      체력: a ginseng root         울화: a small flame
+  명성: a rolled scroll with a seal    품성: a lotus flower    돈: a string of yeopjeon coins
+
+
+==================================================
+5. 날짜·계절
+==================================================
+
+★ 5-1 사계절 원판
+[공통 스타일 문장]
+A round seasonal dial like a traditional sundial plate, divided into four colored quarters for spring (pink plum blossoms), summer (green leaves), autumn (red maple), winter (white snow), with a small brass pointer in the center. Square.
+
+★ 5-2 날짜 패
+[공통 스타일 문장]
+A small horizontal plaque like a wooden name tablet with brass corners and a hanji center, completely empty. Wide landscape.
+
+
+==================================================
+6. 버튼
+==================================================
+
+★ 6-1 기본 버튼
+[공통 스타일 문장]
+A horizontal game button shaped like a wooden plaque with slightly curved ends, dark lacquer with a thin brass border and small dancheong pattern at both ends, empty center. Wide landscape, about 4:1.
+
+★ 6-2 강조 버튼 (주요 행동: "이번 달 시작" 등)
+Using the attached button, make the same shape in deep vermilion red lacquer with a gold border and a soft glow. Plain white background, no text.
+
+6-3 눌린 버튼 / 비활성 버튼
+Using the attached button, make two versions side by side? → 아니요, 하나씩:
+  눌린 버튼: the same button slightly darker and pressed in.
+  비활성 버튼: the same button in faded gray-brown, no shine.
+
+6-4 탭 버튼 (수업 / 알바 / 휴식 구분)
+[공통 스타일 문장]
+A small tab button shaped like a hanging cloth banner with a brass top bar, jade green cloth, empty center. Portrait-ish, about 3:2.
+
+
+==================================================
+7. 스케줄
+==================================================
+
+★ 7-1 스케줄 칸 (상순·중순·하순 빈 칸)
+[공통 스타일 문장]
+An empty schedule slot shaped like a hanji paper card in a thin wooden frame with brass corner pins, dashed inner line, completely empty center. Landscape 4:3.
+
+★ 7-2 스케줄 카드 틀 3종 (각각 따로)
+[공통 스타일 문장]
+A small selection card with a thin brass border and rounded corners, [수업: hanji paper face with a faint pine pattern / 알바: warm brown linen face with a faint coin pattern / 휴식: pale jade face with a faint cloud pattern], completely empty center. Landscape 4:3.
+
+
+==================================================
+8. 결과 표시 (낙관 도장)
+==================================================
+수업 결과를 붉은 도장 찍히듯 보여주면 조선 느낌이 확 살아요.
+
+★ 8-1 대성공 도장
+A traditional Korean red seal stamp (nakgwan) impression on white, square seal with a rough ink edge, bold vermilion red, decorated border, with an empty center area for text. Square, plain white background, no text.
+★ 8-2 성공 도장: the same seal style but round, softer jade green ink.
+★ 8-3 실패 도장: the same seal style but faded gray ink, slightly smudged.
+
+
+==================================================
+9. 배경 질감 (반복 타일)
+==================================================
+
+9-1 한지 질감
+Seamless tileable texture of Korean hanji paper, warm ivory color with visible soft fibers, subtle and even, no objects. Square, no text.
+
+9-2 자개 질감
+Seamless tileable texture of mother-of-pearl (najeon) inlay on black lacquer, subtle iridescent pattern of small flowers and vines, dark overall. Square, no text.
+
+
+==================================================
+[받는 순서 추천]
+1-1 스탯 패널 → 2-1, 2-2 게이지 → 4 아이콘 → 3 평가 배지 → 6 버튼 → 7 스케줄 → 8 도장 → 나머지
+★ 표시만 먼저 받아도 지금 화면을 새 디자인으로 바꿀 수 있어요.
+
+[다 받으면]
+폴더 이름 "12_UI"에 넣고, 파일 이름을 위 번호대로 (예: 1-1_스탯패널.png, 4_학문.png) 저장해서 zip으로 주세요.

@@ -1,0 +1,64 @@
+연화전 · UI 프롬프트 v3 (한국풍 · 절제)
+==========================================
+방향: 금박·연꽃 장식·붉은 옻칠을 빼고, 한지 + 먹선 + 창살 + 조각보 색으로 갑니다.
+"장식은 덜고, 재료감은 살리고, 여백은 넉넉하게."
+
+[만드는 순서 — 꼭 이렇게]
+1. 먼저 아래 "시험용 3개"만 만들어 보세요. (S1 일정 칸, S2 할 일 목록 칸, S3 알림 창)
+2. 셋을 나란히 놓고 보면서 마음에 드는지 확인해요. 저한테 보내 주시면 화면에 대 볼게요.
+3. 방향이 맞으면, 그중 제일 마음에 드는 걸 첨부해서
+   "Match the exact style, paper texture, ink line weight and colors of the attached image."
+   를 붙여 나머지를 만드세요.
+4. 글씨 없이, 속은 비워서 받아 주세요. 파일 이름은 번호_이름.png (예: K01_일정칸_빈칸.png), 폴더 13_UI_한국풍
+
+------------------------------------------
+공통 스타일 (매번 맨 앞에)
+------------------------------------------
+Korean traditional UI asset for a Joseon-era raising game. Restrained, elegant, minimal ornament. Main material: warm aged hanji paper (#efe6d2) with soft visible paper fibers. Lines: thin ink-brown strokes (#3b2a20), hand-drawn feel, like a Joseon book cover or a hanok window frame. Accent colors used sparingly, muted traditional obangsaek from jogakbo patchwork: indigo blue (#3d5a80), safflower red (#b5473a), gardenia yellow (#d9a441), pine green (#5e7d5a). Borders inspired by hanok window lattice (ttisal, ajasal) or simple double ink lines. NO gold leaf, NO metallic shine, NO lotus crests, NO mother-of-pearl clouds, NO Chinese palace ornament, NO dragons. Flat-on front view, clean edges, soft subtle shadow only, transparent background, no text, no letters, no watermark, high resolution.
+
+==========================================
+[시험용 3개] 먼저 이것부터
+==========================================
+S1_일정칸_빈칸
+Horizontal slot like a hanji label stuck on a wooden book cover: hanji paper rectangle with a thin double ink border, a small square window on the left edge framed with fine lattice lines (empty, a picture goes there), and one tiny indigo knot tassel hanging from the right end. Empty center. Wide 4:1.
+
+S2_할일목록칸
+Horizontal list row: pale hanji strip with a thin ink line border, a small round hanji circle on the left outlined in ink (empty, an icon goes in), a narrow vertical ink divider near the right end with a small empty box for a price. Very quiet, lots of empty space. Wide 5:1.
+
+S3_알림창
+Notice window like a folded hanji letter (pyeonji): soft cream paper with faint fibers, a thin ink double-line border, small lattice corner marks in the four corners, a short muted red seal mark at top center. Empty inside. 16:9.
+
+==========================================
+[나머지] 시험 3개가 마음에 들면
+==========================================
+K01_프로필 메달 : Round hanji disk with a thin ink ring and a small jogakbo patch (indigo + red triangles) at the bottom edge. Empty center. 1:1.
+K02_프로필 이름판 : Horizontal hanji name tag with thin ink border and a small indigo knot (maedeup) at the right end. Empty. 4:1.
+K03_자원 칸 : Small capsule of hanji with thin ink outline and a round slot on the left for an icon. Empty. 5:1.
+K04_엽전 : Plain brass Joseon coin with square hole, matte, not shiny, ink outline. 1:1.
+K05_체력 : A small ginseng root in ink-wash style with a touch of red. 1:1.
+K06_울화 : A small flame drawn in ink-wash with muted red, simple. 1:1.
+K07_메뉴 버튼 : Round hanji button with thin ink ring, empty center. 1:1.
+K08_메뉴 버튼(선택) : Same button filled with muted indigo, thin cream ring. 1:1.
+K09~K13_메뉴 그림 (집 · 한양 성문 · 산과 정자 · 책과 붓 · 복주머니) : Simple ink line drawing, single color ink-brown, minimal strokes, like a woodblock print icon. 1:1.
+K14_대사 띠 : Long hanji strip, slightly translucent, thin ink line on top and bottom, a small knot on the left end. Empty. 6:1.
+K15_이번 달 시작 버튼 : Rectangular button like a red-stained wooden signboard (hyeonpan) with a thin cream inner line, matte, not shiny. Empty center. 3:1.
+K16_이번 달 시작 버튼(비활성) : Same signboard in faded gray-brown. 3:1.
+K17_일정칸_채워짐 : Same as S1 but with a small safflower-red seal stamp on the right end. 4:1.
+K18_서랍판 : Wide low wooden tray-like panel: hanji surface framed by a thin dark wood border with simple lattice corners. Empty. 2.4:1.
+K19_탭 선택됨 : Small capsule of indigo cloth texture with thin cream stitching line. 3:1.
+K20_확인 버튼 : Pill button of muted safflower red, matte, thin cream line. 4:1.
+K21_취소 버튼 : Same pill button in plain hanji with ink outline. 4:1.
+K22_닫기 : Small round red seal stamp with a white X-shaped stroke. 1:1.
+K23_능력치 막대 : Thin horizontal gauge, hanji track with ink outline, rounded ends. 12:1.
+
+------------------------------------------
+[활동 아이콘(서당·가야금 등 네모 그림)]
+이미 만든 것은 한지 바탕 그림이라 그대로 써도 좋아요.
+다만 금테가 신경 쓰이면 첨부해서 이렇게 요청하세요:
+"Keep the same illustration, but replace the gold frame with a thin ink-brown double line border on hanji. No gold."
+
+------------------------------------------
+[잘 안 될 때]
+- 또 금색이 나오면: "absolutely no gold, no metallic, matte paper and ink only"
+- 중국풍 장식이 나오면: "Korean hanok lattice style, not Chinese, no lotus, no clouds"
+- 너무 밋밋하면: "add a small jogakbo patchwork accent in one corner"

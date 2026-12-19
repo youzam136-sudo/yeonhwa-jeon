@@ -1,0 +1,147 @@
+연화전 - 다시 받을 이미지 목록과 프롬프트
+==================================================
+
+[왜 깨져 보이나요?]
+지금 이미지 상당수가 여러 장을 한 장에 모아 만든 시트에서 잘라낸 거라서,
+한 장 크기가 작아요. (배경 가로 528~816px, 의상 226~400px 등)
+게임 화면(1920×1080)에 키우면 흐릿하게 깨져 보여요.
+
+[가장 중요한 규칙 3가지]
+1. 반드시 "한 번에 한 장"만 요청하세요. 여러 장을 한 이미지에 모으면 또 작아져요.
+2. 지금 가진 작은 이미지를 첨부해서 "이걸 큰 사이즈로 다시 그려줘"라고 하면,
+   구도와 그림체가 그대로 유지돼요. 프롬프트를 새로 쓸 필요가 없어요.
+3. 받은 파일은 "다운로드" 버튼으로 원본을 저장하고(캡처 금지),
+   파일 이름은 지금 이름 그대로 저장하세요. 그래야 바로 교체할 수 있어요.
+
+[다시 받을 이미지: 총 203장]
+아래 우선순위대로 하세요. 1~3번이 화면에 크게 나오는 것이라 가장 급해요.
+아이콘, 등장인물 전신, 이벤트 그림, 엔딩 그림은 크기가 충분해서 그대로 써도 돼요.
+
+
+##################################################
+1순위. 배경 55장 + 지도 8장  (화면 전체에 깔림)
+##################################################
+
+[첨부] 지금 가진 해당 배경 이미지 1장
+
+[프롬프트]
+Recreate the attached background as ONE single full-size image. Not a grid, not a collage, not multiple panels. Keep exactly the same place, composition, lighting, colors and soft painterly watercolor anime style, but with much finer detail and sharp edges. 16:9 landscape, highest resolution, no people, no text, no watermark.
+
+[지도일 때는 이 문장을 대신 쓰세요]
+Recreate the attached illustrated map as ONE single full-size image. Not a grid or collage. Keep exactly the same layout, landmarks, colors and old Korean map watercolor style on hanji paper, with much finer detail. 16:9 landscape, highest resolution, no text labels, no watermark.
+
+[배경 목록]
+  [ ] 객주   [ ] 갯벌   [ ] 계곡   [ ] 고을길   [ ] 공주정원   [ ] 궁궐안뜰
+  [ ] 궁궐정문   [ ] 궁중연회장   [ ] 규방대청   [ ] 금강산   [ ] 금강산연못   [ ] 냇가
+  [ ] 단오그네터   [ ] 대보름언덕   [ ] 대비전   [ ] 대장간   [ ] 동지장터   [ ] 뒤뜰수련장
+  [ ] 뒷산오솔길   [ ] 무당집   [ ] 바닷가바위   [ ] 방물가게   [ ] 백두산   [ ] 백일장
+  [ ] 빨래터   [ ] 사랑방   [ ] 상궁처소   [ ] 서당   [ ] 서책방   [ ] 성문
+  [ ] 악공마당   [ ] 약방   [ ] 약재상   [ ] 연못정자   [ ] 연습마당   [ ] 연화방
+  [ ] 연화집   [ ] 옹달샘   [ ] 자수방   [ ] 잔칫집마당   [ ] 장부방   [ ] 장터
+  [ ] 저잣거리   [ ] 주막   [ ] 중궁전   [ ] 지리산   [ ] 지리산웅덩이   [ ] 추석대회장
+  [ ] 칠석오작교   [ ] 편전   [ ] 포구   [ ] 포목점   [ ] 한강뱃놀이   [ ] 화실
+  [ ] 활터
+
+[지도 목록]
+  [ ] 고을길   [ ] 금강산길   [ ] 뒷산길   [ ] 백두산길   [ ] 조선팔도   [ ] 지리산길
+  [ ] 포구길   [ ] 한양
+
+
+##################################################
+2순위. 표정 44장  (대화할 때 크게 나옴)
+##################################################
+
+[첨부] ① 해당 표정 이미지(지금 것)  ② 같은 인물의 전신 이미지(02_등장인물 또는 01_주인공)
+
+[프롬프트]  ← [표정] 부분만 바꾸세요
+Draw ONE upper-body portrait of this character with a [표정] expression. A single image, not a sheet. Keep exactly the same face, hairstyle, outfit and art style as the attached images. Plain white background, square, highest resolution, no text, no watermark.
+
+표정 영어: 기본=neutral, 미소=warm smile, 웃음=laughing, 놀람=surprised,
+짜증=annoyed, 홍조=blushing, 슬픔=sad, 화남=angry, 수줍음=shy,
+졸림=sleepy, 결의=determined
+
+[목록]
+  [ ] 내금위무관_기본   [ ] 내금위무관_놀람   [ ] 내금위무관_미소   [ ] 내금위무관_웃음   [ ] 내금위무관_짜증   [ ] 내금위무관_홍조
+  [ ] 떠돌이화원_기본   [ ] 떠돌이화원_놀람   [ ] 떠돌이화원_미소   [ ] 떠돌이화원_웃음   [ ] 떠돌이화원_짜증   [ ] 떠돌이화원_홍조
+  [ ] 상단행수아들_기본   [ ] 상단행수아들_놀람   [ ] 상단행수아들_미소   [ ] 상단행수아들_웃음   [ ] 상단행수아들_짜증   [ ] 상단행수아들_홍조
+  [ ] 세자_기본   [ ] 세자_놀람   [ ] 세자_미소   [ ] 세자_웃음   [ ] 세자_짜증   [ ] 세자_홍조
+  [ ] 암행어사_기본   [ ] 암행어사_놀람   [ ] 암행어사_미소   [ ] 암행어사_웃음   [ ] 암행어사_짜증   [ ] 암행어사_홍조
+  [ ] 연화_결의   [ ] 연화_놀람   [ ] 연화_미소   [ ] 연화_수줍음   [ ] 연화_슬픔   [ ] 연화_웃음
+  [ ] 연화_졸림   [ ] 연화_화남   [ ] 의적두령_기본   [ ] 의적두령_놀람   [ ] 의적두령_미소   [ ] 의적두령_웃음
+  [ ] 의적두령_짜증   [ ] 의적두령_홍조
+
+
+##################################################
+3순위. 연화 의상 40장  (메인 화면에 전신으로 크게 나옴)
+##################################################
+
+[첨부] ① 같은 나이의 연화 전신(01_주인공/연화_10세 등)  ② 해당 의상 이미지(지금 것)
+
+[프롬프트]  ← [나이] 부분만 바꾸세요
+Draw ONE full-body image of the girl in the first attached image, at age [나이], wearing exactly the outfit shown in the second attached image. Keep the same face, hairstyle and art style. A single character only, standing pose, plain white background, portrait 2:3, highest resolution, no text, no watermark.
+
+[목록]
+  [ ] 가을_10세   [ ] 가을_14세   [ ] 가을_18세   [ ] 겨울_10세   [ ] 겨울_14세   [ ] 겨울_18세
+  [ ] 남장도포_10세   [ ] 남장도포_14세   [ ] 남장도포_18세   [ ] 무명_10세   [ ] 무명_14세   [ ] 무명_18세
+  [ ] 봄_10세   [ ] 봄_14세   [ ] 봄_18세   [ ] 비단당의_10세   [ ] 비단당의_14세   [ ] 비단당의_18세
+  [ ] 산호한복_10세   [ ] 산호한복_14세   [ ] 산호한복_18세   [ ] 색동_10세   [ ] 선녀날개옷_10세   [ ] 선녀날개옷_14세
+  [ ] 선녀날개옷_18세   [ ] 여름_10세   [ ] 여름_14세   [ ] 여름_18세   [ ] 원삼_10세   [ ] 원삼_14세
+  [ ] 원삼_18세   [ ] 철릭_10세   [ ] 철릭_14세   [ ] 철릭_18세   [ ] 청나라비단_10세   [ ] 청나라비단_14세
+  [ ] 청나라비단_18세   [ ] 춤옷_10세   [ ] 춤옷_14세   [ ] 춤옷_18세
+
+
+##################################################
+4순위. 설화 24장 + 깨비 표정 6장
+##################################################
+
+[첨부] 지금 가진 해당 이미지 1장 (깨비는 깨비_기본도 같이 첨부)
+
+[프롬프트]
+Recreate the attached character as ONE single full-size image. Not a sheet. Keep exactly the same design, pose, expression, colors and art style, with much finer detail. Plain white background, highest resolution, no text, no watermark.
+
+[설화 목록]
+  [ ] 구미호   [ ] 까치_뱀   [ ] 까치_종   [ ] 날개옷잃은선녀   [ ] 도깨비불   [ ] 두꺼비
+  [ ] 두억시니   [ ] 물귀신   [ ] 별주부자라   [ ] 불가사리   [ ] 산군백호   [ ] 산신령
+  [ ] 산적   [ ] 샘물선녀   [ ] 심부름꾼거북   [ ] 어둑시니   [ ] 왜구   [ ] 이무기
+  [ ] 장난꾸러기도깨비   [ ] 장산범   [ ] 제비와박씨   [ ] 해와달호랑이   [ ] 호랑이   [ ] 혹부리도깨비들
+
+[깨비 목록]
+  [ ] 깨비_걱정   [ ] 깨비_놀람   [ ] 깨비_눈물   [ ] 깨비_우쭐   [ ] 깨비_웃음   [ ] 깨비_잔소리
+
+
+##################################################
+5순위. 수업 동작 24장
+##################################################
+
+동작 장면은 4장이 위치와 크기가 똑같아야 움직임이 자연스러워요.
+그래서 1번 장면을 먼저 크게 받고, 2~4번은 1번을 첨부해서 받으세요.
+
+[1번 장면] 첨부: 지금 가진 _1 이미지
+Recreate the attached image as ONE single full-size image. Keep exactly the same character, pose, framing, colors and art style, with finer detail. Plain white background, square, highest resolution, no text.
+
+[2~4번 장면] 첨부: 새로 받은 _1 이미지 + 지금 가진 해당 번호 이미지
+Using the first attached image, keep exactly the same character, outfit, camera angle, size and position in the frame. Change only the pose to match the second attached image. ONE single image, plain white background, square, highest resolution, no text.
+
+[목록]
+  [ ] 가야금_1   [ ] 가야금_2   [ ] 가야금_3   [ ] 가야금_4
+  [ ] 서당_1   [ ] 서당_2   [ ] 서당_3   [ ] 서당_4
+  [ ] 실패_1   [ ] 실패_2   [ ] 실패_3   [ ] 실패_4
+  [ ] 예절_1   [ ] 예절_2   [ ] 예절_3   [ ] 예절_4
+  [ ] 의술_1   [ ] 의술_2   [ ] 의술_3   [ ] 의술_4
+  [ ] 활쏘기_1   [ ] 활쏘기_2   [ ] 활쏘기_3   [ ] 활쏘기_4
+
+
+##################################################
+6순위. 화면 요소 2장
+##################################################
+
+[첨부] 지금 가진 해당 이미지 1장
+Recreate the attached game UI button as ONE single image at higher resolution. Keep the exact same shape, colors, hanji texture and border. Plain white background, no text.
+
+[목록]
+  [ ] 메뉴_강조   [ ] 메뉴_기본
+
+
+[다 받으면]
+폴더 구조와 파일 이름을 지금과 똑같이 맞춰서 zip으로 주세요.
+배경 지우기(투명 처리)는 제가 다시 한 번에 해 드릴게요.

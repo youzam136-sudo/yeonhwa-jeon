@@ -1,0 +1,101 @@
+연화전 · UI 키트(부품 모음판) 프롬프트
+====================================================================
+참고 이미지처럼 버튼·바·틀·배지를 한 장에 모아 받는 방법이에요.
+받은 판을 저한테 주시면, 제가 조각조각 잘라서 화면 어디든 가져다 써요.
+
+[제가 잘라 쓰려면 꼭 지켜야 할 규칙 4가지]
+1. 부품끼리 넉넉히 떨어뜨리기  — 서로 겹치거나 붙어 있으면 자를 수 없어요.
+2. 바탕은 투명 (안 되면 아무 무늬 없는 한 가지 색)  — 그림 배경이 깔리면 못 써요.
+3. 글씨·숫자 없이 비워 두기  — 글씨는 제가 코드로 얹어요. (아이콘도 글씨 없이)
+4. 늘어나는 부품은 "양 끝만 장식, 가운데는 민무늬"
+   — 버튼·바·띠·틀은 화면 크기에 맞게 늘려 써야 해요.
+     가운데에 무늬가 있으면 늘릴 때 찌그러져요. 장식은 모서리와 양 끝에만!
+
+[스타일 방향]
+참고 이미지의 "가늘고 정교한 선, 은은한 금속 테"는 좋아요.
+대신 지난번처럼 중국풍이 되지 않게, 장식은 한국 것으로 바꿔요:
+창살(띠살·아자살), 매듭, 노리개 술, 조각보, 엽전, 문고리, 단청 띠 (색은 아주 조금).
+금은 "얇은 놋쇠 선" 정도로만. 연꽃 왕관 장식·용·구름 자개는 빼요.
+
+[만드는 법]
+- 아래 판 6장을 하나씩 따로 만드세요. (한 장에 다 넣으면 작고 흐려져요)
+- 첫 판이 마음에 들면, 그 판을 첨부하고
+  "Same style, same materials and line weight as the attached sheet." 를 붙여 나머지를 만드세요.
+- 파일 이름: 키트_1_버튼.png 처럼 번호대로 / 폴더: 14_UI키트
+
+--------------------------------------------------------------------
+공통 문장 (매번 맨 앞에)
+--------------------------------------------------------------------
+Game UI asset sheet for a Korean Joseon-era raising simulation game. Several separate UI parts arranged in a neat grid with generous empty space between every part — no part touches or overlaps another. Style: elegant and refined, thin antique brass lines (not thick gold), dark walnut wood and aged hanji paper materials, small Korean traditional motifs only: hanok window lattice (ttisal, ajasal), maedeup knots, norigae tassels, jogakbo patchwork accents, brass door-ring hardware, a touch of muted dancheong color. NOT Chinese: no lotus crowns, no dragons, no cloud scrolls, no heavy gold. All stretchable parts (buttons, bars, banners, frames) have ornaments ONLY at the ends or corners and a plain, flat middle. Completely empty: no text, no letters, no numbers, no icons inside unless described. Transparent background (or one flat plain color if transparency is impossible). Flat front view, crisp edges, high resolution, landscape 3:2.
+Parts on this sheet:
+
+--------------------------------------------------------------------
+키트_1_버튼  (버튼 모음)
+--------------------------------------------------------------------
+- 2 large wide buttons (main action): one warm safflower red, one muted gardenia yellow, wooden signboard feel with a thin brass inner line and small brass caps at both ends, plain middle
+- 2 medium wide buttons in the same shape: one indigo, one plain hanji
+- the same large red button in a pressed/darker state
+- the same large red button in a disabled gray state
+- 1 small round button with a brass rim, empty center
+- 1 small square button with cut corners like a window frame, empty center
+- 1 small "+" style add button (just a round brass ring, empty)
+
+--------------------------------------------------------------------
+키트_2_바  (게이지 · 진행 막대)
+--------------------------------------------------------------------
+- 1 long thin gauge frame: dark wood groove with thin brass rim, small brass caps on both ends, empty inside
+- 3 gauge fill bars (no frame), flat with soft highlight: safflower red, pine green, gardenia gold
+- 1 long gauge frame with a small diamond-shaped brass medallion in the middle (empty), like a level marker
+- 1 thin progress line with small dot markers at both ends
+- 1 long horizontal divider line with a tiny maedeup knot in the center
+
+--------------------------------------------------------------------
+키트_3_띠 · 이름표  (제목 띠, 자원 칸)
+--------------------------------------------------------------------
+- 3 resource capsules (long rounded bars with a round socket on the left for an icon and a small round "+" ring on the right), dark wood with brass rim, plain middle
+- 1 long title banner: hanji strip with thin ink border, a small brass end-cap on the left, fading out to the right
+- 1 name tag: short dark wood plaque with a small norigae tassel hanging at the right end
+- 1 small "UP" style ribbon tag shape in safflower red (empty)
+- 1 small "NEW" style corner tag in gardenia yellow (empty)
+
+--------------------------------------------------------------------
+키트_4_틀  (패널 · 창 · 서랍)
+--------------------------------------------------------------------
+- 1 large panel frame: hanji center, thin dark wood border, lattice-pattern corners only, plain stretchable edges
+- 1 wide low drawer panel: same style, wider and shorter
+- 1 notice window: hanji letter with thin ink double border, small red seal mark at top center
+- 1 list row frame: long and thin, thin brass outline, a round socket on the left, a small empty box on the right
+- 1 list row frame in the "selected" state with a soft red glow
+
+--------------------------------------------------------------------
+키트_5_초상 · 배지  (인물 사진 틀, 장착중 표시)
+--------------------------------------------------------------------
+- 3 square portrait frames (for character faces) with thin brass rim and a small lattice corner, empty: normal, selected (warm glow), locked (dark gray)
+- 1 round portrait frame with a thin brass ring and a small knot at the bottom
+- 1 tall card frame (2:3) for a character card, thin brass border, small lattice corners, empty
+- 1 small seal-stamp badge circle in red (empty), 1 small check-mark circle (empty brass ring)
+- 1 small padlock icon in brass (for locked items)
+
+--------------------------------------------------------------------
+키트_6_장식 · 소품  (화면을 꾸미는 작은 것들)
+--------------------------------------------------------------------
+- 2 brass door-ring knockers (Korean hanok style)
+- 3 maedeup knot ornaments with tassels in red, indigo and green
+- 2 norigae pendants
+- 3 old Joseon postage-stamp-like small paper cards with perforated edges, plain center (for collectibles)
+- 1 compass-like brass emblem with lattice pattern (for screen titles)
+- 1 small brass coin (yeopjeon) with square hole
+- 2 corner ornaments (lattice style) for decorating panel corners
+
+--------------------------------------------------------------------
+[받은 다음]
+판을 저한테 그대로 보내 주세요. 제가:
+- 부품을 하나씩 자동으로 잘라서 이름을 붙이고,
+- 늘어나야 하는 부품은 양 끝 장식이 찌그러지지 않게 처리해서,
+- 버튼·바·창·목록 칸 등에 바로 끼워 넣을게요.
+
+[잘 안 될 때]
+- 부품이 붙어서 나오면: "more empty space between all parts, no overlapping"
+- 가운데에 무늬가 생기면: "plain flat middle, ornaments only at the ends"
+- 금이 너무 많으면: "thin antique brass lines only, mostly wood and hanji"
+- 중국풍이 나오면: "Korean hanok lattice and maedeup knots, no lotus, no clouds, no dragons"

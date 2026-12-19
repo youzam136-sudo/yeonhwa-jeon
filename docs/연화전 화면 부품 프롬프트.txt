@@ -1,0 +1,127 @@
+연화전 · 화면 부품 프롬프트 (한 달 진행 화면)
+================================================
+지금 시제품 화면에 있는 부품을 하나씩 이미지로 받기 위한 문장이에요.
+받은 이미지는 그대로 화면에 끼워 넣고, 글씨와 숫자는 제가 코드로 위에 얹어요.
+그래서 모든 부품은 "글씨 없이, 속은 비워서" 받아야 해요.
+
+[만드는 법]
+1. 아래 "공통 스타일" 문장 + 원하는 부품 문장을 같이 붙여넣으세요.
+2. 한 번에 한 개씩 만드세요.
+3. 첫 부품이 마음에 들면, 그 이미지를 첨부하고 이렇게 덧붙이세요:
+   "Match the exact style, gold trim, lacquer color and lighting of the attached image."
+4. 배경이 흰색으로 나오면 "transparent background PNG" 를 한 번 더 요청하세요.
+5. 파일 이름은 번호_이름.png 로 저장해 주세요 (예: P01_프로필판.png). 폴더 이름: 12_UI
+
+------------------------------------------------
+공통 스타일 (매번 맨 앞에 붙이기)
+------------------------------------------------
+Premium Korean mobile game UI asset, Joseon dynasty theme, semi-realistic painted quality like high-end gacha game interfaces. Material: deep black-brown lacquer (ottchil, #2e1a12) with subtle mother-of-pearl (najeon) shimmer, antique gold filigree trim (#d9b874), small cinnabar red accents (#a8323a), ivory hanji paper (#f6f0e4) where noted. Elegant, ornate but clean, crisp edges, soft inner glow. Isolated UI element only, front view, flat-on (no perspective), transparent background, NO text, NO letters, NO numbers, NO watermark, high resolution.
+
+================================================
+1. 왼쪽 위 — 프로필 (나이 · 이름 · 날짜)
+================================================
+P01_프로필 메달 (나이 숫자가 들어갈 원)
+Round medallion, dark lacquer center with faint mother-of-pearl cloud swirl, thick antique gold rim with a thin outer second ring and tiny engraved lotus marks at the four compass points, empty center. 1:1 square.
+
+P02_프로필 이름판 (이름 · 날짜가 들어갈 판)
+Horizontal name plate that starts behind a round medallion on the left, dark lacquer with a gold top and bottom edge line, the right end cut in a swallow-tail notch, a small gold cloud ornament near the right end, empty middle. Very wide, 4:1.
+
+================================================
+2. 오른쪽 위 — 엽전 · 체력 · 울화 · 설정
+================================================
+P03_자원 바 틀
+Long rounded capsule bar, dark lacquer with a thin gold rim, a round socket on the left end for an icon, small gold star sparkle on the right end, empty inside. Very wide, 5:1.
+
+P04_엽전 아이콘 : Shiny Joseon brass coin (sangpyeong tongbo) with a square hole, slight tilt. 1:1.
+P05_체력 아이콘 : A red ginseng root glowing softly, small and readable. 1:1.
+P06_울화 아이콘 : A small flame flickering inside a gold lotus cup, red-orange. 1:1.
+P07_설정 버튼   : Round dark lacquer button with gold rim and a gold lotus-rosette gear emblem. 1:1.
+
+================================================
+3. 왼쪽 세로 메뉴 — 둥근 버튼
+================================================
+P08_메뉴 버튼 (보통)
+Round button, dark lacquer center, gold rim, a faint dotted gold outer ring, subtle mother-of-pearl sheen, empty center (the icon goes on top). 1:1.
+
+P09_메뉴 버튼 (선택됨)
+Same round button but glowing: polished gold center with a warm light bloom, brighter rim, tiny sparkles around. 1:1.
+
+메뉴 안에 들어갈 그림 (각각 따로, 금색 선화 엠블럼, 1:1):
+P10_집        : traditional hanok house with curved giwa roof
+P11_한양      : Sungnyemun city gate
+P12_팔도 유람 : layered mountains with a small pavilion and clouds
+P13_능력      : open Joseon book with a brush on it
+P14_상점      : silk pouch (bokjumeoni) with knotted cord
+P15_일기      : stitched diary with a plum blossom on the cover
+P16_서찰      : rolled letter tied with red string
+추가 문장: "Gold engraved line-art emblem only, no background circle."
+
+================================================
+4. 깨비 대사 자막
+================================================
+P17_대사 띠
+Long horizontal subtitle strip, dark lacquer fading to transparent on the right, a thin gold vertical line on the left edge with a small gold knot ornament, empty inside. Very wide, 6:1.
+
+P18_깨비 얼굴 테
+Small round portrait frame, thin gold rim with a tiny dokkaebi horn ornament on top, empty center. 1:1.
+
+================================================
+5. 오른쪽 — 이번 달 시작 · 일정 칸
+================================================
+P19_이번 달 시작 틀
+Large octagonal ceremonial plaque, dark lacquer center with a mother-of-pearl cloud pattern, layered gold borders (outer thick, inner thin), a gold lotus crest on top center, small red tassels hanging from both bottom corners, empty center for text. Landscape 3:2.
+
+P20_이번 달 시작 틀 (누를 수 없음)
+Same plaque, desaturated and dimmed, gold looks dull. Landscape 3:2.
+
+P21_일정 칸 (빈 칸)
+Horizontal ticket-shaped slot like an aged hanji label, ivory paper with faint fiber texture, dashed gold border, a small empty circle on the right end, empty middle. Wide 4:1.
+
+P22_일정 칸 (채워짐)
+Same ticket slot, solid gold border, the left quarter is a slanted window cut (empty, a picture goes there), a small cinnabar red seal dot on the right end. Wide 4:1.
+
+P23_일정 칸 선택 테두리
+Only a glowing gold outline frame of the ticket shape, empty and transparent inside. Wide 4:1.
+
+================================================
+6. 아래 — 이번 달 할 일 서랍
+================================================
+P24_서랍 판
+Wide low panel, dark lacquer with soft transparency feel, thin gold border, small gold corner ornaments shaped like cloud scrolls, a thin gold line under a header area on top, empty. 2.4:1.
+
+P25_탭 바
+Capsule-shaped tab rail, dark lacquer with gold rim, empty. 4:1.
+
+P26_탭 (선택됨)
+Small capsule button, polished gold gradient with engraved edge and tiny diamond tips at both ends, empty. 3:1.
+
+P27_할 일 목록 칸
+Horizontal list row, dark lacquer with a faint gold border, a round gold-rimmed socket on the left (empty, a picture goes in), a small dark capsule on the right for a price tag, empty middle. Wide 5:1.
+
+P28_할 일 목록 칸 (선택됨)
+Same list row with a cinnabar red glow and a brighter gold border. Wide 5:1.
+
+================================================
+7. 알림 팝업 · 버튼
+================================================
+P29_알림 창
+Wide notice window, ivory hanji paper, top edge gently arched, double thin gold inner border, a small gold diamond ornament at top center, empty inside. 16:9.
+
+P30_확인 버튼 : Pill button, cinnabar red lacquer with gold rim and diamond tips at both ends, empty. 4:1.
+P31_취소 버튼 : Same pill button, beige hanji with muted gold rim, empty. 4:1.
+P32_닫기 버튼 : Small round cinnabar seal button with gold rim and a white plum-petal X mark. 1:1.
+
+================================================
+8. 능력치 패널
+================================================
+P33_능력치 제목 띠
+Section header strip, gold gradient fading to transparent on the right, a small gold star ornament on the left, empty. 6:1.
+
+P34_능력치 막대
+Thin horizontal gauge frame, dark track with a delicate gold outline and small round end caps, empty. 12:1.
+
+------------------------------------------------
+[잘 안 될 때 덧붙일 문장]
+- 납작하거나 만화처럼 나오면: "more ornate, painted game UI quality, metallic gold highlights, avoid flat vector"
+- 글씨가 들어가면: "absolutely no text or letters anywhere"
+- 너무 화려해서 복잡하면: "cleaner, fewer ornaments, keep the center plain"

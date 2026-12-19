@@ -1,0 +1,85 @@
+연화전 · 알바 / 휴식 움직임 프롬프트
+==========================================
+수업 움직임(서당_1~4 같은 그림)과 똑같은 방식이에요.
+한 가지 일마다 그림 4장을 받으면, 게임에서 4장이 번갈아 보이며 움직여요.
+
+[만드는 법]
+1. 이미 만든 수업 그림 한 장(예: 서당_1.png)과 연화 10세 전신 그림을 같이 첨부하세요.
+2. 아래 "공통 문장" + 원하는 일의 "1번~4번 동작"을 붙여넣고, 4장을 따로따로 만들어 달라고 하세요.
+   (한 장에 4개를 넣으면 작아지고 흐려져요. 꼭 4번 따로!)
+3. 4장 모두 얼굴·옷·크기·발 위치가 같아야 자연스럽게 움직여요.
+4. 파일 이름은 아래에 적힌 그대로 저장해서 09_수업 폴더에 넣어 주세요.
+   그러면 제가 다시 만들기만 하면 바로 움직여요. (코드는 이미 준비해 뒀어요)
+
+------------------------------------------
+공통 문장 (매번 맨 앞에)
+------------------------------------------
+Same character as the attached image: Yeonhwa, a 10-year-old Joseon girl with a long side braid and red ribbon, pink jeogori and red-pink chima with floral embroidery. Match the attached class animation frame exactly: same art style, same line quality, same coloring, same character size in the frame, full body, feet at the same baseline. Single character only, transparent background, no props floating, no text. One single image (not a sheet). Portrait 2:3, high resolution.
+
+==========================================
+[알바]
+==========================================
+
+■ 약방 심부름 → 파일: 심부름_1 ~ 심부름_4
+ 1: holding a small cloth-wrapped medicine packet with both hands, about to set off, determined face
+ 2: walking briskly to the right, packet held to her chest, braid swinging
+ 3: mid-stride hurrying, one hand lifting her skirt hem slightly, cheeks flushed
+ 4: bowing politely while handing the packet forward with both hands, small smile
+
+■ 장터 장사 → 파일: 장사_1 ~ 장사_4
+ 1: standing behind (implied) goods, holding up a bundle of colorful hair ribbons to show, cheerful
+ 2: one hand cupped by her mouth calling out to customers, mouth open, lively
+ 3: counting brass coins in her palm with a delighted face
+ 4: wrapping an item in a small cloth bojagi and handing it over with both hands, bowing slightly
+
+■ 주막 일 → 파일: 주막_1 ~ 주막_4
+ 1: carrying a wooden tray with two steaming soup bowls, careful steps, tongue slightly out in concentration
+ 2: setting a makgeolli bowl down with both hands, polite smile
+ 3: wiping with a cloth (cloth in hand), sleeves tied up, a bit tired
+ 4: wiping sweat from her forehead with the back of her hand, relieved smile
+
+==========================================
+[휴식]
+==========================================
+
+■ 집에서 쉬기 → 파일: 집휴식_1 ~ 집휴식_4
+ 1: sitting on a floor cushion hugging a round pillow, sleepy eyes
+ 2: lying on her side on a folded quilt, eyes closed, peaceful
+ 3: stretching both arms up with a big yawn
+ 4: sitting up eating a rice cake happily
+
+■ 연못 정자 산책 → 파일: 산책_1 ~ 산책_4
+ 1: walking slowly with hands behind her back, looking up, gentle smile
+ 2: crouching to look at a lotus flower (implied below), curious face
+ 3: holding a single lotus flower near her face, smelling it
+ 4: turning around with the lotus, bright smile, braid swinging
+
+■ 저잣거리 구경 → 파일: 구경_1 ~ 구경_4
+ 1: looking around wide-eyed, both hands clasped in excitement
+ 2: holding a stick of yeot (taffy) and biting it, happy
+ 3: holding up a small norigae pendant admiring it
+ 4: carrying a small paper-wrapped bundle, skipping, joyful
+
+■ 한강 뱃놀이 → 파일: 뱃놀이_1 ~ 뱃놀이_4
+ 1: standing holding a round silk fan, wind blowing her ribbon
+ 2: leaning forward a little, one hand shading her eyes, looking far away
+ 3: trailing one hand down as if touching water, smiling
+ 4: laughing with eyes closed, both arms open to the breeze
+
+■ 계곡 피서 (여름) → 파일: 피서_1 ~ 피서_4
+ 1: chima hem lifted slightly with one hand, dipping a toe, surprised by cold water
+ 2: standing ankle-deep (water implied), splashing with one hand, laughing
+ 3: sitting on a rock eating a slice of watermelon
+ 4: fanning herself with a round fan, satisfied face
+
+■ 바닷가 여행 → 파일: 바다_1 ~ 바다_4
+ 1: standing with mouth open in awe, hands over her heart
+ 2: running toward the right, braid flying, barefoot with shoes in one hand
+ 3: crouching picking up a seashell
+ 4: holding the seashell to her ear, eyes closed, smiling
+
+------------------------------------------
+[잘 안 될 때]
+- 그림체가 다르게 나오면: "match the attached frame's art style exactly"
+- 캐릭터 크기가 달라지면: "same scale and position as the attached frame, feet at the bottom edge"
+- 배경이 생기면: "transparent background, character only"

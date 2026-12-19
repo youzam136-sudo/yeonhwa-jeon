@@ -1,0 +1,129 @@
+연화전 · 알바 / 휴식 움직임 프롬프트 v2  (수업 그림과 똑같은 방식)
+====================================================================
+수업 그림(서당_1~4)은 이렇게 생겼죠:
+ - 정사각형, 흰 바탕, 연화 + 그 일에 쓰는 물건(책상, 가야금 등)이 함께 있음
+ - 4장 모두 물건 위치·크기·카메라는 그대로, 연화 자세만 바뀜
+알바와 휴식도 똑같이 만들면 게임에서 4장이 번갈아 보이며 움직여요.
+
+[만드는 순서]
+① 1번 장면 만들기
+   첨부: 연화 전신 그림 + 서당_1.png (그림체 맞추기용)
+   → 아래 "1번 장면 문장" 붙여넣기 + 그 일의 [1번 장면] 설명 붙이기
+② 2~4번 장면 만들기
+   첨부: 방금 받은 _1 그림
+   → 아래 "2~4번 장면 문장" 붙여넣기 + 그 일의 [2번] (또는 3번, 4번) 자세 붙이기
+③ 파일 이름을 아래 적힌 그대로 저장해서 09_수업 폴더에 넣어 주세요.
+   (코드는 이미 이름을 기다리고 있어서, 넣고 제가 다시 만들기만 하면 바로 움직여요)
+
+※ 14세 이상 알바(포목점, 대장간, 장부)는 연화 10세 대신 "연화 14세" 전신 그림을 첨부해 주세요.
+
+--------------------------------------------------------------------
+1번 장면 문장 (복사해서 맨 앞에)
+--------------------------------------------------------------------
+Create ONE single image in exactly the same art style as the second attached image (the study scene): same soft painted anime style, same line quality, same coloring, same lighting. Use the character from the first attached image (Yeonhwa): same face, braid with red ribbon, same hanbok. Show Yeonhwa with only the few props described below, no room background. Full body visible, centered, same character size as in the study scene. Plain white background, square 1:1, highest resolution, no text.
+Scene:
+
+--------------------------------------------------------------------
+2~4번 장면 문장 (복사해서 맨 앞에)
+--------------------------------------------------------------------
+Using the attached image, keep exactly the same character, outfit, props, camera angle, size and position in the frame. Do not move or resize the props. Change only Yeonhwa's pose and expression to this:
+Pose:
+
+====================================================================
+[알바]
+====================================================================
+
+■ 약방 심부름 → 심부름_1 ~ 심부름_4
+ [1번 장면] Yeonhwa standing, holding a small cloth-wrapped medicine packet with both hands at her chest, a small straw basket with herb bundles at her feet. Determined smile.
+ [2번] walking a step to the right, packet held to her chest, braid swinging
+ [3번] bending to pick up the basket with one hand, packet in the other, cheeks puffed
+ [4번] bowing politely, holding the packet forward with both hands
+
+■ 장터 장사 → 장사_1 ~ 장사_4
+ [1번 장면] Yeonhwa standing behind a low wooden market stand with colorful hair ribbons, norigae and small pouches laid out. Cheerful.
+ [2번] one hand cupped by her mouth, calling out to customers, mouth open
+ [3번] holding up a red ribbon to show, bright smile
+ [4번] counting brass coins in her palm, delighted
+
+■ 빨래터 일 → 빨래_1 ~ 빨래_4
+ [1번 장면] Yeonhwa kneeling by a flat washing stone with a wooden laundry paddle and a folded white cloth, a wooden basin beside her. Sleeves tied up.
+ [2번] raising the paddle high, about to strike
+ [3번] striking the cloth, eyes squeezed shut, little splash
+ [4번] wiping her forehead with the back of her hand, relieved smile
+
+■ 주막 일 (12세~) → 주막_1 ~ 주막_4
+ [1번 장면] Yeonhwa standing next to a low wooden table, holding a wooden tray with two steaming soup bowls. Careful face.
+ [2번] setting one bowl down on the table with both hands, polite smile
+ [3번] wiping the table with a cloth, a bit tired
+ [4번] standing straight with the empty tray hugged to her chest, proud smile
+
+■ 서책 필사 (12세~) → 필사_1 ~ 필사_4
+ [1번 장면] Yeonhwa seated at a low writing desk with an open old book on the left, a blank sheet on the right, an ink stone and a brush. Focused.
+ [2번] writing carefully with the brush, tongue slightly out
+ [3번] comparing the two pages, finger on the book, frowning
+ [4번] holding up the finished page, satisfied smile
+
+■ 포목점 점원 (14세~, 14세 그림 첨부) → 포목_1 ~ 포목_4
+ [1번 장면] Yeonhwa standing beside a low shelf of rolled silk bolts in soft colors, one bolt unrolled on a small table.
+ [2번] gently unrolling a pale blue silk with both hands
+ [3번] holding the silk up to the light, admiring it
+ [4번] folding the silk neatly and bowing slightly
+
+■ 대장간 일 (14세~, 14세 그림 첨부) → 대장간_1 ~ 대장간_4
+ [1번 장면] Yeonhwa standing beside a small anvil and a bellows, sleeves tied up, a cloth headband. Determined.
+ [2번] pushing the bellows handle with both hands, straining
+ [3번] lifting a small hammer, a few orange sparks
+ [4번] wiping sweat, sooty cheek, grinning
+
+■ 객주 장부 정리 (16세~) → 장부_1 ~ 장부_4
+ [1번 장면] Yeonhwa seated at a low desk with a stitched ledger book and a wooden abacus (jupan).
+ [2번] flicking abacus beads with one finger, serious
+ [3번] head tilted, finger on the ledger, confused
+ [4번] closing the ledger with a nod, confident smile
+
+====================================================================
+[휴식]
+====================================================================
+
+■ 집에서 쉬기 → 집휴식_1 ~ 집휴식_4
+ [1번 장면] Yeonhwa sitting on a folded quilt (ibul) with a round embroidered pillow. Sleepy eyes.
+ [2번] lying on her side on the quilt, eyes closed, peaceful
+ [3번] sitting up, stretching both arms with a big yawn
+ [4번] sitting and eating a rice cake from a small plate, happy
+
+■ 연못 정자 산책 → 산책_1 ~ 산책_4
+ [1번 장면] Yeonhwa standing next to a small stone with a single lotus flower in a little pond edge. Hands behind her back, looking up.
+ [2번] crouching to look at the lotus, curious
+ [3번] holding the lotus near her face, smelling it
+ [4번] turning with a bright smile, braid swinging
+
+■ 저잣거리 구경 → 구경_1 ~ 구경_4
+ [1번 장면] Yeonhwa standing next to a small taffy (yeot) seller's wooden box. Wide eyes, hands clasped.
+ [2번] biting a stick of yeot, happy
+ [3번] holding up a small norigae pendant, admiring it
+ [4번] holding a small paper-wrapped bundle, skipping
+
+■ 한강 뱃놀이 → 뱃놀이_1 ~ 뱃놀이_4
+ [1번 장면] Yeonhwa sitting at the edge of a small wooden boat (only the front part of the boat visible), holding a round silk fan.
+ [2번] leaning forward, one hand shading her eyes, looking far away
+ [3번] trailing one hand toward the water, smiling
+ [4번] laughing with eyes closed, ribbon blowing in the wind
+
+■ 계곡 피서 (여름) → 피서_1 ~ 피서_4
+ [1번 장면] Yeonhwa sitting on a flat rock with her feet in a little stream, a slice of watermelon on a small plate beside her.
+ [2번] splashing water with one foot, laughing
+ [3번] eating the watermelon slice, happy
+ [4번] fanning herself with a round fan, satisfied
+
+■ 바닷가 여행 → 바다_1 ~ 바다_4
+ [1번 장면] Yeonhwa standing on a bit of sand with a few seashells, holding her straw shoes in one hand. Mouth open in awe.
+ [2번] running a step to the right, braid flying
+ [3번] crouching and picking up a seashell
+ [4번] holding the seashell to her ear, eyes closed, smiling
+
+--------------------------------------------------------------------
+[잘 안 될 때 덧붙일 문장]
+- 그림체가 다르면: "match the attached study scene's art style exactly"
+- 물건이 움직이면: "the props must stay in exactly the same place and size"
+- 배경이 생기면: "plain white background, no room, no scenery"
+- 연화 크기가 달라지면: "same character size and position as the attached image"

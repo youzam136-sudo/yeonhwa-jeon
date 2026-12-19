@@ -1,0 +1,132 @@
+연화전 · 팔도 유람 "직접 걷기" 기획 + 이미지 프롬프트
+====================================================================
+프린세스 메이커 2 무사수행처럼, 방향키(← ↑ → ↓)로 연화를 움직여 길을 찾고,
+숨은 보물을 찾고, 괴물을 만나 싸우고, 끝까지 가는 방식이에요.
+
+####################################################################
+PART 1. 기획 — 첫 번째 길 "뒷산 오솔길"
+####################################################################
+
+■ 기본 규칙
+- 시점: 위에서 비스듬히 내려다보는 시점 (스타듀밸리 / 프메2 무사수행 느낌)
+- 조작: 방향키로 이동, 스페이스(또는 Enter)로 "조사하기" (덤불·바위·고목 살피기)
+- 화면은 연화를 따라 움직이고, 오른쪽 위에 작은 지도(가 본 곳만 밝혀짐)
+- 걸음마다 하루가 조금씩 지나고, 체력이 조금씩 줄어요 → 너무 헤매면 지쳐요
+- 한 번 떠나면 한 달을 써요. 끝까지 못 가도 "돌아가기"로 중간에 돌아올 수 있어요
+- 플레이 시간 목표: 처음 갈 때 10~15분, 길을 알고 가면 5분
+
+■ 맵 크기: 가로 56칸 × 세로 40칸 (한 칸 = 연화 한 걸음)
+  → 화면에는 15 × 9칸 정도만 보여서, 맵이 화면의 약 16배 넓이예요. 짧게 느껴지지 않아요.
+
+■ 구역 7개 (아래에서 위로 올라가는 길)
+
+  ⑦ 산마루 정자 ─── 끝! 한양이 내려다보임. 마지막 보물 + "돌아가기"
+       │
+  ⑥ 도깨비 숲 ───── 어둡고 좁은 숲길. 도깨비불이 떠다님(닿으면 전투)
+       │              중간 우두머리: 장난꾸러기 도깨비 (이겨야 정자로 가는 길이 열림)
+  ⑤ 서낭당 고개 ─── 돌무더기(서낭당)에 돌 올리기 → 행운 (울화 −10)
+       │              고개 옆 비밀 샛길: 바위를 조사하면 길이 열림 → 숨은 보물
+  ④ 옹달샘 ──────── 샘물 선녀 이벤트 ("이 금비녀가 네 것이냐?")
+       │
+  ③ 개울 징검다리 ── 징검다리를 정해진 순서로 밟아야 건널 수 있음(틀리면 물에 빠져 처음으로)
+       │
+  ② 대숲 미로 ────── 갈림길 많은 대나무 숲. 막다른 길 4곳, 그중 2곳에 보물
+       │              두꺼비가 길을 막고 있음(싸우거나 돌아가기)
+  ① 마을 뒷문 ────── 시작점. 깨비가 "덤불은 스페이스로 살펴보시지요!" 알려줌
+
+■ 갈림길 (같은 곳을 두 번 와도 재미있게)
+- ②에서 왼쪽: 대숲 미로(보물 많음, 오래 걸림) / 오른쪽: 개울가 지름길(빠르지만 보물 적음)
+- ⑤에서 비밀 샛길: 처음엔 모르고 지나치기 쉬움. 바위를 조사해야 열림
+
+■ 보물 12개 (보이는 것 4 + 숨은 것 8)
+  보이는 보따리 4개  : 길가에 놓여 있음 (엽전, 인삼, 노리개, 떡)
+  덤불 속 3개        : 흔들리는 덤불을 조사 → 은비녀, 반딧불가루, 행운부적
+  고목 구멍 2개      : 큰 고목을 조사 → 산삼(드묾), 옛 서찰(이야기 단서)
+  막다른 길 2개      : 대숲 미로 끝 → 각궁 화살촉, 엽전 꾸러미
+  비밀 샛길 1개      : 서낭당 옆 → "서역 지도" (다음 길 '지방 고을 길' 힌트)
+  → 한 번에 다 찾기 어렵게. 다음 유람 때 또 찾으러 오는 재미
+
+■ 괴물 (닿으면 전투 — 지금 만든 공격·막기·도망 전투 그대로 사용)
+  두꺼비 (대숲) · 도깨비불 (도깨비 숲, 여러 마리, 천천히 떠다님)
+  장난꾸러기 도깨비 (도깨비 숲 끝, 우두머리, 이기면 방망이 파편 + 길이 열림)
+
+■ 다 하면 얻는 것
+  무예 +, 울화 −, 보물들, 그리고 처음 끝까지 가면 "뒷산 정복" 기록 → 다음 길 '지방 고을 길' 소식
+
+####################################################################
+PART 2. 이미지 프롬프트
+####################################################################
+모두 같은 그림체가 되도록, 첫 그림이 마음에 들면 그걸 첨부해서
+"Same art style, same top-down 3/4 angle and same scale as the attached image." 를 붙여 주세요.
+폴더: 16_유람걷기
+
+--------------------------------------------------------------------
+A. 연화 걷는 그림 (작은 2등신 캐릭터)
+--------------------------------------------------------------------
+방향 3개 × 3장 = 9장. (오른쪽은 왼쪽 그림을 제가 뒤집어서 써요)
+- 앞(아래로 걸을 때) : 앞_서기, 앞_왼발, 앞_오른발
+- 뒤(위로 걸을 때)   : 뒤_서기, 뒤_왼발, 뒤_오른발
+- 옆(왼쪽으로 걸을 때): 옆_서기, 옆_왼발, 옆_오른발
+
+[첫 장] 연화 10세 전신 그림 첨부:
+Turn the attached character into a small chibi game sprite for a top-down 3/4 view walking map, like a cozy 2D RPG. About 2.5 heads tall, same braid with red ribbon, same hanbok colors. Facing the viewer (front view), standing still. Clean outline, soft colors, transparent background, single character only, no shadow, no text. Square 1:1.
+
+[나머지 8장] 방금 받은 첫 장 첨부:
+Using the attached chibi sprite, keep exactly the same character, size, proportions, colors and outline. Show her [아래 설명]. Transparent background, single character only, no text. Square 1:1.
+  앞_왼발   : facing front, mid-walk with left foot forward, arms swinging slightly
+  앞_오른발 : facing front, mid-walk with right foot forward
+  뒤_서기   : seen from behind (back view, braid visible), standing still
+  뒤_왼발   : back view, mid-walk with left foot forward
+  뒤_오른발 : back view, mid-walk with right foot forward
+  옆_서기   : facing left (side view), standing still
+  옆_왼발   : facing left, mid-step, front leg forward
+  옆_오른발 : facing left, mid-step, back leg forward
+
+--------------------------------------------------------------------
+B. 땅 무늬 (이어 붙여도 이음새가 안 보이는 네모 그림)
+--------------------------------------------------------------------
+공통 문장:
+Seamless tileable square ground texture for a top-down 2D game map, Korean mountain countryside, soft painted style matching a cozy RPG, viewed from directly above, no objects, no shadows from outside, edges must tile perfectly in all directions, no text. Square 1:1.
+
+땅_풀밭      : short green grass with tiny wildflowers
+땅_흙길      : packed earth footpath with small pebbles
+땅_대숲바닥  : dry bamboo leaves on dark soil
+땅_물        : clear shallow stream water with soft ripples
+땅_숲바닥    : dark forest floor with moss and fallen leaves (for the dokkaebi forest)
+땅_돌바닥    : flat stone ground for the mountain top pavilion area
+
+--------------------------------------------------------------------
+C. 맵 물건 (하나씩, 투명 배경)
+--------------------------------------------------------------------
+공통 문장:
+A single object for a top-down 3/4 view 2D RPG map, Korean Joseon mountain setting, soft painted style, same scale as a small chibi character, transparent background, no text. Square 1:1.
+
+물건_소나무       : a Korean pine tree
+물건_큰고목       : a huge old zelkova tree with a dark hollow in the trunk
+물건_대나무덤불   : a dense clump of bamboo
+물건_덤불         : a round leafy bush
+물건_덤불_흔들림  : the same bush slightly shaking with a few leaves flying (hint for hidden treasure)
+물건_바위         : a mossy gray boulder
+물건_큰바위       : a large boulder that could hide a secret path
+물건_징검다리돌   : one flat stepping stone in water
+물건_돌무더기     : a seonangdang stone pile with colorful cloth strips tied to a small tree
+물건_옹달샘       : a small round spring surrounded by stones
+물건_정자         : a small Korean pavilion (jeongja) on the mountain top
+물건_뒷문         : a small wooden back gate of a village with a short stone wall
+물건_장승         : a pair of wooden jangseung guardian posts
+물건_보따리       : a cloth treasure bundle (bojagi) tied in a knot
+물건_표지석       : a small stone marker for crossroads
+
+--------------------------------------------------------------------
+D. 맵 위에 보이는 괴물 (작은 크기, 투명 배경)
+--------------------------------------------------------------------
+Using the attached creature image, make a small chibi map sprite of the same creature for a top-down 3/4 view RPG map, same scale as a small chibi character, transparent background, no text. Square 1:1.
+  (첨부: 04_설화의 도깨비불 / 두꺼비 / 장난꾸러기도깨비 각각)
+  맵_도깨비불, 맵_두꺼비, 맵_장난꾸러기도깨비
+
+--------------------------------------------------------------------
+[순서 추천]
+1) A 연화 걷는 그림 9장  ← 이것만 있어도 제가 임시 맵으로 걸어 다니는 시제품을 먼저 만들 수 있어요
+2) B 땅 무늬 6장
+3) C 물건 15개
+4) D 괴물 3개

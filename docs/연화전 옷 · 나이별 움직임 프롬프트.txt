@@ -1,0 +1,69 @@
+연화전 · 옷 프롬프트 + 나이별 움직임 프롬프트
+====================================================================
+
+####################################################################
+PART 1. 옷 (상점 옷가게에 걸 옷)
+####################################################################
+지금 있는 옷: 봄 · 여름 · 가을 · 겨울 (10/14/18세 다 있음)
+→ 각 계절에 "두 번째 옷"을 더하고, 명절 옷을 추가해요.
+
+[만드는 법] — 3살 나이가 다 똑같은 옷이어야 해요
+① 10세 먼저: 연화 10세 전신 그림 첨부 → 공통 문장 + 옷 설명
+② 14세: 연화 14세 전신 + 방금 받은 10세 옷 그림 첨부 → 공통 문장 + "Same outfit as the second attached image, adjusted for a 14-year-old."
+③ 18세: 같은 방법으로 18세
+파일 이름: 옷이름_10세.png / _14세 / _18세 → 07_의상 폴더
+
+--------------------------------------------------------------------
+공통 문장
+--------------------------------------------------------------------
+Using the attached character (Yeonhwa), keep exactly the same face, hairstyle, braid with ribbon, body size, standing pose, camera angle and art style. Change ONLY her clothes to the outfit described below. Full body from head to shoes, centered, plain white background, portrait 2:3, high resolution, no text.
+Outfit:
+
+--------------------------------------------------------------------
+[계절 두 번째 옷]
+--------------------------------------------------------------------
+봄_색동     : a cheerful saekdong jeogori with rainbow-striped sleeves, deep pink chima, small embroidered pouch at the waist
+여름_삼베   : a light hemp (sambe) jeogori and pale blue chima, sleeves slightly rolled, holding a small round fan
+가을_추석빔 : a new Chuseok outfit, persimmon-orange jeogori with gold trim, deep green chima
+겨울_털배자 : a padded winter jeogori with a fur-lined baeja vest and a warm nambawi hood cap with a red tassel, mittens
+
+[명절 · 특별 옷]
+설빔       : New Year seolbim, bright red chima, yellow-green jeogori with saekdong sleeves, jobawi cap with tassels
+단오빔     : Dano festival outfit, light green jeogori and pink chima, a hair ribbon dyed with iris (changpo) color, ready for swinging
+비옷(도롱이): a straw raincoat (dorongi) over plain clothes, a wide straw hat — for rainy summer days
+
+####################################################################
+PART 2. 나이별 움직임 (14세 · 18세)
+####################################################################
+연화가 14세, 18세가 되면 수업·알바·휴식 장면도 그 나이 연화로 바뀌어야 해요.
+코드는 이미 준비해 뒀어요. 그림만 넣으면 나이에 맞춰 자동으로 바뀌어요.
+(그림이 없으면 지금처럼 10세 그림이 나와요)
+
+[만드는 법]
+첨부 2장: ① 지금 있는 10세 그림(예: 서당_1.png)  ② 연화 14세(또는 18세) 전신 그림
+→ 아래 문장 붙여넣기 → 4장(_1~_4) 모두 같은 방법으로
+파일 이름: 서당_1_14세.png, 서당_1_18세.png … → 09_수업 폴더
+
+--------------------------------------------------------------------
+문장 (그대로 붙여넣기)
+--------------------------------------------------------------------
+Recreate the first attached image exactly: same props, same props' position and size, same camera angle, same framing, same pose and expression, same art style, plain white background. Replace ONLY the girl with the older version of the same character shown in the second attached image (taller, more mature face and body, same braid and ribbon, same hanbok colors as in the second image). Square 1:1, high resolution, no text.
+
+--------------------------------------------------------------------
+목록 (14세 · 18세 각각, 이름마다 _1 ~ _4)
+--------------------------------------------------------------------
+[수업]  서당 · 예절 · 가야금 · 그림 · 의술 · 활쏘기 · 실패
+[알바]  심부름 · 장사 · 빨래 · 주막 · 필사 · 포목 · 대장간 · 장부
+[휴식]  집휴식 · 산책 · 구경 · 뱃놀이 · 피서 · 바다
+
+※ 양이 많아요 (21가지 × 4장 × 2나이 = 168장). 이 순서로 하시면 좋아요:
+  1순위 14세 수업 7가지 → 2순위 14세 휴식 → 3순위 14세 알바 → 그다음 18세
+※ 포목 · 대장간 · 장부는 이미 14세로 만들었으니, 18세만 만들면 돼요.
+※ 12세 이상 새 수업(서예 · 산학 · 자수 · 검술 · 춤 · 시짓기 · 궁중예법 · 침술 · 병법)은
+  10세 그림이 필요 없어요. 14세로 바로 만들고(예: 검술_1_14세.png), 그다음 18세로 만드세요.
+  이 경우엔 첫 장을 "알바 휴식 움직임 프롬프트 v2"의 1번 장면 방식으로 만들면 돼요.
+
+[잘 안 될 때]
+- 소품이 달라지면: "keep all props exactly the same as the first image"
+- 자세가 바뀌면: "keep exactly the same pose as the first image"
+- 너무 어른스러우면(18세): "still youthful and innocent, a young lady of 18"

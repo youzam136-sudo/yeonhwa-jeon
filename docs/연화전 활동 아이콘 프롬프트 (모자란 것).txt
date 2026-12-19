@@ -1,0 +1,50 @@
+연화전 · 활동 아이콘 프롬프트 (지금 한자 도장으로 나오는 것들)
+====================================================================
+할 일 목록 왼쪽 동그라미에 들어가는 아이콘이에요.
+이미 만든 아이콘(서당, 가야금, 빨래터 등 21개)과 한 세트로 보이도록 만들어요.
+
+[만드는 법]
+1. 이미 만든 아이콘 중 하나(예: 수업_서당.png)를 꼭 첨부하세요.
+2. 아래 "공통 문장" + 원하는 항목 한 줄을 붙여넣고, 한 번에 한 개씩 만드세요.
+3. 파일 이름은 적힌 대로 저장해서 12_UI/아이콘 폴더에 넣어 주세요.
+4. 게임에서는 동그랗게 잘라서 보여 주니, 그림은 가운데에 모아 주세요.
+
+--------------------------------------------------------------------
+공통 문장 (매번 맨 앞에)
+--------------------------------------------------------------------
+Create ONE new icon that belongs to the same set as the attached icon: exactly the same art style, same soft watercolor painting, same hanji paper background, same border, same size and framing. Keep the main object large and centered so it still reads well when cropped into a circle. No people unless described, no text, no letters, no numbers, no watermark. Square 1:1, high resolution.
+Subject:
+
+====================================================================
+[수업] — 지금 없는 것 4개
+====================================================================
+수업_서예.png      : a calligraphy brush mid-stroke on rice paper with one bold black ink character-like stroke (abstract, not a real letter), an ink stone beside it
+수업_궁중예법.png  : a neatly folded court robe (dangui) in green and gold on a small lacquer tray, with a pair of small embroidered shoes
+수업_침술.png      : an open cloth acupuncture needle case with thin silver needles, and a small brass moxa bowl
+수업_병법.png      : an unrolled military strategy scroll showing simple mountain and river lines, with a small wooden command flag lying across it
+
+====================================================================
+[알바] — 지금 없는 것 2개
+====================================================================
+알바_포목점.png    : rolled bolts of silk in soft pink, blue and green stacked together, one bolt slightly unrolled
+알바_객주장부.png  : a stitched ledger book lying open beside a wooden abacus (jupan) and a few brass coins
+
+====================================================================
+[휴식] — 지금 없는 것 3개
+====================================================================
+휴식_저잣거리.png  : a stick of golden yeot taffy and a small colorful norigae pendant on a little straw mat
+휴식_뱃놀이.png    : a small wooden boat on calm river water with a willow branch hanging above
+휴식_바닷가.png    : a seashell and a pair of straw sandals on golden sand with a small blue wave edge
+
+====================================================================
+[참고] 이미 있는 아이콘 (다시 안 만들어도 돼요)
+====================================================================
+수업: 서당, 규방예절, 가야금, 그림, 의술, 활쏘기, 자수, 검술, 춤, 시짓기, 산학
+알바: 약방심부름, 장터장사, 빨래터, 주막일, 서책필사, 대장간, 잔칫집(기방 연회에 사용)
+휴식: 휴식(집에서 쉬기), 피서(계곡), 유람(연못 산책)
+
+--------------------------------------------------------------------
+[잘 안 될 때]
+- 그림체가 달라지면: "match the attached icon's style, border and paper color exactly"
+- 물건이 너무 작으면: "make the object bigger, filling the center"
+- 글씨가 들어가면: "absolutely no text or letters"

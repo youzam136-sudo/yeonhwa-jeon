@@ -1,0 +1,80 @@
+연화전 - 스케줄 아이콘 프롬프트 (수업·알바·행동)
+==================================================
+
+[어떤 아이콘인가요?]
+레퍼런스처럼 스케줄 목록에서 일거리마다 왼쪽에 붙는 작은 그림 아이콘이에요.
+"가야금 [아이콘] 수업료 4냥"처럼 버튼 안에 들어가요.
+
+[규칙]
+- 한 번에 하나씩, 흰 배경, 글자 없이 받으세요.
+- 첫 아이콘(서당)을 확정한 뒤, 그 이미지를 첨부하고 맨 앞에
+  Match the style, frame and colors of the attached icon.
+  을 붙이면 나머지가 같은 세트로 나와요.
+- 파일 이름은 아래 이름 그대로 저장해 주세요 (예: 수업_서당.png).
+
+[공통 프롬프트]  ← [그림] 부분만 바꾸세요
+Small square game menu icon for a Joseon Dynasty Korean raising simulation game. A tiny colorful illustration of [그림], soft watercolor anime style, simple shapes that stay readable at small size, inside a square frame with a thin brass border and rounded corners. Plain white background, no text, no letters, no numbers, no watermark. Square.
+
+
+==================================================
+1. 수업 (11개)
+==================================================
+★ 수업_서당      : a small village schoolhouse with a stack of thread-bound books in front
+   수업_시짓기    : a brush writing on paper beside a small pavilion and lotus pond
+★ 수업_규방예절  : a folded silk fan resting on a neat silk floor cushion
+   수업_자수      : an embroidery hoop with a half-finished flower and a needle with red thread
+★ 수업_가야금    : a gayageum zither seen at an angle with a tassel
+   수업_춤        : long flowing colorful dance sleeves in mid-swirl
+★ 수업_그림      : an ink brush above a small landscape painting and an inkstone
+★ 수업_의술      : a stone mortar with herbs and a pestle
+★ 수업_활쏘기    : an archery target with an arrow in the center
+   수업_검술      : a wooden practice sword leaning on a training post
+   수업_산학      : a wooden abacus with a small stack of coins
+
+
+==================================================
+2. 알바 (7개)
+==================================================
+★ 알바_약방심부름 : a medicine bundle wrapped in paper and tied with string
+★ 알바_장터장사   : a market stall basket full of vegetables and a straw roof
+★ 알바_주막일     : a bowl and jug of makgeolli on a wooden tray
+   알바_빨래터     : a laundry paddle (bangmangi) on a basket of white cloth by a stream
+   알바_서책필사   : an open book next to a sheet being copied with a brush
+   알바_대장간     : an anvil with a hammer and small sparks
+   알바_잔칫집     : a small feast table with colorful rice cakes
+
+
+==================================================
+3. 그 밖의 행동 (6개)
+==================================================
+★ 행동_휴식      : a soft pillow with a folded blanket under a crescent moon
+★ 행동_유람      : straw sandals and a cloth bundle on a mountain path
+   행동_피서      : a watermelon cooling in a clear mountain stream
+   행동_궁궐나들이 : a small grand palace gate with a red pillar
+   행동_상점      : a silk coin pouch with a few old Korean coins
+   행동_서찰      : a folded letter tied with a red string
+
+
+==================================================
+4. 달력 (레퍼런스의 달력 화면용)
+==================================================
+한 달을 30칸 달력으로 보여주고, 상순·중순·하순(각 10일) 칸에
+그 순에 하는 일의 작은 도장이 하루씩 찍혀 나가는 연출로 쓸 수 있어요.
+
+★ 달력_프레임
+Game UI asset for a Joseon Dynasty Korean raising simulation game. A calendar board frame like a dark lacquered wooden panel with brass corners and mother-of-pearl inlay, with an empty grid area of 3 rows by 10 columns on hanji paper inside. Flat front view, plain white background, no text, no letters, no numbers, no watermark. Landscape.
+
+★ 달력_칸
+A single empty calendar day cell, small square of hanji paper with a thin dark wood border. Plain white background, no text, no numbers. Square.
+
+★ 달력_도장
+A small round red seal stamp impression, simple and bold, empty center, for marking a finished day on a calendar. Plain white background, no text. Square.
+
+
+==================================================
+[받는 순서 추천]
+★ 표시 13개만 먼저 받아도 지금 한 달 진행 화면에 바로 넣을 수 있어요.
+수업 6 + 알바 3 + 휴식 + 유람 + 달력 3
+
+[다 받으면]
+"12_UI" 폴더 안에 "아이콘" 폴더를 만들어 넣고, 앞서 받은 UI 요소와 함께 zip으로 주세요.

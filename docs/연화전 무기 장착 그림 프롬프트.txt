@@ -1,0 +1,59 @@
+연화전 · 무기 / 갑옷 장착 그림 프롬프트
+====================================================================
+무기를 사면 연화가 실제로 그 무기를 들고 있는 모습으로 보여요.
+(상점 미리보기, 유람 걷기·전투 화면에서 사용)
+
+[어떻게 나눠 받나요?]
+옷은 11벌이라 "옷 × 무기" 를 전부 그리면 수백 장이 돼요.
+그래서 이렇게 해요:
+- 무기 그림은 "기본 옷(봄옷)" 으로만 그려요 → 무기를 들면 무기 그림이 우선 보여요
+- 갑옷(가죽 조끼, 두정갑)은 "옷"처럼 따로 그려요
+- 나이 3가지(10 / 14 / 18세)
+
+[만드는 법]
+① 연화 해당 나이 전신 그림(봄옷) 첨부
+② 공통 문장 + 아래 항목
+③ 파일 이름: 무기_목검_10세.png 처럼 → 17_장착 폴더
+※ 각궁은 12세부터 살 수 있어요. 게임에서 12~13세는 10세 그림을 쓰니까 10세 · 14세 · 18세 모두 필요해요.
+※ 환도는 14세부터 → 14세, 18세만.  두정갑은 16세부터 → 18세만(14세는 있어도 좋아요).
+
+--------------------------------------------------------------------
+공통 문장
+--------------------------------------------------------------------
+Using the attached character (Yeonhwa), keep exactly the same face, hairstyle, braid with ribbon, hanbok, body size, camera angle and art style. Full body from head to shoes, centered, plain white background, portrait 2:3, high resolution, no text.
+Change only this:
+
+--------------------------------------------------------------------
+[무기]
+--------------------------------------------------------------------
+무기_목검_10세 · _14세 · _18세
+  holding a simple wooden practice sword with both hands in front of her, a confident little smile, ready stance, sleeves tied back with a red cord
+
+무기_각궁_10세 · _14세 · _18세
+  holding a Korean composite horn bow (gakgung) in her left hand, a quiver of a few arrows on her back, calm focused expression
+
+무기_환도_14세 · _18세
+  a Joseon hwando sword in a dark lacquered scabbard hanging at her left hip, right hand resting lightly on the hilt, determined expression
+
+--------------------------------------------------------------------
+[갑옷] (옷처럼 입은 모습)
+--------------------------------------------------------------------
+갑옷_가죽조끼_10세 · _14세 · _18세
+  wearing a brown leather vest (gajuk jokki) tied with cords over her hanbok
+
+갑옷_두정갑_14세 · _18세
+  wearing a Joseon dujeonggap studded armor coat with a matching helmet held under one arm, braid still visible
+
+--------------------------------------------------------------------
+[아이콘 다시 받기] 각궁
+--------------------------------------------------------------------
+지금 각궁 아이콘은 활과 시위 사이가 하얗게 막혀 있었어요(화면에선 제가 지워 두었어요).
+다른 무기 아이콘(목검.png)을 첨부하고:
+Create ONE new icon in exactly the same style as the attached icon: a Korean composite horn bow (gakgung) with its string, the space between the bow and the string must be empty and see-through (transparent), centered, transparent background, no text. Square 1:1.
+→ 파일 이름: 각궁.png (10_아이콘 폴더)
+
+--------------------------------------------------------------------
+[잘 안 될 때]
+- 옷이 바뀌면: "keep exactly the same hanbok as the attached image"
+- 무기가 너무 크거나 이상하면: "realistic size for a young girl, simple and clear"
+- 각궁 안쪽이 또 막히면: "the area inside the bow must be empty, nothing filled in"

@@ -1,0 +1,60 @@
+연화전 · 결과 표시 이미지 프롬프트 (대성공 / 성공 / 실패 / 휴식)
+====================================================================
+지금 결과에 나오는 금 메달과 한자 도장(大成, 成)은 중국풍이라 바꿔요.
+조선 소재로 바꿉니다:
+ - 성공   → 서당 훈장님이 잘 쓴 글에 붉은 붓으로 쳐 주던 동그라미 (관주)
+ - 대성공 → 장원 급제할 때 모자에 꽂던 꽃 "어사화" + 겹동그라미
+ - 실패   → 한지에 번진 먹물 자국
+ - 휴식   → 달항아리와 은은한 달빛
+ - 병     → 약탕기(약 달이는 그릇)
+
+글씨는 넣지 마세요. "대성공" 같은 한글은 제가 붓글씨체로 위에 얹어요.
+
+[만드는 법]
+- 공통 문장 + 항목 하나씩, 한 장씩 만드세요.
+- 첫 장이 마음에 들면 첨부하고 "Same style as the attached image." 를 붙여 나머지를 만드세요.
+- 파일 이름 그대로 저장 → 폴더 15_결과
+
+--------------------------------------------------------------------
+공통 문장 (매번 맨 앞에)
+--------------------------------------------------------------------
+Korean Joseon-era game result effect illustration. Painted in traditional Korean ink and color (sumukchaesaek) style on warm aged hanji paper, soft natural brush strokes, elegant and restrained. NOT Chinese: no gold coins, no dragons, no lotus, no clouds, no gold medal, no Chinese characters. No text, no letters, no numbers anywhere. Centered, isolated on a transparent background (the hanji paper shape itself can be round with soft torn fibers at the edge). Square 1:1, high resolution.
+Subject:
+
+--------------------------------------------------------------------
+결과_성공.png
+--------------------------------------------------------------------
+A round piece of hanji paper with a single bold red brush circle (like a Joseon teacher's red approval circle on good writing), the circle slightly open at the end where the brush lifted, a few fine red ink splatters, the center left empty.
+
+--------------------------------------------------------------------
+결과_대성공.png
+--------------------------------------------------------------------
+A round piece of hanji paper with two overlapping bold red brush circles (double approval circle), and an eosahwa (the paper flower spray given to the top scholar of the Joseon civil exam) arching gracefully over the top: slender bamboo stems with small pink, yellow and blue paper flowers. A soft warm glow behind the paper. The center left empty.
+
+--------------------------------------------------------------------
+결과_실패.png
+--------------------------------------------------------------------
+A round piece of hanji paper with a messy black ink blot spreading and bleeding into the fibers, a broken brush stroke across it, slightly crumpled paper texture. Muted, a little sad but not dark or scary. The center area light enough for text on top.
+
+--------------------------------------------------------------------
+결과_휴식.png
+--------------------------------------------------------------------
+A round piece of hanji paper with a pale white moon jar (dalhangari) and a soft full moon glow behind it, a tiny sprig of plum blossom beside it. Calm and peaceful. The center area light enough for text on top.
+
+--------------------------------------------------------------------
+결과_병.png
+--------------------------------------------------------------------
+A round piece of hanji paper with a small earthenware herbal medicine pot (yaktanggi) with gentle steam rising, a few dried herbs beside it. Calm, muted colors.
+
+--------------------------------------------------------------------
+[덤] 진행 표시 구슬 (상순·중순·하순 표시용) — 원하면
+--------------------------------------------------------------------
+진행구슬_대기.png  : A small round hanji button with a thin ink ring, plain and empty. 1:1.
+진행구슬_진행중.png: The same small round hanji button with a soft warm candle-like glow around it and a thin red ring. 1:1.
+진행구슬_완료.png  : The same small round hanji button with a small red brush circle mark inside. 1:1.
+
+--------------------------------------------------------------------
+[잘 안 될 때]
+- 금색이나 메달이 나오면: "no gold, no medal, only hanji paper and brush ink"
+- 글씨가 생기면: "absolutely no text or characters"
+- 너무 화려하면: "simpler, more empty space, restrained Korean ink painting"
