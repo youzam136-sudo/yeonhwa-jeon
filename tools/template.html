@@ -489,6 +489,24 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .fx .ttl{top:60%!important;line-height:0}
 .fx .ttl img{height:2.9em!important}
 .fx .cap2{top:auto!important;bottom:13%!important;font-size:1em!important;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+
+/* v8: 포인트 장식만 — 어두운 반투명 패널 + 얇은 금선 + 마름모 마디 */
+:root{--line:rgba(214,186,128,.75);--panel:linear-gradient(180deg,rgba(24,16,14,.78),rgba(16,10,9,.86))}
+.drawer{background:var(--panel)!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;box-shadow:0 10px 30px rgba(0,0,0,.45)!important;border-radius:.3em!important}
+.drawer::after{content:"";position:absolute;left:50%;top:-.42em;width:.7em;height:.7em;transform:translateX(-50%) rotate(45deg);background:#1a110e;border:1px solid var(--line);box-shadow:0 0 0 2px #1a110e}
+.drawer h4{color:#e8cf98!important}
+.card{background:rgba(255,245,225,.05)!important;border:1px solid rgba(214,186,128,.22)!important}
+.card:hover:not(:disabled){background:rgba(255,235,200,.1)!important;border-color:rgba(214,186,128,.6)!important}
+.mini{background:var(--panel)!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:.3em!important;position:relative}
+.mini::before,.mini::after{content:"";position:absolute;left:50%;width:.55em;height:.55em;transform:translateX(-50%) rotate(45deg);background:#1a110e;border:1px solid var(--line)}
+.mini::before{top:-.33em}.mini::after{bottom:-.33em}
+.mini .r b::before{content:"◆";font-size:.55em;color:#c9a565;margin-right:.35em}
+.mini .r b img{display:none}
+.mini .r span i{background:linear-gradient(90deg,#8e6a3a,#f0d39a)!important}
+.tabs{background:rgba(0,0,0,.4)!important}
+.tabs button[aria-current="true"]{background:linear-gradient(180deg,#8c2a36,#5a1420)!important;border-radius:99px!important;box-shadow:inset 0 0 0 1px rgba(240,210,150,.7)}
+.side button[aria-current="true"] .ring{background:radial-gradient(circle at 50% 35%,#3a2418,#1a100b 70%)!important;box-shadow:0 0 0 1.5px #e9c98a,0 0 12px rgba(240,200,120,.55)!important}
+.ptitle::after{background:linear-gradient(90deg,var(--line),transparent)!important}
 </style>
 </head>
 <body>
