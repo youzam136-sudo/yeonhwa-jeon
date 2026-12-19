@@ -453,6 +453,37 @@ html,body{margin:0;height:100%;background:#1a120c;color:var(--ink);font-family:"
 .bubble .face{border-radius:.55em!important}
 .slot .th{clip-path:none!important;border-radius:var(--rr) 0 0 var(--rr)}
 .slot.on .th::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,rgba(246,240,228,.95))}
+
+.side .ring img{width:1.7em;height:1.7em;object-fit:contain}
+.side button[aria-current="true"] .ring{background:radial-gradient(circle at 50% 35%,#9a2a44,#4a0e1e 70%)!important;box-shadow:0 0 0 2px rgba(240,210,150,.7),0 0 14px rgba(200,90,110,.55)}
+.pill .ic{background:none!important;width:1.9em!important;height:1.9em!important}.pill .ic img{width:100%;height:100%;object-fit:contain}
+.icbtn img{width:1.3em;height:1.3em}
+.go{background:var(--u_A07_normal) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:.95em 1.4em!important}
+.go:hover:not(:disabled){background-image:var(--u_A08_hover)!important;filter:none}
+.go:disabled{background-image:var(--u_A09_disabled)!important}
+.go .pl{background:radial-gradient(circle at 40% 35%,#fff3c9,#e9c98a 60%,#b08a4a)!important;color:#6a1424!important}
+.tabs{background:rgba(22,6,12,.5)!important;border-color:rgba(214,178,110,.45)!important}
+.tabs button[aria-current="true"]{background:var(--u_A01_plum) center/100% 100% no-repeat!important;color:#fff6e6!important;border-radius:0!important;padding:.35em 1.3em!important}
+.drawer{background:var(--u_B08_drawer) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:1.9em 3.6em 2.6em!important}
+.drawer h4{margin:.1em 0 .55em!important;padding-right:.4em}
+.card{background:rgba(40,10,18,.55)!important;border-color:rgba(214,178,110,.35)!important}
+.card:hover:not(:disabled){background:rgba(96,22,40,.62)!important}
+img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
+.mini{background:linear-gradient(180deg,rgba(66,14,28,.9),rgba(34,8,16,.93))!important}
+.mini .r{grid-template-columns:3.6em 1fr auto!important}.mini .r b{display:flex;align-items:center;gap:.25em}.mini .r b img{width:1.15em;height:1.15em}
+.mini .r span i{background:linear-gradient(90deg,#9a2a44,#f0c58a)!important}
+.hearts i{display:inline-block;width:1.15em;height:1em;background:var(--u_C09_heart_empty) center/contain no-repeat;opacity:.75}
+.hearts i.on{background-image:var(--u_C08_heart_full);opacity:1;text-shadow:none}
+.fx .ttl{letter-spacing:0!important}.fx .ttl img{height:3.2em;width:auto;filter:drop-shadow(0 0 10px rgba(255,220,240,.45))}
+.fx.fail .ttl img{filter:grayscale(.3) brightness(.85)}
+
+.drawer::before{content:"";position:absolute;inset:6% 2.5% 7%;background:rgba(26,6,12,.42);border-radius:.4em;z-index:-1}
+.drawer{isolation:isolate}
+
+.plan{bottom:2.6%!important}
+.slots{flex:1 1 auto;min-height:0}
+.slot{flex:1 1 0;height:auto!important;min-height:3.6em;max-height:6.2em}
+.go,.mini{flex:none}
 </style>
 </head>
 <body>
@@ -466,19 +497,19 @@ html,body{margin:0;height:100%;background:#1a120c;color:var(--ink);font-family:"
     <div class="plate"><div class="nm">연화</div><div class="date" id="date"></div></div></div>
 
   <div class="rsc">
-    <div class="pill"><span class="ic">錢</span><span id="money"></span></div>
-    <div class="pill"><span class="ic">力</span><span class="bar"><i id="hpBar" style="background:#7fc39a"></i></span><span id="hpNum"></span></div>
-    <div class="pill"><span class="ic">火</span><span class="bar"><i id="ulBar" style="background:#e0675d"></i></span><span id="ulNum"></span></div>
-    <button class="icbtn" id="setBtn" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+    <div class="pill"><span class="ic"><img data-u="D16_coin" alt=""></span><span id="money"></span></div>
+    <div class="pill"><span class="ic"><img data-u="D14_health" alt=""></span><span class="bar"><i id="hpBar" style="background:#7fc39a"></i></span><span id="hpNum"></span></div>
+    <div class="pill"><span class="ic"><img data-u="D15_flame" alt=""></span><span class="bar"><i id="ulBar" style="background:#e0675d"></i></span><span id="ulNum"></span></div>
+    <button class="icbtn" id="setBtn" aria-label="설정"><img data-u="D06_settings" alt=""></button>
   </div>
 
   <nav class="side" id="menu">
-    <button data-v="home" aria-current="true"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="lbl">집</span></button>
-    <button data-v="hanyang"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 20h20"/><path d="M4 11h16l-2-4H6z"/><path d="M6 11v9M18 11v9M10 20v-5h4v5"/></svg></span><span class="lbl">한양</span></button>
-    <button data-v="paldo"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 19l6-11 4 6 3-4 7 9z"/><circle cx="17" cy="5" r="1.5"/></svg></span><span class="lbl">팔도 유람</span></button>
+    <button data-v="home" aria-current="true"><span class="ring"><img data-u="D01_home" alt=""></span><span class="lbl">집</span></button>
+    <button data-v="hanyang"><span class="ring"><img data-u="D02_hanyang" alt=""></span><span class="lbl">한양</span></button>
+    <button data-v="paldo"><span class="ring"><img data-u="D03_travel" alt=""></span><span class="lbl">팔도 유람</span></button>
     <hr>
-    <button data-x="stats"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h12a3 3 0 013 3v13H7a3 3 0 01-3-3z"/><path d="M8 9h7M8 13h5"/></svg></span><span class="lbl">능력</span></button>
-    <button data-x="shop"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/></svg></span><span class="lbl">상점</span></button>
+    <button data-x="stats"><span class="ring"><img data-u="D04_stats" alt=""></span><span class="lbl">능력</span></button>
+    <button data-x="shop"><span class="ring"><img data-u="D05_shop" alt=""></span><span class="lbl">상점</span></button>
   </nav>
 
   <div class="kk"><img id="kkBody" alt="깨비"></div>
@@ -545,7 +576,7 @@ html,body{margin:0;height:100%;background:#1a120c;color:var(--ink);font-family:"
 <script>
 {
 const IMG = __IMAGES__;
-for (const k in IMG) if (/^(res_|bead_)/.test(k)) document.documentElement.style.setProperty("--" + k, `url(${IMG[k]})`);
+for (const k in IMG) if (/^(res_|bead_|u_)/.test(k)) document.documentElement.style.setProperty("--" + k, `url(${IMG[k]})`);
 
 // 스탯
 const STATS = [["학문","hak"],["예절","ye"],["기예","gi"],["의술","ui"],["무예","mu"],["상재","sang"],["매력","mae"]];
@@ -733,11 +764,12 @@ function report(){
   const [f, t] = lines[(S.month + S.year) % lines.length]; kkSay(f, t);
 }
 const projUl = () => S.plan.reduce((u, id) => { const a = ACTS.find(x => x.id === id); return a ? Math.max(0, u + (a.side.ul || 0)) : u; }, S.ul);
+const STAT_IC = {hak:"D07_study", ye:"D08_etiquette", gi:"D09_arts", ui:"D11_medicine", mu:"D10_martial", sang:"D12_trade", mae:"D13_charm"};
 function renderMini(){
   const add = {}; S.plan.forEach(p => { const a = ACTS.find(x => x.id === p); if (a) for (const [k, v] of Object.entries(a.gain)) add[k] = (add[k] || 0) + v; });
   const pct = v => Math.round(v / MAX * 1000) / 10;
   $("mini").innerHTML = `<h5>연화의 능력 <small>최대 ${MAX} 기준</small></h5><div class="g">` + STATS.map(([n, k]) =>
-    `<div class="r"><b>${n}</b><span><i style="width:${Math.max(2, S[k] / MAX * 100)}%"></i></span><em>${pct(S[k])}%${add[k] ? `<u>+${add[k]}</u>` : ""}</em></div>`).join("") + `</div>`;
+    `<div class="r"><b><img src="${IMG["u_" + STAT_IC[k]]}" alt="">${n}</b><span><i style="width:${Math.max(2, S[k] / MAX * 100)}%"></i></span><em>${pct(S[k])}%${add[k] ? `<u>+${add[k]}</u>` : ""}</em></div>`).join("") + `</div>`;
 }
 function renderPlan(){
   $("slots").innerHTML = S.plan.map((p, i) => {
@@ -752,7 +784,7 @@ function renderPlan(){
   $("opts").innerHTML = ACTS.filter(a => a.kind === tab).sort((x, y) => ((x.age || 0) > S.age) - ((y.age || 0) > S.age)).map(a => {
     const young = a.age && S.age < a.age;
     const off = young || (a.season && !a.season.includes(S.month));
-    const sub = young ? `🔒 ${a.age}세부터` : off ? "여름(6~8월)에만" : a.kind === "class" ? `수업료 ${a.cost}냥` : a.kind === "job" ? `품삯 +${a.pay}냥` : a.cost ? `비용 ${a.cost}냥` : "무료";
+    const sub = young ? `<img class="lk" src="${IMG.u_D18_lock}" alt="">${a.age}세부터` : off ? "여름(6~8월)에만" : a.kind === "class" ? `수업료 ${a.cost}냥` : a.kind === "job" ? `품삯 +${a.pay}냥` : a.cost ? `비용 ${a.cost}냥` : "무료";
     const cant = off || (a.cost && S.money - spent < a.cost && S.plan[S.cur] !== a.id);
     const pic = IMG["ic_" + a.id] ? `<img class="icn" src="${IMG["ic_" + a.id]}" alt="">` : a.anim && IMG["c_" + a.anim + "_1"] ? `<img src="${IMG["c_" + a.anim + "_1"]}" alt="">` : `<i>${GLYPH[a.id] || "事"}</i>`;
     const used = S.plan.includes(a.id);
@@ -808,7 +840,7 @@ function showImpact(r){
   const sparks = Array.from({length: nsp}, (_, k) => `<s style="--a:${Math.round(k * 360 / nsp + Math.random() * 20)}deg;--d:${4 + Math.random() * 4}em;animation-delay:${.15 + Math.random() * .2}s"></s>`).join("");
   m.innerHTML = `<div class="beam"></div><div class="frm"><b class="c1">${corner}</b><b class="c2">${corner}</b><b class="c3">${corner}</b><b class="c4">${corner}</b></div>
     <div class="sym"><img class="symimg" src="${IMG["sym_" + r]}" alt="">${sparks}</div>
-    <div class="ttl">${T[0]}</div><div class="cap2">「 ${T[1]} 」</div>`;
+    <div class="ttl">${IMG[{great:"u_E06_great_success",ok:"u_E07_success",fail:"u_E08_failure"}[r]] ? `<img src="${IMG[{great:"u_E06_great_success",ok:"u_E07_success",fail:"u_E08_failure"}[r]]}" alt="${T[0]}">` : T[0]}</div><div class="cap2">「 ${T[1]} 」</div>`;
   m.className = "fx"; void m.offsetWidth; m.className = "fx show " + r;
 }
 async function runSlot(i){
@@ -969,7 +1001,7 @@ function palSay(text, choices){
   $("pch").onclick = e => { const b = e.target.closest("button"); if (b) choices[+b.dataset.i][1](); };
 }
 function drawHearts(d){ const f = palState().fr[palState().stage];
-  $("hearts").innerHTML = `<span>친밀</span>` + Array.from({length: 5}, (_, i) => `<i class="${i < f ? "on" : ""}">♥</i>`).join("") + (d ? `<em class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" + d : d}</em>` : ""); }
+  $("hearts").innerHTML = `<span>친밀</span>` + Array.from({length: 5}, (_, i) => `<i class="${i < f ? "on" : ""}"></i>`).join("") + (d ? `<em class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" + d : d}</em>` : ""); }
 function drawLadder(){ const P = palState();
   $("ladder").innerHTML = PAL.map((p, i) => `<div class="rung ${i < P.stage ? "done" : i === P.stage ? "cur" : "lock"}"><i>${i <= P.stage ? p.who[0] : "?"}</i><span>${i <= P.stage ? p.who : (p.needTxt || "")}</span></div>`).join('<b class="ln"></b>') + '<b class="ln"></b><div class="rung lock"><i>?</i><span>세자 · 임금</span></div>'; }
 function closePalace(){ $("palace").classList.remove("show"); }
@@ -1082,6 +1114,7 @@ function endTrip(ok){
 let tab = "class";
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.t;
   document.querySelectorAll("#tabs button").forEach(x => x.setAttribute("aria-current", x === b)); renderPlan(); });
+document.querySelectorAll("img[data-u]").forEach(i => i.src = IMG["u_" + i.dataset.u]);
 $("bg").src = IMG["bg_연화방"]; $("kkBody").src = IMG.kk_full;
 renderStats(); renderPlan(); report();
 }
