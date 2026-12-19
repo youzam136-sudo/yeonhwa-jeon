@@ -67,7 +67,7 @@ def font_uri(path):
     b = io.BytesIO(); f.flavor = 'woff2'; f.save(b); return 'data:font/woff2;base64,' + base64.b64encode(b.getvalue()).decode()
 F = '/home/claude/fonts/'
 fontcss = ''.join(f"@font-face{{font-family:'{fam}';src:url({font_uri(F + fn)}) format('woff2');font-weight:{w};font-display:block}}"
-    for fam, fn, w in [('Gowun Batang', 'GowunBatang-Regular.ttf', 400), ('Gowun Batang', 'GowunBatang-Bold.ttf', 700), ('Song Myung', 'SongMyung-Regular.ttf', 400)])
+    for fam, fn, w in [('Chosun Centennial', 'ChosunCentennial_ttf.ttf', 400)])
 for n in ['김훈장','윤마님','박악사','송화원','허의원','강교관','방물장수','주모','빨래터아낙들','서책방주인','포목점주인','대장장이','황객주','기방예인','운정선생','최사범','김상궁','수문장','내관','공주','중전']:
     imgs['t_' + n] = uri(f'{T}/02_등장인물/{n}.png', 900, q=92)
 import hashlib, shutil
