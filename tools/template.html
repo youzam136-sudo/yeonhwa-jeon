@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>연화전 · 한 달 진행 시제품</title>
-<meta name="claude:search" content="조선시대 딸 키우기 육성 게임의 한 달 진행 시제품. 상순·중순·하순 세 칸에 수업과 알바, 휴식을 넣고 진행하면 연화가 움직이는 수업 장면과 결과가 나오고 스탯과 돈이 바뀐다. 도깨비 비서가 월초 보고와 잔소리를 한다.">
+<meta name="claude:search" content="조선시대 딸 키우기 육성 게임의 한 달 진행 시제품. 한 달 네 주에 수업과 알바, 휴식을 넣고 진행하면 연화가 움직이는 수업 장면과 결과가 나오고 스탯과 돈이 바뀐다. 도깨비 비서가 월초 보고와 잔소리를 한다.">
 <style>
 :root{--ink:#2b1d14;--hanji:#f7efe0;--edge:#e3d2b2;--red:#9b2c2c;--gold:#b8893a;--sh:0 10px 28px rgba(30,15,5,.35)}
 *{box-sizing:border-box;min-width:0}
@@ -53,7 +53,7 @@ html,body{margin:0;height:100%;background:#1a120c;color:var(--ink);font-family:"
 /* 깨비 대사: 박스 대신 따옴표 자막 */
 .bubble{position:absolute;left:38.6%;top:15%;max-width:34%;z-index:6;display:flex;gap:1em;align-items:center;padding:.85em 2.2em .85em .85em;color:#fffaf0;line-height:1.7;font-size:1.02em;
   background:linear-gradient(90deg,rgba(30,16,10,.82),rgba(30,16,10,.35));border-left:2px solid var(--gd);border-radius:0 .6em .6em 0;text-shadow:0 1px 3px rgba(0,0,0,.6);transition:left .5s ease,top .5s ease,max-width .5s ease}
-.bubble span{position:relative;display:block;padding-left:1em}.bubble span::before{content:"“";position:absolute;left:0;top:-.15em;color:var(--gd);font-size:1.3em;line-height:1.4}.bubble span::after{content:" ”";color:var(--gd);font-size:1.3em;line-height:0}
+.bubble span{position:relative;display:block;padding-left:.9em;border-left:2px solid var(--gd)}
 .bubble b{color:#ffd98a}
 .bubble .face{width:2.8em;height:2.8em;flex:none;border-radius:50%;object-fit:cover;object-position:top;background:#efe2c8;border:1.5px solid var(--gd)}
 .bubble.pop{animation:pop .35s ease}
@@ -61,7 +61,7 @@ html,body{margin:0;height:100%;background:#1a120c;color:var(--ink);font-family:"
 .stage.playing .kk{left:3%;top:46%}.stage.playing .bubble{left:3%;top:30%;max-width:24%}
 /* 오른쪽 일정 기둥 */
 .plan{position:absolute;right:2.4%;top:13%;width:24.5%;font-size:1.18em;z-index:7;display:flex;flex-direction:column;gap:.55em}
-.slots{display:flex;flex-direction:column;gap:.55em}
+.slots{display:flex;flex-direction:column;gap:.42em}
 .ptitle{display:flex;align-items:center;gap:.6em;color:var(--paper);font-family:"Busan Dandi",serif;font-size:1.35em;text-shadow:0 2px 6px rgba(0,0,0,.6);margin-bottom:.1em}
 .ptitle small{font-family:"Busan Dandi",serif;font-size:.55em;color:var(--gd);letter-spacing:.1em}
 .ptitle::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gd),transparent)}
@@ -88,7 +88,7 @@ html,body{margin:0;height:100%;background:#1a120c;color:var(--ink);font-family:"
 .slot.k-job .sg{background:#a8823e}.slot.k-rest .sg{background:#4f7a5e}
 .slot .lb em{display:block;font-style:normal;font-weight:400;font-size:.74em;color:#7a3a2a;margin-top:.15em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slot.k-class{border-left:3px solid #a8323a}.slot.k-job{border-left:3px solid #a8823e}.slot.k-rest{border-left:3px solid #4f7a5e}
-.slot{height:4.4em}
+.slot{height:3.75em}
 .slot .lb{font-weight:700;font-size:1.02em;line-height:1.42;min-width:0}.slot .lb small{display:block;font-weight:400;font-size:.72em;letter-spacing:.08em;color:#8a7355}
 .slot.empty{background:rgba(246,240,228,.88);border-style:dashed}.slot.empty .lb{padding-left:1em;color:#6b5a44}
 .slot.cur{outline:2px solid var(--gd);outline-offset:2px}.slot.cur::after{background:#a8323a;border-color:#a8323a}
@@ -441,6 +441,12 @@ html,body{margin:0;height:100%;background:#1a120c;color:var(--ink);font-family:"
 .fx .sym svg{filter:drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 0 22px rgba(255,170,210,.55))!important}
 .fx.great .sym svg{filter:drop-shadow(0 0 8px rgba(255,245,220,.95)) drop-shadow(0 0 28px rgba(255,200,140,.7))!important}
 .fx.fail .sym svg{filter:drop-shadow(0 0 5px rgba(230,210,225,.6)) drop-shadow(0 0 16px rgba(180,110,150,.4))!important}
+
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;transition:opacity .8s;opacity:0}
+.stage[data-time="2"]::after{opacity:1;background:linear-gradient(180deg,rgba(255,140,60,.22),rgba(120,40,70,.28));mix-blend-mode:multiply}
+.stage[data-time="3"]::after{opacity:1;background:radial-gradient(ellipse at 40% 30%,rgba(70,60,130,.45),rgba(10,10,40,.72));mix-blend-mode:multiply}
+.plan{top:11.5%!important;gap:.42em!important}.go{padding:.6em 1em!important;margin-top:.25em!important}
+.mini{padding:.5em .75em .55em!important}.mini .g{gap:.25em 1em!important}.mini h5{margin-bottom:.3em!important}
 </style>
 </head>
 <body>
@@ -572,15 +578,16 @@ const ACTS = [
   {id:"valley", name:"계곡 피서", kind:"rest", cost:12, season:[6,7,8], bg:"bg_계곡", anim:"피서", gain:{mae:2}, side:{hp:25, ul:-55}, kkl:"여름 계곡물에 발 담그니 신선이 따로 없사옵니다!"},
   {id:"sea", name:"바닷가 여행", kind:"rest", cost:15, bg:"bg_바닷가바위", anim:"바다", gain:{mae:3}, side:{hp:15, ul:-60}, kkl:"난생처음 보는 바다에 아씨가 한참을 말을 잊으셨사옵니다."}
 ];
-const SLOT_NAMES = ["상순","중순","하순"];
+const SLOT_NAMES = ["첫째 주","둘째 주","셋째 주","넷째 주"];
 const GLYPH = {sanhak:"算", seoye:"筆", jasu:"繡", geom:"劍", chum:"舞", si:"詩", gung:"宮", chim:"鍼", byeong:"兵", laundry:"濯", copy:"書", cloth:"緞", smith:"鐵", ledger:"帳", gibang:"妓", errand:"藥", market:"市", tavern:"酒", rest:"休", walk:"蓮", street:"街", boat:"舟", valley:"溪", sea:"海"};
 const STAT_KO = {hak:"학문", ye:"예절", gi:"기예", ui:"의술", mu:"무예", sang:"상재", mae:"매력", hp:"체력", ul:"울화"};
 const gainText = a => { const g = Object.entries(a.gain).map(([k, v]) => `${STAT_KO[k]} +${v}`);
   if (a.side.ul) g.push(`울화 ${a.side.ul > 0 ? "+" : "−"}${Math.abs(a.side.ul)}`); if (a.kind === "rest" && a.side.hp) g.push(`체력 +${a.side.hp}`); if (a.pay) g.push(`+${a.pay}냥`); return g.join(" · "); };
 
 let S;
-function fresh(){ return {year:1, month:3, age:10, money:30, hp:70, ul:10, hak:5, ye:5, gi:5, ui:5, mu:5, sang:5, mae:10, plan:[null,null,null], cur:0, inv:{own:["봄"], wear:"봄", weapon:null, armor:null, bag:[]}}; }
+function fresh(){ return {year:1, month:3, age:10, money:30, hp:70, ul:10, hak:5, ye:5, gi:5, ui:5, mu:5, sang:5, mae:10, plan:[null,null,null,null], cur:0, inv:{own:["봄"], wear:"봄", weapon:null, armor:null, bag:[]}}; }
 try { S = JSON.parse(localStorage.getItem("yeonhwa_month")) || fresh(); } catch(e) { S = fresh(); }
+while (S.plan && S.plan.length < 4) S.plan.push(null);
 function invFix(){ if (!S.inv) S.inv = {own:["봄"], wear:"봄", weapon:null, armor:null, bag:[]}; }
 function save(){ try { localStorage.setItem("yeonhwa_month", JSON.stringify(S)); } catch(e) {} }
 
@@ -631,7 +638,7 @@ function renderStats(){
   ;
   $("statList").innerHTML = rows; $("money").textContent = S.money + "냥";
   $("hpBar").style.width = S.hp + "%"; $("hpNum").textContent = S.hp; $("ulBar").style.width = S.ul + "%"; $("ulNum").textContent = S.ul;
-  $("date").textContent = `${S.year}년차 · ${S.month}월 · ${SEASON(S.month)}`; $("ageNum").textContent = S.age;
+  $("date").textContent = `${S.year}년차 · ${S.month}월 · ${SEASON(S.month)} · ${TIMES[S.time || 0]}`; applyTime(); $("ageNum").textContent = S.age;
   $("girl").src = ageImg();
 }
 function kkSay(face, html){ const b = $("kkText"); b.innerHTML = `<img class="face" src="${IMG["kk_" + face] || IMG.kk_기본}" alt=""><span>${html}</span>`; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
@@ -658,12 +665,17 @@ const MAPS = {
   ]}
 };
 let view = "home";
+const TIMES = ["아침", "낮", "저녁", "밤"];
+function applyTime(){ const s = document.querySelector(".stage"); s.dataset.time = S.time || 0;
+  const base = "bg_연화방", k = base + (S.time === 3 ? "_밤" : S.time === 2 ? "_저녁" : ""); $("bg").src = IMG[k] || IMG[base]; }
+function outing(){ if ((S.time || 0) >= 3) { kkSay("걱정", "아씨, 벌써 <b>밤</b>이옵니다. 밤길은 위험하오니 오늘은 집에 계시지요. <b>이번 달 시작</b>을 누르시면 새 아침이 밝사옵니다."); if (view !== "home") setView("home"); return false; } return true; }
+function passTime(){ S.time = Math.min(3, (S.time || 0) + 1); save(); renderStats(); if (S.time === 3) setTimeout(() => kkSay("걱정", "해가 졌사옵니다. 이제 <b>밤</b>이라 바깥 나들이는 어렵사옵니다."), 400); }
 function setView(v){
   view = v; const stage = document.querySelector(".stage");
   stage.classList.toggle("onmap", v !== "home"); $("map").classList.toggle("show", v !== "home"); $("bg").style.opacity = v === "home" ? 1 : 0;
   document.querySelectorAll("#menu button").forEach(b => b.setAttribute("aria-current", b.dataset.v === v));
   if (v === "home") { report(); return; }
-  const m = MAPS[v]; $("mapImg").src = IMG[m.img];
+  const m = MAPS[v]; $("mapImg").src = (S.time === 2 && IMG[m.img + "_저녁"]) || IMG[m.img];
   $("pins").innerHTML = m.pins.map((p, i) => {
     const locked = p.ok && !p.ok();
     return `<button class="pin ${locked ? "lock" : ""}" data-i="${i}" style="left:${p.x}%;top:${p.y}%">${p.n}</button>`;
@@ -673,9 +685,9 @@ function setView(v){
 }
 $("menu").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.v) { $("cpanel").classList.remove("show"); return setView(b.dataset.v); }
+  if (b.dataset.v) { $("cpanel").classList.remove("show"); if (b.dataset.v !== "home" && !outing()) return; return setView(b.dataset.v); }
   if (b.dataset.x === "stats") return $("cpanel").classList.toggle("show");
-  if (b.dataset.x === "shop") return openShop();
+  if (b.dataset.x === "shop") { if (!outing()) return; passTime(); return openShop(); }
 });
 $("cpClose").addEventListener("click", () => $("cpanel").classList.remove("show"));
 // 알림 팝업
@@ -689,8 +701,9 @@ $("setBtn").addEventListener("click", () => ask("알림", "처음부터 다시 �
 $("pins").addEventListener("click", e => {
   const b = e.target.closest(".pin"); if (!b) return; const p = MAPS[view].pins[+b.dataset.i];
   if (p.go) return setView(p.go);
-  if (p.palace) return openPalace();
-  if (p.shop) return openShop();
+  if ((p.palace || p.shop || p.trip) && !outing()) return;
+  if (p.palace) { passTime(); return openPalace(); }
+  if (p.shop) { passTime(); return openShop(); }
   if (p.trip) return ask("유람", "뒷산 오솔길로 떠나시겠습니까?<br><small style=\"color:#8a7355\">이번 달 일정 대신 유람을 다녀옵니다.</small>", startTrip, "떠나기");
   if (p.say) return kkSay(...p.say);
   if (p.need) return p.ok() ? kkSay("우쭐", `${p.n}(으)로 떠날 수 있사옵니다! 유람 화면은 다음에 만들 예정이옵니다.`)
@@ -725,7 +738,7 @@ function renderPlan(){
     const a = ACTS.find(x => x.id === p);
     return a ? `<button class="slot on k-${a.kind} ${i === S.cur ? "cur" : ""}" data-i="${i}"><span class="th"><img src="${IMG[a.bg]}" alt="">${a.anim && IMG["c_" + a.anim + "_1"] ? `<img class="fig" src="${IMG["c_" + a.anim + "_1"]}" alt="">` : `<i class="sg">${GLYPH[a.id] || "事"}</i>`}</span><span class="lb"><small>${SLOT_NAMES[i]} · ${a.kind === "class" ? "수업" : a.kind === "job" ? "알바" : "휴식"}</small>${a.name}<em>${gainText(a)}</em></span></button>`
              : `<button class="slot empty ${i === S.cur ? "cur" : ""}" data-i="${i}"><span class="lb"><small>${SLOT_NAMES[i]}</small>비어 있음</span></button>`;
-  }).join("") + `<button class="go" id="goBtn" ${S.plan.some(p => !p) ? "disabled" : ""}><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><span class="tx"><span class="t">이번 달 시작</span><span class="s">${S.plan.some(p => !p) ? `일정 ${S.plan.filter(p => p).length}/3 · 빈 칸을 채워 주세요` : (projUl() >= 100 ? `예상 울화 ${projUl()} · 앓아누울 위험!` : `예상 울화 ${projUl()} · 누르면 한 달이 흘러갑니다`)}</span></span></button>`;
+  }).join("") + `<button class="go" id="goBtn" ${S.plan.some(p => !p) ? "disabled" : ""}><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><span class="tx"><span class="t">이번 달 시작</span><span class="s">${S.plan.some(p => !p) ? `일정 ${S.plan.filter(p => p).length}/4 · 빈 칸을 채워 주세요` : (projUl() >= 100 ? `예상 울화 ${projUl()} · 앓아누울 위험!` : `예상 울화 ${projUl()}`)}</span></span></button>`;
   renderMini();
   $("ptitle").innerHTML = `${S.month}월 일정 <small>${S.year}년차</small>`;
   $("drawerHint").textContent = `· ${SLOT_NAMES[S.cur]}에 넣을 일을 고르세요`;
@@ -774,10 +787,10 @@ function odds(a){
   return {failP, greatP: Math.min(0.07 + lv * 0.13, 0.2)};
 }
 function drawTrack(i, res){
-  $("track").innerHTML = [0, 1, 2].map(j => {
+  $("track").innerHTML = [0, 1, 2, 3].map(j => {
     const a = ACTS.find(x => x.id === S.plan[j]);
     const st = j < i ? (res[j] === "fail" ? "done fail" : "done") : j === i ? "cur" : "";
-    return `${j ? `<b class="tl ${j <= i ? "lit" : ""}"></b>` : ""}<div class="nd ${st}"><i>${"상중하"[j]}</i><span>${a ? a.name : ""}</span></div>`;
+    return `${j ? `<b class="tl ${j <= i ? "lit" : ""}"></b>` : ""}<div class="nd ${st}"><i>${j + 1}</i><span>${a ? a.name : ""}</span></div>`;
   }).join("");
 }
 const trackRes = [];
@@ -859,7 +872,7 @@ async function startMonth(){
   $("goBtn").disabled = true; $("play").classList.add("show"); document.querySelector(".stage").classList.add("playing");
   kkSay("우쭐", `자, ${S.month}월 일정을 시작하옵니다! 아씨, 힘내시옵소서!`);
   let sick = false;
-  for (let i = 0; i < 3; i++) { await runSlot(i); if (S.ul >= 100 || S.hp <= 0) { if (i < 2 || true) { await sickScene(i); sick = true; } break; } }
+  for (let i = 0; i < 4; i++) { await runSlot(i); if (S.ul >= 100 || S.hp <= 0) { if (i < 2 || true) { await sickScene(i); sick = true; } break; } }
   $("play").classList.remove("show"); document.querySelector(".stage").classList.remove("playing");
   endMonth(sick ? "한 달이 지났사옵니다. 이번 달엔 꼭 <b>휴식</b>을 섞어 주시옵소서. 공부만 하면 또 병이 나옵니다." : "", sick);
 }
@@ -875,7 +888,7 @@ function endMonth(msg, sick){
   S.money += 10; S.month++;
   if (S.month > 12) { S.month = 1; S.year++; }
   if (S.month === 3) S.age++;
-  S.plan = [null,null,null]; S.cur = 0; save();
+  S.plan = [null,null,null,null]; S.cur = 0; S.time = 0; save();
   renderStats(); renderPlan();
   kkSay(sick || pen ? "걱정" : "기본", (msg || `한 달이 지났사옵니다. 나리 녹봉 <b>10냥</b>이 들어왔사옵니다.`) + pen);
   setTimeout(report, 2200);
@@ -1006,7 +1019,7 @@ let T = null;
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 function atkPow(){ const w = GEAR.find(g => g.id === S.inv.weapon); return (w ? w.atk : 0) + Math.floor(S.mu / 20); }
 function defPow(){ const a = GEAR.find(g => g.id === S.inv.armor); return (a ? a.def : 0) + (wearC().fx.def || 0); }
-function startTrip(){
+function startTrip(){ passTime();
   invFix();
   const pool = ["foe", "chest", "spring", "foe"].sort(() => Math.random() - .5).slice(0, 2);
   T = {steps: ["foe", ...pool, "chest"].slice(0, 4), i: -1, foe: null, guard: false, got: []};
@@ -1054,7 +1067,7 @@ function fight(act){
 }
 function endTrip(ok){
   if (ok) S.ul = clamp(S.ul - 15, 0, 100);
-  $("trip").classList.remove("show"); setView("home"); S.plan = [null, null, null];
+  $("trip").classList.remove("show"); setView("home"); S.plan = [null, null, null, null];
   const got = T.got.length ? ` 얻은 것: <b>${T.got.join(", ")}</b>.` : "";
   endMonth(ok ? `뒷산 유람을 무사히 마치고 돌아왔사옵니다! 바람을 쐬니 울화가 풀리셨사옵니다.${got}` : `아이고 아씨… 무리하셨사옵니다. 다음엔 더 좋은 무기를 마련하시지요.${got}`, !ok);
   renderStats(); renderPlan();
