@@ -661,6 +661,14 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .foot .sum{flex:none;white-space:nowrap}
 .foot .chips{grid-template-columns:repeat(4,max-content)!important;gap:.15em 1em!important}
 .foot .chips span{white-space:nowrap}
+
+.stage .drawer.tall .grid{grid-auto-rows:calc((100% - 1.1em)/3)!important;gap:.55em!important}
+.stage .drawer.tall .card{padding:0 .8em .4em!important}
+.stage .drawer.tall .card .tx b{font-size:1.02em}
+.stage .drawer.tall .card .tx small{font-size:.74em!important}
+.stage .drawer.tall .card .pr{top:.3em;right:.35em;font-size:.68em!important}
+.stage .drawer.more::after{display:block!important;content:"▾ 더 있어요"!important;position:absolute;left:50%;top:auto!important;bottom:-1.25em;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;white-space:nowrap;transform:translateX(-50%);font-size:.72em;color:#e6c995;letter-spacing:.05em;animation:bob 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes bob{50%{transform:translate(-50%,.25em)}}
 </style>
 </head>
 <body>
@@ -972,7 +980,7 @@ function renderPlan(){
     const used = S.plan.includes(a.id);
     return `<button class="card ${a.kind} ${used ? "used" : ""} ${a.risk ? "risk" : ""}" data-id="${a.id}" ${cant ? "disabled" : ""}><span class="bgart" style="--art:url(${IMG[a.bg]})"></span><span class="ic">${pic}</span><span class="tx"><b>${a.name}${a.risk ? ' <em class="rk">위험</em>' : ""}</b><small>${gainText(a).replace(/ · \+\d+냥$/, "")}</small><span class="pr">${off ? sub : cant ? "돈 부족" : sub}</span></span></button>`;
   }).join("");
-  const rows = Math.min(3, Math.max(2, Math.ceil(ACTS.filter(a => a.kind === tab).length / 3))); $("opts").style.setProperty("--rows", rows); document.querySelector(".drawer").classList.toggle("tall", rows > 2);
+  const cnt = ACTS.filter(a => a.kind === tab).length, rows = Math.min(3, Math.max(2, Math.ceil(cnt / 3))); $("opts").style.setProperty("--rows", rows); const dw = document.querySelector(".drawer"); dw.classList.toggle("tall", rows > 2); dw.classList.toggle("more", cnt > 9); $("opts").scrollTop = 0;
 }
 $("slots").addEventListener("click", e => { const b = e.target.closest(".week"); if (!b) return; S.cur = +b.dataset.i; renderPlan(); });
 $("ptitle").addEventListener("click", e => { if (!e.target.closest("#redo")) return; S.plan = [null,null,null,null]; S.cur = 0; save(); renderPlan(); });
