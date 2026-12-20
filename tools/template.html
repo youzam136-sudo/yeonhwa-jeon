@@ -386,6 +386,8 @@ html,body{margin:0;height:100%;background:#1a120c;color:var(--ink);font-family:"
 .oitem{display:flex;flex-direction:column;gap:.3em;padding:.7em;border-radius:.6em;background:rgba(255,248,236,.07);border:1px solid rgba(217,184,116,.35)}
 .oitem.on{border-color:#e0675d;background:rgba(168,50,58,.2)}
 .opic{position:relative;height:10em;border-radius:.4em;background:radial-gradient(circle at 50% 40%,#f5ead2,#d9c7a1);overflow:hidden;display:grid;place-items:center}
+.opic .ogly{font-family:"Busan Dandi",serif;font-size:3.2em;color:#8a4a2a;opacity:.8}
+.fcard .fneed{font-size:.72em;padding:.15em .6em;border-radius:99px;margin-top:.2em}.fcard .fneed.ok{background:rgba(120,190,120,.2);color:#bfe8b0}.fcard .fneed.no{background:rgba(220,90,80,.22);color:#ffb3a8}
 .opic .oc{height:100%;object-fit:contain}.opic .og{width:72%;height:72%;object-fit:contain}
 .opic .now{position:absolute;top:.4em;left:.4em;font-style:normal;font-size:.72em;padding:.1em .6em;border-radius:99px;background:#a8323a;color:#fff}
 .oitem b{font-size:1.05em}.oitem small{color:#d8c7a6;font-size:.78em;min-height:2.4em}
@@ -964,7 +966,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .fhead h2{margin:0;font-family:"Busan Dandi",serif;font-size:2.6em;letter-spacing:.12em;background:linear-gradient(180deg,#fff6dc,#f0cf8c 55%,#b8853f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(60,10,20,.6))}
 .fhead p{margin:.5em 0 0;line-height:1.7;text-shadow:0 1px 4px #000}.fhead p b{color:#ffd98a}
 .fbody{position:relative;margin:1.1em auto 0;width:86%}
-.fcards{display:grid;grid-template-columns:repeat(5,1fr);gap:1em}
+.fcards{display:grid;grid-template-columns:repeat(6,1fr);gap:.7em}
 .fcard{font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.35em;padding:1.3em .6em 1em;border-radius:1.2em 1.2em .4em .4em;
   background:linear-gradient(180deg,rgba(90,22,40,.92),rgba(40,10,22,.95));border:1px solid #d8b27c;box-shadow:inset 0 0 0 4px rgba(30,8,16,.8),inset 0 0 0 5px rgba(216,178,124,.35),0 8px 20px rgba(0,0,0,.4);transition:transform .18s,filter .18s}
 .fcard:hover{transform:translateY(-4px);filter:brightness(1.15)}
@@ -1143,7 +1145,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
     <img class="okeep" id="shopKeep" alt="">
     <div class="otry"><img id="shopTry" alt=""><div class="otag" id="shopTryTag"></div></div>
     <div class="opanel">
-      <div class="ohead"><h3>상점</h3><div class="tabs" id="shopTabs"><button data-t="clothes" aria-current="true">옷가게</button><button data-t="party">연회·명절</button><button data-t="gear">대장간</button></div><span class="omoney" id="shopMoney"></span><button class="oclose" id="shopClose" aria-label="닫기">✕</button></div>
+      <div class="ohead"><h3>상점</h3><div class="tabs" id="shopTabs"><button data-t="clothes" aria-current="true">옷가게</button><button data-t="party">연회·명절</button><button data-t="acc">방물</button><button data-t="gear">대장간</button></div><span class="omoney" id="shopMoney"></span><button class="oclose" id="shopClose" aria-label="닫기">✕</button></div>
       <p class="osay" id="shopSay"></p>
       <div class="ogrid" id="shopGrid"></div>
     </div>
@@ -1340,6 +1342,16 @@ const wearC = () => CLOTHES.find(c => c.id === S.inv.wear) || CLOTHES[0];
 function fxText(c){ const t = [];
   if (c.fx.cozy) t.push(`${COZY[c.season]} +${c.fx.cozy}`); for (const k in FXN) if (c.fx[k]) t.push(`${FXN[k]} +${c.fx[k]}/월`); if (c.fx.def) t.push(`방어 +${c.fx.def}`);
   if (c.season === "사철") t.push("사철"); return t; }
+const ACC = [
+  {id:"필묵", name:"붓과 벼루", price:15, fx:{hak:2}, tag:"백일장 준비물", desc:"족제비털 붓과 단단한 남포 벼루", ico:"筆"},
+  {id:"화구", name:"채색 화구", price:25, fx:{gi:2}, tag:"그림 겨루기 준비물", desc:"석채 물감 다섯 빛과 세필 화필", ico:"畫"},
+  {id:"가야금", name:"가야금", price:60, fx:{gi:3}, tag:"가야금 경연 준비물", desc:"오동나무 울림통에 명주실 열두 줄", ico:"琴"},
+  {id:"춤부채", name:"춤 부채", price:12, fx:{mae:1}, tag:"춤 마당 준비물", desc:"모란을 그린 커다란 비단 부채", ico:"扇"},
+  {id:"댕기", name:"비단 댕기", price:10, fx:{mae:2}, desc:"금박을 찍은 자줏빛 도투락댕기", ico:"帶"},
+  {id:"노리개", name:"삼작 노리개", price:30, fx:{mae:2, ye:2}, desc:"산호·비취·호박을 엮은 노리개", ico:"玉"},
+  {id:"향낭", name:"향낭", price:18, fx:{mae:1, ul:-10}, desc:"말린 꽃잎을 넣은 수놓은 향주머니", ico:"香"},
+  {id:"비녀", name:"은비녀", price:35, age:15, fx:{mae:4}, desc:"매화를 새긴 은비녀", ico:"簪"},
+  {id:"은장도", name:"은장도", price:40, age:14, fx:{mu:2, ye:1}, desc:"몸을 지키는 작은 은칼", ico:"刀"}];
 const GEAR = [
   {id:"목검", name:"목검", slot:"weapon", atk:3, price:8, age:10, desc:"연습용 나무 칼. 뒷산 오솔길에 갈 수 있어요"},
   {id:"각궁", name:"각궁", slot:"weapon", atk:5, price:25, age:12, desc:"물소 뿔로 만든 조선 활"},
@@ -1670,13 +1682,18 @@ const RIVALS = {
   소윤:{full:"한소윤", who:"도화서 화원의 딸", ch:"素", win:"…붓끝이 저보다 살아 있었어요. 인정할게요.", lose:"그림은 손이 아니라 눈으로 그리는 거예요."},
   매향:{full:"매향", who:"장안 기방의 어린 예인", ch:"梅", win:"아가씨 손끝, 제법이시네요. 또 겨뤄요.", lose:"가락은 하루아침에 익는 게 아니랍니다."},
   다온:{full:"최다온", who:"훈련대장 댁 막내딸", ch:"溫", win:"좋은 승부였다! 다음엔 내가 이긴다!", lose:"하하! 더 단련하고 오시오!"},
+  가윤:{full:"정가윤", who:"좌의정 댁 아씨", ch:"佳", win:"…오늘만큼은 아씨가 더 고우셨어요.", lose:"맵시는 옷이 아니라 몸가짐에서 나온답니다."},
   홍련:{full:"홍련", who:"남사당패의 꽃", ch:"紅", win:"어머, 저보다 더 신명 나셨네!", lose:"춤은 마음이 먼저 날아야 해요~"}};
 const CONTESTS = [
   {id:"si", n:"백일장", sub:"시 짓기", st:{hak:.7, ye:.3}, rv:"서희", ico:"筆"},
   {id:"gr", n:"그림 겨루기", sub:"산수화", st:{gi:.7, mae:.3}, rv:"소윤", ico:"畫"},
   {id:"ga", n:"가야금 경연", sub:"산조 한 가락", st:{gi:.8, ye:.2}, rv:"매향", ico:"琴"},
   {id:"mu", n:"활쏘기 대회", sub:"과녁 맞히기", st:{mu:.85, hp:.15}, rv:"다온", ico:"弓"},
-  {id:"ch", n:"춤 마당", sub:"부채춤", st:{gi:.5, mae:.5}, rv:"홍련", ico:"舞"}];
+  {id:"ch", n:"춤 마당", sub:"부채춤", st:{gi:.5, mae:.5}, rv:"홍련", ico:"舞"},
+  {id:"mi", n:"꽃맵시 겨루기", sub:"한양 미인 대회", st:{mae:.7, ye:.3}, rv:"가윤", ico:"花"}];
+const NEEDS = {si:{it:"필묵", n:"붓과 벼루"}, gr:{it:"화구", n:"채색 화구"}, ga:{it:"가야금", n:"가야금"}, mu:{it:"각궁", n:"각궁(대장간)"}, ch:{it:"춤부채", n:"춤 부채"}, mi:{party:true, n:"연회복 한 벌"}};
+const feeOf = () => 5 + (S.age - 8) * 3;
+const hasNeed = c => { invFix(); const q = NEEDS[c.id]; if (!q) return true; return q.party ? S.inv.own.some(id => (CLOTHES.find(x => x.id === id) || {}).cat === "연회복") : S.inv.own.includes(q.it); };
 const EXTRAS = ["김씨 댁 순덕", "박 진사 댁 연이", "약방 집 복실", "주막 딸 꽃님", "역관 댁 은비", "포목점 딸 말순"];
 const PRIZE = [{n:"장원", m:40, x:{mae:6}}, {n:"차상", m:20, x:{mae:3}}, {n:"차하", m:10, x:{mae:1}}];
 const cScore = c => Math.round(Object.entries(c.st).reduce((s, [k, w]) => s + (S[k] || 0) * w, 0));
@@ -1684,17 +1701,21 @@ function festDue(){ return S.setup && S.month === 9 && S.festY !== S.year; }
 function openFest(){
   S.festArm = false; const bg = "bg_추석대회장";
   $("fBg").src = BG(bg) || IMG[bg] || BG("bg_장터"); $("fTitle").textContent = "한가위 재주 겨루기"; $("fSub").textContent = "CHUSEOK FESTIVAL";
-  $("fLead").innerHTML = `${S.year}년차 한가위, 한양 저잣거리에 재주 겨루기가 열렸사옵니다!<br>${S.name} 아씨는 어느 마당에 나가시겠사옵니까?<br><small>올해 장원 상금 <b>${Math.round(40 * (1 + (S.age - 8) * .35))}냥</b> · 나이가 들수록 상금이 커지옵니다</small>`;
+  $("fLead").innerHTML = `${S.year}년차 한가위, 한양 저잣거리에 재주 겨루기가 열렸사옵니다!<br>${S.name} 아씨는 어느 마당에 나가시겠사옵니까?<br><small>올해 장원 상금 <b>${Math.round(40 * (1 + (S.age - 8) * .35))}냥</b> · 참가비 <b>${feeOf()}냥</b> · 준비물은 상점 <b>방물</b> 칸에서 사 두셔야 하옵니다</small>`;
   $("fBody").innerHTML = `<div class="fcards">` + CONTESTS.map(c => { const R = RIVALS[c.rv], sc = cScore(c), rvE = 105 + (S.age - 8) * 45 + (S.age - 8) ** 2 * 1.5, star = sc >= rvE ? "★★★" : sc >= rvE * .7 ? "★★☆" : "★☆☆";
     return `<button class="fcard" data-c="${c.id}"><i>${c.ico}</i><b>${c.n}</b><small>${c.sub}</small><span class="fs">아씨 실력 ${star}</span>
-      <span class="frv">${rvPic(c.rv)}<em>맞수 · ${R.full}</em></span></button>`; }).join("") +
+      <span class="frv">${rvPic(c.rv)}<em>맞수 · ${R.full}</em></span>
+      <span class="fneed ${hasNeed(c) ? "ok" : "no"}">${hasNeed(c) ? "✔" : "✖"} ${NEEDS[c.id].n} · 참가비 ${feeOf()}냥</span></button>`; }).join("") +
     `</div><button class="fskip" id="fSkip">이번엔 구경만 한다 <small>스트레스 −15</small></button>`;
   $("fest").classList.add("show");
 }
 const rvPic = k => { const sf = S.age >= 18 ? "_18" : S.age >= 14 ? "_14" : "", src = IMG["rv_" + k + sf] || IMG["rv_" + k];
   return src ? `<img class="rvimg" src="${src}" alt="${RIVALS[k].full}">` : `<span class="rvc">${RIVALS[k].ch}</span>`; };
 $("fest").addEventListener("click", e => {
-  const c = e.target.closest(".fcard"); if (c) return runFest(CONTESTS.find(x => x.id === c.dataset.c));
+  const c = e.target.closest(".fcard"); if (c) { const C = CONTESTS.find(x => x.id === c.dataset.c);
+    if (!hasNeed(C)) { sfx("fail", .6); $("fLead").innerHTML = `<b>${C.n}</b>에 나가려면 <b>${NEEDS[C.id].n}</b>${JO(NEEDS[C.id].n,"이","가")} 있어야 하옵니다. 내년엔 미리 상점에서 장만하시지요.`; return; }
+    if (S.money < feeOf()) { sfx("fail", .6); $("fLead").innerHTML = `참가비 <b>${feeOf()}냥</b>이 모자라옵니다… (가진 돈 ${S.money}냥)`; return; }
+    S.money -= feeOf(); save(); renderStats(); return runFest(C); }
   if (e.target.closest("#fSkip")) { S.festY = S.year; S.ul = clamp(S.ul - 15, 0, 100); save(); renderStats(); closeFest("아씨와 송편을 먹으며 구경만 하였사옵니다. 내년엔 꼭 나가 보시지요!"); }
   if (e.target.closest("#fDone")) closeFest();
 });
@@ -1710,11 +1731,11 @@ async function runFest(c){
   $("fBody").innerHTML = `<div class="frows">` + all.map((x, i) => `<div class="frow ${x.me ? "me" : ""} ${x.rk ? "rv" : ""}" data-i="${i}">
       <span class="fp">${x.me ? `<img src="${ageImg()}" alt="">` : x.rk ? rvPic(x.rk) : `<span class="rvc sm">${x.n.slice(-2, -1)}</span>`}</span>
       <b>${x.n}${x.rk ? " <em>맞수</em>" : ""}</b><span class="fbar"><i></i></span><span class="fsc">–</span><span class="frk"></span></div>`).join("") + `</div><div class="fres" id="fRes"></div>`;
-  const rowsHTML = $("fBody").innerHTML; const ANIM = {si:"시짓기", gr:"그림", ga:"가야금", mu:"활쏘기", ch:"춤"}, DO = {si:"붓을 들어 시를 짓는 중…", gr:"붓끝으로 산수를 그리는 중…", ga:"가야금 가락을 뜯는 중…", mu:"시위를 당기는 중…", ch:"부채를 펼쳐 춤추는 중…"};
-  const SFXW = {si:"사각사각", gr:"슥슥", ga:"둥기둥~", mu:"휘익—탁!", ch:"얼쑤!"};
+  const rowsHTML = $("fBody").innerHTML; const ANIM = {si:"시짓기", gr:"그림", ga:"가야금", mu:"활쏘기", ch:"춤", mi:"맵시"}, DO = {mi:"고운 맵시로 사뿐히 걸음을 옮기는 중…", si:"붓을 들어 시를 짓는 중…", gr:"붓끝으로 산수를 그리는 중…", ga:"가야금 가락을 뜯는 중…", mu:"시위를 당기는 중…", ch:"부채를 펼쳐 춤추는 중…"};
+  const SFXW = {si:"사각사각", gr:"슥슥", ga:"둥기둥~", mu:"휘익—탁!", ch:"얼쑤!", mi:"사뿐사뿐"};
   const ag = S.age >= 18 ? "_18" : S.age >= 14 ? "_14" : "", FS = k => IMG["fs_" + k];
   const judge = FS("심사관") || IMG.t_운정선생 || IMG.t_김훈장;
-  const myFrames = () => { const ak = ageKey(), an = ANIM[c.id], alt = {시짓기:"서당", 춤:"산책"}[an], out = [];
+  const myFrames = () => { const ak = ageKey(), an = ANIM[c.id], alt = {시짓기:"서당", 춤:"산책", 맵시:"산책"}[an], out = [];
     for (const a of [an, alt]) { for (const n of [1, 2, 3, 4]) { const s = IMG[`c_${a}_${n}_${ak}`] || (ak >= 14 && IMG[`c_${a}_${n}_14`]) || IMG[`c_${a}_${n}`]; if (s) out.push(s); } if (out.length) break; }
     return out.length ? out.slice(0, 3) : [ageImg()]; };
   const rvFrames = rk => { const out = [1, 2, 3].map(n => FS(`${rk}${ag}_공연${n}`) || FS(`${rk}_공연${n}`)).filter(Boolean); if (out.length) return out;
@@ -2226,6 +2247,7 @@ function openShop(t){ invFix(); shopTab = t || shopTab; tryOn = null; $("shop").
 function drawShop(){
   invFix(); const I = S.inv, cl = shopTab !== "gear";
   document.querySelectorAll("#shopTabs button").forEach(b => b.setAttribute("aria-current", b.dataset.t === shopTab));
+  if (shopTab === "acc") return drawAcc();
   $("shopBg").src = IMG[cl ? "bg_포목점" : "bg_대장간"]; $("shopKeep").src = IMG[cl ? "t_포목점주인" : "t_대장장이"];
   $("shopMoney").textContent = `가진 돈 ${S.money}냥`;
   const show = cl ? (tryOn || I.wear) : I.wear;
@@ -2246,10 +2268,22 @@ function drawShop(){
     return `<div class="oitem ${on ? "on" : ""}"><div class="opic">${pic}${tag}</div><b>${it.name}</b><div class="fxs">${chips}</div><small>${it.desc}</small>${btn}</div>`;
   }).join("");
 }
+function drawAcc(){ const I = S.inv;
+  $("shopBg").src = BG("bg_방물가게") || IMG["bg_방물가게"] || IMG["bg_장터"]; $("shopKeep").src = IMG["t_방물장수"] || "";
+  $("shopMoney").textContent = `가진 돈 ${S.money}냥`; $("shopTry").src = ageImg();
+  $("shopTryTag").innerHTML = `<b>가진 방물</b> ${ACC.filter(a => I.own.includes(a.id)).map(a => a.name).join(", ") || "아직 없음"}`;
+  $("shopSay").innerHTML = `"아씨, 한가위 재주 겨루기에 나가시려면 <b>준비물</b>부터 갖추셔야지요. 고운 장신구도 있사옵니다!"`;
+  const fx = o => Object.entries(o.fx).map(([k, v]) => `${STAT_KO[k]} ${v > 0 ? "+" + v : v}`);
+  $("shopGrid").innerHTML = ACC.map(it => { const own = I.own.includes(it.id), young = it.age && S.age < it.age, src = IMG["it_" + it.id];
+    const pic = src ? `<img class="og" src="${src}" alt="">` : `<span class="ogly">${it.ico}</span>`;
+    const btn = own ? `<button disabled>가지고 있음</button>` : young ? `<button disabled>🔒 ${it.age}세</button>` : `<button class="buy" data-act="buyacc" data-id="${it.id}" ${S.money < it.price ? "disabled" : ""}>${it.price}냥 사기</button>`;
+    return `<div class="oitem ${own ? "on" : ""}"><div class="opic">${pic}${it.tag ? `<em class="now">${it.tag}</em>` : ""}</div><b>${it.name}</b><div class="fxs">${fx(it).map(t => `<i class="fxc">${t}</i>`).join("")}</div><small>${it.desc}</small>${btn}</div>`; }).join(""); }
 $("shopTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { shopTab = b.dataset.t; tryOn = null; drawShop(); } });
 $("shopClose").addEventListener("click", () => { $("shop").classList.remove("show"); renderStats(); report(); });
 $("shopGrid").addEventListener("click", e => {
   const b = e.target.closest("button[data-act]"); if (!b) return; const I = S.inv, id = b.dataset.id;
+  if (b.dataset.act === "buyacc") { const it = ACC.find(x => x.id === id); if (!it || S.money < it.price) return; S.money -= it.price; I.own.push(id); bump(it.fx); sfx("success", .6);
+    $("shopSay").innerHTML = `"좋은 걸 고르셨사옵니다! <b>${it.name}</b>, 곱게 싸 드리지요."`; save(); renderStats(); drawShop(); return; }
   if (b.dataset.act === "try") { tryOn = id; $("shopSay").innerHTML = `"어떻습니까, 곱지요? 마음에 드시면 사 가시지요."`; drawShop(); return; }
   const it = CLOTHES.find(x => x.id === id) || GEAR.find(x => x.id === id), cl = !!CLOTHES.find(x => x.id === id);
   if (b.dataset.act === "buy") { if (S.money < it.price) return; S.money -= it.price; I.own.push(id);
