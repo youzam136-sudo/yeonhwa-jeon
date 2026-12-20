@@ -1,3 +1,4 @@
+import os
 import base64, io, json
 from PIL import Image
 T = '/home/claude/out/Yeonhwa_투명'

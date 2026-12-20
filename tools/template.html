@@ -1017,6 +1017,12 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
   .bedrest .bshade{background:linear-gradient(0deg,rgba(12,6,16,.96) 50%,rgba(12,6,16,.2))} .bedrest .bbox{left:5%;right:5%;width:auto;top:auto;bottom:5%;transform:none;font-size:13px} }
 
 @media (min-aspect-ratio:1001/1000){ .stage .week .wgirl{width:84%!important;max-width:none!important;height:58%!important;object-fit:contain!important;object-position:50% 100%!important} }
+
+.fest img.rvimg{object-fit:cover;object-position:50% 12%;background:radial-gradient(#5a2a40,#23101a);border:1px solid #d8b27c}
+.frv img.rvimg{width:3.2em!important;height:3.2em!important}
+.frv{flex-direction:column;gap:.3em}
+.fsay img.rvimg{width:4.2em!important;height:4.2em!important}
+.frv img.rvimg{width:4.6em!important;height:4.6em!important}.fsay img.rvimg{width:5em!important;height:5em!important}
 </style>
 </head>
 <body>
@@ -1583,7 +1589,8 @@ function openFest(){
     `</div><button class="fskip" id="fSkip">이번엔 구경만 한다 <small>스트레스 −15</small></button>`;
   $("fest").classList.add("show");
 }
-const rvPic = k => IMG["rv_" + k] ? `<img src="${IMG["rv_" + k]}" alt="">` : `<span class="rvc">${RIVALS[k].ch}</span>`;
+const rvPic = k => { const sf = S.age >= 18 ? "_18" : S.age >= 14 ? "_14" : "", src = IMG["rv_" + k + sf] || IMG["rv_" + k];
+  return src ? `<img class="rvimg" src="${src}" alt="${RIVALS[k].full}">` : `<span class="rvc">${RIVALS[k].ch}</span>`; };
 $("fest").addEventListener("click", e => {
   const c = e.target.closest(".fcard"); if (c) return runFest(CONTESTS.find(x => x.id === c.dataset.c));
   if (e.target.closest("#fSkip")) { S.festY = S.year; S.ul = clamp(S.ul - 15, 0, 100); save(); renderStats(); closeFest("아씨와 송편을 먹으며 구경만 하였사옵니다. 내년엔 꼭 나가 보시지요!"); }
