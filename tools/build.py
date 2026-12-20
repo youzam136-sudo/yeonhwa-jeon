@@ -23,6 +23,8 @@ imgs['kk_full'] = uri('/home/claude/proto2/kk_full.png', 2000, lossless=True)
 import glob as _gr
 for f in _gr.glob('/home/claude/proto2/sick/*.png'): imgs[os.path.basename(f)[:-4]] = uri(f, 900, q=86, alpha=not os.path.basename(f).startswith('bg_'))
 for f in _gr.glob('/home/claude/proto2/fest/*.png'): imgs['fs_' + os.path.basename(f)[:-4]] = uri(f, 820, q=86)
+for f in _gr.glob('/home/claude/proto2/acc/*.png'): imgs['it_' + os.path.basename(f)[:-4]] = uri(f, 260, q=88)
+for f in _gr.glob('/home/claude/proto2/events/*.png'): imgs['ev_' + os.path.basename(f)[:-4]] = uri(f, 1400, alpha=False, q=80)
 for f in _gr.glob('/home/claude/proto2/rivals/*.png'): imgs['rv_' + os.path.basename(f)[:-4]] = uri(f, 520, q=88)
 imgs['kk_sleepy'] = uri('/home/claude/proto2/kk_sleepy.png', 640, q=90)
 for f in ['기본', '걱정', '우쭐', '웃음', '잔소리']:
@@ -30,7 +32,7 @@ for f in ['기본', '걱정', '우쭐', '웃음', '잔소리']:
 for n, k in [('한양','map_한양'), ('조선팔도','map_팔도')]:
     imgs[k] = uri(f'{H}/06_지도/{n}.png', 1400, alpha=False, q=74)
 import os
-for c in ['검술', '서당', '예절', '가야금', '그림', '의술', '활쏘기', '실패', '심부름', '장사', '주막', '빨래', '필사', '포목', '대장간', '장부', '집휴식', '산책', '구경', '뱃놀이', '피서', '바다', '서예', '산학', '자수', '춤', '시짓기', '예법', '침술', '병법']:
+for c in ['맵시', '검술', '서당', '예절', '가야금', '그림', '의술', '활쏘기', '실패', '심부름', '장사', '주막', '빨래', '필사', '포목', '대장간', '장부', '집휴식', '산책', '구경', '뱃놀이', '피서', '바다', '서예', '산학', '자수', '춤', '시짓기', '예법', '침술', '병법']:
     for n in range(1, 5):
         f = f'{T}/09_수업/{c}_{n}.png'
         if os.path.exists(f): imgs[f'c_{c}_{n}'] = uri(f, 820, q=84)

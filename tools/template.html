@@ -2152,6 +2152,7 @@ function meetLead(id){
     R.aff = clamp(R.aff + 1, 0, 20); save(); leadHearts(R, 1); sfx("success", .4);
     return palSay(`${L.name}: ${L.talk[rnd(0, L.talk.length - 1)]}` + (miss.length ? `<br><small style="color:#d9b874">(더 가까워지려면 <b>${miss.join(" · ")}</b>)</small>` : ""), [["가볍게 이야기를 나눈다", closePalace]]);
   }
+  const cg = IMG[`ev_${id}_${R.st + 1}`]; if (cg) { $("pbg").src = cg; $("pgirl").src = ""; $("pnpc").src = ""; }
   const lines = ev.lines.map(s => s.replace("{N}", S.name)); let i = 0;
   const next = () => { if (i < lines.length - 1) return palSay(lines[i++], [["…", next]]);
     palSay(lines[i], shuffle(ev.ch).map(([txt, d, reply]) => [txt, () => leadAnswer(id, d, reply)])); };
