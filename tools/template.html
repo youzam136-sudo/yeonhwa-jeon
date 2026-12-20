@@ -931,6 +931,21 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
   .setupm .subub{left:3%!important;bottom:25%!important;max-width:15em;z-index:2}
   .setupm .sukk{left:27%!important;z-index:2}
 }
+
+.ending{position:absolute;inset:0;z-index:48;display:none;overflow:hidden;background:#000}.ending.show{display:block;animation:tin 1.2s ease both}
+.ending .ebg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:tz 20s ease-in-out infinite alternate}
+.ending .eshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,8,14,.05) 30%,rgba(26,8,18,.8) 55%,rgba(20,6,14,.95))}
+.ending .egirl{position:absolute;left:6%;bottom:0;height:92%;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+.ebox{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:40%;text-align:center;color:#f6ead2}
+.ebox .crest{width:11em}.ebox small{display:block;letter-spacing:.5em;color:#cdb07a;margin:.2em 0 .4em}
+.ebox h2{margin:0 0 .6em;font-family:"Busan Dandi",serif;font-size:2.8em;letter-spacing:.1em;background:linear-gradient(180deg,#fff6dc,#f0cf8c 55%,#b8853f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ebox p{font-size:1.08em;line-height:1.85;margin:0 0 1.3em}
+.estat{display:grid;grid-template-columns:repeat(4,1fr);gap:.4em;margin-bottom:1.6em}
+.estat span{display:flex;flex-direction:column;padding:.4em;border:1px solid rgba(214,186,128,.4);border-radius:.4em;background:rgba(0,0,0,.25)}
+.estat i{font-style:normal;font-size:.75em;color:#cdb07a}.estat b{font-size:1.2em}
+.ebtn button{font:inherit;font-family:"Busan Dandi",serif;font-size:1.15em;letter-spacing:.2em;padding:.7em 2.6em;color:#ffe9c2;cursor:pointer;background:linear-gradient(180deg,rgba(120,30,48,.92),rgba(70,14,28,.94));border:1px solid #d8b27c;border-radius:.4em}
+@media (max-aspect-ratio:1/1){ .ending{position:fixed!important} .ending .egirl{left:50%;transform:translateX(-50%);height:45%;top:2%;bottom:auto}
+  .ending .eshade{background:linear-gradient(0deg,rgba(20,6,14,.97) 50%,rgba(20,6,14,.2))} .ebox{left:5%;right:5%;width:auto;top:auto;bottom:4%;transform:none;font-size:13px} }
 </style>
 </head>
 <body>
@@ -1017,6 +1032,12 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
     <img class="pbg2" id="plBg" alt=""><div class="pshade"></div><img class="pkk" id="plKk" alt="">
     <div class="pbox"><em id="plWho"></em><p id="plTxt"></p><span class="pnext">▼</span></div>
     <button class="pskip" id="plSkip">건너뛰기 ▸</button>
+  </div>
+
+  <div class="ending" id="ending">
+    <img class="ebg" id="eBg" alt=""><div class="eshade"></div><img class="egirl" id="eGirl" alt="">
+    <div class="ebox"><img class="crest" data-u="m_pop_crest" alt=""><small>ENDING</small><h2 id="eT"></h2><p id="eP"></p>
+      <div class="estat" id="eS"></div><div class="ebtn"><button id="eTitle">타이틀로</button></div></div>
   </div>
   <div class="modal setupm" id="setup"><img class="subg" id="suBg" alt=""><div class="sushade"></div><img class="sugirl" id="suGirl" alt=""><img class="sukk" id="suKk" alt=""><div class="subub">아씨의 이름과 태어난 날을 정해 주시옵소서.<br>이름과 생일에 따라 <b>타고난 기운</b>이 달라지옵니다!</div><div class="notice wide">
     <img class="crest" data-u="m_pop_crest" alt="">
@@ -1109,7 +1130,7 @@ const gainText = a => { const g = Object.entries(a.gain).map(([k, v]) => `${STAT
   if (a.side.ul) g.push(`스트레스 ${a.side.ul > 0 ? "+" : "−"}${Math.abs(a.side.ul)}`); if (a.kind === "rest" && a.side.hp) g.push(`체력 +${a.side.hp}`); if (a.pay) g.push(`+${a.pay}냥`); return g.join(" · "); };
 
 let S;
-function fresh(){ return {year:1, month:3, age:10, money:30, hp:70, ul:10, hak:5, ye:5, gi:5, ui:5, mu:5, sang:5, mae:10, plan:[null,null,null,null], cur:0, inv:{own:["봄"], wear:"봄", weapon:null, armor:null, bag:[]}}; }
+function fresh(){ return {year:1, month:3, age:8, money:30, hp:70, ul:10, hak:5, ye:5, gi:5, ui:5, mu:5, sang:5, mae:10, plan:[null,null,null,null], cur:0, inv:{own:["봄"], wear:"봄", weapon:null, armor:null, bag:[]}}; }
 try { S = JSON.parse(localStorage.getItem("yeonhwa_month")) || fresh(); } catch(e) { S = fresh(); }
 while (S.plan && S.plan.length < 4) S.plan.push(null);
 S.name = S.name || "연화";
@@ -1289,6 +1310,8 @@ function monthEvents(bday){
   if (S.saju && S.saju.g === "상생") S.ul = clamp(S.ul - 2, 0, 100);
   // 1) 딸 생일
   if (bday) { S.age++; save(); renderStats();
+    if (S.age >= 20) { choose(`${nm}의 계례(성년식)`, `${S.month}월 ${S.bd}일, <b>${nm}</b>${J} 스무 살이 되었사옵니다.<br>머리를 올리고 비녀를 꽂는 날… 이제 한 사람의 어른이옵니다.`, [
+      {t:"딸의 앞날을 지켜본다", s:"엔딩", f: showEnding}]); return true; }
     choose(`${nm}의 생일`, `${S.month}월 ${S.bd}일, 오늘은 <b>${nm}</b>${J} <b>${S.age}살</b>이 되는 날이옵니다.<br>생일상을 어찌 차려 줄까요?`, [
       {t:"미역국에 떡 잔치 (−8냥)", s:"스트레스 −25 · 체력 +10", ok: S.money >= 8, f:() => { bump({money:-8, ul:-25, hp:10}); kkSay("웃음", `${nm} 아씨가 떡을 세 접시나 드셨사옵니다! 오늘만큼은 아무 걱정 없으시옵니다.`); }},
       {t:"고운 비단 댕기 선물 (−12냥)", s:"매력 +8 · 스트레스 −10", ok: S.money >= 12, f:() => { bump({money:-12, mae:8, ul:-10}); kkSay("우쭐", `댕기를 매고 거울 앞을 떠나질 않으시옵니다. 한양 제일 미인이시옵니다!`); }},
@@ -1368,6 +1391,32 @@ function gameMenu(){ choose("메뉴", `${S.name} · ${S.age}살 · ${S.year}년�
   {t:"타이틀로", s:"자동 저장됨", f:() => { save(); location.reload(); }},
   {t:"새로 시작", s:"처음부터", f:() => ask("새로 시작", "처음부터 다시 키우시겠습니까?<br><small style=\"color:#8a7355\">저장하지 않은 기록은 사라집니다.</small>", () => { startNew(); }, "새로 시작")},
   {t:"닫기", s:"", f:() => {}}]); }
+
+// ───── 엔딩 ─────
+const ENDINGS = [
+  {id:"세자빈", bg:"bg_중궁전", t:"세자빈 간택", ok:() => (S.pal && S.pal.stage >= 4) && S.ye >= 150, p:n => `궁궐 사람들의 눈에 든 ${n}, 마침내 세자빈으로 간택되었다. 깨비는 대궐 담장 위에서 눈물을 훔쳤다는 소문이…`},
+  {id:"예인", bg:"bg_잔칫집마당", t:"장안 제일의 예인", ok:() => (S.gibang || 0) >= 6 && S.gi >= 120, p:n => `${n}의 가야금 소리를 들으려 한양 양반들이 줄을 섰다. 사람들은 그녀를 '장안 제일의 예인'이라 불렀다.`},
+  {k:"ui", bg:"bg_약방", t:"내의원 의녀", p:n => `${n}${JO(n,"은","는")} 내의원에 들어가 궁궐의 병자들을 돌보는 의녀가 되었다. 허의원은 "내 제자 중 으뜸"이라 자랑하고 다녔다.`},
+  {k:"hak", bg:"bg_서책방", t:"규방의 문장가", p:n => `${n}${JO(n,"이","가")} 지은 시가 필사되어 한양 곳곳에 돌았다. 사람들은 '규방의 선비'라며 그녀의 다음 시를 기다렸다.`},
+  {k:"mu", bg:"bg_활터", t:"포도청 다모", p:n => `날랜 몸과 매서운 눈을 지닌 ${n}, 포도청의 다모가 되어 한양의 도둑들을 벌벌 떨게 했다.`},
+  {k:"gi", bg:"bg_악공마당", t:"궁중 악공의 길", p:n => `${n}의 연주는 장악원까지 소문이 났다. 궁중 연회에서 그녀의 가락이 울려 퍼졌다.`},
+  {k:"sang", bg:"bg_장터", t:"한양의 거상", p:n => `장터에서 셈을 익힌 ${n}, 스스로 객주를 차려 한양에서 손꼽히는 거상이 되었다. 아버지 곳간은 이제 늘 가득하다.`},
+  {k:"ye", bg:"bg_규방대청", t:"명문가의 안주인", p:n => `단정한 몸가짐으로 이름난 ${n}, 명문가의 며느리로 들어가 집안을 훌륭히 이끌었다.`},
+  {k:"mae", bg:"bg_연못정자", t:"한양 제일 미인", p:n => `${n}${JO(n,"이","가")} 지나가면 장터가 조용해졌다. 혼처가 끊이지 않았지만, 그녀는 마음에 드는 이를 스스로 골랐다.`}];
+function pickEnding(){
+  for (const e of ENDINGS) if (e.ok && e.ok()) return e;
+  const best = ENDINGS.filter(e => e.k).sort((a, b) => S[b.k] - S[a.k])[0];
+  if (S[best.k] >= 120) return best;
+  return {bg:"bg_연화집", t:"아버지 곁의 딸", p:n => `특별히 이름을 떨치진 않았지만, ${n}${JO(n,"은","는")} 늘 웃음이 많은 딸로 자랐다. 아버지에게는 그게 가장 큰 복이었다.`};
+}
+function showEnding(){
+  const e = pickEnding(), n = S.name;
+  $("eBg").src = BG(e.bg) || IMG[e.bg] || IMG["bg_연화방"]; $("eGirl").src = ageImg();
+  $("eT").textContent = e.t; $("eP").textContent = e.p(n);
+  $("eS").innerHTML = STATS.map(([nm, k]) => `<span><i>${nm}</i><b>${S[k]}</b></span>`).join("");
+  S.ended = e.t; save(); $("ending").classList.add("show");
+}
+$("eTitle").addEventListener("click", () => { try { localStorage.removeItem("yeonhwa_month"); } catch(e) {} location.reload(); });
 function report(){
   if (wearWarn()) return;
   if (S.hp < 30) return kkSay("걱정", "나리, 아씨 얼굴이 반쪽이옵니다! 이번 달은 <b>휴식</b>을 꼭 넣으시지요.");
