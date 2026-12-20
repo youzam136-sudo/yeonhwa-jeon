@@ -48,7 +48,7 @@ if USE_UI:
 import glob as _g
 
 import glob as _g2
-for f in _g2.glob(f'{H}/05_배경/*_저녁.png') + _g2.glob(f'{H}/05_배경/*_밤.png'):
+for f in sorted(set(_g2.glob(f'{H}/05_배경/*_저녁.png') + _g2.glob(f'{H}/05_배경/*_밤.png') + _g2.glob(f'{H}/05_배경/*_여름*.png') + _g2.glob(f'{H}/05_배경/*_가을*.png') + _g2.glob(f'{H}/05_배경/*_겨울*.png'))):
     imgs['bg_' + os.path.basename(f)[:-4]] = uri(f, 1280, alpha=False, q=72)
 for n, k in [('한양_저녁','map_한양_저녁'), ('조선팔도_저녁','map_팔도_저녁')]:
     if os.path.exists(f'{H}/06_지도/{n}.png'): imgs[k] = uri(f'{H}/06_지도/{n}.png', 1400, alpha=False, q=74)

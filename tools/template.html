@@ -977,6 +977,8 @@ const $ = id => document.getElementById(id);
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const ageKey = () => S.age >= 18 ? 18 : S.age >= 14 ? 14 : 10;
 const ageImg = () => { invFix(); return IMG[`o_${S.inv.wear}_${ageKey()}`] || IMG["yh_" + ageKey()]; };
+const SSUF = () => ({봄:"", 여름:"_여름", 가을:"_가을", 겨울:"_겨울"})[SEASON(S.month)];
+const BG = k => IMG[k + SSUF()] || IMG[k];
 const SEASON = m => m >= 3 && m <= 5 ? "봄" : m <= 8 && m >= 6 ? "여름" : m >= 9 && m <= 11 ? "가을" : "겨울";
 const OPP = {봄:"가을", 가을:"봄", 여름:"겨울", 겨울:"여름"};
 const CLOTHES = [
@@ -1049,8 +1051,8 @@ const MAPS = {
 let view = "home";
 const TIMES = ["아침", "낮", "저녁", "밤"];
 function applyTime(){ const s = document.querySelector(".stage"); s.dataset.time = S.time || 0;
-  const base = "bg_연화방", k = base + (S.time === 3 ? "_밤" : S.time === 2 ? "_저녁" : ""); $("bg").src = IMG[k] || IMG[base];
-  s.classList.toggle("realtime", !!IMG[k] && k !== base); $("kkBody").src = (S.time === 3 && IMG.kk_sleepy) || IMG.kk_full; }
+  const base = "bg_연화방", ts = S.time === 3 ? "_밤" : S.time === 2 ? "_저녁" : "", ss = SSUF(), k = [base + ss + ts, base + ts, base + ss, base].find(x => IMG[x]); $("bg").src = IMG[k];
+  s.classList.toggle("realtime", !!ts && k.endsWith(ts)); $("kkBody").src = (S.time === 3 && IMG.kk_sleepy) || IMG.kk_full; }
 function outing(){ if ((S.time || 0) >= 3) { kkSay("걱정", "아씨, 벌써 <b>밤</b>이옵니다. 밤길은 위험하오니 오늘은 집에 계시지요. <b>이번 달 시작</b>을 누르시면 새 아침이 밝사옵니다."); if (view !== "home") setView("home"); return false; } return true; }
 function passTime(){ S.time = Math.min(3, (S.time || 0) + 1); save(); renderStats(); if (S.time === 3) setTimeout(() => kkSay("걱정", "해가 졌사옵니다. 이제 <b>밤</b>이라 바깥 나들이는 어렵사옵니다."), 400); }
 function setView(v){
@@ -1124,7 +1126,7 @@ function wkGirl(a){ if (!a.anim) return ""; const ak = S.age >= 18 ? "_18" : S.a
 function renderPlan(){
   $("slots").innerHTML = S.plan.map((p, i) => {
     const a = ACTS.find(x => x.id === p), cur = i === S.cur ? "sel" : "";
-    return a ? `<div><button class="week full ${cur}" data-i="${i}"><span class="wart" style="--art:url(${IMG[a.bg]})"></span>${wkGirl(a)}<b>${SLOT_NAMES[i]}<i> · ${a.kind === "class" ? "수업" : a.kind === "job" ? "알바" : "휴식"}</i></b><strong>${a.name}</strong></button></div>`
+    return a ? `<div><button class="week full ${cur}" data-i="${i}"><span class="wart" style="--art:url(${BG(a.bg)})"></span>${wkGirl(a)}<b>${SLOT_NAMES[i]}<i> · ${a.kind === "class" ? "수업" : a.kind === "job" ? "알바" : "휴식"}</i></b><strong>${a.name}</strong></button></div>`
              : `<div><button class="week ${cur}" data-i="${i}"><b>${SLOT_NAMES[i]}</b><span class="add"></span>${cur ? "<small>활동 선택</small>" : ""}</button></div>`;
   }).join("");
   const n = S.plan.filter(p => p).length;
@@ -1140,7 +1142,7 @@ function renderPlan(){
     const cant = off || (a.cost && S.money - spent < a.cost && S.plan[S.cur] !== a.id);
     const pic = IMG["ic_" + a.id] ? `<img class="icn" src="${IMG["ic_" + a.id]}" alt="">` : a.anim && IMG["c_" + a.anim + "_1"] ? `<img src="${IMG["c_" + a.anim + "_1"]}" alt="">` : `<i>${GLYPH[a.id] || "事"}</i>`;
     const used = S.plan.includes(a.id);
-    return `<button class="card ${a.kind} ${used ? "used" : ""} ${a.risk ? "risk" : ""}" data-id="${a.id}" ${cant ? "disabled" : ""}><span class="bgart" style="--art:url(${IMG[a.bg]})"></span><span class="ic">${pic}</span><span class="tx"><b>${a.name}${a.risk ? ' <em class="rk">위험</em>' : ""}</b><small>${gainText(a).replace(/ · \+\d+냥$/, "")}</small><span class="pr">${off ? sub : cant ? "돈 부족" : sub}</span></span></button>`;
+    return `<button class="card ${a.kind} ${used ? "used" : ""} ${a.risk ? "risk" : ""}" data-id="${a.id}" ${cant ? "disabled" : ""}><span class="bgart" style="--art:url(${BG(a.bg)})"></span><span class="ic">${pic}</span><span class="tx"><b>${a.name}${a.risk ? ' <em class="rk">위험</em>' : ""}</b><small>${gainText(a).replace(/ · \+\d+냥$/, "")}</small><span class="pr">${off ? sub : cant ? "돈 부족" : sub}</span></span></button>`;
   }).join("");
   const cnt = ACTS.filter(a => a.kind === tab).length, rows = Math.min(3, Math.max(2, Math.ceil(cnt / 3))); $("opts").style.setProperty("--rows", rows); const dw = document.querySelector(".drawer"); dw.classList.toggle("tall", rows > 2); dw.classList.toggle("more", cnt > (matchMedia("(max-aspect-ratio:1/1)").matches ? 99 : 6)); $("opts").scrollTop = 0;
 }
@@ -1199,7 +1201,7 @@ function showImpact(r){
 async function runSlot(i){
   if (i === 0) trackRes.length = 0; drawTrack(i, trackRes); $("burst").className = "burst"; $("impact").className = "impact"; $("fx").className = "fx";
   const a = ACTS.find(x => x.id === S.plan[i]);
-  $("sbg").src = IMG[a.bg]; $("badge").className = "badge"; $("res").className = "res panel";
+  $("sbg").src = BG(a.bg); $("badge").className = "badge"; $("res").className = "res panel";
   $("cap").textContent = `${SLOT_NAMES[i]} · ${a.name}`;
   const sc = document.querySelector(".scene"); sc.classList.toggle("withT", !!a.tch); $("tsay").className = "tsay";
   if (a.tch) { $("tch").src = IMG["t_" + a.tch]; teacherSay(a.tch, a.tline); }
@@ -1328,7 +1330,7 @@ function palState(){ if (!S.pal) S.pal = {stage:0, fr:[0,0,0,0,0], visits:[0,0,0
 function openPalace(){
   const P = palState(), st = PAL[P.stage];
   $("palace").classList.add("show"); $("pgirl").src = ageImg();
-  $("pbg").src = IMG[st.bg]; $("pnpc").src = IMG[st.img]; $("pname").textContent = st.who; drawLadder(); drawHearts();
+  $("pbg").src = BG(st.bg); $("pnpc").src = IMG[st.img]; $("pname").textContent = st.who; drawLadder(); drawHearts();
   if (P.last === ym()) return palSay(`오늘은 이미 다녀가지 않았소. 다음 달에 다시 오시오.`, [["궁을 나선다", closePalace]]);
   const tp = st.topics[P.visits[P.stage] % st.topics.length];
   palSay(tp[0], tp[1].map(([txt, d, reply, sk, sv]) => [txt, () => answer(d, reply, sk, sv)]));
@@ -1416,7 +1418,7 @@ function startTrip(){ passTime();
   const pool = ["foe", "chest", "spring", "foe"].sort(() => Math.random() - .5).slice(0, 2);
   T = {steps: ["foe", ...pool, "chest"].slice(0, 4), i: -1, foe: null, guard: false, got: []};
   if (!T.steps.includes("spring") && Math.random() < .5) T.steps[2] = "spring";
-  $("trip").classList.add("show"); $("tripBg").src = IMG.bg_뒷산오솔길; $("tripGirl").src = ageImg(); $("tripFoe").className = "tfoe";
+  $("trip").classList.add("show"); $("tripBg").src = BG("bg_뒷산오솔길"); $("tripGirl").src = ageImg(); $("tripFoe").className = "tfoe";
   $("tFoeBox").style.visibility = "hidden"; tripHud();
   tSay("뒷산 오솔길로 들어섰다. 새소리, 바람 소리… 무슨 일이 생길지 모른다.", [["▶ 앞으로 나아간다", nextStep]]);
 }
@@ -1434,12 +1436,12 @@ function nextStep(){
     return tSay(`<b>${n}</b>을(를) 만났다! ${f.line}`, fightCh()); }
   if (k === "chest") { $("tripFoe").src = IMG.u3_bundle || IMG.it_보따리; $("tripFoe").className = "tfoe show chest";
     return tSay("수풀 사이에 낡은 <b>보물 보따리</b>가 놓여 있다.", [["보따리를 풀어 본다", () => { const t = TREASURE[rnd(0, TREASURE.length - 1)]; t[2](); T.got.push(t[0]); tripHud(); const tp = {"인삼":"ginseng","노리개":"norigae","은비녀":"pouch","행운부적":"bundle"}[t[0]]; if (tp) { $("tripFoe").src = IMG["u3_" + tp]; } tSay(t[1], [["▶ 계속 간다", nextStep]]); }], ["그냥 지나간다", nextStep]]); }
-  if (k === "spring") { $("tripBg").src = IMG.bg_옹달샘; $("tripFoe").src = IMG.m_샘물선녀; $("tripFoe").className = "tfoe show";
+  if (k === "spring") { $("tripBg").src = BG("bg_옹달샘"); $("tripFoe").src = IMG.m_샘물선녀; $("tripFoe").className = "tfoe show";
     return tSay("옹달샘에 비녀를 빠뜨렸다! 물속에서 선녀가 나타나 물었다. <b>\"이 금비녀가 네 것이냐?\"</b>", [
       ["\"아니에요. 제 것은 낡은 나무 비녀예요.\"", () => { S.mae = clamp(S.mae + 5, 0, MAX); S.ye = clamp(S.ye + 3, 0, MAX); S.money += 15; T.got.push("금비녀");
-        tSay("\"정직하구나!\" 선녀가 나무 비녀와 함께 <b>금비녀</b>까지 내주었다. (매력 +5, 예절 +3, 15냥)", [["▶ 계속 간다", () => { $("tripBg").src = IMG.bg_뒷산오솔길; nextStep(); }]]); }],
+        tSay("\"정직하구나!\" 선녀가 나무 비녀와 함께 <b>금비녀</b>까지 내주었다. (매력 +5, 예절 +3, 15냥)", [["▶ 계속 간다", () => { $("tripBg").src = BG("bg_뒷산오솔길"); nextStep(); }]]); }],
       ["\"네! 그게 제 비녀예요!\"", () => { S.ul = clamp(S.ul + 8, 0, 100);
-        tSay("선녀는 쓸쓸히 웃더니 물속으로 사라졌다… 나무 비녀도 돌아오지 않았다. (스트레스 +8)", [["▶ 계속 간다", () => { $("tripBg").src = IMG.bg_뒷산오솔길; nextStep(); }]]); }]]); }
+        tSay("선녀는 쓸쓸히 웃더니 물속으로 사라졌다… 나무 비녀도 돌아오지 않았다. (스트레스 +8)", [["▶ 계속 간다", () => { $("tripBg").src = BG("bg_뒷산오솔길"); nextStep(); }]]); }]]); }
 }
 function fightCh(){ return [["⚔ 공격", () => fight("atk")], ["🛡 막기", () => fight("def")], ["🏃 도망", () => fight("run")]]; }
 function fight(act){
