@@ -770,6 +770,34 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
   .stage .play .fx{font-size:7px}.stage .play .fx .cap2{bottom:4%!important;font-size:11px!important}
   .stage .play .res{bottom:auto!important;max-height:none}
 }
+
+@media (min-aspect-ratio:1001/1000){
+  .stage .plate{aspect-ratio:330/82;height:4.9em!important;width:auto!important;min-width:0!important;box-sizing:border-box}
+  .stage .girl{height:84%!important;top:auto!important;bottom:0!important}
+  .stage .plan{top:16.2%!important}
+  .stage .ptitle{margin-bottom:.3em!important}
+  .stage .week{max-height:8.6em;padding-top:1.5em}
+  .stage .week.full{padding:1.3em 0 1.5em}
+  .stage .week .add{margin:.9em auto .6em}
+  .stage .drawer{top:43.5%!important}
+  .stage .drawer .dh{margin-bottom:.6em}
+  .stage .drawer .tx b{font-size:1.3em}
+}
+
+.week .wgirl{position:absolute;z-index:0;left:50%;bottom:9%;height:72%;transform:translateX(-50%);filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));pointer-events:none}
+.week.full b{position:relative;z-index:1}.week.full b i{font-style:normal;font-size:.82em;opacity:.85}
+.week.full strong{z-index:2;padding:.05em .7em;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(26,10,20,.82) 18%,rgba(26,10,20,.82) 82%,transparent)}
+.week .wk{display:none}
+
+@media (min-aspect-ratio:1001/1000){
+  .stage .week{height:9.8em!important;max-height:none!important;width:auto!important;aspect-ratio:160/216!important;margin:0 auto;padding-top:1.35em!important}
+  .stage .week.full{padding:1.35em 0 0!important;justify-content:flex-start}
+  .stage .week .wgirl{bottom:20%;height:56%}
+  .stage .week.full strong{position:absolute;bottom:1.35em;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:1.05em}
+  .stage .drawer .grid,.stage .drawer.tall .grid{grid-auto-rows:calc((100% - .7em)/2)!important;gap:.7em!important}
+  .stage .drawer.tall .card .tx b{font-size:1.3em}.stage .drawer.tall .card .tx small{font-size:.82em!important}
+  .stage .drawer.tall .card{padding:0 .9em .6em!important}
+}
 </style>
 </head>
 <body>
@@ -1060,10 +1088,12 @@ function renderMini(){
   $("mini").innerHTML = `<div class="sum"><span>예상 잔액</span><b>${money}냥</b><small>체력 ${Math.max(0, Math.min(100, hp))} <i>·</i> <em class="${ul >= 100 ? "warn" : ""}">울화 ${ul}${ul >= 100 ? " · 위험!" : ""}</em></small></div>
     <div class="chips">` + STATS.map(([nm, k]) => `<span class="${add[k] ? "up" : ""}"><i>${nm}</i>${pct(S[k])}%${add[k] ? `<u>+${add[k]}</u>` : ""}</span>`).join("") + `</div>`;
 }
+function wkGirl(a){ if (!a.anim) return ""; const ak = S.age >= 18 ? "_18" : S.age >= 14 ? "_14" : "";
+  const src = IMG["c_" + a.anim + "_1" + ak] || IMG["c_" + a.anim + "_1_14"] || IMG["c_" + a.anim + "_1"]; return src ? `<img class="wgirl" src="${src}" alt="">` : ""; }
 function renderPlan(){
   $("slots").innerHTML = S.plan.map((p, i) => {
     const a = ACTS.find(x => x.id === p), cur = i === S.cur ? "sel" : "";
-    return a ? `<div><button class="week full ${cur}" data-i="${i}"><span class="wart" style="--art:url(${IMG[a.bg]})"></span><b>${SLOT_NAMES[i]}</b><strong>${a.name}</strong><small class="wk">${a.kind === "class" ? "수업" : a.kind === "job" ? "알바" : "휴식"}</small></button></div>`
+    return a ? `<div><button class="week full ${cur}" data-i="${i}"><span class="wart" style="--art:url(${IMG[a.bg]})"></span>${wkGirl(a)}<b>${SLOT_NAMES[i]}<i> · ${a.kind === "class" ? "수업" : a.kind === "job" ? "알바" : "휴식"}</i></b><strong>${a.name}</strong></button></div>`
              : `<div><button class="week ${cur}" data-i="${i}"><b>${SLOT_NAMES[i]}</b><span class="add"></span>${cur ? "<small>활동 선택</small>" : ""}</button></div>`;
   }).join("");
   const n = S.plan.filter(p => p).length;
@@ -1081,7 +1111,7 @@ function renderPlan(){
     const used = S.plan.includes(a.id);
     return `<button class="card ${a.kind} ${used ? "used" : ""} ${a.risk ? "risk" : ""}" data-id="${a.id}" ${cant ? "disabled" : ""}><span class="bgart" style="--art:url(${IMG[a.bg]})"></span><span class="ic">${pic}</span><span class="tx"><b>${a.name}${a.risk ? ' <em class="rk">위험</em>' : ""}</b><small>${gainText(a).replace(/ · \+\d+냥$/, "")}</small><span class="pr">${off ? sub : cant ? "돈 부족" : sub}</span></span></button>`;
   }).join("");
-  const cnt = ACTS.filter(a => a.kind === tab).length, rows = Math.min(3, Math.max(2, Math.ceil(cnt / 3))); $("opts").style.setProperty("--rows", rows); const dw = document.querySelector(".drawer"); dw.classList.toggle("tall", rows > 2); dw.classList.toggle("more", cnt > 9); $("opts").scrollTop = 0;
+  const cnt = ACTS.filter(a => a.kind === tab).length, rows = Math.min(3, Math.max(2, Math.ceil(cnt / 3))); $("opts").style.setProperty("--rows", rows); const dw = document.querySelector(".drawer"); dw.classList.toggle("tall", rows > 2); dw.classList.toggle("more", cnt > (matchMedia("(max-aspect-ratio:1/1)").matches ? 99 : 6)); $("opts").scrollTop = 0;
 }
 $("slots").addEventListener("click", e => { const b = e.target.closest(".week"); if (!b) return; S.cur = +b.dataset.i; renderPlan(); });
 $("ptitle").addEventListener("click", e => { if (!e.target.closest("#redo")) return; S.plan = [null,null,null,null]; S.cur = 0; save(); renderPlan(); });
