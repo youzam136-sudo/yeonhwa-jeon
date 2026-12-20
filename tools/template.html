@@ -854,6 +854,48 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .copts button:disabled{opacity:.45;cursor:default}
 .sajuline{font-size:.78em;color:#d9c2a0;margin:-.4em 0 1em}.sajuline em{font-style:normal;color:#f0c879;font-weight:700}
 @media (max-aspect-ratio:1/1){ .sf,.saju{grid-template-columns:1fr} .setupm .notice.wide{width:92%!important;font-size:13px} .setupm,.choicem{position:fixed!important} }
+
+/* title */
+.title,.prolog{position:absolute;inset:0;z-index:45;display:none;overflow:hidden}.title.show,.prolog.show{display:block}
+.title .tbg,.prolog .pbg2{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:tz 18s ease-in-out infinite alternate}
+@keyframes tz{to{transform:scale(1.1) translateX(-1.5%)}}
+.title .tshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,8,14,.15) 30%,rgba(26,8,18,.78) 62%,rgba(20,6,14,.94)),linear-gradient(0deg,rgba(20,6,14,.7),transparent 35%)}
+.title .tgirl{position:absolute;left:6%;bottom:0;height:92%;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45));animation:tin 1s ease both}
+.title .tkk{position:absolute;left:33%;bottom:4%;height:24%;animation:bob 2.4s ease-in-out infinite}
+@keyframes tin{from{opacity:0;transform:translateY(2%)}}
+.tlogo{position:absolute;right:9%;top:13%;width:34%;text-align:center;animation:tin 1.2s .2s ease both}
+.tlogo .crest{width:12em;margin-bottom:-.6em}
+.tlogo h1{margin:0;font-family:"Busan Dandi",serif;font-weight:800;font-size:5.4em;letter-spacing:.18em;line-height:1.1;
+  background:linear-gradient(180deg,#fff6dc,#f0cf8c 55%,#b8853f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(60,10,20,.6)) drop-shadow(0 0 18px rgba(255,200,130,.35))}
+.tlogo p{margin:.4em 0 0;color:#e9d3a6;letter-spacing:.32em;font-size:1em}
+.tmenu{position:absolute;right:13%;top:50%;width:26%;display:flex;flex-direction:column;gap:.8em;animation:tin 1.2s .45s ease both}
+.tmenu button{font:inherit;display:flex;flex-direction:column;align-items:center;gap:.1em;padding:.75em 1em;cursor:pointer;color:#ffe9c2;
+  background:linear-gradient(180deg,rgba(120,30,48,.92),rgba(70,14,28,.94));border:1px solid #d8b27c;border-radius:.4em;
+  box-shadow:inset 0 0 0 3px rgba(40,8,18,.8),inset 0 0 0 4px rgba(216,178,124,.4),0 6px 16px rgba(0,0,0,.35);transition:transform .15s,filter .15s}
+.tmenu button b{font-family:"Busan Dandi",serif;font-size:1.35em;letter-spacing:.2em}.tmenu button small{font-size:.76em;color:#e6c995;opacity:.9}
+.tmenu button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.15)}
+.tmenu button:disabled{filter:grayscale(.7) brightness(.6);cursor:default}
+.tver{position:absolute;right:1.4em;bottom:1em;font-size:.72em;color:#a88f72}
+/* prolog */
+.prolog{cursor:pointer;background:#000}
+.prolog .pshade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,4,8,.85),transparent 45%)}
+.prolog .pkk{position:absolute;left:8%;bottom:4%;height:30%;opacity:0;transition:opacity .4s;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.prolog.withkk .pkk{opacity:1}
+.pbox{position:absolute;left:24%;right:8%;bottom:6%;padding:1.2em 1.6em 1.4em;border-radius:1em .3em;background:linear-gradient(105deg,rgba(34,14,24,.95),rgba(55,24,36,.92));border:1px solid #be9a67;color:#f6ead2}
+.prolog:not(.withkk) .pbox{left:14%;right:14%;text-align:center;background:none;border:0}
+.pbox em{display:block;font-style:normal;color:#f0c879;font-weight:700;margin-bottom:.2em;min-height:1em}
+.pbox p{margin:0;font-size:1.25em;line-height:1.7}.pbox p.in{animation:tin .6s ease both}
+.pbox b{color:#ffd98a}
+.pnext{position:absolute;right:1.2em;bottom:.6em;color:#e6c995;font-size:.8em;animation:bob 1.2s ease-in-out infinite}
+.pskip{position:absolute;right:1.6em;top:1.4em;font:inherit;font-size:.85em;color:#e9d6b4;background:rgba(0,0,0,.35);border:1px solid rgba(214,186,128,.5);border-radius:99px;padding:.3em 1em;cursor:pointer}
+@media (max-aspect-ratio:1/1){
+  .title,.prolog{position:fixed!important}
+  .title .tgirl{left:50%;transform:translateX(-50%);height:62%;bottom:28%;animation:none}.title .tkk{left:6%;bottom:30%;height:12%}
+  .title .tshade{background:linear-gradient(0deg,rgba(20,6,14,.96) 30%,rgba(20,6,14,.2) 60%,rgba(20,6,14,.5))}
+  .tlogo{left:0;right:0;width:auto;top:4%;font-size:10px}.tmenu{left:10%;right:10%;width:auto;top:auto;bottom:5%;font-size:13px}
+  .pbox{left:4%!important;right:4%!important;font-size:13px}.prolog .pkk{height:18%;bottom:24%}
+}
+.stage .choicem,.stage .modal#modal{z-index:50!important}
 </style>
 </head>
 <body>
@@ -928,6 +970,19 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
   </div>
 
 
+
+  <div class="title" id="title">
+    <img class="tbg" id="tBg" alt=""><div class="tshade"></div>
+    <img class="tgirl" id="tGirl" alt=""><img class="tkk" id="tKk" alt="">
+    <div class="tlogo"><img class="crest" data-u="m_pop_crest" alt=""><h1>연화전</h1><p>蓮 花 傳 · 조선 딸 키우기</p></div>
+    <nav class="tmenu" id="tMenu"></nav>
+    <div class="tver">v0.9 시제품</div>
+  </div>
+  <div class="prolog" id="prolog">
+    <img class="pbg2" id="plBg" alt=""><div class="pshade"></div><img class="pkk" id="plKk" alt="">
+    <div class="pbox"><em id="plWho"></em><p id="plTxt"></p><span class="pnext">▼</span></div>
+    <button class="pskip" id="plSkip">건너뛰기 ▸</button>
+  </div>
   <div class="modal setupm" id="setup"><div class="notice wide">
     <img class="crest" data-u="m_pop_crest" alt="">
     <h3>새로 키우기</h3><div class="sub">NEW STORY</div>
@@ -949,7 +1004,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
   </div></div>
   <div class="modal choicem" id="choice"><div class="notice">
     <img class="crest" data-u="m_pop_crest" alt="">
-    <h3 id="cT"></h3><div class="sub">EVENT</div><p id="cP"></p>
+    <h3 id="cT"></h3><div class="sub" id="cSub">EVENT</div><p id="cP"></p>
     <div class="sep"><img data-u="m_pop_divider_knot" alt=""></div>
     <div class="copts" id="cO"></div>
   </div></div>
@@ -1135,7 +1190,7 @@ const mClose = () => $("modal").classList.remove("show");
 $("mNo").addEventListener("click", mClose); $("mX").addEventListener("click", mClose);
 $("modal").addEventListener("click", e => { if (e.target === $("modal")) mClose(); });
 $("mOk").addEventListener("click", () => { mClose(); if (mCb) mCb(); });
-$("setBtn").addEventListener("click", () => ask("알림", "처음부터 다시 키우시겠습니까?<br><small style=\"color:#8a7355\">지금까지의 기록은 사라집니다.</small>", () => { S = fresh(); save(); renderStats(); renderPlan(); setView("home"); applyName(); openSetup(); }, "다시 시작"));
+$("setBtn").addEventListener("click", gameMenu);
 $("pins").addEventListener("click", e => {
   const b = e.target.closest(".pin"); if (!b) return; const p = MAPS[view].pins[+b.dataset.i];
   if (p.go) return setView(p.go);
@@ -1182,12 +1237,12 @@ $("fGo").addEventListener("click", () => {
   S.name = name; S.pa = pa; S.bm = +$("fBm").value; S.bd = +$("fBd").value; S.pm = +$("fPm").value; S.pd = +$("fPd").value;
   const s = sajuOf(S); S.saju = {se: s.se, d: s.d, n: s.n, g: s.g};
   if (!S.setup) { S[s.tr[1]] += 5; S[s.ns[1]] += 3; if (s.se === "여름") S.hp = Math.min(100, S.hp + 10); }
-  S.setup = true; save(); try { sessionStorage.setItem("yh_greet", "1"); } catch(e) {} location.reload(); return;
+  S.setup = true; save(); try { sessionStorage.setItem("yh_greet", "1"); sessionStorage.setItem("yh_skiptitle", "1"); } catch(e) {} location.reload(); return;
   kkSay("웃음", `${SURNAME()} 나리 댁 <b>${name}</b> 아씨, ${S.bm}월 ${S.bd}일생이시라… <b>${s.se}</b>에 나신 <b>${s.d}</b>의 기운이옵니다. ${s.tr[2]}가 되시겠사옵니다!`);
 });
 function applyName(){ $("nmTxt").textContent = S.name || "연화"; $("cpName").textContent = S.name || "연화";
   $("sajuLine").innerHTML = S.saju ? `${S.bm}월 ${S.bd}일생 · ${S.saju.se} 태생 <em>${S.saju.d}</em> · 이름 <em>${S.saju.n}</em> · 부녀 궁합 <em>${S.saju.g}</em>` : ""; }
-function choose(title, html, opts){ $("cT").textContent = title; $("cP").innerHTML = html;
+function choose(title, html, opts){ $("cT").textContent = title; $("cSub").textContent = /메뉴|저장|불러/.test(title) ? "MENU" : "EVENT"; $("cP").innerHTML = html;
   $("cO").innerHTML = opts.map((o, i) => `<button data-i="${i}" ${o.ok === false ? "disabled" : ""}><b>${o.t}</b>${o.s ? `<small>${o.s}</small>` : ""}</button>`).join("");
   $("cO").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; $("choice").classList.remove("show"); opts[+b.dataset.i].f(); };
   $("choice").classList.add("show"); }
@@ -1225,6 +1280,58 @@ function monthEvents(bday){
     bump({[ns[1]]:2}); kkSay("기본", `이번 달은 <b>${S.saju.n}</b>의 기운이 도는 달이옵니다. 이름에 <b>${S.saju.n}</b> 기운을 지니신 아씨는 ${ns[0]} 공부가 술술 되시옵니다. (${ns[0]} +2)`); return true; }
   return false;
 }
+
+// ───── 타이틀 · 프롤로그 · 저장 슬롯 ─────
+const SLOTS = 3, slotKey = i => "yeonhwa_slot_" + i;
+const readSlot = i => { try { return JSON.parse(localStorage.getItem(slotKey(i))); } catch(e) { return null; } };
+const slotLabel = (i, d) => d ? `${d.S.name || "연화"} · ${d.S.age}살 · ${d.S.year}년차 ${d.S.month}월` : "비어 있음";
+const slotSub = d => d ? new Date(d.at).toLocaleString("ko-KR", {month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit"}) + " 저장" : "";
+const goGame = () => { try { sessionStorage.setItem("yh_skiptitle", "1"); } catch(e) {} location.reload(); };
+function hasAuto(){ try { const d = JSON.parse(localStorage.getItem("yeonhwa_month")); return d && d.setup; } catch(e) { return false; } }
+function openTitle(){
+  $("tBg").src = BG("bg_연못정자") || IMG["bg_연화방"]; $("tGirl").src = ageImg(); $("tKk").src = IMG.kk_full;
+  const any = [1,2,3].some(i => readSlot(i));
+  $("tMenu").innerHTML = [
+    hasAuto() ? `<button data-a="cont"><b>이어하기</b><small>${S.name} · ${S.age}살 · ${S.year}년차 ${S.month}월</small></button>` : "",
+    `<button data-a="new"><b>새로 시작</b><small>새 딸을 키웁니다</small></button>`,
+    `<button data-a="load" ${any ? "" : "disabled"}><b>불러오기</b><small>저장한 기록</small></button>`].join("");
+  $("title").classList.add("show");
+}
+$("tMenu").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return;
+  if (b.dataset.a === "cont") { $("title").classList.remove("show"); return; }
+  if (b.dataset.a === "load") return slotMenu("load");
+  if (b.dataset.a === "new") { if (hasAuto()) ask("새로 시작", "지금 이어하던 기록은 사라집니다.<br><small style=\"color:#8a7355\">남기려면 먼저 슬롯에 저장해 두세요.</small>", startNew, "새로 시작"); else startNew(); }
+});
+function startNew(){ S = fresh(); save(); $("title").classList.remove("show"); playProlog(); }
+const PROLOG = [
+  ["", "bg_연화집", "한양 남촌, 매화 피는 작은 기와집에 딸아이가 태어났습니다."],
+  ["", "bg_연화집", "선비인 아버지는 아이를 조선 제일의 여인으로 키우겠노라 다짐하였지요."],
+  ["", "bg_연화방_밤", "그런데 그날 밤… 장독대 뒤에서 무언가 바스락거렸으니."],
+  ["깨비", "bg_연화방_밤", "에헴! 놀라지 마시옵소서. 소인은 이 집 터줏대감 도깨비, <b>깨비</b>라 하옵니다."],
+  ["깨비", "bg_연화방", "오늘부터 나리 댁 집사가 되어 아씨를 함께 키우겠사옵니다. 공부, 품삯, 쉬는 날까지 소인이 챙기지요."],
+  ["깨비", "bg_연화방", "자, 나리. 우선 <b>아씨의 이름</b>과 <b>태어난 날</b>부터 정해 주시옵소서."]];
+let plI = 0;
+function playProlog(){ plI = 0; $("prolog").classList.add("show"); plShow(); }
+function plShow(){ const [w, bg, tx] = PROLOG[plI]; $("plBg").src = IMG[bg] || IMG["bg_연화방"]; $("plWho").textContent = w; $("plTxt").innerHTML = tx;
+  $("plKk").src = (bg.endsWith("_밤") && IMG.kk_sleepy) || IMG.kk_full; $("prolog").classList.toggle("withkk", !!w);
+  $("plTxt").classList.remove("in"); void $("plTxt").offsetWidth; $("plTxt").classList.add("in"); }
+function plEnd(){ $("prolog").classList.remove("show"); openSetup(); }
+$("prolog").addEventListener("click", e => { if (e.target.id === "plSkip") return plEnd(); plI++; if (plI >= PROLOG.length) plEnd(); else plShow(); });
+function slotMenu(mode){
+  const opts = [1,2,3].map(i => { const d = readSlot(i);
+    return {t:`${i}번 · ${slotLabel(i, d)}`, s: slotSub(d), ok: mode === "save" || !!d, f:() => {
+      if (mode === "save") { const doIt = () => { localStorage.setItem(slotKey(i), JSON.stringify({S, at: Date.now()})); kkSay("웃음", `${i}번 칸에 기록해 두었사옵니다.`); };
+        return d ? ask("덮어쓰기", `${i}번 칸의 기록을 지금 기록으로 바꿀까요?`, doIt, "덮어쓰기") : doIt(); }
+      S = d.S; save(); goGame(); }}; });
+  opts.push({t:"닫기", s:"", f:() => {}});
+  choose(mode === "save" ? "저장하기" : "불러오기", mode === "save" ? "어느 칸에 기록해 둘까요?" : "어느 기록을 불러올까요?", opts);
+}
+function gameMenu(){ choose("메뉴", `${S.name} · ${S.age}살 · ${S.year}년차 ${S.month}월`, [
+  {t:"저장하기", s:"슬롯 3칸", f:() => slotMenu("save")},
+  {t:"불러오기", s:"", f:() => slotMenu("load")},
+  {t:"타이틀로", s:"자동 저장됨", f:() => { save(); location.reload(); }},
+  {t:"새로 시작", s:"처음부터", f:() => ask("새로 시작", "처음부터 다시 키우시겠습니까?<br><small style=\"color:#8a7355\">저장하지 않은 기록은 사라집니다.</small>", () => { startNew(); }, "새로 시작")},
+  {t:"닫기", s:"", f:() => {}}]); }
 function report(){
   if (wearWarn()) return;
   if (S.hp < 30) return kkSay("걱정", "나리, 아씨 얼굴이 반쪽이옵니다! 이번 달은 <b>휴식</b>을 꼭 넣으시지요.");
@@ -1598,7 +1705,9 @@ $("tabs").addEventListener("click", e => { const b = e.target.closest("button");
 document.querySelectorAll("img[data-u]").forEach(i => i.src = IMG["u_" + i.dataset.u]);
 document.querySelectorAll("img[data-u3]").forEach(i => i.src = IMG["u3_" + i.dataset.u3]);
 $("bg").src = IMG["bg_연화방"]; $("kkBody").src = IMG.kk_full;
-applyName(); if (!S.setup) setTimeout(openSetup, 400);
+applyName();
+{ let skip = false; try { skip = !!sessionStorage.getItem("yh_skiptitle"); sessionStorage.removeItem("yh_skiptitle"); } catch(e) {}
+  if (!skip) openTitle(); else if (!S.setup) setTimeout(openSetup, 300); }
 try { if (sessionStorage.getItem("yh_greet")) { sessionStorage.removeItem("yh_greet"); const s = sajuOf(S);
   setTimeout(() => kkSay("웃음", `${SURNAME()} 나리 댁 <b>${S.name}</b> 아씨, ${S.bm}월 ${S.bd}일생이시라… <b>${s.se}</b>에 나신 <b>${s.d}</b>의 기운이옵니다. ${s.tr[2]}가 되시겠사옵니다!`), 300); } } catch(e) {}
 renderStats(); renderPlan(); report();

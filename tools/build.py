@@ -71,7 +71,7 @@ for se in ['봄','여름','가을','겨울','무명','산호한복','남장도�
     for ag in [10, 14, 18]: imgs[f'o_{se}_{ag}'] = uri(f'{T}/07_의상/{se}_{ag}세.png', 760, q=80)
 for n in ['목검','각궁','환도','가죽조끼','두정갑','보따리']: imgs['it_' + n] = uri(f'{T}/10_아이콘/{n}.png' if n != '각궁' else '/home/claude/proto2/ui/각궁_fix.png', 260, q=88)
 for n in ['도깨비불','장난꾸러기도깨비','두꺼비','샘물선녀']: imgs['m_' + n] = uri(f'{T}/04_설화/{n}.png', 800, q=88)
-for n in ['포목점','대장간','뒷산오솔길','옹달샘']: imgs['bg_' + n] = uri(f'{H}/05_배경/{n}.png', 1280, alpha=False, q=72)
+for n in ['포목점','대장간','뒷산오솔길','옹달샘','연화집']: imgs['bg_' + n] = uri(f'{H}/05_배경/{n}.png', 1280, alpha=False, q=72)
 tpl = open('/home/claude/proto2/template.html', encoding='utf-8').read()
 # 글꼴: 화면에 쓰인 글자만 골라 작게 만들어 넣기
 import base64, io, string
