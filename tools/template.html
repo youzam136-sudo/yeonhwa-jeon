@@ -1065,6 +1065,31 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 @media (max-aspect-ratio:1/1){ .comic{height:auto;grid-template-columns:1fr 1fr;grid-auto-rows:12em} }
 .comic .bub{top:auto!important;bottom:5%!important}.comic.intro .pn img{object-position:50% 0%;height:120%;top:0;bottom:auto}
 .ptag{font-size:1.1em}
+
+/* visual novel festival */
+.vn{position:absolute;inset:0;z-index:47;display:none;overflow:hidden;cursor:pointer;background:#000}.vn.show{display:block}
+.vn .vbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .4s}
+.vn .vshade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,4,8,.8),transparent 40%);transition:background .4s}
+.vn.dark .vbg{filter:brightness(.35)}.vn.dark .vshade{background:rgba(10,4,12,.5)}
+.vn .vch{position:absolute;bottom:0;height:86%;max-width:42%;object-fit:contain;object-position:50% 100%;opacity:0;transform:translateY(3%);transition:opacity .35s,transform .35s,filter .35s;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+.vn .vch.on{opacity:1;transform:none}
+.vn .vch.L{left:4%}.vn .vch.R{right:4%}.vn .vch.C{left:50%;transform:translate(-50%,3%)}.vn .vch.C.on{transform:translateX(-50%)}
+.vn.fL .vch.R,.vn.fR .vch.L{filter:brightness(.55) drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+.vn .vbig{position:absolute;left:50%;bottom:16%;height:68%;max-width:70%;object-fit:contain;object-position:50% 100%;transform:translateX(-50%);opacity:0;transition:opacity .3s;filter:drop-shadow(0 12px 24px rgba(0,0,0,.55))}
+.vn .vbig.on{opacity:1}
+.vn.burst .vbg{filter:brightness(.6) saturate(1.3)}
+.vn.burst::before{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,230,150,.35) 0 6deg,transparent 6deg 12deg);animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vbox{position:absolute;left:10%;right:10%;bottom:4%;padding:1.1em 1.6em 1.3em;border-radius:1em .3em;background:linear-gradient(105deg,rgba(34,14,24,.95),rgba(55,24,36,.92));border:1px solid #be9a67;color:#f6ead2;z-index:3}
+.vbox em{display:block;font-style:normal;color:#f0c879;font-weight:700;margin-bottom:.25em;min-height:1em}
+.vbox p{margin:0;font-size:1.25em;line-height:1.7}.vbox p.in{animation:tin .45s ease both}.vbox b{color:#ffd98a}
+.vbox .sc{font-size:1.3em;color:#ffe08a}.vbox .win{font-size:1.5em;color:#ffe08a}
+.vbox .ono{display:inline-block;margin-left:.6em;font-family:"Busan Dandi",serif;font-weight:800;font-size:1.4em;color:#ffe08a;-webkit-text-stroke:1px #3a1220;transform:rotate(-4deg)}
+.vbox .drumroll{font-family:"Busan Dandi",serif;font-size:1.4em;letter-spacing:.15em;color:#ffe08a;animation:bob .3s ease-in-out infinite}
+.vn .vnext{position:absolute;right:1.2em;bottom:.6em;color:#e6c995;font-size:.8em;animation:bob 1.2s ease-in-out infinite}
+.vn .pskip{z-index:4}
+@media (max-aspect-ratio:1/1){ .vn{position:fixed!important} .vn .vch{height:55%;bottom:22%;max-width:60%} .vn .vbig{height:48%;bottom:24%;max-width:94%} .vbox{left:3%;right:3%;font-size:13px} }
+.vn .vch.bust{height:60%;bottom:18%;border-radius:1em}.vn .vbig.bust{height:56%;bottom:22%}
 </style>
 </head>
 <body>
@@ -1169,6 +1194,10 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
     <img class="bbg" id="bdBg" alt=""><div class="bshade"></div><img class="bgirl" id="bdGirl" alt=""><img class="bdoc" id="bdDoc" alt="">
     <div class="bbox"><small>SICK BED</small><h2 id="bdT"></h2><p id="bdP"></p><div class="bstat" id="bdS"></div><button id="bdGo">한 달이 지났다</button></div>
   </div>
+
+  <div class="vn" id="vn"><img class="vbg" id="vnBg" alt=""><div class="vshade"></div>
+    <img class="vch L" id="vnL" alt=""><img class="vch R" id="vnR" alt=""><img class="vch C" id="vnC" alt=""><img class="vbig" id="vnBig" alt="">
+    <div class="vbox"><em id="vnWho"></em><p id="vnTxt"></p><span class="vnext">▼</span></div><button class="pskip" id="vnSkip">건너뛰기 ▸</button></div>
   <div class="modal setupm" id="setup"><img class="subg" id="suBg" alt=""><div class="sushade"></div><img class="sugirl" id="suGirl" alt=""><img class="sukk" id="suKk" alt=""><div class="subub">아씨의 이름과 태어난 날을 정해 주시옵소서.<br>이름과 생일에 따라 <b>타고난 기운</b>이 달라지옵니다!</div><div class="notice wide">
     <img class="crest" data-u="m_pop_crest" alt="">
     <h3>새로 키우기</h3><div class="sub">NEW STORY</div>
@@ -1662,25 +1691,32 @@ async function runFest(c){
   const exFrames = n => { const k = n.split(" ").pop(); return [FS(k + "_공연1"), FS(k + "_공연2"), FS(k)].filter(Boolean); };
   const panels = (srcs, glyph) => srcs.length ? srcs.map((s, k) => `<div class="pn" style="--r:${[-2, 1.5, -1][k % 3]}deg;--d:${k * 380}ms"><img src="${s}" alt=""></div>`).join("")
     : `<div class="pn glyph" style="--r:-1deg;--d:0ms"><span>${glyph}</span></div>`;
-  // ① 만화 인트로: 심사관 등장
-  $("fBody").innerHTML = `<div class="comic intro"><div class="pn big" style="--r:-1.5deg;--d:0ms"><img src="${judge}" alt=""><div class="bub">에헴! 올해 한가위<br><b>${c.n}</b>을 시작하겠소!</div></div>
-    <div class="pn big" style="--r:1.5deg;--d:600ms">${rvFrames(c.rv)[0] ? `<img src="${rvFrames(c.rv)[0]}" alt="">` : ""}<div class="bub r"><em>${R.full}</em>${R.lose}</div></div>
-    <div class="pn big" style="--r:-1deg;--d:1200ms"><img src="${ageImg()}" alt=""><div class="bub"><em>${S.name}</em>질 수 없어요…!</div></div></div><div class="boom">開 始</div>`;
-  sfx("great", .5); await wait(3600);
-  // ② 참가자별 공연 (만화 컷 3장 → 점수)
-  for (let i = 0; i < all.length; i++) { const x = all[i];
+  // ── 비주얼노벨식 연출: 배경 + 캐릭터 따로 + 대사 넘기기 ──
+  const fbg = BG("bg_추석대회장") || IMG["bg_추석대회장"] || BG("bg_장터");
+  const rvPort = rk => IMG["rv_" + rk + ag] || IMG["rv_" + rk];
+  const exPort = n => FS(n.split(" ").pop());
+  const J = (w, a, b) => w + JO(w, a, b);
+  const steps = [
+    {C: judge, who: "심사관", t: `에헴! 모두 조용! 지금부터 한가위 <b>${c.n}</b>을 시작하겠소!`},
+    {L: rvPort(c.rv), R: ageImg(), who: R.full, t: `${S.name}… 올해도 나랑 겨루는 거예요? 각오하는 게 좋을걸요.`, focus: "L"},
+    {L: rvPort(c.rv), R: ageImg(), who: S.name, t: `질 수 없어요…! 이번엔 꼭 이길 거예요!`, focus: "R"},
+    {C: judge, who: "심사관", t: `참가자는 모두 ${all.length}명! 한 사람씩 앞으로 나오시오.`}];
+  all.forEach((x, i) => {
     const fr = x.me ? myFrames() : x.rk ? rvFrames(x.rk) : exFrames(x.n);
-    $("fBody").innerHTML = `<div class="ptag"><span>${i + 1} / ${all.length}</span><em>${x.me ? "우리 아씨" : x.rk ? "맞수" : "참가자"}</em><b>${x.n}</b><i>${DO[c.id]}</i></div>
-      <div class="comic">${panels(fr, x.n.split(" ").pop().slice(0, 1))}</div><div class="onoma">${SFXW[c.id]}</div><div class="pscore"><b id="fBig">·</b><small>점</small></div>`;
-    await wait(Math.max(1, fr.length) * 380 + (x.me || x.rk ? 1300 : 600)); const big = $("fBig");
-    for (let k = 1; k <= 12; k++) { big.textContent = Math.round(x.s * k / 12); await wait(40); }
-    if (x.me) sfx("success", .5); await wait(x.me || x.rk ? 1100 : 600); }
-  // ③ 심사관 발표
+    const did = `${J(x.n.split(" ").pop() === x.n ? x.n : x.n, "이", "가")} ${DO[c.id].replace("중…", "다")}`;
+    if (x.me || x.rk) {
+      steps.push({C: judge, who: "심사관", t: `${i + 1}번째, <b>${x.n}</b>! 나오시오.`});
+      steps.push({frames: fr.length ? fr : [x.me ? ageImg() : rvPort(x.rk)], who: "", t: `${did}<span class="ono">${SFXW[c.id]}</span>`, big: true});
+      steps.push({C: judge, who: "심사관", t: `흠… <b>${x.n}</b>, <b class="sc">${x.s}점</b>이오!`, score: x.s, me: x.me});
+    } else {
+      steps.push({frames: fr.length ? fr : null, who: "심사관", t: `${i + 1}번째 <b>${x.n}</b>… ${SFXW[c.id]} 흠, <b class="sc">${x.s}점</b>!`, big: true});
+    }
+  });
   const win = [...all].sort((a, b) => b.s - a.s)[0];
-  $("fBody").innerHTML = `<div class="comic intro"><div class="pn big" style="--r:-1deg;--d:0ms"><img src="${judge}" alt=""><div class="bub">올해 <b>${c.n}</b>의 장원은…</div></div>
-    <div class="pn big drum" style="--r:1deg;--d:900ms"><span class="dd">두구두구두구…</span></div>
-    <div class="pn big win" style="--r:-1.5deg;--d:2000ms">${win.me ? `<img src="${ageImg()}" alt="">` : win.rk && rvFrames(win.rk)[0] ? `<img src="${rvFrames(win.rk)[0]}" alt="">` : `<span class="dd">${win.n.split(" ").pop()}</span>`}<div class="bub r"><b>${win.n}</b>!!</div></div></div>`;
-  await wait(2300); sfx(win.me ? "great" : "fail", .6); await wait(1700);
+  steps.push({C: judge, who: "심사관", t: `모두 수고하였소. 그럼… 올해 <b>${c.n}</b>의 장원은…`});
+  steps.push({C: judge, who: "", t: `<span class="drumroll">두구두구두구두구…</span>`, dark: true});
+  steps.push({frames: [win.me ? ageImg() : win.rk ? rvPort(win.rk) : exPort(win.n)].filter(Boolean), who: "심사관", t: `<b class="win">${win.n}</b>!! 장원이오!`, big: true, burst: true, sound: win.me ? "great" : "fail"});
+  await vnPlay(fbg, steps);
   $("fBody").innerHTML = rowsHTML; $("fLead").innerHTML = `심사 결과를 발표하옵니다!`;
   for (let i = 0; i < all.length; i++) { await wait(150); const r = $("fBody").querySelector(`.frow[data-i="${i}"]`); r.classList.add("on");
     r.querySelector(".fbar i").style.width = Math.max(6, all[i].s / mx * 100) + "%"; r.querySelector(".fsc").textContent = all[i].s; }
@@ -1720,6 +1756,27 @@ $("bdGo").addEventListener("click", () => {
   $("bdS").innerHTML = `<span>스트레스 <b>→ 10</b></span><span>체력 <b>→ ${S.hp}</b></span><span>약값 <b>−${fee}냥</b></span><span>실력 조금 녹슮 <b>학문·예절·기예 −2, 무예 −3</b></span>`;
   save(); renderStats(); $("bdGo").dataset.done = "1"; $("bdGo").textContent = "자리를 털고 일어나다";
 });
+
+// ───── 비주얼노벨 플레이어 (축제 연출) ─────
+document.addEventListener("load", e => { const i = e.target; if (i.classList && (i.classList.contains("vch") || i.classList.contains("vbig"))) i.classList.toggle("bust", i.naturalWidth / i.naturalHeight > .8); }, true);
+function vnPlay(bg, steps){
+  return new Promise(done => {
+    const v = $("vn"); v.classList.add("show"); $("vnBg").src = bg; let k = -1, timer = null;
+    const set = (id, src) => { const el = $(id); if (src) { if (el.getAttribute("src") !== src) el.src = src; el.classList.add("on"); } else el.classList.remove("on"); };
+    const next = () => { clearInterval(timer); k++; if (k >= steps.length) { v.classList.remove("show"); v.onclick = null; return done(); }
+      const s = steps[k]; set("vnL", s.L); set("vnR", s.R); set("vnC", s.C);
+      v.classList.toggle("fL", s.focus === "L"); v.classList.toggle("fR", s.focus === "R"); v.classList.toggle("dark", !!s.dark); v.classList.toggle("burst", !!s.burst);
+      const big = $("vnBig");
+      if (s.frames && s.frames.length) { let f = 0; big.src = s.frames[0]; big.classList.add("on"); if (s.frames.length > 1) timer = setInterval(() => { f = (f + 1) % s.frames.length; big.src = s.frames[f]; }, 650); }
+      else big.classList.remove("on");
+      $("vnWho").textContent = s.who || ""; $("vnWho").style.visibility = s.who ? "visible" : "hidden";
+      const tx = $("vnTxt"); tx.innerHTML = s.t; tx.classList.remove("in"); void tx.offsetWidth; tx.classList.add("in");
+      if (s.score != null) sfx(s.me ? "success" : "click", .5); if (s.sound) sfx(s.sound, .7);
+    };
+    v.onclick = e => { if (e.target.id === "vnSkip") { k = steps.length - 2; } next(); };
+    next();
+  });
+}
 function report(){
   if (wearWarn()) return;
   if (S.hp < 30) return kkSay("걱정", "나리, 아씨 얼굴이 반쪽이옵니다! 이번 달은 <b>휴식</b>을 꼭 넣으시지요.");
