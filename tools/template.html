@@ -832,6 +832,28 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .fx .sym{top:29%!important}
 .fx .ttl{top:50%!important}
 .fx .cap2{top:calc(50% + 5.4em)!important;text-shadow:0 1px 3px rgba(0,0,0,.7)!important;letter-spacing:.06em!important}
+
+/* setup & choice */
+.setupm .notice.wide{width:min(46em,92%)!important}
+.notice .sub{font-size:.62em;letter-spacing:.45em;color:#a8916a;margin:-.2em 0 .8em}
+.sf{display:grid;grid-template-columns:1fr 1fr;gap:1.4em;text-align:left;margin:.2em .4em .9em}
+.sf h5{margin:0 0 .5em;font-size:.95em;color:#7a2a36;letter-spacing:.1em;border-bottom:1px solid rgba(168,130,62,.4);padding-bottom:.25em}
+.sf label{display:flex;align-items:center;gap:.7em;font-size:.88em;color:#5a4634;margin:.45em 0}
+.sf input,.sf select{font:inherit;color:#3a2a1c;background:#fffaf0;border:1px solid #c9a565;border-radius:.4em;padding:.35em .55em}
+.sf input{flex:1;min-width:0;font-size:1.05em;font-weight:700}.sf .dd{display:flex;gap:.4em}.sf select{padding:.3em .3em}
+.saju{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em;margin:0 .2em .9em}
+.sj{display:flex;gap:.55em;align-items:center;text-align:left;background:rgba(122,42,54,.07);border:1px solid rgba(168,130,62,.35);border-radius:.6em;padding:.5em .6em;font-size:.78em;color:#4a3828;line-height:1.45}
+.sj b{flex:none;width:2em;height:2em;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#a8323a,#6e1620);color:#fbe9d6;font-size:1.15em}
+.sj em{font-style:normal;font-weight:700;color:#7a2a36}.sj small{color:#7a6650}.sj.warn b{background:radial-gradient(#5a5a6a,#2a2a36)}
+.setupm,.choicem{z-index:40}
+.choicem .notice p{font-size:.95em;line-height:1.7}
+.copts{display:flex;flex-direction:column;gap:.5em;margin-top:.2em}
+.copts button{font:inherit;display:flex;justify-content:space-between;align-items:center;gap:1em;padding:.65em 1.1em;border-radius:.5em;border:1px solid #c9a565;background:linear-gradient(180deg,#fffaf0,#efe4cc);color:#3a2a1c;cursor:pointer;text-align:left}
+.copts button b{font-weight:700}.copts button small{color:#7a2a36;font-size:.8em;white-space:nowrap}
+.copts button:hover:not(:disabled){background:linear-gradient(180deg,#a8323a,#6e1620);color:#fff3e0}.copts button:hover small{color:#ffd9a0}
+.copts button:disabled{opacity:.45;cursor:default}
+.sajuline{font-size:.78em;color:#d9c2a0;margin:-.4em 0 1em}.sajuline em{font-style:normal;color:#f0c879;font-weight:700}
+@media (max-aspect-ratio:1/1){ .sf,.saju{grid-template-columns:1fr} .setupm .notice.wide{width:92%!important;font-size:13px} .setupm,.choicem{position:fixed!important} }
 </style>
 </head>
 <body>
@@ -842,7 +864,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
   <div class="vig"></div>
 
   <div class="prof"><div class="medal"><div><small>나이</small><b id="ageNum"></b></div></div>
-    <div class="plate"><div class="nm">연화</div><div class="date" id="date"></div></div></div>
+    <div class="plate"><div class="nm" id="nmTxt">연화</div><div class="date" id="date"></div></div></div>
 
   <div class="rsc">
     <div class="pill money"><span class="ic"><img data-u3="coin" alt=""></span><small class="pl">엽전</small><span id="money"></span></div>
@@ -874,7 +896,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 
   <aside class="cpanel" id="cpanel">
     <button class="icbtn x" id="cpClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="who"><i>蓮</i>연화</div>
+    <div class="who"><i>蓮</i><span id="cpName">연화</span></div><div class="sajuline" id="sajuLine"></div>
     <div class="sec">✦ 능력치 <small>STATUS</small></div>
     <div id="statList"></div>
   </aside>
@@ -905,6 +927,32 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
     <div class="pbox"><div class="pname" id="pname"></div><div class="hearts" id="hearts"></div><p class="ptext" id="ptext"></p><div class="pch" id="pch"></div></div>
   </div>
 
+
+  <div class="modal setupm" id="setup"><div class="notice wide">
+    <img class="crest" data-u="m_pop_crest" alt="">
+    <h3>새로 키우기</h3><div class="sub">NEW STORY</div>
+    <div class="sf">
+      <div class="col">
+        <h5>딸</h5>
+        <label>이름<input id="fName" maxlength="4" value="연화" autocomplete="off"></label>
+        <label>생일<span class="dd"><select id="fBm"></select><select id="fBd"></select></span></label>
+      </div>
+      <div class="col">
+        <h5>아버지 (나)</h5>
+        <label>성함<input id="fPa" maxlength="5" value="이도윤" autocomplete="off"></label>
+        <label>생일<span class="dd"><select id="fPm"></select><select id="fPd"></select></span></label>
+      </div>
+    </div>
+    <div class="saju" id="saju"></div>
+    <div class="sep"><img data-u="m_pop_divider_knot" alt=""></div>
+    <div class="btns"><button class="b-ok" id="fGo">이 아이를 키우겠습니다</button></div>
+  </div></div>
+  <div class="modal choicem" id="choice"><div class="notice">
+    <img class="crest" data-u="m_pop_crest" alt="">
+    <h3 id="cT"></h3><div class="sub">EVENT</div><p id="cP"></p>
+    <div class="sep"><img data-u="m_pop_divider_knot" alt=""></div>
+    <div class="copts" id="cO"></div>
+  </div></div>
   <div class="modal" id="modal"><div class="notice">
     <img class="crest" data-u="m_pop_crest" alt=""><button class="seal" id="mX" aria-label="닫기"><img data-u="m_pop_close" alt=""></button><i class="cn c1"></i><i class="cn c2"></i><i class="cn c3"></i><i class="cn c4"></i>
     <h3 id="mT">알림</h3><div class="en">NOTICE</div><p id="mP"></p>
@@ -974,6 +1022,7 @@ let S;
 function fresh(){ return {year:1, month:3, age:10, money:30, hp:70, ul:10, hak:5, ye:5, gi:5, ui:5, mu:5, sang:5, mae:10, plan:[null,null,null,null], cur:0, inv:{own:["봄"], wear:"봄", weapon:null, armor:null, bag:[]}}; }
 try { S = JSON.parse(localStorage.getItem("yeonhwa_month")) || fresh(); } catch(e) { S = fresh(); }
 while (S.plan && S.plan.length < 4) S.plan.push(null);
+S.name = S.name || "연화";
 function invFix(){ if (!S.inv) S.inv = {own:["봄"], wear:"봄", weapon:null, armor:null, bag:[]}; }
 function save(){ try { localStorage.setItem("yeonhwa_month", JSON.stringify(S)); } catch(e) {} }
 
@@ -1086,7 +1135,7 @@ const mClose = () => $("modal").classList.remove("show");
 $("mNo").addEventListener("click", mClose); $("mX").addEventListener("click", mClose);
 $("modal").addEventListener("click", e => { if (e.target === $("modal")) mClose(); });
 $("mOk").addEventListener("click", () => { mClose(); if (mCb) mCb(); });
-$("setBtn").addEventListener("click", () => ask("알림", "처음부터 다시 키우시겠습니까?<br><small style=\"color:#8a7355\">지금까지의 기록은 사라집니다.</small>", () => { S = fresh(); save(); renderStats(); renderPlan(); setView("home"); }, "다시 시작"));
+$("setBtn").addEventListener("click", () => ask("알림", "처음부터 다시 키우시겠습니까?<br><small style=\"color:#8a7355\">지금까지의 기록은 사라집니다.</small>", () => { S = fresh(); save(); renderStats(); renderPlan(); setView("home"); applyName(); openSetup(); }, "다시 시작"));
 $("pins").addEventListener("click", e => {
   const b = e.target.closest(".pin"); if (!b) return; const p = MAPS[view].pins[+b.dataset.i];
   if (p.go) return setView(p.go);
@@ -1104,6 +1153,78 @@ $("pins").addEventListener("click", e => {
     if (!S.plan.some(q => !q)) setTimeout(() => setView("home"), 1600);
   }
 });
+
+// ───── 이름·생일·사주 ─────
+const JO = (w, a, b) => { w = w || "연화"; const c = w.charCodeAt(w.length - 1) - 0xac00; return c >= 0 && c <= 11171 && c % 28 ? a : b; };
+const SURNAME = () => (S.pa || "이").charAt(0);
+const OH = ["목", "화", "토", "금", "수"], OHH = {목:"木", 화:"火", 토:"土", 금:"金", 수:"水"};
+const OH_M = m => ({3:"목",4:"목",5:"토",6:"화",7:"화",8:"토",9:"금",10:"금",11:"토",12:"수",1:"수",2:"토"})[m];
+const OH_N = n => OH[[...n].reduce((s, c) => s + c.charCodeAt(0), 0) % 5];
+const SAENG = {목:"화", 화:"토", 토:"금", 금:"수", 수:"목"}, GEUK = {목:"토", 토:"수", 수:"화", 화:"금", 금:"목"};
+const GUNG = (a, b) => a === b ? "같음" : SAENG[a] === b || SAENG[b] === a ? "상생" : "상극";
+const SEA_TRAIT = {봄:["매력", "mae", "봄볕처럼 사람을 끄는 아이"], 여름:["무예", "mu", "여름 해처럼 기운찬 아이"], 가을:["학문", "hak", "가을 하늘처럼 맑고 총명한 아이"], 겨울:["예절", "ye", "겨울 매화처럼 단정하고 굳센 아이"]};
+const OH_STAT = {목:["기예","gi"], 화:["매력","mae"], 토:["상재","sang"], 금:["무예","mu"], 수:["학문","hak"]};
+function sajuOf(o){ const se = SEASON(o.bm), d = OH_M(o.bm), n = OH_N(o.name), f = OH_M(o.pm), g = GUNG(d, f); return {se, d, n, f, g, tr: SEA_TRAIT[se], ns: OH_STAT[n]}; }
+function sajuHTML(o){ const s = sajuOf(o);
+  return `<div class="sj"><b>${OHH[s.d]}</b><span>${s.se} 태생 · <em>${s.d}</em> 기운<br><small>${s.tr[2]} — ${s.tr[0]} +5</small></span></div>
+    <div class="sj"><b>${OHH[s.n]}</b><span>이름 '${o.name}'의 기운 · <em>${s.n}</em><br><small>${s.ns[0]} +3</small></span></div>
+    <div class="sj ${s.g === "상극" ? "warn" : ""}"><b>${s.g === "상생" ? "生" : s.g === "상극" ? "剋" : "和"}</b><span>부녀 궁합 · <em>${s.g}</em><br><small>${s.g === "상생" ? "아버지와 잘 맞아 매달 스트레스 −2" : s.g === "상극" ? "티격태격 — 아버지 생일에 화해 이벤트" : "닮은 꼴 부녀 — 무난하게 지냄"}</small></span></div>`; }
+function openSetup(){
+  const opt = (n, sel) => Array.from({length:n}, (_, i) => `<option ${i + 1 === sel ? "selected" : ""}>${i + 1}</option>`).join("");
+  $("fBm").innerHTML = opt(12, S.bm || 3); $("fBd").innerHTML = opt(31, S.bd || 15); $("fPm").innerHTML = opt(12, S.pm || 10); $("fPd").innerHTML = opt(31, S.pd || 3);
+  if (S.name) $("fName").value = S.name; if (S.pa) $("fPa").value = S.pa;
+  const upd = () => { $("saju").innerHTML = sajuHTML({name: $("fName").value.trim() || "연화", bm: +$("fBm").value, pm: +$("fPm").value}); };
+  ["fName","fBm","fPm"].forEach(id => $(id).oninput = $(id).onchange = upd); upd();
+  $("setup").classList.add("show");
+}
+$("fGo").addEventListener("click", () => {
+  const name = $("fName").value.trim() || "연화", pa = $("fPa").value.trim() || "이도윤";
+  S.name = name; S.pa = pa; S.bm = +$("fBm").value; S.bd = +$("fBd").value; S.pm = +$("fPm").value; S.pd = +$("fPd").value;
+  const s = sajuOf(S); S.saju = {se: s.se, d: s.d, n: s.n, g: s.g};
+  if (!S.setup) { S[s.tr[1]] += 5; S[s.ns[1]] += 3; if (s.se === "여름") S.hp = Math.min(100, S.hp + 10); }
+  S.setup = true; save(); try { sessionStorage.setItem("yh_greet", "1"); } catch(e) {} location.reload(); return;
+  kkSay("웃음", `${SURNAME()} 나리 댁 <b>${name}</b> 아씨, ${S.bm}월 ${S.bd}일생이시라… <b>${s.se}</b>에 나신 <b>${s.d}</b>의 기운이옵니다. ${s.tr[2]}가 되시겠사옵니다!`);
+});
+function applyName(){ $("nmTxt").textContent = S.name || "연화"; $("cpName").textContent = S.name || "연화";
+  $("sajuLine").innerHTML = S.saju ? `${S.bm}월 ${S.bd}일생 · ${S.saju.se} 태생 <em>${S.saju.d}</em> · 이름 <em>${S.saju.n}</em> · 부녀 궁합 <em>${S.saju.g}</em>` : ""; }
+function choose(title, html, opts){ $("cT").textContent = title; $("cP").innerHTML = html;
+  $("cO").innerHTML = opts.map((o, i) => `<button data-i="${i}" ${o.ok === false ? "disabled" : ""}><b>${o.t}</b>${o.s ? `<small>${o.s}</small>` : ""}</button>`).join("");
+  $("cO").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; $("choice").classList.remove("show"); opts[+b.dataset.i].f(); };
+  $("choice").classList.add("show"); }
+const bump = (o) => { for (const k in o) { if (k === "money") S.money += o[k]; else if (k === "hp" || k === "ul") S[k] = clamp(S[k] + o[k], 0, 100); else S[k] = clamp(S[k] + o[k], 0, MAX); } save(); renderStats(); renderPlan(); };
+function monthEvents(bday){
+  if (!S.setup) return false;
+  const nm = S.name, J = JO(nm, "이", "가");
+  if (S.saju && S.saju.g === "상생") S.ul = clamp(S.ul - 2, 0, 100);
+  // 1) 딸 생일
+  if (bday) { S.age++; save(); renderStats();
+    choose(`${nm}의 생일`, `${S.month}월 ${S.bd}일, 오늘은 <b>${nm}</b>${J} <b>${S.age}살</b>이 되는 날이옵니다.<br>생일상을 어찌 차려 줄까요?`, [
+      {t:"미역국에 떡 잔치 (−8냥)", s:"스트레스 −25 · 체력 +10", ok: S.money >= 8, f:() => { bump({money:-8, ul:-25, hp:10}); kkSay("웃음", `${nm} 아씨가 떡을 세 접시나 드셨사옵니다! 오늘만큼은 아무 걱정 없으시옵니다.`); }},
+      {t:"고운 비단 댕기 선물 (−12냥)", s:"매력 +8 · 스트레스 −10", ok: S.money >= 12, f:() => { bump({money:-12, mae:8, ul:-10}); kkSay("우쭐", `댕기를 매고 거울 앞을 떠나질 않으시옵니다. 한양 제일 미인이시옵니다!`); }},
+      {t:"아버지가 직접 쓴 편지", s:"예절 +5 · 학문 +3 · 무료", f:() => { bump({ye:5, hak:3, ul:-8}); kkSay("기본", `${nm} 아씨가 편지를 꼭 품고 주무셨사옵니다. 나리, 소인도 눈물이…`); }}]);
+    return true; }
+  // 2) 아버지 생일
+  if (S.month === S.pm) {
+    const top = [["예절","ye","큰절을 올리고 축수를 드리옵니다"],["기예","gi","가야금 한 곡을 뜯어 드리옵니다"],["학문","hak","손수 지은 축시를 읽어 드리옵니다"],["매력","mae","꽃을 한 아름 꺾어 와 웃어 드리옵니다"],["상재","sang","장터에서 모은 돈으로 버선을 사 오셨사옵니다"],["무예","mu","뒷산에서 산나물을 한 바구니 캐 오셨사옵니다"]].sort((a, b) => S[b[1]] - S[a[1]])[0];
+    if (S.saju && S.saju.g === "상극" && S.ul >= 50) {
+      choose(`${SURNAME()} 나리의 생신`, `오늘은 나리 생신이온데… 요즘 ${nm} 아씨가 토라져 방문을 닫고 계시옵니다. (부녀 궁합 <b>상극</b>)`, [
+        {t:"먼저 다가가 사과한다", s:"스트레스 −30 · 예절 +4", f:() => { bump({ul:-30, ye:4}); kkSay("웃음", `아씨가 울면서 안기셨사옵니다. 늦게라도 <b>${top[2]}</b>. 상극도 정으로 이기는 법이옵니다.`); }},
+        {t:"모른 척 넘어간다", s:"스트레스 +10", f:() => { bump({ul:10}); kkSay("걱정", "올해 생신상은 조용히 지나갔사옵니다…"); }}]);
+    } else {
+      choose(`${SURNAME()} 나리의 생신`, `오늘은 나리 생신이옵니다. ${nm} 아씨가 몰래 준비한 것이 있다 하옵니다.<br><b>${nm}</b>${J} <b>${top[2]}</b>.`, [
+        {t:"크게 기뻐하며 칭찬한다", s:`${top[0]} +4 · 스트레스 −15`, f:() => { bump({[top[1]]:4, ul:-15}); kkSay("웃음", `칭찬을 들은 아씨 얼굴이 홍시처럼 붉어지셨사옵니다!`); }},
+        {t:"용돈을 쥐여 준다 (−5냥)", s:"매력 +2 · 스트레스 −20", ok: S.money >= 5, f:() => { bump({money:-5, mae:2, ul:-20}); kkSay("우쭐", "아씨가 그 돈으로 깨비 엿도 사 주셨사옵니다. 흐흐."); }}]);
+    }
+    return true; }
+  // 3) 태어난 계절이 돌아옴 (그 계절 첫 달)
+  const first = {봄:3, 여름:6, 가을:9, 겨울:12}[S.saju && S.saju.se];
+  if (first === S.month) { const tr = SEA_TRAIT[S.saju.se];
+    bump({[tr[1]]:3, ul:-5}); kkSay("우쭐", `${S.saju.se}이 돌아왔사옵니다! ${S.saju.se}에 나신 아씨는 이 철만 되면 기운이 펄펄 나시옵니다. (${tr[0]} +3, 스트레스 −5)`); return true; }
+  // 4) 이름 기운이 왕성해지는 달 (오행 = 그 달의 오행)
+  if (S.saju && OH_M(S.month) === S.saju.n && Math.random() < .5) { const ns = OH_STAT[S.saju.n];
+    bump({[ns[1]]:2}); kkSay("기본", `이번 달은 <b>${S.saju.n}</b>의 기운이 도는 달이옵니다. 이름에 <b>${S.saju.n}</b> 기운을 지니신 아씨는 ${ns[0]} 공부가 술술 되시옵니다. (${ns[0]} +2)`); return true; }
+  return false;
+}
 function report(){
   if (wearWarn()) return;
   if (S.hp < 30) return kkSay("걱정", "나리, 아씨 얼굴이 반쪽이옵니다! 이번 달은 <b>휴식</b>을 꼭 넣으시지요.");
@@ -1285,11 +1406,11 @@ function endMonth(msg, sick){
     pen += ` 그런데 철에 안 맞는 옷 때문에 ${opp ? (se === "겨울" ? "고뿔이 드셨사옵니다" : "더위를 드셨사옵니다") : "몸이 찌뿌둥하시옵니다"} (체력 −${dh}, 스트레스 +${du}).`; }
   S.money += 10; S.month++;
   if (S.month > 12) { S.month = 1; S.year++; }
-  if (S.month === 3) S.age++;
+  const bday = S.month === (S.bm || 3);
   S.plan = [null,null,null,null]; S.cur = 0; S.time = 0; save();
   renderStats(); renderPlan();
   kkSay(sick || pen ? "걱정" : "기본", (msg || `한 달이 지났사옵니다. 나리 녹봉 <b>10냥</b>이 들어왔사옵니다.`) + pen);
-  setTimeout(report, 2200);
+  setTimeout(() => { if (!monthEvents(bday)) report(); }, 2200);
 }
 
 
@@ -1326,7 +1447,7 @@ const PAL = [
   {who:"중전", img:"t_중전", bg:"bg_중궁전", need:{ye:150, gi:100}, needTxt:"예절 150 · 기예 100",
    promo:"공주가 너를 무척 아끼는구나. 언젠가 세자도 만나 보거라.",
    topics:[
-    ["공주가 네 이야기를 많이 하더구나. 어느 집 딸이냐.", [["(공손히 절을 올리고) 한양 사는 이가의 딸 연화이옵니다.",2,"단정하구나."],["연화예요!",-1,"…예법은 더 배워야겠구나."],["(긴장해서 말을 잇지 못한다)",0,"편히 하거라."]]]
+    ["공주가 네 이야기를 많이 하더구나. 어느 집 딸이냐.", [["(공손히 절을 올리고) 한양 사는 " + SURNAME() + "가의 딸 " + S.name + "이옵니다.",2,"단정하구나."],[S.name + JO(S.name, "이에요!", "예요!"),-1,"…예법은 더 배워야겠구나."],["(긴장해서 말을 잇지 못한다)",0,"편히 하거라."]]]
   ]}
 ];
 const ym = () => `${S.year}-${S.month}`;
@@ -1460,7 +1581,7 @@ function fight(act){
   let hurt = Math.max(1, f.atk + rnd(0, 2) - defPow()); if (act === "def") hurt = Math.max(0, Math.round(hurt / 2));
   S.hp = clamp(S.hp - hurt, 0, 100); tripHud();
   const tg = $("tripGirl"); tg.classList.remove("hit"); void tg.offsetWidth; tg.classList.add("hit");
-  if (S.hp <= 0) { S.hp = 10; S.ul = clamp(S.ul + 15, 0, 100); return tSay(log + `${f.name}의 반격! 연화가 쓰러졌다… 깨비가 업고 집으로 돌아왔다.`, [["집으로", () => endTrip(false)]]); }
+  if (S.hp <= 0) { S.hp = 10; S.ul = clamp(S.ul + 15, 0, 100); return tSay(log + `${f.name}의 반격! ${S.name}${JO(S.name, "이", "가")} 쓰러졌다… 깨비가 업고 집으로 돌아왔다.`, [["집으로", () => endTrip(false)]]); }
   tSay(log + `${f.name}의 반격! ${hurt}만큼 다쳤다.`, fightCh());
 }
 function endTrip(ok){
@@ -1477,6 +1598,9 @@ $("tabs").addEventListener("click", e => { const b = e.target.closest("button");
 document.querySelectorAll("img[data-u]").forEach(i => i.src = IMG["u_" + i.dataset.u]);
 document.querySelectorAll("img[data-u3]").forEach(i => i.src = IMG["u3_" + i.dataset.u3]);
 $("bg").src = IMG["bg_연화방"]; $("kkBody").src = IMG.kk_full;
+applyName(); if (!S.setup) setTimeout(openSetup, 400);
+try { if (sessionStorage.getItem("yh_greet")) { sessionStorage.removeItem("yh_greet"); const s = sajuOf(S);
+  setTimeout(() => kkSay("웃음", `${SURNAME()} 나리 댁 <b>${S.name}</b> 아씨, ${S.bm}월 ${S.bd}일생이시라… <b>${s.se}</b>에 나신 <b>${s.d}</b>의 기운이옵니다. ${s.tr[2]}가 되시겠사옵니다!`), 300); } } catch(e) {}
 renderStats(); renderPlan(); report();
 }
 </script>
