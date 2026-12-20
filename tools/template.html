@@ -1658,7 +1658,10 @@ function renderMini(){
   $("mini").innerHTML = `<div class="sum"><span>예상 잔액</span><b>${money}냥</b><small>체력 ${Math.max(0, Math.min(100, hp))} <i>·</i> <em class="${ul >= 100 ? "warn" : ""}">스트레스 ${ul}${ul >= 100 ? " · 위험!" : ""}</em></small></div>
     <div class="chips">` + STATS.map(([nm, k]) => `<span class="${add[k] ? "up" : ""}"><i>${nm}</i>${pct(S[k])}%${add[k] ? `<u>+${add[k]}</u>` : ""}</span>`).join("") + `</div>`;
 }
+const TALL = __TALL__;
 function wkGirl(a){ if (!a.anim) return ""; const ak = S.age >= 18 ? "_18" : S.age >= 14 ? "_14" : S.age < 10 ? "_8" : "";
+  const n = TALL[a.anim + (ak || "_10")] || 1;
+  { const src = IMG["c_" + a.anim + "_" + n + ak] || (ak === "_8" && IMG["c_" + a.anim + "_" + n]); if (src) return `<img class="wgirl" src="${src}" alt="">`; }
   const src = IMG["c_" + a.anim + "_1" + ak] || IMG["c_" + a.anim + "_1_14"] || IMG["c_" + a.anim + "_1"]; return src ? `<img class="wgirl" src="${src}" alt="">` : ""; }
 function renderPlan(){
   $("slots").innerHTML = S.plan.map((p, i) => {

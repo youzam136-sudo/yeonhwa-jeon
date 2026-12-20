@@ -6,7 +6,7 @@ H = '/home/claude/hd/Yeonhwa'
 def uri(path, maxw, alpha=True, q=80, lossless=False):
     im = Image.open(path).convert('RGBA' if alpha else 'RGB')
     if alpha:
-        bb = im.getbbox()
+        bb = im.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox()
         if bb: im = im.crop(bb)
     if im.width > maxw:
         im = im.resize((maxw, round(im.height * maxw / im.width)), Image.LANCZOS)
@@ -98,6 +98,20 @@ for k, v in imgs.items():
     head, b64 = v.split(',', 1); ext = head.split('/')[1].split(';')[0]
     data = base64.b64decode(b64); fn = 'img/' + hashlib.md5(data).hexdigest()[:12] + '.' + ext
     open(D + '/' + fn, 'wb').write(data); paths[k] = fn
+
+# 주 카드용: 활동·나이별로 가장 세로로 긴(서 있는) 동작 번호
+import base64 as _b64, io as _io
+TALL = {}
+for _k, _v in imgs.items():
+    if not _k.startswith('c_'): continue
+    _p = _k.split('_')
+    if len(_p) < 3 or not _p[2].isdigit(): continue
+    _ag = _p[3] if len(_p) > 3 else '10'
+    _im = Image.open(_io.BytesIO(_b64.b64decode(_v.split(',', 1)[1]))); _r = _im.height / _im.width
+    _key = _p[1] + '_' + _ag
+    if _key not in TALL or _r > TALL[_key][1]: TALL[_key] = (int(_p[2]), _r)
+TALL = {k: v[0] for k, v in TALL.items()}
+tpl = tpl.replace('__TALL__', json.dumps(TALL, ensure_ascii=False))
 open(D + '/index.html', 'w', encoding='utf-8').write(tpl.replace('__IMAGES__', json.dumps(paths, ensure_ascii=False)).replace('<style>', '<style>' + fontcss, 1))
 html = tpl.replace('__IMAGES__', json.dumps(imgs)).replace('<style>', '<style>' + fontcss, 1)
 open('/home/claude/proto2/index.html', 'w', encoding='utf-8').write(html)
