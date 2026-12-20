@@ -955,6 +955,49 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .fx .sym{position:relative!important;left:auto!important;top:auto!important;transform:none!important;flex:none;width:11em!important;height:11em!important}
 .fx .ttl{position:relative!important;top:auto!important;left:auto!important;right:auto!important;height:2.2em!important;flex:none;margin-top:.2em}
 .fx .cap2{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;flex:none;margin-top:.5em}
+
+/* festival */
+.fest{position:absolute;inset:0;z-index:44;display:none;overflow:hidden;color:#f6ead2}.fest.show{display:block;animation:tin .8s ease both}
+.fest .fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fest .fshade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(30,10,20,.35),rgba(20,6,14,.88) 75%)}
+.fhead{position:relative;text-align:center;padding-top:2%}.fhead .crest{width:10em}.fhead small{display:block;letter-spacing:.45em;color:#e6c995;font-size:.75em;margin:.1em 0 .2em}
+.fhead h2{margin:0;font-family:"Busan Dandi",serif;font-size:2.6em;letter-spacing:.12em;background:linear-gradient(180deg,#fff6dc,#f0cf8c 55%,#b8853f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(60,10,20,.6))}
+.fhead p{margin:.5em 0 0;line-height:1.7;text-shadow:0 1px 4px #000}.fhead p b{color:#ffd98a}
+.fbody{position:relative;margin:1.1em auto 0;width:86%}
+.fcards{display:grid;grid-template-columns:repeat(5,1fr);gap:1em}
+.fcard{font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.35em;padding:1.3em .6em 1em;border-radius:1.2em 1.2em .4em .4em;
+  background:linear-gradient(180deg,rgba(90,22,40,.92),rgba(40,10,22,.95));border:1px solid #d8b27c;box-shadow:inset 0 0 0 4px rgba(30,8,16,.8),inset 0 0 0 5px rgba(216,178,124,.35),0 8px 20px rgba(0,0,0,.4);transition:transform .18s,filter .18s}
+.fcard:hover{transform:translateY(-4px);filter:brightness(1.15)}
+.fcard>i{font-style:normal;width:2.4em;height:2.4em;border-radius:50%;display:grid;place-items:center;font-size:1.5em;background:radial-gradient(#f3d27a,#b8853f);color:#4a1220;font-weight:700}
+.fcard b{font-family:"Busan Dandi",serif;font-size:1.25em;letter-spacing:.08em}.fcard small{color:#e6c995;font-size:.8em}
+.fcard .fs{font-size:.8em;color:#ffd98a;margin-top:.2em}
+.frv{display:flex;align-items:center;gap:.4em;margin-top:.5em;padding-top:.6em;border-top:1px solid rgba(214,186,128,.3);font-size:.78em;color:#e9d6b4}.frv em{font-style:normal}
+.frv img,.frv .rvc{width:2em;height:2em;border-radius:50%;object-fit:cover}
+.rvc{display:inline-grid;place-items:center;border-radius:50%;background:radial-gradient(#5a5a7a,#23232e);color:#f3e6c8;font-weight:700;border:1px solid #d8b27c;width:2.2em;height:2.2em}
+.rvc.sm{background:radial-gradient(#6a5a4a,#2e2318)}
+.fskip{display:block;margin:1.4em auto 0;font:inherit;color:#e9d6b4;background:rgba(0,0,0,.35);border:1px solid rgba(214,186,128,.5);border-radius:99px;padding:.5em 1.6em;cursor:pointer}.fskip small{color:#9be3a8;margin-left:.4em}
+.frows{display:flex;flex-direction:column;gap:.4em;max-width:44em;margin:0 auto}
+.frow{display:grid;grid-template-columns:2.6em 11em 1fr 3em 3.4em;text-align:left;align-items:center;gap:.8em;padding:.45em .9em;border-radius:.6em;background:rgba(30,12,22,.8);border:1px solid rgba(214,186,128,.3);opacity:.55;transition:.3s}
+.frow.on{opacity:1}.frow.me{border-color:#ffd98a;box-shadow:0 0 12px rgba(255,217,138,.35)}.frow.rv b em{font-style:normal;font-size:.7em;color:#ff9ab0;margin-left:.3em}
+.frow .fp img,.frow .fp .rvc{width:2.6em;height:2.6em;border-radius:50%;object-fit:cover;object-position:50% 8%;background:#2a1520}
+.frow b{font-weight:700;white-space:nowrap}
+.fbar{height:.6em;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.fbar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#9a2a44,#f0c58a);transition:width .45s ease}
+.fsc{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.frk{font-family:"Busan Dandi",serif;font-weight:800;text-align:center}
+.frow.p0{background:linear-gradient(90deg,rgba(180,130,40,.45),rgba(30,12,22,.85))}.frow.p0 .frk{color:#ffe08a}
+.frow.p1 .frk{color:#e6e6f0}.frow.p2 .frk{color:#e0a070}
+.fres{opacity:0;transition:.5s;text-align:center;margin-top:1.1em}.fres.show{opacity:1}
+.fmsg{font-size:1.15em;margin:0 0 .7em}.fmsg b{color:#ffd98a}
+.fsay{display:inline-flex;align-items:center;gap:.8em;text-align:left;padding:.7em 1.1em;border-radius:1em .3em;background:rgba(34,14,24,.92);border:1px solid #be9a67;max-width:36em}
+.fsay img,.fsay .rvc{width:3em;height:3em;border-radius:50%;object-fit:cover;object-position:50% 8%}.fsay em{display:block;font-style:normal;color:#ff9ab0;font-weight:700;font-size:.85em}
+.fbtn{display:block;margin:1em auto 0;font:inherit;font-family:"Busan Dandi",serif;letter-spacing:.15em;padding:.6em 2.2em;color:#ffe9c2;cursor:pointer;background:linear-gradient(180deg,rgba(120,30,48,.92),rgba(70,14,28,.94));border:1px solid #d8b27c;border-radius:.4em}
+@media (max-aspect-ratio:1/1){ .fest{position:fixed!important;overflow:auto} .fcards{grid-template-columns:1fr 1fr} .fbody{width:94%;font-size:13px} .frow{grid-template-columns:2.4em 6.5em 1fr 2.4em 2.8em;gap:.4em} }
+
+@media (min-aspect-ratio:1001/1000){ .stage .week .wgirl{width:auto!important;max-width:86%!important;height:58%!important;object-fit:contain!important;object-position:50% 100%!important;aspect-ratio:auto!important} }
+
+.prolog:not(.withkk) .pbox{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:5.5em;background:rgba(20,8,14,.55)!important;border:1px solid rgba(190,154,103,.5)!important;border-radius:1em!important}
+.prolog:not(.withkk) .pbox em{display:none}
+.prolog:not(.withkk) .pbox p{text-align:center}
 </style>
 </head>
 <body>
@@ -1047,6 +1090,12 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
     <img class="ebg" id="eBg" alt=""><div class="eshade"></div><img class="egirl" id="eGirl" alt="">
     <div class="ebox"><img class="crest" data-u="m_pop_crest" alt=""><small>ENDING</small><h2 id="eT"></h2><p id="eP"></p>
       <div class="estat" id="eS"></div><div class="ebtn"><button id="eTitle">타이틀로</button></div></div>
+  </div>
+
+  <div class="fest" id="fest">
+    <img class="fbg" id="fBg" alt=""><div class="fshade"></div>
+    <div class="fhead"><img class="crest" data-u="m_pop_crest" alt=""><small id="fSub">CHUSEOK FESTIVAL</small><h2 id="fTitle">한가위 재주 겨루기</h2><p id="fLead"></p></div>
+    <div class="fbody" id="fBody"></div>
   </div>
   <div class="modal setupm" id="setup"><img class="subg" id="suBg" alt=""><div class="sushade"></div><img class="sugirl" id="suGirl" alt=""><img class="sukk" id="suKk" alt=""><div class="subub">아씨의 이름과 태어난 날을 정해 주시옵소서.<br>이름과 생일에 따라 <b>타고난 기운</b>이 달라지옵니다!</div><div class="notice wide">
     <img class="crest" data-u="m_pop_crest" alt="">
@@ -1318,11 +1367,13 @@ function applyName(){ $("nmTxt").textContent = S.name || "연화"; $("cpName").t
   $("sajuLine").innerHTML = S.saju ? `${S.bm}월 ${S.bd}일생 · ${S.saju.se} 태생 <em>${S.saju.d}</em> · 이름 <em>${S.saju.n}</em> · 부녀 궁합 <em>${S.saju.g}</em>` : ""; }
 function choose(title, html, opts){ $("cT").textContent = title; $("cSub").textContent = /메뉴|저장|불러/.test(title) ? "MENU" : "EVENT"; $("cP").innerHTML = html;
   $("cO").innerHTML = opts.map((o, i) => `<button data-i="${i}" ${o.ok === false ? "disabled" : ""}><b>${o.t}</b>${o.s ? `<small>${o.s}</small>` : ""}</button>`).join("");
-  $("cO").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; $("choice").classList.remove("show"); opts[+b.dataset.i].f(); };
+  $("cO").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; $("choice").classList.remove("show"); opts[+b.dataset.i].f(); if (S.festArm && festDue()) setTimeout(openFest, 900); };
   $("choice").classList.add("show"); }
 const bump = (o) => { for (const k in o) { if (k === "money") S.money += o[k]; else if (k === "hp" || k === "ul") S[k] = clamp(S[k] + o[k], 0, 100); else S[k] = clamp(S[k] + o[k], 0, MAX); } save(); renderStats(); renderPlan(); };
 function monthEvents(bday){
   if (!S.setup) return false;
+  if (!bday && festDue()) { setTimeout(openFest, 300); return true; }
+  if (bday && festDue()) S.festArm = true;
   const nm = S.name, J = JO(nm, "이", "가");
   if (S.saju && S.saju.g === "상생") S.ul = clamp(S.ul - 2, 0, 100);
   // 1) 딸 생일
@@ -1449,12 +1500,13 @@ function sceneKey(){
   if (sh("palace")) return "palace";
   if (sh("trip")) return "field";
   if (sh("shop")) return "shop";
+  if (sh("fest")) return "festival";
   if (sh("choice") && /생일|생신|계례/.test($("cT").textContent)) return "birthday";
   if (view === "hanyang") return "hanyang";
   if (view === "paldo") return "field";
   return (S.time || 0) >= 3 ? "night" : "home";
 }
-const FALLBACK = {night:"home", birthday:"home", shop:"hanyang", prologue:"home", study:"home"};
+const FALLBACK = {festival:"hanyang", night:"home", birthday:"home", shop:"hanyang", prologue:"home", study:"home"};
 function bgmTick(){
   if (!SND.started) return;
   let k = sceneKey(); while (SND.miss[k] && FALLBACK[k]) k = FALLBACK[k];
@@ -1476,6 +1528,65 @@ document.addEventListener("pointerdown", e => { if (!SND.started) { SND.started 
   if (e.target.closest("button")) sfx("click", .35); }, true);
 setInterval(bgmTick, 400);
 function toggleSound(){ SND.on = !SND.on; try { localStorage.setItem("yh_mute", SND.on ? "0" : "1"); } catch(e) {} SND.cur = "?"; bgmTick(); }
+
+// ───── 한가위 재주 겨루기 (매년 9월) ─────
+const RIVALS = {
+  서희:{full:"윤서희", who:"이조판서 댁 고명딸", ch:"徐", win:"흥, 운이 좋았을 뿐이에요. 내년엔 두고 봐요.", lose:"이 정도로는 어림없지요. 호호."},
+  소윤:{full:"한소윤", who:"도화서 화원의 딸", ch:"素", win:"…붓끝이 저보다 살아 있었어요. 인정할게요.", lose:"그림은 손이 아니라 눈으로 그리는 거예요."},
+  매향:{full:"매향", who:"장안 기방의 어린 예인", ch:"梅", win:"아가씨 손끝, 제법이시네요. 또 겨뤄요.", lose:"가락은 하루아침에 익는 게 아니랍니다."},
+  다온:{full:"최다온", who:"훈련대장 댁 막내딸", ch:"溫", win:"좋은 승부였다! 다음엔 내가 이긴다!", lose:"하하! 더 단련하고 오시오!"},
+  홍련:{full:"홍련", who:"남사당패의 꽃", ch:"紅", win:"어머, 저보다 더 신명 나셨네!", lose:"춤은 마음이 먼저 날아야 해요~"}};
+const CONTESTS = [
+  {id:"si", n:"백일장", sub:"시 짓기", st:{hak:.7, ye:.3}, rv:"서희", ico:"筆"},
+  {id:"gr", n:"그림 겨루기", sub:"산수화", st:{gi:.7, mae:.3}, rv:"소윤", ico:"畫"},
+  {id:"ga", n:"가야금 경연", sub:"산조 한 가락", st:{gi:.8, ye:.2}, rv:"매향", ico:"琴"},
+  {id:"mu", n:"활쏘기 대회", sub:"과녁 맞히기", st:{mu:.85, hp:.15}, rv:"다온", ico:"弓"},
+  {id:"ch", n:"춤 마당", sub:"부채춤", st:{gi:.5, mae:.5}, rv:"홍련", ico:"舞"}];
+const EXTRAS = ["김씨 댁 순덕", "박 진사 댁 연이", "약방 집 복실", "주막 딸 꽃님", "역관 댁 은비", "포목점 딸 말순"];
+const PRIZE = [{n:"장원", m:40, x:{mae:5}}, {n:"차상", m:20, x:{mae:3}}, {n:"차하", m:10, x:{mae:1}}];
+const cScore = c => Math.round(Object.entries(c.st).reduce((s, [k, w]) => s + (S[k] || 0) * w, 0));
+function festDue(){ return S.setup && S.month === 9 && S.festY !== S.year; }
+function openFest(){
+  S.festArm = false; const bg = "bg_추석대회장";
+  $("fBg").src = BG(bg) || IMG[bg] || BG("bg_장터"); $("fTitle").textContent = "한가위 재주 겨루기"; $("fSub").textContent = "CHUSEOK FESTIVAL";
+  $("fLead").innerHTML = `${S.year}년차 한가위, 한양 저잣거리에 재주 겨루기가 열렸사옵니다!<br>${S.name} 아씨는 어느 마당에 나가시겠사옵니까?`;
+  $("fBody").innerHTML = `<div class="fcards">` + CONTESTS.map(c => { const R = RIVALS[c.rv], sc = cScore(c), star = sc >= 150 ? "★★★" : sc >= 70 ? "★★☆" : "★☆☆";
+    return `<button class="fcard" data-c="${c.id}"><i>${c.ico}</i><b>${c.n}</b><small>${c.sub}</small><span class="fs">아씨 실력 ${star}</span>
+      <span class="frv">${rvPic(c.rv)}<em>맞수 · ${R.full}</em></span></button>`; }).join("") +
+    `</div><button class="fskip" id="fSkip">이번엔 구경만 한다 <small>스트레스 −15</small></button>`;
+  $("fest").classList.add("show");
+}
+const rvPic = k => IMG["rv_" + k] ? `<img src="${IMG["rv_" + k]}" alt="">` : `<span class="rvc">${RIVALS[k].ch}</span>`;
+$("fest").addEventListener("click", e => {
+  const c = e.target.closest(".fcard"); if (c) return runFest(CONTESTS.find(x => x.id === c.dataset.c));
+  if (e.target.closest("#fSkip")) { S.festY = S.year; S.ul = clamp(S.ul - 15, 0, 100); save(); renderStats(); closeFest("아씨와 송편을 먹으며 구경만 하였사옵니다. 내년엔 꼭 나가 보시지요!"); }
+  if (e.target.closest("#fDone")) closeFest();
+});
+function closeFest(msg){ $("fest").classList.remove("show"); renderPlan(); if (msg) kkSay("웃음", msg); else report(); }
+async function runFest(c){
+  S.festY = S.year; const R = RIVALS[c.rv], yr = S.age - 8;
+  const me = {n:S.name, me:true, s: cScore(c) + rnd(0, 25)};
+  const rv = {n:R.full, rk:c.rv, s: Math.round(30 + yr * 17 + rnd(0, 25))};
+  const ex = [...EXTRAS].sort(() => Math.random() - .5).slice(0, 3).map(n => ({n, s: Math.round(15 + yr * 10 + rnd(0, 30))}));
+  const all = [me, rv, ...ex].sort(() => Math.random() - .5), mx = Math.max(...all.map(x => x.s), 1);
+  $("fTitle").textContent = c.n; $("fSub").textContent = c.sub.toUpperCase ? "CONTEST" : "";
+  $("fLead").innerHTML = `${all.length}명이 겨루옵니다. 맞수는 <b>${R.full}</b> — ${R.who}.`;
+  $("fBody").innerHTML = `<div class="frows">` + all.map((x, i) => `<div class="frow ${x.me ? "me" : ""} ${x.rk ? "rv" : ""}" data-i="${i}">
+      <span class="fp">${x.me ? `<img src="${ageImg()}" alt="">` : x.rk ? rvPic(x.rk) : `<span class="rvc sm">${x.n.slice(-2, -1)}</span>`}</span>
+      <b>${x.n}${x.rk ? " <em>맞수</em>" : ""}</b><span class="fbar"><i></i></span><span class="fsc">–</span><span class="frk"></span></div>`).join("") + `</div><div class="fres" id="fRes"></div>`;
+  for (let i = 0; i < all.length; i++) { await wait(650); const r = $("fBody").querySelector(`.frow[data-i="${i}"]`); r.classList.add("on");
+    r.querySelector(".fbar i").style.width = Math.max(6, all[i].s / mx * 100) + "%"; await wait(450); r.querySelector(".fsc").textContent = all[i].s; }
+  await wait(700);
+  const rank = [...all].sort((a, b) => b.s - a.s); rank.forEach((x, k) => { if (k < 3) { const r = $("fBody").querySelector(`.frow[data-i="${all.indexOf(x)}"]`); r.classList.add("p" + k); r.querySelector(".frk").textContent = PRIZE[k].n; } });
+  const pos = rank.indexOf(me), beat = me.s > rv.s; sfx(pos === 0 ? "great" : pos < 3 ? "success" : "fail", .7);
+  let msg;
+  if (pos < 3) { const P = PRIZE[pos]; S.money += P.m; for (const k in P.x) S[k] = clamp(S[k] + P.x[k], 0, MAX); S.ul = clamp(S.ul - 10, 0, 100);
+    S.fame = (S.fame || 0) + (3 - pos); msg = `<b>${P.n}</b>이옵니다! 상금 <b>${P.m}냥</b>${Object.entries(P.x).map(([k, v]) => ` · ${STAT_KO[k]} +${v}`).join("")} · 스트레스 −10`; }
+  else { S.ul = clamp(S.ul + 5, 0, 100); msg = `이번엔 ${pos + 1}등… 아깝사옵니다. (스트레스 +5)`; }
+  S.rv = S.rv || {}; S.rv[c.rv] = S.rv[c.rv] || {w:0, l:0}; S.rv[c.rv][beat ? "w" : "l"]++; save(); renderStats();
+  $("fRes").innerHTML = `<p class="fmsg">${msg}</p><div class="fsay">${rvPic(c.rv)}<div><em>${R.full}</em>${beat ? R.win : R.lose}</div></div><button class="fbtn" id="fDone">집으로 돌아가기</button>`;
+  $("fRes").classList.add("show");
+}
 function report(){
   if (wearWarn()) return;
   if (S.hp < 30) return kkSay("걱정", "나리, 아씨 얼굴이 반쪽이옵니다! 이번 달은 <b>휴식</b>을 꼭 넣으시지요.");
