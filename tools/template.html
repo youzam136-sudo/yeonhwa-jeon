@@ -1382,7 +1382,8 @@ $("fGo").addEventListener("click", () => {
   S.name = name; S.pa = pa; S.bm = +$("fBm").value; S.bd = +$("fBd").value; S.pm = +$("fPm").value; S.pd = +$("fPd").value;
   const s = sajuOf(S); S.saju = {se: s.se, d: s.d, n: s.n, g: s.g};
   if (!S.setup) { S[s.tr[1]] += 5; S[s.ns[1]] += 3; if (s.se === "여름") S.hp = Math.min(100, S.hp + 10); }
-  S.setup = true; save(); try { sessionStorage.setItem("yh_greet", "1"); sessionStorage.setItem("yh_skiptitle", "1"); } catch(e) {} location.reload(); return;
+  S.setup = true; save(); $("setup").classList.remove("show"); applyName(); renderStats(); renderPlan(); setView("home");
+  try { $("girl").src = ageImg(); } catch(e) {}
   kkSay("웃음", `${SURNAME()} 나리 댁 <b>${name}</b> 아씨, ${S.bm}월 ${S.bd}일생이시라… <b>${s.se}</b>에 나신 <b>${s.d}</b>의 기운이옵니다. ${s.tr[2]}가 되시겠사옵니다!`);
 });
 function applyName(){ $("nmTxt").textContent = S.name || "연화"; $("cpName").textContent = S.name || "연화";
@@ -1510,12 +1511,12 @@ function showEnding(){
 $("eTitle").addEventListener("click", () => { try { localStorage.removeItem("yeonhwa_month"); } catch(e) {} location.reload(); });
 
 // ───── 소리: 장면별 배경음악 + 효과음 ─────
-const SND = { on: true, cur: "", a: [new Audio(), new Audio()], i: 0, miss: {}, started: false };
+const SND = { hold: true, on: true, cur: "", a: [new Audio(), new Audio()], i: 0, miss: {}, started: false };
 try { SND.on = localStorage.getItem("yh_mute") !== "1"; } catch(e) {}
 SND.a.forEach(x => { x.loop = true; x.volume = 0; x.preload = "auto"; });
 function sceneKey(){
   const sh = id => $(id) && $(id).classList.contains("show");
-  if (sh("title")) return "title";
+  if (sh("title") || sh("prolog") || sh("setup") || SND.hold) return "title";
   if (sh("ending")) return "ending";
   if (sh("bedrest")) return "sick";
   if (sh("prolog") || sh("setup")) return "prologue";
@@ -1536,18 +1537,19 @@ function bgmTick(){
   if (!SND.on) k = "";
   if (k === SND.cur) return; SND.cur = k;
   const old = SND.a[SND.i]; SND.i ^= 1; const nx = SND.a[SND.i];
-  fade(old, 0, 700, () => old.pause());
+  fade(old, 0, SND.cur === "" || SND.cur === "home" ? 2500 : 700, () => old.pause());
   if (!k || SND.miss[k]) return;
   nx.src = "audio/bgm_" + k + ".mp3"; nx.currentTime = 0;
   nx.onerror = () => { SND.miss[k] = true; SND.cur = ""; };
   nx.play().then(() => fade(nx, k === "title" ? .75 : .45, 900)).catch(() => {});
 }
 function fade(el, to, ms, done){ const from = el.volume, t0 = performance.now();
-  const step = now => { const p = Math.min(1, (now - t0) / ms); el.volume = from + (to - from) * p; if (p < 1) requestAnimationFrame(step); else if (done) done(); }; requestAnimationFrame(step); }
+  const step = now => { const p = Math.min(1, (now - t0) / ms); el.volume = Math.max(0, Math.min(1, from + (to - from) * p)); if (p < 1) requestAnimationFrame(step); else if (done) done(); }; requestAnimationFrame(step); }
 const SFX = {};
 function sfx(n, vol = .6){ if (!SND.on || SND.miss["sfx_" + n]) return; const a = new Audio("audio/sfx_" + n + ".mp3"); a.volume = vol;
   a.onerror = () => { SND.miss["sfx_" + n] = true; }; a.play().catch(() => {}); }
 document.addEventListener("pointerdown", e => { if (!SND.started) { SND.started = true; bgmTick(); }
+  if (SND.hold && !document.querySelector(".title.show,.prolog.show,.setupm.show") && e.target.closest(".card,.week,#goBtn,#menu button,.pin")) SND.hold = false;
   if (e.target.closest("button")) sfx("click", .35); }, true);
 setInterval(bgmTick, 400);
 function toggleSound(){ SND.on = !SND.on; try { localStorage.setItem("yh_mute", SND.on ? "0" : "1"); } catch(e) {} SND.cur = "?"; bgmTick(); }
