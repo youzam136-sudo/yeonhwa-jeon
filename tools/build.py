@@ -20,6 +20,7 @@ for a in ['10', '14', '18']:
     imgs['yh_' + a] = uri(f'{T}/01_주인공/연화_{a}세.png', 2000, q=95)
 imgs['kk_full'] = uri('/home/claude/proto2/kk_full.png', 2000, lossless=True)
 import glob as _gr
+for f in _gr.glob('/home/claude/proto2/sick/*.png'): imgs[os.path.basename(f)[:-4]] = uri(f, 900, q=86, alpha=not os.path.basename(f).startswith('bg_'))
 for f in _gr.glob('/home/claude/proto2/rivals/*.png'): imgs['rv_' + os.path.basename(f)[:-4]] = uri(f, 520, q=88)
 imgs['kk_sleepy'] = uri('/home/claude/proto2/kk_sleepy.png', 640, q=90)
 for f in ['기본', '걱정', '우쭐', '웃음', '잔소리']:
