@@ -19,6 +19,7 @@ for n in ['연화방', '서당', '규방대청', '악공마당', '화실', '약�
 for a in ['10', '14', '18']:
     imgs['yh_' + a] = uri(f'{T}/01_주인공/연화_{a}세.png', 2000, q=95)
 imgs['kk_full'] = uri('/home/claude/proto2/kk_full.png', 2000, lossless=True)
+imgs['kk_sleepy'] = uri('/home/claude/proto2/kk_sleepy.png', 640, q=90)
 for f in ['기본', '걱정', '우쭐', '웃음', '잔소리']:
     imgs['kk_' + f] = uri(f'{T}/01_주인공/깨비_{f}.png', 220, q=92)
 for n, k in [('한양','map_한양'), ('조선팔도','map_팔도')]:

@@ -819,6 +819,8 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
   .slots>div:not(:last-child)::after{left:calc(100% + .1em)!important}
   .stage .drawer{top:48%!important}
 }
+
+.stage.realtime::after{opacity:0!important}
 </style>
 </head>
 <body>
@@ -1040,7 +1042,8 @@ const MAPS = {
 let view = "home";
 const TIMES = ["아침", "낮", "저녁", "밤"];
 function applyTime(){ const s = document.querySelector(".stage"); s.dataset.time = S.time || 0;
-  const base = "bg_연화방", k = base + (S.time === 3 ? "_밤" : S.time === 2 ? "_저녁" : ""); $("bg").src = IMG[k] || IMG[base]; }
+  const base = "bg_연화방", k = base + (S.time === 3 ? "_밤" : S.time === 2 ? "_저녁" : ""); $("bg").src = IMG[k] || IMG[base];
+  s.classList.toggle("realtime", !!IMG[k] && k !== base); $("kkBody").src = (S.time === 3 && IMG.kk_sleepy) || IMG.kk_full; }
 function outing(){ if ((S.time || 0) >= 3) { kkSay("걱정", "아씨, 벌써 <b>밤</b>이옵니다. 밤길은 위험하오니 오늘은 집에 계시지요. <b>이번 달 시작</b>을 누르시면 새 아침이 밝사옵니다."); if (view !== "home") setView("home"); return false; } return true; }
 function passTime(){ S.time = Math.min(3, (S.time || 0) + 1); save(); renderStats(); if (S.time === 3) setTimeout(() => kkSay("걱정", "해가 졌사옵니다. 이제 <b>밤</b>이라 바깥 나들이는 어렵사옵니다."), 400); }
 function setView(v){
