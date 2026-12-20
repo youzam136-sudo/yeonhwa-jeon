@@ -1298,7 +1298,7 @@ const SLOT_NAMES = ["첫째 주","둘째 주","셋째 주","넷째 주"];
 const GLYPH = {sanhak:"算", seoye:"筆", jasu:"繡", geom:"劍", chum:"舞", si:"詩", gung:"宮", chim:"鍼", byeong:"兵", laundry:"濯", copy:"書", cloth:"緞", smith:"鐵", ledger:"帳", gibang:"妓", errand:"藥", market:"市", tavern:"酒", rest:"休", walk:"蓮", street:"街", boat:"舟", valley:"溪", sea:"海"};
 const STAT_KO = {hak:"학문", ye:"예절", gi:"기예", ui:"의술", mu:"무예", sang:"상재", mae:"매력", hp:"체력", ul:"스트레스"};
 const gainText = a => { const g = Object.entries(a.gain).map(([k, v]) => `${STAT_KO[k]} +${v}`);
-  if (a.side.ul) g.push(`스트레스 ${a.side.ul > 0 ? "+" : "−"}${Math.abs(a.side.ul)}`); if (a.kind === "rest" && a.side.hp) g.push(`체력 +${a.side.hp}`); for (const k of ["mae","ye","mu","hak","gi"]) if (a.side[k] < 0) g.push(`<span class="neg">${STAT_KO[k]} ${a.side[k]}</span>`); if (a.kind !== "rest" && a.side.hp <= -8) g.push(`<span class="neg">체력 ${a.side.hp}</span>`); if (a.pay) g.push(`+${a.pay}냥`); return g.join(" · "); };
+  if (a.side.ul) g.push(`스트레스 ${a.side.ul > 0 ? "+" : "−"}${Math.abs(a.side.ul)}`); if (a.kind === "rest" && a.side.hp) g.push(`체력 +${a.side.hp}`); for (const k of ["mae","ye","mu","hak","gi"]) if (a.side[k] < 0) g.push(`<span class="neg">${STAT_KO[k]} ${a.side[k]}</span>`); if (a.kind !== "rest" && a.side.hp <= -8) g.push(`<span class="neg">체력 ${a.side.hp}</span>`); if (a.pay) g.push(`+${a.pay}냥`); if (a.kind !== "rest" && typeof S !== "undefined" && S) g.push(`<span class="neg">실패 ${Math.round(odds(a).failP * 100)}%</span>`); return g.join(" · "); };
 
 let S;
 window.__ev = c => eval(c);
@@ -1874,7 +1874,7 @@ function renderPlan(){
     const cant = off || (a.cost && S.money - spent < a.cost && S.plan[S.cur] !== a.id);
     const pic = IMG["ic_" + a.id] ? `<img class="icn" src="${IMG["ic_" + a.id]}" alt="">` : a.anim && IMG["c_" + a.anim + "_1"] ? `<img src="${IMG["c_" + a.anim + "_1"]}" alt="">` : `<i>${GLYPH[a.id] || "事"}</i>`;
     const used = S.plan.includes(a.id);
-    return `<button class="card ${a.kind} ${used ? "used" : ""} ${a.risk ? "risk" : ""}" data-id="${a.id}" ${cant ? "disabled" : ""}><span class="bgart" style="--art:url(${BG(a.bg)})"></span><span class="ic">${pic}</span><span class="tx"><b>${a.name}${tierOf(a) ? ` <em class="tier t${TIERS.indexOf(tierOf(a))}">${tierOf(a).n}</em>` : ""}${a.risk ? ' <em class="rk">위험</em>' : ""}</b><small>${gainText(a).replace(/ · \+\d+냥$/, "")}</small><span class="pr">${off ? sub : cant ? "돈 부족" : sub}</span></span></button>`;
+    return `<button class="card ${a.kind} ${used ? "used" : ""} ${a.risk ? "risk" : ""}" data-id="${a.id}" ${cant ? "disabled" : ""}><span class="bgart" style="--art:url(${BG(a.bg)})"></span><span class="ic">${pic}</span><span class="tx"><b>${a.name}${tierOf(a) ? ` <em class="tier t${TIERS.indexOf(tierOf(a))}">${tierOf(a).n}</em>` : ""}${a.risk ? ' <em class="rk">위험</em>' : ""}</b><small>${gainText(a).replace(/ · \+\d+냥/, "")}</small><span class="pr">${off ? sub : cant ? "돈 부족" : sub}</span></span></button>`;
   }).join("");
   const cnt = ACTS.filter(a => a.kind === tab).length, rows = Math.min(3, Math.max(2, Math.ceil(cnt / 3))); $("opts").style.setProperty("--rows", rows); const dw = document.querySelector(".drawer"); dw.classList.toggle("tall", rows > 2); dw.classList.toggle("more", cnt > (matchMedia("(max-aspect-ratio:1/1)").matches ? 99 : 6)); $("opts").scrollTop = 0;
 }
@@ -1906,7 +1906,7 @@ async function sickScene(i){
 // 성공률: 스트레스·체력이 나쁠수록 실패, 잘하는 능력일수록 대성공
 function odds(a){
   if (a.kind === "rest") return {failP: 0, greatP: 0};
-  let failP = (a.kind === "job" ? 0.10 : 0.15) + Math.max(0, S.ul - 40) * 0.006 + (S.hp < 15 ? 0.3 : S.hp < 30 ? 0.2 : 0);
+  let failP = (a.kind === "job" ? 0.14 : 0.22) + Math.max(0, S.ul - 30) * 0.008 + (S.hp < 15 ? 0.3 : S.hp < 30 ? 0.2 : S.hp < 50 ? 0.08 : 0);
   { const T = tierOf(a); if (T) failP += T.f; }
   failP = Math.min(failP, 0.75);
   const main = Object.keys(a.gain)[0], lv = main ? S[main] / MAX : 0;
