@@ -834,7 +834,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
   <div class="rsc">
     <div class="pill money"><span class="ic"><img data-u3="coin" alt=""></span><small class="pl">엽전</small><span id="money"></span></div>
     <div class="pill"><span class="ic"><img data-u3="health" alt=""></span><small class="pl">체력</small><span class="bar"><i id="hpBar" style="background:#7fc39a"></i></span><span id="hpNum"></span></div>
-    <div class="pill"><span class="ic"><img data-u3="anger" alt=""></span><small class="pl">울화</small><span class="bar"><i id="ulBar" style="background:#e0675d"></i></span><span id="ulNum"></span></div>
+    <div class="pill"><span class="ic"><img data-u3="anger" alt=""></span><small class="pl">스트레스</small><span class="bar"><i id="ulBar" style="background:#e0675d"></i></span><span id="ulNum"></span></div>
     <button class="icbtn" id="setBtn" aria-label="설정"><img data-u="m_menu_settings" alt=""></button>
   </div>
 
@@ -947,15 +947,15 @@ const ACTS = [
   {id:"rest", name:"집에서 쉬기", kind:"rest", bg:"bg_연화방", anim:"집휴식", gain:{}, side:{hp:20, ul:-25}, kkl:"아씨가 이불 속에서 꼼짝도 안 하셨사옵니다. 푹 쉬셨사옵니다."},
   {id:"walk", name:"연못 정자 산책", kind:"rest", bg:"bg_연못정자", anim:"산책", gain:{mae:1}, side:{hp:8, ul:-20}, kkl:"연꽃 구경에 아씨 얼굴이 활짝 피셨사옵니다."},
   {id:"street", name:"저잣거리 구경", kind:"rest", cost:3, bg:"bg_저잣거리", anim:"구경", gain:{sang:1}, side:{ul:-30}, kkl:"엿 하나에 노리개 구경까지! 아씨 기분이 하늘을 찌르옵니다."},
-  {id:"boat", name:"한강 뱃놀이", kind:"rest", cost:8, bg:"bg_한강뱃놀이", anim:"뱃놀이", gain:{mae:2}, side:{hp:10, ul:-40}, kkl:"강바람을 쐬시니 묵은 울화가 싹 씻겨 나갔사옵니다."},
+  {id:"boat", name:"한강 뱃놀이", kind:"rest", cost:8, bg:"bg_한강뱃놀이", anim:"뱃놀이", gain:{mae:2}, side:{hp:10, ul:-40}, kkl:"강바람을 쐬시니 묵은 스트레스가 싹 씻겨 나갔사옵니다."},
   {id:"valley", name:"계곡 피서", kind:"rest", cost:12, season:[6,7,8], bg:"bg_계곡", anim:"피서", gain:{mae:2}, side:{hp:25, ul:-55}, kkl:"여름 계곡물에 발 담그니 신선이 따로 없사옵니다!"},
   {id:"sea", name:"바닷가 여행", kind:"rest", cost:15, bg:"bg_바닷가바위", anim:"바다", gain:{mae:3}, side:{hp:15, ul:-60}, kkl:"난생처음 보는 바다에 아씨가 한참을 말을 잊으셨사옵니다."}
 ];
 const SLOT_NAMES = ["첫째 주","둘째 주","셋째 주","넷째 주"];
 const GLYPH = {sanhak:"算", seoye:"筆", jasu:"繡", geom:"劍", chum:"舞", si:"詩", gung:"宮", chim:"鍼", byeong:"兵", laundry:"濯", copy:"書", cloth:"緞", smith:"鐵", ledger:"帳", gibang:"妓", errand:"藥", market:"市", tavern:"酒", rest:"休", walk:"蓮", street:"街", boat:"舟", valley:"溪", sea:"海"};
-const STAT_KO = {hak:"학문", ye:"예절", gi:"기예", ui:"의술", mu:"무예", sang:"상재", mae:"매력", hp:"체력", ul:"울화"};
+const STAT_KO = {hak:"학문", ye:"예절", gi:"기예", ui:"의술", mu:"무예", sang:"상재", mae:"매력", hp:"체력", ul:"스트레스"};
 const gainText = a => { const g = Object.entries(a.gain).map(([k, v]) => `${STAT_KO[k]} +${v}`);
-  if (a.side.ul) g.push(`울화 ${a.side.ul > 0 ? "+" : "−"}${Math.abs(a.side.ul)}`); if (a.kind === "rest" && a.side.hp) g.push(`체력 +${a.side.hp}`); if (a.pay) g.push(`+${a.pay}냥`); return g.join(" · "); };
+  if (a.side.ul) g.push(`스트레스 ${a.side.ul > 0 ? "+" : "−"}${Math.abs(a.side.ul)}`); if (a.kind === "rest" && a.side.hp) g.push(`체력 +${a.side.hp}`); if (a.pay) g.push(`+${a.pay}냥`); return g.join(" · "); };
 
 let S;
 function fresh(){ return {year:1, month:3, age:10, money:30, hp:70, ul:10, hak:5, ye:5, gi:5, ui:5, mu:5, sang:5, mae:10, plan:[null,null,null,null], cur:0, inv:{own:["봄"], wear:"봄", weapon:null, armor:null, bag:[]}}; }
@@ -1091,7 +1091,7 @@ $("pins").addEventListener("click", e => {
 function report(){
   if (wearWarn()) return;
   if (S.hp < 30) return kkSay("걱정", "나리, 아씨 얼굴이 반쪽이옵니다! 이번 달은 <b>휴식</b>을 꼭 넣으시지요.");
-  if (S.ul >= 80) return kkSay("걱정", `아씨 울화가 <b>${S.ul}</b>이옵니다! 이대로 공부만 하시면 앓아누우시옵니다. <b>휴식</b>을 꼭 넣으시지요!`);
+  if (S.ul >= 80) return kkSay("걱정", `아씨 스트레스가 <b>${S.ul}</b>이옵니다! 이대로 공부만 하시면 앓아누우시옵니다. <b>휴식</b>을 꼭 넣으시지요!`);
   if (S.ul > 60) return kkSay("걱정", "아씨가 요즘 한숨이 잦사옵니다… 이러다 집 나가시옵니다. <b>휴식</b>을 넣어 드리시지요.");
   if (S.money < 8) return kkSay("잔소리", "나리, 곳간이 텅텅 비었사옵니다. 이번 달은 <b>알바</b>라도…");
   const lines = [["기본", `나리, ${S.month}월이옵니다. 이번 달은 무엇을 시키시겠사옵니까?`],
@@ -1106,7 +1106,7 @@ function renderMini(){
   S.plan.forEach(p => { const a = ACTS.find(x => x.id === p); if (!a) return; for (const [k, v] of Object.entries(a.gain)) add[k] = (add[k] || 0) + v;
     money += (a.pay || 0) - (a.cost || 0); hp += (a.side && a.side.hp) || 0; });
   const ul = projUl(), pct = v => Math.round(v / MAX * 1000) / 10;
-  $("mini").innerHTML = `<div class="sum"><span>예상 잔액</span><b>${money}냥</b><small>체력 ${Math.max(0, Math.min(100, hp))} <i>·</i> <em class="${ul >= 100 ? "warn" : ""}">울화 ${ul}${ul >= 100 ? " · 위험!" : ""}</em></small></div>
+  $("mini").innerHTML = `<div class="sum"><span>예상 잔액</span><b>${money}냥</b><small>체력 ${Math.max(0, Math.min(100, hp))} <i>·</i> <em class="${ul >= 100 ? "warn" : ""}">스트레스 ${ul}${ul >= 100 ? " · 위험!" : ""}</em></small></div>
     <div class="chips">` + STATS.map(([nm, k]) => `<span class="${add[k] ? "up" : ""}"><i>${nm}</i>${pct(S[k])}%${add[k] ? `<u>+${add[k]}</u>` : ""}</span>`).join("") + `</div>`;
 }
 function wkGirl(a){ if (!a.anim) return ""; const ak = S.age >= 18 ? "_18" : S.age >= 14 ? "_14" : "";
@@ -1142,7 +1142,7 @@ $("opts").addEventListener("click", e => {
 });
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const LABEL = {hak:"학문", ye:"예절", gi:"기예", ui:"의술", mu:"무예", sang:"상재", mae:"매력", hp:"체력", ul:"울화"};
+const LABEL = {hak:"학문", ye:"예절", gi:"기예", ui:"의술", mu:"무예", sang:"상재", mae:"매력", hp:"체력", ul:"스트레스"};
 
 function teacherSay(n, t){ const e = $("tsay"); e.innerHTML = `<b>${n}</b>${t}`; e.className = "tsay"; void e.offsetWidth; e.className = "tsay show"; }
 async function sickScene(i){
@@ -1150,16 +1150,16 @@ async function sickScene(i){
   $("sbg").src = IMG.bg_약방; $("act").src = IMG.c_실패_1; $("res").className = "res panel";
   document.querySelector(".scene").classList.add("withT"); $("tch").src = IMG.t_허의원;
   $("cap").textContent = "앓아누움 · 의원";
-  teacherSay("허의원", S.hp <= 0 ? "몸이 다 상했구나. 당분간 꼼짝 말고 누워 있어야 한다." : "울화가 꽉 막혀 병이 났구나. 공부도 좋지만 쉬어야 할 때는 쉬어야 한다.");
+  teacherSay("허의원", S.hp <= 0 ? "몸이 다 상했구나. 당분간 꼼짝 말고 누워 있어야 한다." : "스트레스가 꽉 쌓여 병이 났구나. 공부도 좋지만 쉬어야 할 때는 쉬어야 한다.");
   kkSay("걱정", lost.length ? `아씨가 앓아누우셨사옵니다! 남은 일정(<b>${lost.join(", ")}</b>)은 모두 날아갔사옵니다…` : "아씨가 앓아누우셨사옵니다! 다음엔 꼭 <b>휴식</b>을 넣어 주시옵소서…");
   const fee = Math.min(6, S.money); S.money -= fee; const dUl = 45 - S.ul, dHp = Math.max(S.hp, 50) - S.hp; S.ul = 45; S.hp += dHp;
   showImpact("sick");
   const b = $("badge"); b.innerHTML = "앓아<br>누움"; b.className = "badge"; void b.offsetWidth; b.className = "badge show sick";
-  $("res").innerHTML = `<div class="rh"><span>병치레</span>의원 다녀옴</div>` + [["ul","火","울화",dUl],["hp","力","체력",dHp],["money","錢","약값",-fee]].map(([k,g,n,d], j) =>
+  $("res").innerHTML = `<div class="rh"><span>병치레</span>의원 다녀옴</div>` + [["ul","火","스트레스",dUl],["hp","力","체력",dHp],["money","錢","약값",-fee]].map(([k,g,n,d], j) =>
     `<div class="rr ${k === "ul" ? (d < 0 ? "up" : "down") : d >= 0 ? "up" : "down"}" style="--d:${j * 120 + 150}ms"><i class="ri">${g}</i><span class="rn">${n}</span><span class="rb money">${k === "money" ? S.money + "냥 남음" : k === "ul" ? "45로 내려감" : "50까지 회복"}</span><b class="rv">${d > 0 ? "+" : d < 0 ? "−" : ""}${Math.abs(d)}${k === "money" ? "냥" : ""}</b></div>`).join("");
   $("res").classList.add("show"); renderStats(); await wait(4200);
 }
-// 성공률: 울화·체력이 나쁠수록 실패, 잘하는 능력일수록 대성공
+// 성공률: 스트레스·체력이 나쁠수록 실패, 잘하는 능력일수록 대성공
 function odds(a){
   if (a.kind === "rest") return {failP: 0, greatP: 0};
   let failP = (a.kind === "job" ? 0.10 : 0.15) + Math.max(0, S.ul - 40) * 0.006 + (S.hp < 15 ? 0.3 : S.hp < 30 ? 0.2 : 0);
@@ -1193,7 +1193,7 @@ async function runSlot(i){
   $("cap").textContent = `${SLOT_NAMES[i]} · ${a.name}`;
   const sc = document.querySelector(".scene"); sc.classList.toggle("withT", !!a.tch); $("tsay").className = "tsay";
   if (a.tch) { $("tch").src = IMG["t_" + a.tch]; teacherSay(a.tch, a.tline); }
-  // 결과 판정: 체력이 낮고 울화가 높을수록 실패가 잦다
+  // 결과 판정: 체력이 낮고 스트레스가 높을수록 실패가 잦다
   let result = "ok";
   if (a.kind !== "rest") {
     const { failP, greatP } = odds(a);
@@ -1261,12 +1261,12 @@ async function startMonth(){
 function endMonth(msg, sick){
   invFix(); const se = SEASON(S.month), wc = wearC(); let pen = "";
   const fxs = [];
-  if (wc.season === se && wc.fx.cozy) { S.ul = clamp(S.ul - wc.fx.cozy, 0, 100); fxs.push(`${COZY[se]} 덕에 울화 −${wc.fx.cozy}`); }
+  if (wc.season === se && wc.fx.cozy) { S.ul = clamp(S.ul - wc.fx.cozy, 0, 100); fxs.push(`${COZY[se]} 덕에 스트레스 −${wc.fx.cozy}`); }
   for (const k in FXN) if (wc.fx[k]) { S[k] = clamp(S[k] + wc.fx[k], 0, MAX); fxs.push(`${FXN[k]} +${wc.fx[k]}`); }
   if (fxs.length) pen += ` <b>${wc.name}</b> 효과: ${fxs.join(", ")}.`;
   if (wc.season !== se && wc.season !== "사철") { const opp = OPP[se] === wc.season, dh = opp ? 15 : 6, du = opp ? 12 : 5;
     S.hp = clamp(S.hp - dh, 0, 100); S.ul = clamp(S.ul + du, 0, 100);
-    pen += ` 그런데 철에 안 맞는 옷 때문에 ${opp ? (se === "겨울" ? "고뿔이 드셨사옵니다" : "더위를 드셨사옵니다") : "몸이 찌뿌둥하시옵니다"} (체력 −${dh}, 울화 +${du}).`; }
+    pen += ` 그런데 철에 안 맞는 옷 때문에 ${opp ? (se === "겨울" ? "고뿔이 드셨사옵니다" : "더위를 드셨사옵니다") : "몸이 찌뿌둥하시옵니다"} (체력 −${dh}, 스트레스 +${du}).`; }
   S.money += 10; S.month++;
   if (S.month > 12) { S.month = 1; S.year++; }
   if (S.month === 3) S.age++;
@@ -1396,7 +1396,7 @@ const FOES = {
   장난꾸러기도깨비: {img:"m_장난꾸러기도깨비", hp:22, atk:4, gold:6, item:"방망이파편", line:"\"히히! 내 방망이 맛 좀 볼테냐?\""},
   두꺼비: {img:"m_두꺼비", hp:10, atk:2, gold:2, item:"부럼", line:"커다란 두꺼비가 길을 막고 꿈쩍도 않는다."}
 };
-const TREASURE = [["인삼", "인삼 한 뿌리를 캤다! 체력 +15", () => S.hp = clamp(S.hp + 15, 0, 100)], ["노리개", "고운 노리개를 주웠다! 매력 +3", () => S.mae = clamp(S.mae + 3, 0, MAX)], ["은비녀", "은비녀가 들어 있다! 팔아서 8냥", () => S.money += 8], ["행운부적", "행운 부적이다! 울화 −10", () => S.ul = clamp(S.ul - 10, 0, 100)]];
+const TREASURE = [["인삼", "인삼 한 뿌리를 캤다! 체력 +15", () => S.hp = clamp(S.hp + 15, 0, 100)], ["노리개", "고운 노리개를 주웠다! 매력 +3", () => S.mae = clamp(S.mae + 3, 0, MAX)], ["은비녀", "은비녀가 들어 있다! 팔아서 8냥", () => S.money += 8], ["행운부적", "행운 부적이다! 스트레스 −10", () => S.ul = clamp(S.ul - 10, 0, 100)]];
 let T = null;
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 function atkPow(){ const w = GEAR.find(g => g.id === S.inv.weapon); return (w ? w.atk : 0) + Math.floor(S.mu / 20); }
@@ -1429,7 +1429,7 @@ function nextStep(){
       ["\"아니에요. 제 것은 낡은 나무 비녀예요.\"", () => { S.mae = clamp(S.mae + 5, 0, MAX); S.ye = clamp(S.ye + 3, 0, MAX); S.money += 15; T.got.push("금비녀");
         tSay("\"정직하구나!\" 선녀가 나무 비녀와 함께 <b>금비녀</b>까지 내주었다. (매력 +5, 예절 +3, 15냥)", [["▶ 계속 간다", () => { $("tripBg").src = IMG.bg_뒷산오솔길; nextStep(); }]]); }],
       ["\"네! 그게 제 비녀예요!\"", () => { S.ul = clamp(S.ul + 8, 0, 100);
-        tSay("선녀는 쓸쓸히 웃더니 물속으로 사라졌다… 나무 비녀도 돌아오지 않았다. (울화 +8)", [["▶ 계속 간다", () => { $("tripBg").src = IMG.bg_뒷산오솔길; nextStep(); }]]); }]]); }
+        tSay("선녀는 쓸쓸히 웃더니 물속으로 사라졌다… 나무 비녀도 돌아오지 않았다. (스트레스 +8)", [["▶ 계속 간다", () => { $("tripBg").src = IMG.bg_뒷산오솔길; nextStep(); }]]); }]]); }
 }
 function fightCh(){ return [["⚔ 공격", () => fight("atk")], ["🛡 막기", () => fight("def")], ["🏃 도망", () => fight("run")]]; }
 function fight(act){
@@ -1451,7 +1451,7 @@ function endTrip(ok){
   if (ok) S.ul = clamp(S.ul - 15, 0, 100);
   $("trip").classList.remove("show"); setView("home"); S.plan = [null, null, null, null];
   const got = T.got.length ? ` 얻은 것: <b>${T.got.join(", ")}</b>.` : "";
-  endMonth(ok ? `뒷산 유람을 무사히 마치고 돌아왔사옵니다! 바람을 쐬니 울화가 풀리셨사옵니다.${got}` : `아이고 아씨… 무리하셨사옵니다. 다음엔 더 좋은 무기를 마련하시지요.${got}`, !ok);
+  endMonth(ok ? `뒷산 유람을 무사히 마치고 돌아왔사옵니다! 바람을 쐬니 스트레스가 풀리셨사옵니다.${got}` : `아이고 아씨… 무리하셨사옵니다. 다음엔 더 좋은 무기를 마련하시지요.${got}`, !ok);
   renderStats(); renderPlan();
 }
 
