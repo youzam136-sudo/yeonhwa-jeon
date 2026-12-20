@@ -1023,6 +1023,26 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .frv{flex-direction:column;gap:.3em}
 .fsay img.rvimg{width:4.2em!important;height:4.2em!important}
 .frv img.rvimg{width:4.6em!important;height:4.6em!important}.fsay img.rvimg{width:5em!important;height:5em!important}
+
+.scene .act{width:58%!important;height:82%!important;object-fit:contain!important;object-position:50% 100%}
+.scene.withT .act{width:50%!important}
+
+.scene .act.wide{width:46%!important;height:64%!important}
+
+.scene .act{height:74%!important}
+.scene .act.wide{height:62%!important}
+/* contest stage */
+.fstage{position:relative;max-width:46em;margin:0 auto;height:22em;border-radius:1.2em;overflow:hidden;border:1px solid #d8b27c;background:radial-gradient(ellipse at 50% 20%,rgba(255,220,160,.35),rgba(40,10,24,.9) 70%);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.fstage::before{content:"";position:absolute;left:50%;top:-20%;width:60%;height:140%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,240,200,.28),transparent 70%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)}
+.fstage .who{position:absolute;left:4%;bottom:0;height:96%;max-width:48%;object-fit:contain;object-position:50% 100%;animation:tin .5s ease both;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
+.fstage .who.port{left:8%;bottom:8%;height:80%;border-radius:1em;border:2px solid #d8b27c}
+.fstage .info{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:44%;text-align:center}
+.fstage .info em{display:block;font-style:normal;font-size:.85em;color:#e6c995;letter-spacing:.2em}
+.fstage .info b{display:block;font-family:"Busan Dandi",serif;font-size:2em;margin:.2em 0 .4em}
+.fstage .info .doing{color:#f3e6c8;font-size:.95em;margin-bottom:.8em}
+.fstage .info .big{font-family:"Busan Dandi",serif;font-size:3.6em;font-weight:800;color:#ffe08a;text-shadow:0 0 18px rgba(255,200,100,.6);font-variant-numeric:tabular-nums}
+.fstage .info small{color:#cdb07a}
+.fstage .cnt{position:absolute;left:50%;top:.8em;transform:translateX(-50%);font-size:.8em;color:#e9d6b4;letter-spacing:.2em}
 </style>
 </head>
 <body>
@@ -1608,10 +1628,21 @@ async function runFest(c){
   $("fBody").innerHTML = `<div class="frows">` + all.map((x, i) => `<div class="frow ${x.me ? "me" : ""} ${x.rk ? "rv" : ""}" data-i="${i}">
       <span class="fp">${x.me ? `<img src="${ageImg()}" alt="">` : x.rk ? rvPic(x.rk) : `<span class="rvc sm">${x.n.slice(-2, -1)}</span>`}</span>
       <b>${x.n}${x.rk ? " <em>맞수</em>" : ""}</b><span class="fbar"><i></i></span><span class="fsc">–</span><span class="frk"></span></div>`).join("") + `</div><div class="fres" id="fRes"></div>`;
-  for (let i = 0; i < all.length; i++) { await wait(650); const r = $("fBody").querySelector(`.frow[data-i="${i}"]`); r.classList.add("on");
-    r.querySelector(".fbar i").style.width = Math.max(6, all[i].s / mx * 100) + "%"; await wait(450); r.querySelector(".fsc").textContent = all[i].s; }
+  const rowsHTML = $("fBody").innerHTML; const ANIM = {si:"시짓기", gr:"그림", ga:"가야금", mu:"활쏘기", ch:"춤"}, DO = {si:"붓을 들어 시를 짓는 중…", gr:"붓끝으로 산수를 그리는 중…", ga:"가야금 가락을 뜯는 중…", mu:"시위를 당기는 중…", ch:"부채를 펼쳐 춤추는 중…"};
+  const actPic = () => { const ak = ageKey(), an = ANIM[c.id], alt = {시짓기:"서당", 춤:"산책"}[an];
+    for (const a of [an, alt]) for (const n of [2, 3, 1]) { const s = IMG[`c_${a}_${n}_${ak}`] || (ak >= 14 && IMG[`c_${a}_${n}_14`]) || IMG[`c_${a}_${n}`]; if (s) return s; } return ageImg(); };
+  for (let i = 0; i < all.length; i++) { const x = all[i];
+    const pic = x.me ? `<img class="who" src="${actPic()}" alt="">` : x.rk && (IMG["rv_" + x.rk + (S.age >= 18 ? "_18" : S.age >= 14 ? "_14" : "")] || IMG["rv_" + x.rk]) ? `<img class="who port" src="${IMG["rv_" + x.rk + (S.age >= 18 ? "_18" : S.age >= 14 ? "_14" : "")] || IMG["rv_" + x.rk]}" alt="">` : "";
+    $("fBody").innerHTML = `<div class="fstage"><div class="cnt">${i + 1} / ${all.length}</div>${pic}<div class="info" style="${pic ? "" : "right:0;left:0;width:auto;transform:translateY(-50%)"}"><em>${x.me ? "우리 아씨" : x.rk ? "맞수" : "참가자"}</em><b>${x.n}</b><div class="doing">${DO[c.id]}</div><div class="big" id="fBig">·</div><small>점</small></div></div>`;
+    await wait(x.me || x.rk ? 1300 : 700); const big = $("fBig"); const steps = 12;
+    for (let k = 1; k <= steps; k++) { big.textContent = Math.round(x.s * k / steps); await wait(45); }
+    if (x.me) sfx("success", .5); await wait(x.me || x.rk ? 1000 : 500); }
+  $("fBody").innerHTML = rowsHTML; $("fLead").innerHTML = `심사 결과를 발표하옵니다!`;
+  for (let i = 0; i < all.length; i++) { await wait(180); const r = $("fBody").querySelector(`.frow[data-i="${i}"]`); r.classList.add("on");
+    r.querySelector(".fbar i").style.width = Math.max(6, all[i].s / mx * 100) + "%"; r.querySelector(".fsc").textContent = all[i].s; }
   await wait(700);
-  const rank = [...all].sort((a, b) => b.s - a.s); rank.forEach((x, k) => { if (k < 3) { const r = $("fBody").querySelector(`.frow[data-i="${all.indexOf(x)}"]`); r.classList.add("p" + k); r.querySelector(".frk").textContent = PRIZE[k].n; } });
+  const rank = [...all].sort((a, b) => b.s - a.s); { const box = $("fBody").querySelector(".frows"); rank.forEach(x => box.appendChild(box.querySelector(`.frow[data-i="${all.indexOf(x)}"]`))); }
+  rank.forEach((x, k) => { if (k < 3) { const r = $("fBody").querySelector(`.frow[data-i="${all.indexOf(x)}"]`); r.classList.add("p" + k); r.querySelector(".frk").textContent = PRIZE[k].n; } });
   const pos = rank.indexOf(me), beat = me.s > rv.s; sfx(pos === 0 ? "great" : pos < 3 ? "success" : "fail", .7);
   let msg;
   if (pos < 3) { const P = PRIZE[pos]; S.money += P.m; for (const k in P.x) S[k] = clamp(S[k] + P.x[k], 0, MAX); S.ul = clamp(S.ul - 10, 0, 100);
@@ -2021,6 +2052,7 @@ $("tabs").addEventListener("click", e => { const b = e.target.closest("button");
 document.querySelectorAll("img[data-u]").forEach(i => i.src = IMG["u_" + i.dataset.u]);
 document.querySelectorAll("img[data-u3]").forEach(i => i.src = IMG["u3_" + i.dataset.u3]);
 $("bg").src = IMG["bg_연화방"]; $("kkBody").src = IMG.kk_full;
+$("act").addEventListener("load", () => { const i = $("act"); i.classList.toggle("wide", i.naturalWidth / i.naturalHeight > 1.15); });
 applyName();
 { let skip = false; try { skip = !!sessionStorage.getItem("yh_skiptitle"); sessionStorage.removeItem("yh_skiptitle"); } catch(e) {}
   if (!skip) openTitle(); else if (!S.setup) setTimeout(openSetup, 300); }
