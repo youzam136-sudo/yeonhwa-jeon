@@ -1090,6 +1090,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .vn .pskip{z-index:4}
 @media (max-aspect-ratio:1/1){ .vn{position:fixed!important} .vn .vch{height:55%;bottom:22%;max-width:60%} .vn .vbig{height:48%;bottom:24%;max-width:94%} .vbox{left:3%;right:3%;font-size:13px} }
 .vn .vch.bust{height:60%;bottom:18%;border-radius:1em}.vn .vbig.bust{height:56%;bottom:22%}
+.card .neg{color:#ff9a8a}
 </style>
 </head>
 <body>
@@ -1267,13 +1268,13 @@ const ACTS = [
   {id:"chim", anim:"침술", age:16, tch:"허의원", tline:"혈자리를 한 치만 틀려도 사람이 상한다. 정신 바짝 차려라.", name:"침술", kind:"class", cost:10, bg:"bg_약재상", gain:{ui:18}, side:{ul:16, hp:-4}},
   {id:"byeong", anim:"병법", age:16, tch:"강교관", tline:"싸움은 칼보다 머리로 이기는 것이오.", name:"병법", kind:"class", cost:8, bg:"bg_연습마당", gain:{mu:10, hak:8}, side:{ul:15, hp:-5}},
   {id:"errand", anim:"심부름", tch:"허의원", tline:"이 약첩을 윗마을 김 진사 댁에 전해 다오.", name:"약방 심부름", kind:"job", pay:2, bg:"bg_약방", gain:{ui:5}, side:{ul:3, hp:-6}},
-  {id:"market", anim:"장사", tch:"방물장수", tline:"아가씨, 목청 좋게 손님 좀 불러 주시오!", name:"장터 장사", kind:"job", pay:5, bg:"bg_장터", gain:{sang:8}, side:{ul:5, hp:-3}},
-  {id:"tavern", age:12, anim:"주막", tch:"주모", tline:"어서 오시게! 국밥 두 그릇 날라 주게.", name:"주막 일", kind:"job", pay:8, bg:"bg_주막", gain:{sang:4, mae:2}, side:{ye:-3, ul:6, hp:-4}},
-  {id:"laundry", anim:"빨래", age:10, tch:"빨래터아낙들", tline:"얘, 방망이는 이렇게 두드리는 거란다!", name:"빨래터 일", kind:"job", pay:3, bg:"bg_빨래터", gain:{mae:1}, side:{ul:3, hp:-7}},
-  {id:"copy", anim:"필사", age:12, tch:"서책방주인", tline:"한 글자라도 틀리면 품삯은 없소.", name:"서책 필사", kind:"job", pay:6, bg:"bg_서책방", gain:{hak:4}, side:{ul:6, hp:-2}},
+  {id:"market", anim:"장사", tch:"방물장수", tline:"아가씨, 목청 좋게 손님 좀 불러 주시오!", name:"장터 장사", kind:"job", pay:5, bg:"bg_장터", gain:{sang:8}, side:{ul:5, hp:-4, ye:-1}},
+  {id:"tavern", age:12, anim:"주막", tch:"주모", tline:"어서 오시게! 국밥 두 그릇 날라 주게.", name:"주막 일", kind:"job", pay:8, bg:"bg_주막", gain:{sang:4, mae:2}, side:{ye:-4, mae:-1, ul:6, hp:-5}},
+  {id:"laundry", anim:"빨래", age:10, tch:"빨래터아낙들", tline:"얘, 방망이는 이렇게 두드리는 거란다!", name:"빨래터 일", kind:"job", pay:3, bg:"bg_빨래터", gain:{mae:1}, side:{ul:3, hp:-8, mae:-2}},
+  {id:"copy", anim:"필사", age:12, tch:"서책방주인", tline:"한 글자라도 틀리면 품삯은 없소.", name:"서책 필사", kind:"job", pay:6, bg:"bg_서책방", gain:{hak:4}, side:{ul:6, hp:-2, mu:-1}},
   {id:"cloth", anim:"포목", age:14, tch:"포목점주인", tline:"비단은 손끝으로 살살 만지시오.", name:"포목점 점원", kind:"job", pay:9, bg:"bg_포목점", gain:{sang:6, ye:2}, side:{ul:5, hp:-3}},
-  {id:"smith", anim:"대장간", age:14, tch:"대장장이", tline:"풀무질 멈추면 쇠가 식는다!", name:"대장간 일", kind:"job", pay:10, bg:"bg_대장간", gain:{mu:6}, side:{ul:5, hp:-12}},
-  {id:"ledger", anim:"장부", age:16, tch:"황객주", tline:"이 장부, 셈이 하나도 안 맞는구먼. 맞춰 보게.", name:"객주 장부 정리", kind:"job", pay:14, bg:"bg_장부방", gain:{sang:10, hak:3}, side:{ul:8, hp:-3}},
+  {id:"smith", anim:"대장간", age:14, tch:"대장장이", tline:"풀무질 멈추면 쇠가 식는다!", name:"대장간 일", kind:"job", pay:10, bg:"bg_대장간", gain:{mu:6}, side:{ul:5, hp:-12, mae:-4, ye:-2}},
+  {id:"ledger", anim:"장부", age:16, tch:"황객주", tline:"이 장부, 셈이 하나도 안 맞는구먼. 맞춰 보게.", name:"객주 장부 정리", kind:"job", pay:14, bg:"bg_장부방", gain:{sang:10, hak:3}, side:{ul:8, hp:-3, mae:-1}},
   {id:"gibang", age:16, risk:true, tch:"기방예인", tline:"오늘 연회는 큰 손님들이니, 가야금 소리 한 점 흐트러지면 안 된다.", name:"기방 연회 연주", kind:"job", pay:22, bg:"bg_잔칫집마당", anim:"가야금", gain:{gi:8, mae:4}, side:{ye:-8, ul:4, hp:-4}},
   {id:"rest", name:"집에서 쉬기", kind:"rest", bg:"bg_연화방", anim:"집휴식", gain:{}, side:{hp:20, ul:-25}, kkl:"아씨가 이불 속에서 꼼짝도 안 하셨사옵니다. 푹 쉬셨사옵니다."},
   {id:"walk", name:"연못 정자 산책", kind:"rest", bg:"bg_연못정자", anim:"산책", gain:{mae:1}, side:{hp:8, ul:-20}, kkl:"연꽃 구경에 아씨 얼굴이 활짝 피셨사옵니다."},
@@ -1283,18 +1284,19 @@ const ACTS = [
   {id:"sea", name:"바닷가 여행", kind:"rest", cost:15, bg:"bg_바닷가바위", anim:"바다", gain:{mae:3}, side:{hp:15, ul:-60}, kkl:"난생처음 보는 바다에 아씨가 한참을 말을 잊으셨사옵니다."}
 ];
 // ───── 수업 단계: 실력이 오르면 수업료↑, 오르는 폭↑ ─────
-const TIERS = [{n:"초급", at:0, c:1, g:1, u:0}, {n:"중급", at:80, c:2.5, g:1.5, u:3}, {n:"고급", at:200, c:5, g:2.1, u:6}];
-const tierOf = a => { if (a.kind !== "class") return null; const k = Object.keys(a.gain0)[0], v = (typeof S !== "undefined" && S) ? S[k] || 0 : 0; return v >= 200 ? TIERS[2] : v >= 80 ? TIERS[1] : TIERS[0]; };
-ACTS.forEach(a => { if (a.kind !== "class") return; a.gain0 = a.gain; a.cost0 = a.cost || 0; a.side0 = a.side;
+const TIERS = [{n:"초급", at:0, c:1, g:1, u:0, f:0}, {n:"중급", at:60, c:3, g:1.35, u:5, f:.08, hp:-3}, {n:"고급", at:150, c:6, g:1.7, u:9, f:.16, hp:-6}];
+const tierOf = a => { if (a.kind !== "class") return null; const k = Object.keys(a.gain0)[0], v = (typeof S !== "undefined" && S) ? S[k] || 0 : 0; return v >= 150 ? TIERS[2] : v >= 60 ? TIERS[1] : TIERS[0]; };
+ACTS.forEach(a => { if (a.kind === "job") for (const k in a.gain) a.gain[k] = Math.max(1, Math.round(a.gain[k] * .55)); });
+ACTS.forEach(a => { if (a.kind !== "class") return; for (const k in a.gain) a.gain[k] = Math.max(1, Math.round(a.gain[k] * .5)); a.gain0 = a.gain; a.cost0 = a.cost || 0; a.side0 = a.side;
   Object.defineProperty(a, "gain", {get(){ const T = tierOf(this); const o = {}; for (const k in this.gain0) o[k] = Math.round(this.gain0[k] * T.g); return o; }});
   Object.defineProperty(a, "cost", {get(){ return Math.round(this.cost0 * tierOf(this).c); }});
-  Object.defineProperty(a, "side", {get(){ const s = Object.assign({}, this.side0); s.ul = (s.ul || 0) + tierOf(this).u; return s; }}); });
+  Object.defineProperty(a, "side", {get(){ const T = tierOf(this), s = Object.assign({}, this.side0); s.ul = (s.ul || 0) + T.u; if (T.hp) s.hp = (s.hp || 0) + T.hp; return s; }}); });
 
 const SLOT_NAMES = ["첫째 주","둘째 주","셋째 주","넷째 주"];
 const GLYPH = {sanhak:"算", seoye:"筆", jasu:"繡", geom:"劍", chum:"舞", si:"詩", gung:"宮", chim:"鍼", byeong:"兵", laundry:"濯", copy:"書", cloth:"緞", smith:"鐵", ledger:"帳", gibang:"妓", errand:"藥", market:"市", tavern:"酒", rest:"休", walk:"蓮", street:"街", boat:"舟", valley:"溪", sea:"海"};
 const STAT_KO = {hak:"학문", ye:"예절", gi:"기예", ui:"의술", mu:"무예", sang:"상재", mae:"매력", hp:"체력", ul:"스트레스"};
 const gainText = a => { const g = Object.entries(a.gain).map(([k, v]) => `${STAT_KO[k]} +${v}`);
-  if (a.side.ul) g.push(`스트레스 ${a.side.ul > 0 ? "+" : "−"}${Math.abs(a.side.ul)}`); if (a.kind === "rest" && a.side.hp) g.push(`체력 +${a.side.hp}`); if (a.pay) g.push(`+${a.pay}냥`); return g.join(" · "); };
+  if (a.side.ul) g.push(`스트레스 ${a.side.ul > 0 ? "+" : "−"}${Math.abs(a.side.ul)}`); if (a.kind === "rest" && a.side.hp) g.push(`체력 +${a.side.hp}`); for (const k of ["mae","ye","mu","hak","gi"]) if (a.side[k] < 0) g.push(`<span class="neg">${STAT_KO[k]} ${a.side[k]}</span>`); if (a.kind !== "rest" && a.side.hp <= -8) g.push(`<span class="neg">체력 ${a.side.hp}</span>`); if (a.pay) g.push(`+${a.pay}냥`); return g.join(" · "); };
 
 let S;
 function fresh(){ return {year:1, month:3, age:8, money:30, hp:70, ul:10, hak:5, ye:5, gi:5, ui:5, mu:5, sang:5, mae:10, plan:[null,null,null,null], cur:0, inv:{own:["봄"], wear:"봄", weapon:null, armor:null, bag:[]}}; }
@@ -1647,14 +1649,14 @@ const CONTESTS = [
   {id:"mu", n:"활쏘기 대회", sub:"과녁 맞히기", st:{mu:.85, hp:.15}, rv:"다온", ico:"弓"},
   {id:"ch", n:"춤 마당", sub:"부채춤", st:{gi:.5, mae:.5}, rv:"홍련", ico:"舞"}];
 const EXTRAS = ["김씨 댁 순덕", "박 진사 댁 연이", "약방 집 복실", "주막 딸 꽃님", "역관 댁 은비", "포목점 딸 말순"];
-const PRIZE = [{n:"장원", m:40, x:{mae:5}}, {n:"차상", m:20, x:{mae:3}}, {n:"차하", m:10, x:{mae:1}}];
+const PRIZE = [{n:"장원", m:40, x:{mae:6}}, {n:"차상", m:20, x:{mae:3}}, {n:"차하", m:10, x:{mae:1}}];
 const cScore = c => Math.round(Object.entries(c.st).reduce((s, [k, w]) => s + (S[k] || 0) * w, 0));
 function festDue(){ return S.setup && S.month === 9 && S.festY !== S.year; }
 function openFest(){
   S.festArm = false; const bg = "bg_추석대회장";
   $("fBg").src = BG(bg) || IMG[bg] || BG("bg_장터"); $("fTitle").textContent = "한가위 재주 겨루기"; $("fSub").textContent = "CHUSEOK FESTIVAL";
-  $("fLead").innerHTML = `${S.year}년차 한가위, 한양 저잣거리에 재주 겨루기가 열렸사옵니다!<br>${S.name} 아씨는 어느 마당에 나가시겠사옵니까?`;
-  $("fBody").innerHTML = `<div class="fcards">` + CONTESTS.map(c => { const R = RIVALS[c.rv], sc = cScore(c), star = sc >= 150 ? "★★★" : sc >= 70 ? "★★☆" : "★☆☆";
+  $("fLead").innerHTML = `${S.year}년차 한가위, 한양 저잣거리에 재주 겨루기가 열렸사옵니다!<br>${S.name} 아씨는 어느 마당에 나가시겠사옵니까?<br><small>올해 장원 상금 <b>${Math.round(40 * (1 + (S.age - 8) * .35))}냥</b> · 나이가 들수록 상금이 커지옵니다</small>`;
+  $("fBody").innerHTML = `<div class="fcards">` + CONTESTS.map(c => { const R = RIVALS[c.rv], sc = cScore(c), rvE = 105 + (S.age - 8) * 45 + (S.age - 8) ** 2 * 1.5, star = sc >= rvE ? "★★★" : sc >= rvE * .7 ? "★★☆" : "★☆☆";
     return `<button class="fcard" data-c="${c.id}"><i>${c.ico}</i><b>${c.n}</b><small>${c.sub}</small><span class="fs">아씨 실력 ${star}</span>
       <span class="frv">${rvPic(c.rv)}<em>맞수 · ${R.full}</em></span></button>`; }).join("") +
     `</div><button class="fskip" id="fSkip">이번엔 구경만 한다 <small>스트레스 −15</small></button>`;
@@ -1670,9 +1672,9 @@ $("fest").addEventListener("click", e => {
 function closeFest(msg){ $("fest").classList.remove("show"); renderPlan(); if (msg) kkSay("웃음", msg); else report(); }
 async function runFest(c){
   S.festY = S.year; const R = RIVALS[c.rv], yr = S.age - 8;
-  const me = {n:S.name, me:true, s: cScore(c) + rnd(0, 25)};
-  const rv = {n:R.full, rk:c.rv, s: Math.round(30 + yr * 17 + rnd(0, 25))};
-  const ex = [...EXTRAS].sort(() => Math.random() - .5).slice(0, 3).map(n => ({n, s: Math.round(15 + yr * 10 + rnd(0, 30))}));
+  const me = {n:S.name, me:true, s: cScore(c) + rnd(0, 20)};
+  const rv = {n:R.full, rk:c.rv, s: Math.round(90 + yr * 45 + yr * yr * 1.5 + rnd(0, 30))};
+  const ex = [...EXTRAS].sort(() => Math.random() - .5).slice(0, 3).map(n => ({n, s: Math.round((60 + yr * 32 + yr * yr) * (.75 + Math.random() * .35))}));
   const all = [me, rv, ...ex].sort(() => Math.random() - .5), mx = Math.max(...all.map(x => x.s), 1);
   $("fTitle").textContent = c.n; $("fSub").textContent = c.sub.toUpperCase ? "CONTEST" : "";
   $("fLead").innerHTML = `${all.length}명이 겨루옵니다. 맞수는 <b>${R.full}</b> — ${R.who}.`;
@@ -1726,7 +1728,7 @@ async function runFest(c){
   rank.forEach((x, k) => { if (k < 3) { const r = $("fBody").querySelector(`.frow[data-i="${all.indexOf(x)}"]`); r.classList.add("p" + k); r.querySelector(".frk").textContent = PRIZE[k].n; } });
   const pos = rank.indexOf(me), beat = me.s > rv.s; sfx(pos === 0 ? "great" : pos < 3 ? "success" : "fail", .7);
   let msg;
-  if (pos < 3) { const P = PRIZE[pos]; S.money += P.m; for (const k in P.x) S[k] = clamp(S[k] + P.x[k], 0, MAX); S.ul = clamp(S.ul - 10, 0, 100);
+  if (pos < 3) { const P = Object.assign({}, PRIZE[pos], {m: Math.round(PRIZE[pos].m * (1 + yr * .35))}); S.money += P.m; for (const k in P.x) S[k] = clamp(S[k] + P.x[k], 0, MAX); S.ul = clamp(S.ul - 10, 0, 100);
     S.fame = (S.fame || 0) + (3 - pos); msg = `<b>${P.n}</b>이옵니다! 상금 <b>${P.m}냥</b>${Object.entries(P.x).map(([k, v]) => ` · ${STAT_KO[k]} +${v}`).join("")} · 스트레스 −10`; }
   else { S.ul = clamp(S.ul + 5, 0, 100); msg = `이번엔 ${pos + 1}등… 아깝사옵니다. (스트레스 +5)`; }
   S.rv = S.rv || {}; S.rv[c.rv] = S.rv[c.rv] || {w:0, l:0}; S.rv[c.rv][beat ? "w" : "l"]++; save(); renderStats();
@@ -1855,6 +1857,7 @@ async function sickScene(i){
 function odds(a){
   if (a.kind === "rest") return {failP: 0, greatP: 0};
   let failP = (a.kind === "job" ? 0.10 : 0.15) + Math.max(0, S.ul - 40) * 0.006 + (S.hp < 15 ? 0.3 : S.hp < 30 ? 0.2 : 0);
+  { const T = tierOf(a); if (T) failP += T.f; }
   failP = Math.min(failP, 0.75);
   const main = Object.keys(a.gain)[0], lv = main ? S[main] / MAX : 0;
   return {failP, greatP: Math.min(0.07 + lv * 0.13, 0.2)};
