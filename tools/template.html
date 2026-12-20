@@ -1043,6 +1043,28 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .fstage .info .big{font-family:"Busan Dandi",serif;font-size:3.6em;font-weight:800;color:#ffe08a;text-shadow:0 0 18px rgba(255,200,100,.6);font-variant-numeric:tabular-nums}
 .fstage .info small{color:#cdb07a}
 .fstage .cnt{position:absolute;left:50%;top:.8em;transform:translateX(-50%);font-size:.8em;color:#e9d6b4;letter-spacing:.2em}
+
+/* comic contest */
+.comic{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;max-width:62em;margin:0 auto;height:21em}
+.comic .pn{position:relative;overflow:hidden;border:4px solid #1a0d10;border-radius:.3em;transform:rotate(var(--r));box-shadow:7px 7px 0 rgba(0,0,0,.75);
+  background:repeating-conic-gradient(from 0deg at 50% 60%,#fff6e0 0 4deg,#f3d9b0 4deg 8deg);opacity:0;animation:pnin .45s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:var(--d)}
+@keyframes pnin{from{opacity:0;transform:rotate(var(--r)) scale(.6)}to{opacity:1;transform:rotate(var(--r)) scale(1)}}
+.comic .pn img{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.comic .pn.glyph span,.comic .pn .dd{position:absolute;inset:0;display:grid;place-items:center;font-family:"Busan Dandi",serif;font-size:3.2em;font-weight:800;color:#3a1220}
+.comic .pn.drum{background:repeating-conic-gradient(from 0deg at 50% 50%,#2a1020 0 5deg,#4a1830 5deg 10deg)}.comic .pn.drum .dd{color:#ffe08a;font-size:1.8em}
+.comic .pn.win{background:repeating-conic-gradient(from 0deg at 50% 55%,#fff1b0 0 5deg,#ffc86a 5deg 10deg)}
+.comic .bub{position:absolute;left:6%;right:6%;top:5%;padding:.5em .7em;background:#fff;color:#1a0d10;border:3px solid #1a0d10;border-radius:1.2em;font-size:.9em;line-height:1.5;text-align:center;box-shadow:3px 3px 0 #1a0d10}
+.comic .bub.r{top:auto;bottom:5%}.comic .bub em{display:block;font-style:normal;font-weight:700;color:#9a2a44;font-size:.85em}.comic .bub b{color:#9a2a44}
+.comic.intro{height:23em}
+.boom,.onoma{text-align:center;font-family:"Busan Dandi",serif;font-weight:800;color:#ffe08a;-webkit-text-stroke:2px #3a1220;text-shadow:4px 4px 0 #3a1220;animation:pnin .4s 1.6s cubic-bezier(.2,1.6,.4,1) both;--r:-4deg}
+.boom{font-size:3.4em;margin-top:.2em;letter-spacing:.3em}
+.onoma{position:relative;margin-top:-1.4em;font-size:2.4em;z-index:2;animation-delay:.9s}
+.ptag{display:flex;align-items:baseline;justify-content:center;gap:.7em;margin:-.4em 0 .8em;text-shadow:0 1px 4px #000}
+.ptag span{font-size:.75em;color:#cdb07a;letter-spacing:.2em}.ptag em{font-style:normal;font-size:.8em;color:#ff9ab0}.ptag b{font-family:"Busan Dandi",serif;font-size:1.6em}.ptag i{font-style:normal;color:#e6c995;font-size:.9em}
+.pscore{text-align:center;margin-top:.2em}.pscore b{font-family:"Busan Dandi",serif;font-size:3em;font-weight:800;color:#ffe08a;text-shadow:0 0 16px rgba(255,200,100,.6)}.pscore small{color:#cdb07a;margin-left:.3em}
+@media (max-aspect-ratio:1/1){ .comic{height:auto;grid-template-columns:1fr 1fr;grid-auto-rows:12em} }
+.comic .bub{top:auto!important;bottom:5%!important}.comic.intro .pn img{object-position:50% 0%;height:120%;top:0;bottom:auto}
+.ptag{font-size:1.1em}
 </style>
 </head>
 <body>
@@ -1629,17 +1651,40 @@ async function runFest(c){
       <span class="fp">${x.me ? `<img src="${ageImg()}" alt="">` : x.rk ? rvPic(x.rk) : `<span class="rvc sm">${x.n.slice(-2, -1)}</span>`}</span>
       <b>${x.n}${x.rk ? " <em>맞수</em>" : ""}</b><span class="fbar"><i></i></span><span class="fsc">–</span><span class="frk"></span></div>`).join("") + `</div><div class="fres" id="fRes"></div>`;
   const rowsHTML = $("fBody").innerHTML; const ANIM = {si:"시짓기", gr:"그림", ga:"가야금", mu:"활쏘기", ch:"춤"}, DO = {si:"붓을 들어 시를 짓는 중…", gr:"붓끝으로 산수를 그리는 중…", ga:"가야금 가락을 뜯는 중…", mu:"시위를 당기는 중…", ch:"부채를 펼쳐 춤추는 중…"};
-  const actPic = () => { const ak = ageKey(), an = ANIM[c.id], alt = {시짓기:"서당", 춤:"산책"}[an];
-    for (const a of [an, alt]) for (const n of [2, 3, 1]) { const s = IMG[`c_${a}_${n}_${ak}`] || (ak >= 14 && IMG[`c_${a}_${n}_14`]) || IMG[`c_${a}_${n}`]; if (s) return s; } return ageImg(); };
+  const SFXW = {si:"사각사각", gr:"슥슥", ga:"둥기둥~", mu:"휘익—탁!", ch:"얼쑤!"};
+  const ag = S.age >= 18 ? "_18" : S.age >= 14 ? "_14" : "", FS = k => IMG["fs_" + k];
+  const judge = FS("심사관") || IMG.t_운정선생 || IMG.t_김훈장;
+  const myFrames = () => { const ak = ageKey(), an = ANIM[c.id], alt = {시짓기:"서당", 춤:"산책"}[an], out = [];
+    for (const a of [an, alt]) { for (const n of [1, 2, 3, 4]) { const s = IMG[`c_${a}_${n}_${ak}`] || (ak >= 14 && IMG[`c_${a}_${n}_14`]) || IMG[`c_${a}_${n}`]; if (s) out.push(s); } if (out.length) break; }
+    return out.length ? out.slice(0, 3) : [ageImg()]; };
+  const rvFrames = rk => { const out = [1, 2, 3].map(n => FS(`${rk}${ag}_공연${n}`) || FS(`${rk}_공연${n}`)).filter(Boolean); if (out.length) return out;
+    const p = IMG["rv_" + rk + ag] || IMG["rv_" + rk]; return p ? [p] : []; };
+  const exFrames = n => { const k = n.split(" ").pop(); return [FS(k + "_공연1"), FS(k + "_공연2"), FS(k)].filter(Boolean); };
+  const panels = (srcs, glyph) => srcs.length ? srcs.map((s, k) => `<div class="pn" style="--r:${[-2, 1.5, -1][k % 3]}deg;--d:${k * 380}ms"><img src="${s}" alt=""></div>`).join("")
+    : `<div class="pn glyph" style="--r:-1deg;--d:0ms"><span>${glyph}</span></div>`;
+  // ① 만화 인트로: 심사관 등장
+  $("fBody").innerHTML = `<div class="comic intro"><div class="pn big" style="--r:-1.5deg;--d:0ms"><img src="${judge}" alt=""><div class="bub">에헴! 올해 한가위<br><b>${c.n}</b>을 시작하겠소!</div></div>
+    <div class="pn big" style="--r:1.5deg;--d:600ms">${rvFrames(c.rv)[0] ? `<img src="${rvFrames(c.rv)[0]}" alt="">` : ""}<div class="bub r"><em>${R.full}</em>${R.lose}</div></div>
+    <div class="pn big" style="--r:-1deg;--d:1200ms"><img src="${ageImg()}" alt=""><div class="bub"><em>${S.name}</em>질 수 없어요…!</div></div></div><div class="boom">開 始</div>`;
+  sfx("great", .5); await wait(3600);
+  // ② 참가자별 공연 (만화 컷 3장 → 점수)
   for (let i = 0; i < all.length; i++) { const x = all[i];
-    const pic = x.me ? `<img class="who" src="${actPic()}" alt="">` : x.rk && (IMG["rv_" + x.rk + (S.age >= 18 ? "_18" : S.age >= 14 ? "_14" : "")] || IMG["rv_" + x.rk]) ? `<img class="who port" src="${IMG["rv_" + x.rk + (S.age >= 18 ? "_18" : S.age >= 14 ? "_14" : "")] || IMG["rv_" + x.rk]}" alt="">` : "";
-    $("fBody").innerHTML = `<div class="fstage"><div class="cnt">${i + 1} / ${all.length}</div>${pic}<div class="info" style="${pic ? "" : "right:0;left:0;width:auto;transform:translateY(-50%)"}"><em>${x.me ? "우리 아씨" : x.rk ? "맞수" : "참가자"}</em><b>${x.n}</b><div class="doing">${DO[c.id]}</div><div class="big" id="fBig">·</div><small>점</small></div></div>`;
-    await wait(x.me || x.rk ? 1300 : 700); const big = $("fBig"); const steps = 12;
-    for (let k = 1; k <= steps; k++) { big.textContent = Math.round(x.s * k / steps); await wait(45); }
-    if (x.me) sfx("success", .5); await wait(x.me || x.rk ? 1000 : 500); }
+    const fr = x.me ? myFrames() : x.rk ? rvFrames(x.rk) : exFrames(x.n);
+    $("fBody").innerHTML = `<div class="ptag"><span>${i + 1} / ${all.length}</span><em>${x.me ? "우리 아씨" : x.rk ? "맞수" : "참가자"}</em><b>${x.n}</b><i>${DO[c.id]}</i></div>
+      <div class="comic">${panels(fr, x.n.split(" ").pop().slice(0, 1))}</div><div class="onoma">${SFXW[c.id]}</div><div class="pscore"><b id="fBig">·</b><small>점</small></div>`;
+    await wait(Math.max(1, fr.length) * 380 + (x.me || x.rk ? 1300 : 600)); const big = $("fBig");
+    for (let k = 1; k <= 12; k++) { big.textContent = Math.round(x.s * k / 12); await wait(40); }
+    if (x.me) sfx("success", .5); await wait(x.me || x.rk ? 1100 : 600); }
+  // ③ 심사관 발표
+  const win = [...all].sort((a, b) => b.s - a.s)[0];
+  $("fBody").innerHTML = `<div class="comic intro"><div class="pn big" style="--r:-1deg;--d:0ms"><img src="${judge}" alt=""><div class="bub">올해 <b>${c.n}</b>의 장원은…</div></div>
+    <div class="pn big drum" style="--r:1deg;--d:900ms"><span class="dd">두구두구두구…</span></div>
+    <div class="pn big win" style="--r:-1.5deg;--d:2000ms">${win.me ? `<img src="${ageImg()}" alt="">` : win.rk && rvFrames(win.rk)[0] ? `<img src="${rvFrames(win.rk)[0]}" alt="">` : `<span class="dd">${win.n.split(" ").pop()}</span>`}<div class="bub r"><b>${win.n}</b>!!</div></div></div>`;
+  await wait(2300); sfx(win.me ? "great" : "fail", .6); await wait(1700);
   $("fBody").innerHTML = rowsHTML; $("fLead").innerHTML = `심사 결과를 발표하옵니다!`;
-  for (let i = 0; i < all.length; i++) { await wait(180); const r = $("fBody").querySelector(`.frow[data-i="${i}"]`); r.classList.add("on");
+  for (let i = 0; i < all.length; i++) { await wait(150); const r = $("fBody").querySelector(`.frow[data-i="${i}"]`); r.classList.add("on");
     r.querySelector(".fbar i").style.width = Math.max(6, all[i].s / mx * 100) + "%"; r.querySelector(".fsc").textContent = all[i].s; }
+
   await wait(700);
   const rank = [...all].sort((a, b) => b.s - a.s); { const box = $("fBody").querySelector(".frows"); rank.forEach(x => box.appendChild(box.querySelector(`.frow[data-i="${all.indexOf(x)}"]`))); }
   rank.forEach((x, k) => { if (k < 3) { const r = $("fBody").querySelector(`.frow[data-i="${all.indexOf(x)}"]`); r.classList.add("p" + k); r.querySelector(".frk").textContent = PRIZE[k].n; } });
