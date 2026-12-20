@@ -1077,8 +1077,8 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .vn.fL .vch.R,.vn.fR .vch.L{filter:brightness(.55) drop-shadow(0 10px 20px rgba(0,0,0,.5))}
 .vn .vbig{position:absolute;left:50%;bottom:16%;height:68%;max-width:70%;object-fit:contain;object-position:50% 100%;transform:translateX(-50%);opacity:0;transition:opacity .3s;filter:drop-shadow(0 12px 24px rgba(0,0,0,.55))}
 .vn .vbig.on{opacity:1}
-.vn.burst .vbg{filter:brightness(.6) saturate(1.3)}
-.vn.burst::before{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,230,150,.35) 0 6deg,transparent 6deg 12deg);animation:spin 12s linear infinite}
+.vn.vburst .vbg{filter:brightness(.6) saturate(1.3)}
+.vn.vburst::before{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,230,150,.35) 0 6deg,transparent 6deg 12deg);animation:spin 12s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .vbox{position:absolute;left:10%;right:10%;bottom:4%;padding:1.1em 1.6em 1.3em;border-radius:1em .3em;background:linear-gradient(105deg,rgba(34,14,24,.95),rgba(55,24,36,.92));border:1px solid #be9a67;color:#f6ead2;z-index:3}
 .vbox em{display:block;font-style:normal;color:#f0c879;font-weight:700;margin-bottom:.25em;min-height:1em}
@@ -1765,7 +1765,7 @@ function vnPlay(bg, steps){
     const set = (id, src) => { const el = $(id); if (src) { if (el.getAttribute("src") !== src) el.src = src; el.classList.add("on"); } else el.classList.remove("on"); };
     const next = () => { clearInterval(timer); k++; if (k >= steps.length) { v.classList.remove("show"); v.onclick = null; return done(); }
       const s = steps[k]; set("vnL", s.L); set("vnR", s.R); set("vnC", s.C);
-      v.classList.toggle("fL", s.focus === "L"); v.classList.toggle("fR", s.focus === "R"); v.classList.toggle("dark", !!s.dark); v.classList.toggle("burst", !!s.burst);
+      v.classList.toggle("fL", s.focus === "L"); v.classList.toggle("fR", s.focus === "R"); v.classList.toggle("dark", !!s.dark); v.classList.toggle("vburst", !!s.burst);
       const big = $("vnBig");
       if (s.frames && s.frames.length) { let f = 0; big.src = s.frames[0]; big.classList.add("on"); if (s.frames.length > 1) timer = setInterval(() => { f = (f + 1) % s.frames.length; big.src = s.frames[f]; }, 650); }
       else big.classList.remove("on");
