@@ -1139,8 +1139,8 @@ function save(){ try { localStorage.setItem("yeonhwa_month", JSON.stringify(S));
 
 const $ = id => document.getElementById(id);
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-const ageKey = () => S.age >= 18 ? 18 : S.age >= 14 ? 14 : 10;
-const ageImg = () => { invFix(); return IMG[`o_${S.inv.wear}_${ageKey()}`] || IMG["yh_" + ageKey()]; };
+const ageKey = () => S.age >= 18 ? 18 : S.age >= 14 ? 14 : S.age >= 10 ? 10 : 8;
+const ageImg = () => { invFix(); return IMG[`o_${S.inv.wear}_${ageKey()}`] || IMG[`o_${S.inv.wear}_10`] || IMG["yh_" + ageKey()] || IMG.yh_10; };
 const SSUF = () => ({봄:"", 여름:"_여름", 가을:"_가을", 겨울:"_겨울"})[SEASON(S.month)];
 const BG = k => IMG[k + SSUF()] || IMG[k];
 const SEASON = m => m >= 3 && m <= 5 ? "봄" : m <= 8 && m >= 6 ? "여름" : m >= 9 && m <= 11 ? "가을" : "겨울";
@@ -1438,7 +1438,7 @@ function renderMini(){
   $("mini").innerHTML = `<div class="sum"><span>예상 잔액</span><b>${money}냥</b><small>체력 ${Math.max(0, Math.min(100, hp))} <i>·</i> <em class="${ul >= 100 ? "warn" : ""}">스트레스 ${ul}${ul >= 100 ? " · 위험!" : ""}</em></small></div>
     <div class="chips">` + STATS.map(([nm, k]) => `<span class="${add[k] ? "up" : ""}"><i>${nm}</i>${pct(S[k])}%${add[k] ? `<u>+${add[k]}</u>` : ""}</span>`).join("") + `</div>`;
 }
-function wkGirl(a){ if (!a.anim) return ""; const ak = S.age >= 18 ? "_18" : S.age >= 14 ? "_14" : "";
+function wkGirl(a){ if (!a.anim) return ""; const ak = S.age >= 18 ? "_18" : S.age >= 14 ? "_14" : S.age < 10 ? "_8" : "";
   const src = IMG["c_" + a.anim + "_1" + ak] || IMG["c_" + a.anim + "_1_14"] || IMG["c_" + a.anim + "_1"]; return src ? `<img class="wgirl" src="${src}" alt="">` : ""; }
 function renderPlan(){
   $("slots").innerHTML = S.plan.map((p, i) => {
