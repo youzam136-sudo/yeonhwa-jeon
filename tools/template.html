@@ -896,6 +896,23 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
   .pbox{left:4%!important;right:4%!important;font-size:13px}.prolog .pkk{height:18%;bottom:24%}
 }
 .stage .choicem,.stage .modal#modal{z-index:50!important}
+
+/* full-screen setup */
+.stage .setupm{z-index:46!important;background:#140a10!important;backdrop-filter:none!important;place-items:center end!important;padding-right:6%}
+.setupm .subg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:tz 20s ease-in-out infinite alternate}
+.setupm .sushade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,8,14,.1) 25%,rgba(26,8,18,.72) 52%,rgba(20,6,14,.9))}
+.setupm .sugirl{position:absolute;left:5%;bottom:0;height:90%;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45));animation:tin 1s ease both}
+.setupm .sukk{position:absolute;left:30%;bottom:3%;height:22%;animation:bob 2.4s ease-in-out infinite}
+.setupm .subub{position:absolute;left:27%;bottom:27%;max-width:17em;padding:.8em 1em;border-radius:1em 1em 1em .2em;background:rgba(34,14,24,.92);border:1px solid #be9a67;color:#f6ead2;font-size:.92em;line-height:1.6;animation:tin .8s .4s ease both}
+.setupm .subub b{color:#ffd98a}
+.stage .setupm .notice.wide{width:min(44em,54%)!important;position:relative;z-index:1;animation:tin .8s .15s ease both}
+@media (max-aspect-ratio:1/1){
+  .stage .setupm{place-items:end center!important;padding:0 0 4%;overflow:auto}
+  .setupm .sugirl{left:50%;transform:translateX(-50%);height:46%;top:2%;bottom:auto;animation:none}
+  .setupm .sukk{left:4%;top:30%;bottom:auto;height:12%}.setupm .subub{display:none}
+  .setupm .sushade{background:linear-gradient(0deg,rgba(20,6,14,.96) 45%,rgba(20,6,14,.2))}
+  .stage .setupm .notice.wide{width:92%!important}
+}
 </style>
 </head>
 <body>
@@ -983,7 +1000,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
     <div class="pbox"><em id="plWho"></em><p id="plTxt"></p><span class="pnext">▼</span></div>
     <button class="pskip" id="plSkip">건너뛰기 ▸</button>
   </div>
-  <div class="modal setupm" id="setup"><div class="notice wide">
+  <div class="modal setupm" id="setup"><img class="subg" id="suBg" alt=""><div class="sushade"></div><img class="sugirl" id="suGirl" alt=""><img class="sukk" id="suKk" alt=""><div class="subub">아씨의 이름과 태어난 날을 정해 주시옵소서.<br>이름과 생일에 따라 <b>타고난 기운</b>이 달라지옵니다!</div><div class="notice wide">
     <img class="crest" data-u="m_pop_crest" alt="">
     <h3>새로 키우기</h3><div class="sub">NEW STORY</div>
     <div class="sf">
@@ -1230,6 +1247,7 @@ function openSetup(){
   if (S.name) $("fName").value = S.name; if (S.pa) $("fPa").value = S.pa;
   const upd = () => { $("saju").innerHTML = sajuHTML({name: $("fName").value.trim() || "연화", bm: +$("fBm").value, pm: +$("fPm").value}); };
   ["fName","fBm","fPm"].forEach(id => $(id).oninput = $(id).onchange = upd); upd();
+  $("suBg").src = IMG["bg_연화집"] || BG("bg_연화방"); $("suGirl").src = ageImg(); $("suKk").src = IMG.kk_full;
   $("setup").classList.add("show");
 }
 $("fGo").addEventListener("click", () => {
