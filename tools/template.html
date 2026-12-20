@@ -242,8 +242,8 @@ html,body{margin:0;height:100%;background:#1a120c;color:var(--ink);font-family:"
 .hearts span{font-size:.75em;color:var(--gd);margin-right:.4em}.hearts i{font-style:normal;color:rgba(255,255,255,.18)}.hearts i.on{color:#e0675d;text-shadow:0 0 6px rgba(224,103,93,.7)}
 .hearts em{font-style:normal;margin-left:.5em;font-weight:700;animation:pop .4s ease}.hearts em.up{color:#ffd98a}.hearts em.down{color:#ff8f86}
 .ptext{margin:.5em 0 .9em;font-size:1.12em;line-height:1.6;min-height:1.6em}.ptext.pop{animation:pop .3s ease}.ptext b{color:#ffd98a}
-.pch{display:flex;flex-direction:column;gap:.45em}
-.pch button{font:inherit;text-align:left;cursor:pointer;padding:.6em 1em;border-radius:.45em;color:var(--paper);background:rgba(255,248,236,.06);border:1px solid rgba(217,184,116,.35);transition:.15s}
+.pch{display:flex;flex-direction:column;gap:.32em}
+.pch button{font:inherit;font-size:.95em;text-align:left;cursor:pointer;padding:.45em 1em;border-radius:.45em;color:var(--paper);background:rgba(255,248,236,.06);border:1px solid rgba(217,184,116,.35);transition:.15s}
 .pch button::before{content:"◆ ";color:var(--gd);font-size:.8em}
 .pch button:hover{background:rgba(217,184,116,.18);border-color:var(--gd);padding-left:1.3em}
 .card .ic img.icn{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;transform:none;object-fit:cover}
@@ -1284,8 +1284,8 @@ const ACTS = [
   {id:"sea", name:"바닷가 여행", kind:"rest", cost:15, bg:"bg_바닷가바위", anim:"바다", gain:{mae:3}, side:{hp:15, ul:-60}, kkl:"난생처음 보는 바다에 아씨가 한참을 말을 잊으셨사옵니다."}
 ];
 // ───── 수업 단계: 실력이 오르면 수업료↑, 오르는 폭↑ ─────
-const TIERS = [{n:"초급", at:0, c:1, g:1, u:0, f:0}, {n:"중급", at:60, c:3, g:1.35, u:5, f:.08, hp:-3}, {n:"고급", at:150, c:6, g:1.7, u:9, f:.16, hp:-6}];
-const tierOf = a => { if (a.kind !== "class") return null; const k = Object.keys(a.gain0)[0], v = (typeof S !== "undefined" && S) ? S[k] || 0 : 0; return v >= 150 ? TIERS[2] : v >= 60 ? TIERS[1] : TIERS[0]; };
+const TIERS = [{n:"초급", at:0, c:1, g:1, u:0, f:0}, {n:"중급", at:120, c:3, g:1.35, u:5, f:.08, hp:-3}, {n:"고급", at:300, c:6, g:1.7, u:9, f:.16, hp:-6}];
+const tierOf = a => { if (a.kind !== "class") return null; const k = Object.keys(a.gain0)[0], v = (typeof S !== "undefined" && S) ? S[k] || 0 : 0; return v >= 300 ? TIERS[2] : v >= 120 ? TIERS[1] : TIERS[0]; };
 ACTS.forEach(a => { if (a.kind === "job") for (const k in a.gain) a.gain[k] = Math.max(1, Math.round(a.gain[k] * .55)); });
 ACTS.forEach(a => { if (a.kind !== "class") return; for (const k in a.gain) a.gain[k] = Math.max(1, Math.round(a.gain[k] * .5)); a.gain0 = a.gain; a.cost0 = a.cost || 0; a.side0 = a.side;
   Object.defineProperty(a, "gain", {get(){ const T = tierOf(this); const o = {}; for (const k in this.gain0) o[k] = Math.round(this.gain0[k] * T.g); return o; }});
@@ -1299,6 +1299,7 @@ const gainText = a => { const g = Object.entries(a.gain).map(([k, v]) => `${STAT
   if (a.side.ul) g.push(`스트레스 ${a.side.ul > 0 ? "+" : "−"}${Math.abs(a.side.ul)}`); if (a.kind === "rest" && a.side.hp) g.push(`체력 +${a.side.hp}`); for (const k of ["mae","ye","mu","hak","gi"]) if (a.side[k] < 0) g.push(`<span class="neg">${STAT_KO[k]} ${a.side[k]}</span>`); if (a.kind !== "rest" && a.side.hp <= -8) g.push(`<span class="neg">체력 ${a.side.hp}</span>`); if (a.pay) g.push(`+${a.pay}냥`); return g.join(" · "); };
 
 let S;
+window.__ev = c => eval(c);
 function fresh(){ return {year:1, month:3, age:8, money:30, hp:70, ul:10, hak:5, ye:5, gi:5, ui:5, mu:5, sang:5, mae:10, plan:[null,null,null,null], cur:0, inv:{own:["봄"], wear:"봄", weapon:null, armor:null, bag:[]}}; }
 try { S = JSON.parse(localStorage.getItem("yeonhwa_month")) || fresh(); } catch(e) { S = fresh(); }
 while (S.plan && S.plan.length < 4) S.plan.push(null);
@@ -1367,7 +1368,7 @@ const MAPS = {
     {n:"서당", x:26, y:39, act:"seodang"}, {n:"규방", x:13, y:52, act:"ye"},
     {n:"장터", x:49, y:56, act:"market"}, {n:"약방", x:69, y:55, act:"med"},
     {n:"활터", x:81, y:39, act:"arch"}, {n:"주막", x:26, y:71, act:"tavern"},
-    {n:"빨래터", x:81, y:77, say:["웃음","빨래터 알바와 동네 소문은 다음에 열리옵니다."]},
+    {n:"빨래터", x:81, y:77, act:"laundry"},
     {n:"저잣거리 상점", x:60, y:42, shop:true},
     {n:"성문 · 팔도로", x:51, y:88, go:"paldo"}
   ]},
@@ -1398,7 +1399,7 @@ function setView(v){
     const locked = p.ok && !p.ok();
     return `<button class="pin ${locked ? "lock" : ""}" data-i="${i}" style="left:${p.x}%;top:${p.y}%">${p.n}</button>`;
   }).join("");
-  kkSay("기본", v === "hanyang" ? "한양이옵니다! 가고 싶은 곳을 눌러 보시옵소서. 수업과 알바 장소는 누르면 <b>일정 칸</b>에 바로 들어가옵니다."
+  kkSay("기본", v === "hanyang" ? `한양이옵니다! 장소를 누르면 <b>일정에 넣기</b>나 <b>둘러보기</b>를 고를 수 있사옵니다. 오늘 나들이는 <b>${2 - hvState().n}/2번</b> 남았사옵니다.` + (S.age >= 18 ? " 장소마다 <b>인연</b>이 기다릴지도 모르옵니다…" : "")
     : "팔도 유람이옵니다. 무예를 쌓으면 더 먼 길이 열리옵니다.");
 }
 $("menu").addEventListener("click", e => {
@@ -1420,7 +1421,8 @@ $("pins").addEventListener("click", e => {
   const b = e.target.closest(".pin"); if (!b) return; const p = MAPS[view].pins[+b.dataset.i];
   if (p.go) return setView(p.go);
   if ((p.palace || p.shop || p.trip) && !outing()) return;
-  if (p.palace) { passTime(); return openPalace(); }
+  if (p.palace) { if (!canVisit()) return; if (palState().last === ym()) return kkSay("걱정", "궁궐은 한 달에 한 번만 들를 수 있사옵니다."); useVisit(); passTime(); return openPalace(); }
+  if (p.act || p.say) return placeMenu(p);
   if (p.shop) { passTime(); return openShop(); }
   if (p.trip) return ask("유람", "뒷산 오솔길로 떠나시겠습니까?<br><small style=\"color:#8a7355\">이번 달 일정 대신 유람을 다녀옵니다.</small>", startTrip, "떠나기");
   if (p.say) return kkSay(...p.say);
@@ -1567,7 +1569,13 @@ function gameMenu(){ choose("메뉴", `${S.name} · ${S.age}살 · ${S.year}년�
 
 // ───── 엔딩 ─────
 const ENDINGS = [
-  {id:"세자빈", bg:"bg_중궁전", t:"세자빈 간택", ok:() => (S.pal && S.pal.stage >= 4) && S.ye >= 150, p:n => `궁궐 사람들의 눈에 든 ${n}, 마침내 세자빈으로 간택되었다. 깨비는 대궐 담장 위에서 눈물을 훔쳤다는 소문이…`},
+  {id:"송윤", bg:"bg_화실", t:"화원의 아내", ok:() => S.rm && S.rm.songyun && S.rm.songyun.done, p:n => `${n}${JO(n,"은","는")} 화원 송윤과 혼인했다. 두 사람이 함께 그린 팔도 산수는 훗날 '부부첩'이라 불리며 대대로 전해졌다.`},
+  {id:"황도현", bg:"bg_객주", t:"상단의 안주인", ok:() => S.rm && S.rm.hwang && S.rm.hwang.done, p:n => `황씨 상단의 장부는 이제 ${n}의 손에서 맞아떨어진다. 한양 상인들은 '셈은 안주인께 여쭈라'고 했다.`},
+  {id:"강휘", bg:"bg_활터", t:"무관의 반려", ok:() => S.rm && S.rm.kang && S.rm.kang.done, p:n => `새벽 활터에는 늘 두 사람의 화살 소리가 울렸다. ${n}${JO(n,"과","와")} 강휘는 서로의 등을 지키며 살았다.`},
+  {id:"이선", bg:"bg_중궁전", t:"세자빈 — 서당 담장의 인연", ok:() => S.rm && S.rm.seon && S.rm.seon.done, p:n => `서당 담장 밖에서 만난 선비는 세자였다. ${n}${JO(n,"은","는")} 세자빈이 되어, 백성의 밥상을 함께 걱정하는 궁의 안주인이 되었다.`},
+  {id:"바람", bg:"bg_고을길", t:"산 너머 마을의 봄", ok:() => S.rm && S.rm.baram && S.rm.baram.done, p:n => `칼을 내려놓은 사내와 ${n}${JO(n,"은","는")} 산 너머 작은 마을에서 밭을 일구며 살았다. 마을 아이들은 그 집 울타리를 제일 좋아했다.`},
+  {id:"서진", bg:"bg_사랑방", t:"어사의 반려", ok:() => S.rm && S.rm.seojin && S.rm.seojin.done, p:n => `암행어사 서진의 곁에는 언제나 ${n}${JO(n,"이","가")} 있었다. 두 사람이 다녀간 고을마다 억울한 이가 줄었다고 한다.`},
+  {id:"세자빈", bg:"bg_중궁전", t:"세자빈 간택", ok:() => (S.pal && S.pal.stage >= 4) && S.ye >= 300, p:n => `궁궐 사람들의 눈에 든 ${n}, 마침내 세자빈으로 간택되었다. 깨비는 대궐 담장 위에서 눈물을 훔쳤다는 소문이…`},
   {id:"예인", bg:"bg_잔칫집마당", t:"장안 제일의 예인", ok:() => (S.gibang || 0) >= 6 && S.gi >= 120, p:n => `${n}의 가야금 소리를 들으려 한양 양반들이 줄을 섰다. 사람들은 그녀를 '장안 제일의 예인'이라 불렀다.`},
   {k:"ui", bg:"bg_약방", t:"내의원 의녀", p:n => `${n}${JO(n,"은","는")} 내의원에 들어가 궁궐의 병자들을 돌보는 의녀가 되었다. 허의원은 "내 제자 중 으뜸"이라 자랑하고 다녔다.`},
   {k:"hak", bg:"bg_서책방", t:"규방의 문장가", p:n => `${n}${JO(n,"이","가")} 지은 시가 필사되어 한양 곳곳에 돌았다. 사람들은 '규방의 선비'라며 그녀의 다음 시를 기다렸다.`},
@@ -1627,8 +1635,29 @@ function bgmTick(){
 function fade(el, to, ms, done){ const from = el.volume, t0 = performance.now();
   const step = now => { const p = Math.min(1, (now - t0) / ms); el.volume = Math.max(0, Math.min(1, from + (to - from) * p)); if (p < 1) requestAnimationFrame(step); else if (done) done(); }; requestAnimationFrame(step); }
 const SFX = {};
-function sfx(n, vol = .6){ if (!SND.on || SND.miss["sfx_" + n]) return; const a = new Audio("audio/sfx_" + n + ".mp3"); a.volume = vol;
-  a.onerror = () => { SND.miss["sfx_" + n] = true; }; a.play().catch(() => {}); }
+SND.has = {};
+["click","success","great","fail","rest","hover"].forEach(n => { try { fetch("audio/sfx_" + n + ".mp3", {method:"HEAD"}).then(r => { SND.has[n] = r.ok; }).catch(() => {}); } catch(e) {} });
+let AC = null;
+const SYN = {
+  hover:[[1319,0,.07,"sine",.05],[1976,.055,.12,"sine",.045]],
+  click:[[740,0,.05,"triangle",.07]],
+  success:[[523,0,.1,"triangle",.1],[659,.07,.1,"triangle",.1],[784,.14,.1,"triangle",.1],[1047,.21,.25,"triangle",.1]],
+  great:[[523,0,.09,"triangle",.1],[659,.06,.09,"triangle",.1],[784,.12,.09,"triangle",.1],[1047,.18,.2,"triangle",.11],[1568,.3,.35,"sine",.06],[2093,.38,.4,"sine",.05],[2637,.46,.45,"sine",.04]],
+  fail:[[392,0,.18,"triangle",.11,330],[294,.16,.32,"triangle",.11,233]],
+  rest:[[660,0,.45,"sine",.06],[990,.12,.55,"sine",.04]]
+};
+function synth(n, vol){ const L = SYN[n]; if (!L) return;
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch(e) { return; }
+  const t = AC.currentTime + .01;
+  for (const [f, at, dur, type, v, f2] of L) { const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f, t + at); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + at + dur);
+    const pk = v * vol * 1.6; g.gain.setValueAtTime(0, t + at); g.gain.linearRampToValueAtTime(pk, t + at + .008); g.gain.exponentialRampToValueAtTime(.0001, t + at + dur);
+    o.connect(g).connect(AC.destination); o.start(t + at); o.stop(t + at + dur + .02); } }
+function sfx(n, vol = .6){ if (!SND.on) return;
+  if (!SND.has[n] || SND.miss["sfx_" + n]) return synth(n, vol);
+  const a = new Audio("audio/sfx_" + n + ".mp3"); a.volume = vol; a.onerror = () => { SND.miss["sfx_" + n] = true; synth(n, vol); }; a.play().catch(() => {}); }
+let hovEl = null;
+document.addEventListener("pointerover", e => { if (e.pointerType !== "mouse") return;
+  const el = e.target.closest("button:not([disabled]),.card,.pin,.week,.fcard,.slot"); if (el === hovEl) return; hovEl = el; if (el) sfx("hover", .5); }, true);
 document.addEventListener("pointerdown", e => { if (!SND.started) { SND.started = true; bgmTick(); }
   if (SND.hold && !document.querySelector(".title.show,.prolog.show,.setupm.show") && e.target.closest(".card,.week,#goBtn,#menu button,.pin")) SND.hold = false;
   if (e.target.closest("button")) sfx("click", .35); }, true);
@@ -1973,66 +2002,210 @@ function endMonth(msg, sick){
 }
 
 
+// ───── 한양 나들이 · 인연 (남자 주인공) ─────
+// 인연 이벤트는 열여덟 살부터. 둘러보기는 한 달(하루)에 두 번까지.
+const LEADS = {
+  songyun:{name:"송윤", tag:"떠돌이 화원", img:"t_떠돌이화원", bg:"bg_장터", place:"장터", times:[0,1], k:"gi",
+    absent:"화원 송윤은 보이지 않사옵니다. 장꾼들 말로는 <b>아침이나 낮</b>에 그림을 펼친다 하옵니다.",
+    talk:["오늘은 저 처마 그림자가 좋구려. 그대도 보이오?", "먹은 갈수록 향이 깊어지오. 사람도 그렇고.", "다음 장날엔 매화를 그릴 생각이오."],
+    ev:[
+      {need:{gi:120}, lines:["장터 한켠, 젊은 화원이 그림 몇 폭을 펼쳐 놓았다.", "송윤: 지나가는 길이오? …이 그림, 그대 눈엔 무엇으로 보이오?"],
+       ch:[["학이 구름 위를 나는데… 어딘가 쓸쓸해 보여요.",4,"…쓸쓸함을 보는 눈이라. 그런 말은 처음 들어 보오."],["먹의 농담이 참 고와요.",2,"허, 그림을 좀 아는구려."],["얼마예요? 제일 비싼 걸로 살게요.",0,"…그림을 값으로만 보는구려."],["학이 왜 이렇게 작아요?",-1,"작게 그려야 하늘이 넓어 보이는 법이오."],["제가 그려도 이것보단 잘 그리겠어요.",-3,"그럼 그대가 그리시오. (붓을 거둔다)"]]},
+      {need:{gi:300}, aff:8, lines:["갑자기 장대비가 쏟아진다. 송윤이 그림을 끌어안고 허둥댄다.", "송윤: 이런, 그림이 다 젖겠소!"],
+       ch:[["(치마폭을 펼쳐 그림 위를 가려 준다)",4,"…그대 옷이 다 젖잖소. 이 은혜를 어찌 갚나."],["저쪽 처마 밑으로 옮겨요!",2,"고맙소, 서두릅시다!"],["젖으면 다시 그리면 되잖아요.",0,"…어떤 그림은 다시는 못 그리오."],["(제 우산만 챙겨 쓴다)",-1,"……."],["이래서 떠돌이는 안 돼요.",-3,"그렇소. 떠돌이라 이리 사오."]]},
+      {need:{gi:450}, aff:16, age:19, lines:["해 질 녘, 송윤이 말없이 그림 한 폭을 내민다. 그림 속에는 {N}의 얼굴이 있다.", "송윤: 이 그림만은 팔 수가 없소. 이제 떠돌지 않으려 하오. 내 곁에… 있어 주겠소?"],
+       ch:[["평생 그대 그림 옆에 있을게요.",4,"…그 말, 붓끝에 새겨 두겠소."],["저도 그대 곁이 좋아요. 다만 천천히요.",2,"기다리겠소. 그림 말리듯 천천히."],["그 그림, 저 주시면 생각해 볼게요.",0,"…그림만 가져가면 어쩌오."],["떠도는 사람은 또 떠나잖아요.",-1,"…그렇게 보였구려."],["화원과는 혼인 못 해요.",-3,"(그림을 다시 말아 쥔다)"]]}
+    ]},
+  hwang:{name:"황도현", tag:"상단 행수의 아들", img:"t_상단행수아들", bg:"bg_주막", place:"주막", times:[1,2], k:"sang",
+    absent:"황도현 도련님은 오늘 안 보이옵니다. 주모 말로는 <b>낮이나 저녁</b>에 장부를 들고 온다 하옵니다.",
+    talk:["요즘 소금 값이 수상하오. 그대도 눈여겨보시오.", "장사는 사람을 남기는 거라 아버지가 늘 말씀하시지.", "셈 잘하는 사람이 좋소. 거짓말을 못 하거든."],
+    ev:[
+      {need:{sang:120}, lines:["주막 툇마루, 비단옷 도령이 장부를 들고 끙끙대고 있다.", "황도현: 거기 아가씨, 이 장부 셈이 맞는지 봐 주겠소? 다들 못 맞추더군."],
+       ch:[["탁주 값에서 세 냥이 비네요. 외상 장부랑 겹쳐 적혔어요.",4,"…! 정말이군. 그대, 셈이 보통이 아니구려."],["제가 한 줄씩 다시 셈해 볼게요.",2,"고맙소. 천천히 보시오."],["주모님께 여쭤보면 되잖아요.",0,"…그게 제일 쉬운 길이긴 하오."],["셈은 머리 아파요.",-1,"허허, 그렇소?"],["남의 장부를 왜 보세요? 수상해요.",-3,"…내 집 장부요."]]},
+      {need:{sang:300}, aff:8, lines:["황도현: 아버지 상단이 청나라 비단을 들이려는데 값이 너무 비싸오. 그대라면 어찌하겠소?"],
+       ch:[["다른 상단들과 함께 사서 값을 깎아요.",4,"함께 사면 흥정이 세지지…! 아버지께 아뢰겠소."],["한꺼번에 말고 조금씩 들여와 보셔요.",2,"흠, 위험은 줄겠구려."],["비단 대신 무명을 팔면 어때요?",0,"…그건 다른 장사지."],["그냥 비싸게 팔면 되죠.",-1,"그럼 아무도 안 사오."],["도련님은 아버지 돈으로 장사하시잖아요.",-3,"…아픈 데를 찌르는구려."]]},
+      {need:{sang:450}, aff:16, age:19, lines:["달 밝은 밤, 황도현이 장부 대신 작은 노리개를 내민다.", "황도현: 내 상단, 같이 꾸려 가 주겠소? 장부 말고… 평생을."],
+       ch:[["셈 틀리면 혼날 줄 아세요. …좋아요.",4,"하하! 평생 그대에게 셈을 배우겠소."],["생각할 시간을 조금만 주셔요.",2,"얼마든지 기다리겠소."],["장사보다 사람이 먼저라면요.",0,"…물론이오. 그런데 대답은?"],["지참금은 얼마나 주실 건데요?",-1,"……장사꾼 딸 같구려."],["상인 집안은 싫어요.",-3,"(노리개를 거둔다)"]]}
+    ]},
+  kang:{name:"강휘", tag:"내금위 무관", img:"t_내금위무관", bg:"bg_활터", place:"활터", times:[0], k:"mu",
+    absent:"강휘 나리는 보이지 않사옵니다. 활터지기 말로는 <b>이른 아침</b>에만 활을 쏘고 간다 하옵니다.",
+    talk:["시위는 당기는 게 아니라 놓는 것이오.", "오늘 바람은 동쪽이오. 기억해 두시오.", "…그대 걸음걸이가 전보다 단단해졌구려."],
+    ev:[
+      {need:{mu:120}, lines:["새벽 활터. 젊은 무관의 화살이 과녁을 살짝 빗나간다.", "강휘: …보았소? 못 본 걸로 해 주시오."],
+       ch:[["바람이 갑자기 꺾였잖아요. 다음 살은 맞을 거예요.",4,"…바람을 읽을 줄 아는구려. 보통 눈이 아니오."],["아무한테도 말 안 할게요.",2,"고맙소."],["저도 한번 쏴 봐도 돼요?",0,"…활은 장난감이 아니오."],["(웃음을 참지 못한다)",-1,"……."],["내금위가 그것도 못 맞혀요?",-3,"(말없이 활을 거둔다)"]]},
+      {need:{mu:300}, aff:8, lines:["강휘: 검을 좀 쓴다 들었소. 한 수 겨뤄 보겠소?"],
+       ch:[["봐주지 마셔요. 저도 안 봐드려요.",4,"(대련 끝) …졌소. 이리 즐거운 패배는 처음이오."],["가르쳐 주시는 거라면 좋아요.",2,"좋소. 발부터 다시 봅시다."],["다치면 책임지셔야 해요.",0,"…목검이오."],["여자가 무슨 검이에요, 그쵸?",-1,"그대가 그리 말하면 안 되지."],["내금위가 별거예요?",-3,"…그럼 겨룰 것도 없겠구려."]]},
+      {need:{mu:450}, aff:16, age:19, lines:["강휘가 처음으로 갑옷을 벗고 활터에 섰다.", "강휘: 전하를 지키는 것이 내 일이었소. 이제는… 그대를 지키고 싶소."],
+       ch:[["그럼 저는 그대 등을 지킬게요.",4,"…하하. 든든하구려. 평생 맡기겠소."],["지켜 주는 건 싫어요. 나란히 서 줘요.",2,"…그대답구려. 그리하겠소."],["…제가 더 강한데요?",0,"그건 다음 대련에서 가립시다."],["녹봉은 넉넉하세요?",-1,"……."],["무관은 언제 다칠지 몰라 싫어요.",-3,"…그렇소. 그대 말이 옳소."]]}
+    ]},
+  seon:{name:"이선", tag:"서당가의 선비", img:"t_세자_잠행", bg:"bg_서당", place:"서당", times:[1], k:"hak",
+    absent:"그 선비는 오늘 오지 않았사옵니다. 훈장님 말로는 <b>한낮</b>에 담장 밖에서 책을 읽는다 하옵니다.",
+    talk:["책은 읽는 것보다 덮고 생각하는 게 어렵소.", "백성의 밥상을 본 적 있소? 나는… 요즘에야 보았소.", "그대와 이야기하면 시간이 금방 가는구려."],
+    ev:[
+      {need:{hak:120}, lines:["서당 담장 밖, 부채를 든 선비가 책을 읽다 고개를 든다.", "이선: 그대는 이 구절을 어찌 읽소? '백성은 물이요, 임금은 배다.'"],
+       ch:[["물은 배를 띄우기도, 뒤집기도 한다는 뜻이지요.",4,"…! 그대, 어디서 공부했소?"],["임금도 백성을 두려워해야 한다는 말 같아요.",2,"옳소. 그 마음이 중하지."],["배가 물에 뜨니 당연한 말이네요.",0,"허허… 그렇게 읽을 수도 있겠구려."],["임금 이야기를 함부로 하시면 잡혀가요!",-1,"…그건 그렇소. 하하."],["어려운 건 모르겠어요. 재미없어요.",-3,"(책장을 덮는다)"]]},
+      {need:{hak:300}, aff:8, lines:["이선: 만일 그대가 고을 원님이라면, 흉년에 무엇부터 하겠소?"],
+       ch:[["창고를 열어 굶는 이부터 먹이고, 내년 씨앗은 따로 지키겠어요.",4,"…씨앗까지라. 조정 대신들보다 낫구려."],["세금부터 깎아 주겠어요.",2,"좋은 생각이오. 그다음은?"],["임금님께 상소부터 올리겠어요.",0,"…상소가 닿기 전에 백성은 굶소."],["부잣집 곳간을 열게 하겠어요.",-1,"흠, 다툼이 날 텐데."],["저는 원님 될 일 없는데요?",-3,"…그렇구려."]]},
+      {need:{hak:450}, aff:16, age:19, lines:["이선이 부채를 접고 정색한다.", "이선: 실은… 나는 이 나라의 세자요. 그래도 내 곁에 서 주겠소?"],
+       ch:[["세자시든 선비시든, 제가 아는 그 분이면 돼요.",4,"…고맙소. 궁에서도 그 말을 잊지 않겠소."],["궁은 무섭지만… 함께라면요.",2,"내가 곁에 있겠소."],["그럼 저 세자빈 되는 거예요?!",0,"…하하, 그게 먼저요?"],["속이셨군요.",-1,"미안하오. 그럴 수밖에 없었소."],["궁은 싫어요.",-3,"……알겠소."]]}
+    ]},
+  baram:{name:"바람", tag:"정체 모를 사내", img:"t_의적두령", bg:"bg_빨래터", place:"빨래터", times:[2], k:"mae",
+    absent:"빨래터엔 아낙들뿐이옵니다. 저녁 무렵 <b>해 질 녘</b>에 수상한 사내를 봤다는 말이 있사옵니다.",
+    talk:["쉿, 오늘은 조용히 있다 가겠소.", "마을 아이들이 오늘은 배불리 먹었소.", "그대 웃음은… 칼보다 무섭구려."],
+    ev:[
+      {need:{mae:120}, lines:["해 질 녘 빨래터, 팔에 피가 밴 사내가 바위 뒤에 숨어 있다.", "바람: 쉿… 날 못 본 걸로 해 주시오."],
+       ch:[["(말없이 천을 찢어 상처를 묶어 준다)",4,"…겁도 없구려. 고맙소. 이 은혜는 잊지 않겠소."],["포졸들이 오기 전에 저쪽 길로 가세요.",2,"…눈치가 빠르구려."],["무슨 죄를 지으셨는데요?",0,"그건 모르는 게 좋소."],["돈 주시면 모른 척할게요.",-1,"허, 맹랑하구려."],["(소리를 지른다)",-3,"(사내가 바람처럼 사라졌다)"]]},
+      {need:{mae:300}, aff:8, lines:["바람: 탐관오리 곳간을 털어 굶는 마을에 나눴소. 그대도 나를 도둑이라 부르겠소?"],
+       ch:[["법은 어겼어도, 마음까지 도둑은 아니에요.",4,"…그 말 한마디면 되었소."],["다음엔 다치지 마셔요.",2,"…약속은 못 하오. 그래도 고맙소."],["저도 같이 할래요!",0,"…그대까지 위험해질 순 없소."],["도둑은 도둑이에요.",-1,"그렇소. 틀린 말은 아니지."],["관아에 알리겠어요.",-3,"(차가운 눈빛만 남기고 사라진다)"]]},
+      {need:{mae:450}, aff:16, age:19, lines:["바람이 칼을 바위 위에 내려놓는다.", "바람: 이제 칼을 놓으려 하오. 저 산 너머 작은 마을에서… 그대와 살고 싶소."],
+       ch:[["그 마을에서 같이 밭 갈아요.",4,"…하하. 내 평생 제일 큰 도둑질은 그대 마음이구려."],["약속해요. 다시는 칼 들지 않기로.",2,"약속하오."],["산골은 심심할 것 같은데…",0,"…심심하지 않게 해 주겠소."],["곳간에서 턴 돈은 남았어요?",-1,"……하나도 없소."],["죄인과는 혼인 못 해요.",-3,"(칼을 다시 집어 든다)"]]}
+    ]},
+  seojin:{name:"서진", tag:"허름한 차림의 선비", img:"t_암행어사", bg:"bg_약방", place:"약방", times:[0,1], k:"ye",
+    absent:"그 선비는 보이지 않사옵니다. 허의원 말로는 <b>아침이나 낮</b>에 약을 지으러 온다 하옵니다.",
+    talk:["그대 고을 우물은 맑소? 사람 마음은 우물을 닮더군.", "오늘 장터 쌀값이 어제보다 올랐소. 이상하지 않소?", "예의 바른 사람 앞에선 나도 말을 고르게 되오."],
+    ev:[
+      {need:{ye:120}, lines:["약방 앞, 해진 도포의 선비가 약값을 깎으려 한다.", "서진: 약값이 조금 모자라오. 이 부채라도 맡기면 안 되겠소?"],
+       ch:[["(제 돈을 조금 보태 드리고 공손히 인사한다)",4,"…이리 고운 마음은 오랜만이오. 꼭 갚겠소."],["의원 어른께 사정을 여쭤 볼게요.",2,"고맙소, 아가씨."],["그 부채, 비싸 보이는데 팔면 되잖아요.",0,"…이건 팔 수 없는 물건이오."],["(못 본 척 지나간다)",-1,"……."],["돈도 없으면서 약방엔 왜 오셨어요?",-3,"…그러게 말이오."]]},
+      {need:{ye:300}, aff:8, lines:["서진: 그대 고을 사또는 백성들 평이 어떻소?"],
+       ch:[["제가 본 것만 말씀드릴게요. 소문은 소문일 뿐이니까요.",4,"…신중하구려. 그런 말이 제일 믿을 만하오."],["세금이 무겁다는 말이 많아요.",2,"흠, 그렇군."],["그런 걸 왜 물으세요? 혹시 염탐꾼이세요?",0,"하하… 날카롭구려."],["사또 욕하면 큰일 나요.",-1,"그대가 무서워하는 걸 보니 알겠소."],["몰라요, 관심 없어요.",-3,"…그렇소."]]},
+      {need:{ye:450}, aff:16, age:19, lines:["서진이 품에서 마패를 꺼내 보인다.", "서진: 임무가 끝났소. 이제 한양에 머물려 하오… 그대 곁에."],
+       ch:[["어사님의 다음 길도 곁에서 지켜볼게요.",4,"…그 말을 듣고 싶어 한양에 돌아왔소."],["저도 함께 고을을 돌아보고 싶어요.",2,"그것도 좋겠구려."],["역시 그 부채가 수상했어요!",0,"하하, 들켰구려. 그래서 대답은?"],["출세하셨네요? 그럼 좋아요.",-1,"……."],["신분을 속이셨다니 실망이에요.",-3,"…미안하오."]]}
+    ]}
+};
+const PLACE_LEAD = {}; for (const id in LEADS) PLACE_LEAD[LEADS[id].place] = id;
+const TOWN = {
+  장터:[["엿장수 가위 소리에 발길이 멈췄다. 엿 한 가락이 달다.", {ul:-3}], ["떨어진 엽전 한 닢을 주웠다!", {money:1}], ["흥정하는 소리를 귀담아들었다.", {sang:1}]],
+  주막:[["주모가 국밥 국물을 한 숟갈 떠 준다.", {hp:3}], ["나그네들의 팔도 이야기를 들었다.", {hak:1}], ["술 취한 손님이 시비를 건다… 얼른 자리를 떴다.", {ul:3}]],
+  활터:[["화살이 과녁에 꽂히는 소리가 시원하다.", {ul:-2}], ["활터지기가 시위 매는 법을 알려 줬다.", {mu:1}], ["흙먼지만 잔뜩 뒤집어썼다.", {}]],
+  서당:[["담장 너머로 글 읽는 소리가 들린다.", {hak:1}], ["훈장님께 인사를 올렸다.", {ye:1}], ["꾸벅꾸벅… 듣다가 졸았다.", {}]],
+  빨래터:[["아낙들의 동네 소문을 실컷 들었다.", {ul:-2}], ["빨래 방망이를 거들어 드렸다.", {hp:-2, mae:1}], ["물수제비를 떴다. 네 번!", {ul:-3}]],
+  약방:[["약초 냄새가 은은하다.", {ul:-2}], ["허의원이 약초 이름 하나를 알려 줬다.", {ui:1}], ["약재 손질을 잠깐 거들었다.", {ui:1, hp:-2}]],
+  규방:[["규방 아씨들과 수다를 떨었다.", {ul:-3}], ["수놓는 법을 곁눈질로 배웠다.", {gi:1}], ["어르신께 절을 올리고 칭찬을 들었다.", {ye:1}]]
+};
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function hvState(){ if (!S.hv || S.hv.ym !== ym()) S.hv = {ym: ym(), n: 0}; return S.hv; }
+function rmState(id){ if (!S.rm) S.rm = {}; if (!S.rm[id]) S.rm[id] = {aff:0, st:0, met:false}; return S.rm[id]; }
+function canVisit(){ if (!outing()) return false; const H = hvState();
+  if (H.n >= 2) { kkSay("걱정", "아씨, 오늘 나들이는 <b>두 번</b>까지이옵니다. 다음 달에 또 나서시지요."); return false; } return true; }
+function useVisit(){ hvState().n++; save(); }
+function placeMenu(p){
+  const a = p.act && ACTS.find(x => x.id === p.act), H = hvState(), left = 2 - H.n, L = PLACE_LEAD[p.n] && LEADS[PLACE_LEAD[p.n]];
+  const opts = [];
+  if (a) opts.push({t:`일정에 넣기 — ${a.name}`, s:"이번 달 일정 칸에 넣사옵니다", f:() => planAct(a)});
+  opts.push({t:`둘러보기`, s:`오늘 나들이 ${left}/2번 남음` + (L && S.age >= 18 && rmState(PLACE_LEAD[p.n]).met ? ` · ${L.name}${JO(L.name,"을","를")} 만날지도…` : ""), ok: left > 0 && (S.time || 0) < 3, f:() => visitPlace(p)});
+  opts.push({t:"그만두기", s:"", f:() => {}});
+  choose(p.n, `<b>${p.n}</b>에 왔사옵니다. 무엇을 하시겠사옵니까?`, opts);
+}
+function planAct(a){
+  S.plan[S.cur] = a.id; const nx = S.plan.findIndex(q => !q); if (nx >= 0) S.cur = nx; save(); renderPlan();
+  kkSay("웃음", `${SLOT_NAMES[S.plan.indexOf(a.id)]}에 <b>${a.name}</b>${JO(a.name,"을","를")} 넣었사옵니다.` + (S.plan.some(q => !q) ? " 다른 곳도 골라 보시지요." : " 일정이 다 찼사옵니다. 집으로 가서 시작하시지요!"));
+  if (!S.plan.some(q => !q)) setTimeout(() => setView("home"), 1600);
+}
+function visitPlace(p){
+  if (!canVisit()) return; const t0 = S.time || 0; useVisit(); passTime();
+  const id = PLACE_LEAD[p.n], L = id && LEADS[id];
+  if (L && S.age >= 18) {
+    if (L.times.includes(t0) && Math.random() < .6) return meetLead(id);
+    if (rmState(id).met) return townEvent(p, L.absent);
+  }
+  townEvent(p);
+}
+function townEvent(p, extra){
+  const pool = TOWN[p.n] || TOWN.장터, [txt, eff] = pool[rnd(0, pool.length - 1)];
+  bump(eff); sfx(Object.values(eff).some(v => v > 0) && !eff.ul ? "success" : "click", .5);
+  const eTxt = Object.entries(eff).map(([k, v]) => k === "money" ? `+${v}냥` : `${STAT_KO[k]} ${v > 0 ? "+" + v : v}`).join(" · ");
+  kkSay("웃음", `${txt}${eTxt ? ` <b>(${eTxt})</b>` : ""}` + (extra ? `<br>${extra}` : ""));
+}
+function talkOpen(L, R){
+  $("palace").classList.add("show"); $("ladder").style.display = "none"; $("pgirl").src = ageImg();
+  $("pbg").src = BG(L.bg); $("pnpc").src = IMG[L.img] || ""; $("pname").textContent = `${L.name} · ${L.tag}`; leadHearts(R);
+}
+function leadHearts(R, d){ const f = Math.min(5, Math.floor(R.aff / 4));
+  $("hearts").innerHTML = `<span>인연 ${R.aff}</span>` + Array.from({length: 5}, (_, i) => `<i class="${i < f ? "on" : ""}"></i>`).join("") + (d ? `<em class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" + d : d}</em>` : ""); }
+function meetLead(id){
+  const L = LEADS[id], R = rmState(id); R.met = true; save(); talkOpen(L, R);
+  if (R.done) return palSay(`${L.name}: 왔소? 오늘도 그대 얼굴을 보니 좋구려.`, [["(미소 짓고 돌아선다)", closePalace]]);
+  const ev = L.ev[R.st], ok = ev && R.aff >= (ev.aff || 0) && S.age >= (ev.age || 18) && Object.entries(ev.need).every(([k, v]) => S[k] >= v);
+  if (!ok) {
+    const miss = ev ? [...Object.entries(ev.need).filter(([k, v]) => S[k] < v).map(([k, v]) => `${STAT_KO[k]} ${v}`), ...(R.aff < (ev.aff || 0) ? [`인연 ${ev.aff}`] : []), ...(S.age < (ev.age || 18) ? [`${ev.age}살`] : [])] : [];
+    R.aff = clamp(R.aff + 1, 0, 20); save(); leadHearts(R, 1); sfx("success", .4);
+    return palSay(`${L.name}: ${L.talk[rnd(0, L.talk.length - 1)]}` + (miss.length ? `<br><small style="color:#d9b874">(더 가까워지려면 <b>${miss.join(" · ")}</b>)</small>` : ""), [["가볍게 이야기를 나눈다", closePalace]]);
+  }
+  const lines = ev.lines.map(s => s.replace("{N}", S.name)); let i = 0;
+  const next = () => { if (i < lines.length - 1) return palSay(lines[i++], [["…", next]]);
+    palSay(lines[i], shuffle(ev.ch).map(([txt, d, reply]) => [txt, () => leadAnswer(id, d, reply)])); };
+  next();
+}
+function leadAnswer(id, d, reply){
+  const L = LEADS[id], R = rmState(id), last = R.st === L.ev.length - 1;
+  R.aff = clamp(R.aff + d, 0, 20); sfx(d >= 4 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click", .7);
+  let msg = `${L.name}: ${reply}`;
+  if (last ? d >= 4 : d >= 2) { R.st++; if (last) { R.done = true; msg += `<br><b>${L.name}${JO(L.name,"과","와")} 평생을 약조했사옵니다!</b>`; } else msg += `<br><small style="color:#d9b874">(인연이 한 걸음 깊어졌다)</small>`; }
+  else if (d <= 0) msg += `<br><small style="color:#d9b874">(다음에 다시 기회가 올지도…)</small>`;
+  save(); leadHearts(R, d); palSay(msg, [["돌아선다", closePalace]]);
+}
+
 // ───── 궁궐 나들이: 단계별로 친해져 소개받기 ─────
 const PAL = [
   {who:"수문장", img:"t_수문장", bg:"bg_궁궐정문", need:null,
    promo:"아가씨, 그리 궁이 궁금하면… 내 아는 내관 어른이 계시오. 한번 여쭤 보리다.",
    topics:[
-    ["멈추시오! 여긴 아무나 드나드는 곳이 아니오. 무슨 일로 왔소?", [["궁이 너무 고와서 구경 왔어요. 수고 많으셔요.",2,"…흠, 말은 곱게 하는구려. 구경만 하고 가시오."],["안에 들어가 보고 싶어요!",0,"허허, 그건 안 되오."],["비켜 주세요. 저 들어갈 거예요.",-1,"이런 당돌한! 썩 물러가시오!"]]],
-    ["또 왔소? 날도 더운데 무슨 일이오.", [["문 지키시느라 목마르시죠? 식혜 한 사발 드셔요.",2,"허, 이거 참… 고맙소. 시원하구려."],["그냥 지나가다 들렀어요.",1,"그렇소? 조심히 가시오."],["궁 안엔 뭐가 있어요? 알려 주세요.",-1,"그런 걸 함부로 말할 수 있겠소!"]]],
-    ["요즘 밤마다 수상한 자가 담을 넘는다는 소문이 있소.", [["그래서 이렇게 늠름하게 지키시는군요.",2,"으흠! 내가 있는 한 걱정 마시오."],["무서워요…",1,"해 지기 전에 꼭 집에 들어가시오."],["에이, 그냥 소문이겠지요.",-1,"소문이라도 조심해서 나쁠 건 없소."]]],
-    ["내 고향은 저 남쪽 바닷가요. 노모가 보고 싶구려.", [["어머님께 보낼 서찰, 제가 대신 써 드릴까요?",3,"정말이오? 내가 글을 몰라서… 이 은혜를 어찌 갚나.","hak",25],["저도 가족이 보고 싶을 때 있어요.",1,"그렇지… 다들 마찬가지요."],["그럼 고향에 가시면 되잖아요.",-1,"…그게 마음대로 되면 좋겠소."]]]
+    ["멈추시오! 여긴 아무나 드나드는 곳이 아니오. 무슨 일로 왔소?", [["궁이 너무 고와서 구경 왔어요. 수고 많으셔요.",2,"…흠, 말은 곱게 하는구려. 구경만 하고 가시오."],["지나가다 인사드리러 왔어요.",1,"흠, 인사는 받았소."],["아는 분을 뵈러 왔어요.",0,"누구 말이오? …이름도 못 대면서."],["안에 들어가 보고 싶어요!",-1,"허허, 그건 안 되오."],["비켜 주세요. 저 들어갈 거예요.",-2,"이런 당돌한! 썩 물러가시오!"]]],
+    ["또 왔소? 날도 더운데 무슨 일이오.", [["문 지키시느라 목마르시죠? 식혜 한 사발 드셔요.",2,"허, 이거 참… 고맙소. 시원하구려."],["그냥 지나가다 들렀어요.",1,"그렇소? 조심히 가시오."],["더우시죠? 제가 부채질해 드릴게요.",0,"…수문장이 부채질 받는 걸 누가 보면 어쩌오!"],["궁 안엔 뭐가 있어요? 알려 주세요.",-1,"그런 걸 함부로 말할 수 있겠소!"],["근무 중에 졸지 마셔요~",-2,"뭣이! 내가 언제!"]]],
+    ["요즘 밤마다 수상한 자가 담을 넘는다는 소문이 있소.", [["그래서 이렇게 늠름하게 지키시는군요.",2,"으흠! 내가 있는 한 걱정 마시오."],["무서워요…",1,"해 지기 전에 꼭 집에 들어가시오."],["제가 밤에 같이 지켜 드릴까요?",0,"허허, 아가씨가? 말만 고맙소."],["에이, 그냥 소문이겠지요.",-1,"소문이라도 조심해서 나쁠 건 없소."],["그 도둑, 혹시 아저씨 아니에요?",-2,"이, 이런 고얀!"]]],
+    ["내 고향은 저 남쪽 바닷가요. 노모가 보고 싶구려.", [["어머님께 보낼 서찰, 제가 대신 써 드릴까요?",2,"정말이오? 내가 글을 몰라서… 이 은혜를 어찌 갚나.","hak",60],["어머님 건강하시길 빌게요.",1,"…고맙소."],["저도 가족이 보고 싶을 때 있어요.",0,"…그렇지. 다들 마찬가지요."],["그럼 고향에 가시면 되잖아요.",-1,"…그게 마음대로 되면 좋겠소."],["다 큰 어른이 엄마 타령이에요?",-2,"…말 한번 모질구려."]]]
   ]},
-  {who:"내관", img:"t_내관", bg:"bg_궁궐안뜰", need:{ye:30}, needTxt:"예절 30",
+  {who:"내관", img:"t_내관", bg:"bg_궁궐안뜰", need:{ye:60}, needTxt:"예절 60",
    promo:"자네 같은 아이라면… 김상궁 마마님께 한번 말씀 올려 보겠네.",
    topics:[
-    ["수문장이 말하던 아이가 자네로군. 궁에서는 말 한마디가 목숨을 좌우하네.", [["명심하겠습니다. 많이 가르쳐 주셔요.",2,"허허, 배울 줄 아는구먼."],["무섭네요…",0,"겁먹을 것까진 없네."],["에이, 설마 그렇게까지요.",-1,"설마가 사람 잡는 곳이 궁이네."]]],
-    ["요즘 마마님들께서 입맛이 없으시다네.", [["장터에서 맛 좋은 약과를 봐 두었어요. 여쭤 볼까요?",2,"오호, 그거 좋겠구먼!"],["걱정이 많으시겠어요.",1,"그렇다네…"],["저랑은 상관없는 일이네요.",-1,"…궁에 들고 싶다는 아이가 할 말은 아니로군."]]],
-    ["자네, 글은 좀 읽었는가?", [["사서삼경을 조금 익혔습니다.",3,"호오, 제법이로세!","hak",60],["천자문은 떼었습니다.",1,"흠, 아직 갈 길이 멀구먼."],["글보다 노는 게 좋아요!",-1,"쯧쯧."]]]
+    ["수문장이 말하던 아이가 자네로군. 궁에서는 말 한마디가 목숨을 좌우하네.", [["명심하겠습니다. 많이 가르쳐 주셔요.",2,"허허, 배울 줄 아는구먼."],["말을 아끼겠습니다.",1,"그렇지, 듣는 게 먼저일세."],["저는 말솜씨가 좋아서 괜찮아요!",0,"…그 자신감이 화를 부르네."],["무섭네요… 그냥 돌아갈까요?",-1,"겁먹을 것까진 없네만."],["에이, 설마 그렇게까지요.",-2,"설마가 사람 잡는 곳이 궁이네."]]],
+    ["요즘 마마님들께서 입맛이 없으시다네.", [["장터에서 맛 좋은 약과를 봐 두었어요. 여쭤 볼까요?",2,"오호, 그거 좋겠구먼!"],["입맛 돋우는 매실차는 어떨까요?",1,"흠, 그것도 괜찮겠네."],["제가 직접 수라를 지어 올릴까요?",0,"허허, 수라간이 웃겠네."],["걱정이 많으시겠어요.",-1,"말로만 걱정해서야."],["저랑은 상관없는 일이네요.",-2,"…궁에 들고 싶다는 아이가 할 말은 아니로군."]]],
+    ["자네, 글은 좀 읽었는가?", [["사서삼경을 조금 익혔습니다.",2,"호오, 제법이로세!","hak",120],["소학을 읽고 있습니다.",1,"기본은 하는구먼."],["어려운 책은 다 읽었습니다!",0,"…허풍은 금물일세."],["천자문만 겨우 뗐어요.",-1,"흠, 갈 길이 멀구먼."],["글보다 노는 게 좋아요!",-2,"쯧쯧."]]]
   ]},
-  {who:"김상궁", img:"t_김상궁", bg:"bg_상궁처소", need:{ye:60, gi:30}, needTxt:"예절 60 · 기예 30",
+  {who:"김상궁", img:"t_김상궁", bg:"bg_상궁처소", need:{ye:120, gi:80}, needTxt:"예절 120 · 기예 80",
    promo:"공주마마께서 말벗을 찾으신다. 네가 한번 뵙거라. 실수하면 끝이다.",
    topics:[
-    ["내관이 소개한 아이가 너냐. 고개를 들어 보거라.", [["(조용히 고개를 들고 눈을 내리깐다)",2,"…법도는 아는구나."],["안녕하세요, 마마님!",0,"궁에서 그리 큰 소리를 내는 게 아니다."],["(빤히 쳐다본다)",-1,"어디서 감히!"]]],
-    ["바느질 솜씨를 보자꾸나. 이 버선코를 마저 꿰매 보거라.", [["(한 땀 한 땀 정성껏 꿰맨다)",3,"…곱구나. 손끝이 야무져.","gi",60],["(서둘러 대충 꿰맨다)",0,"이래서야 마마님 버선을 맡기겠느냐."],["바느질은 잘 못해요…",-1,"궁녀라면 기본이니라."]]],
-    ["궁에 들고 싶은 까닭이 무엇이냐.", [["배우고 싶은 것이 많아서입니다.",2,"…그 마음 잊지 말거라."],["예쁜 옷을 입고 싶어서요.",0,"허, 철이 없구나."],["높은 분을 만나고 싶어서요.",-1,"그런 마음이면 궁에서 오래 못 간다."]]]
+    ["내관이 소개한 아이가 너냐. 고개를 들어 보거라.", [["(조용히 고개를 들고 눈을 내리깐다)",2,"…법도는 아는구나."],["(고개를 살짝 들고 공손히 미소 짓는다)",1,"흠, 나쁘지 않구나."],["(고개를 끝까지 숙인 채 들지 않는다)",0,"들라 하지 않았느냐."],["안녕하세요, 마마님!",-1,"궁에서 그리 큰 소리를 내는 게 아니다."],["(빤히 쳐다본다)",-2,"어디서 감히!"]]],
+    ["바느질 솜씨를 보자꾸나. 이 버선코를 마저 꿰매 보거라.", [["(한 땀 한 땀 정성껏 꿰맨다)",2,"…곱구나. 손끝이 야무져.","gi",120],["(실을 다시 꿰어 매듭부터 단단히 짓는다)",1,"기본은 아는구나."],["(제일 예쁜 꽃수를 놓는다)",0,"버선코에 꽃수는 왜 놓느냐!"],["(서둘러 대충 꿰맨다)",-1,"이래서야 마마님 버선을 맡기겠느냐."],["바느질은 잘 못해요…",-2,"궁녀라면 기본이니라."]]],
+    ["궁에 들고 싶은 까닭이 무엇이냐.", [["배우고 싶은 것이 많아서입니다.",2,"…그 마음 잊지 말거라."],["마마님들을 곁에서 모시고 싶어서입니다.",1,"흠, 기특하구나."],["집안을 빛내고 싶어서입니다.",0,"…궁은 집안을 위한 곳이 아니다."],["예쁜 옷을 입고 싶어서요.",-1,"허, 철이 없구나."],["높은 분을 만나고 싶어서요.",-2,"그런 마음이면 궁에서 오래 못 간다."]]]
   ]},
-  {who:"공주", img:"t_공주", bg:"bg_공주정원", need:{ye:100, mae:40}, needTxt:"예절 100 · 매력 40",
+  {who:"공주", img:"t_공주", bg:"bg_공주정원", need:{ye:200, mae:120}, needTxt:"예절 200 · 매력 120",
    promo:"어마마마께 너 이야기를 해 드렸어. 한번 뵙고 싶으시대!",
    topics:[
-    ["네가 상궁이 말한 아이구나! 나랑 놀아 줄 거야?", [["마마께서 좋아하시는 놀이로 해요.",2,"정말? 그럼 투호 놀이 하자!"],["무엇이든 시켜만 주셔요.",1,"음… 너무 딱딱하다."],["저는 놀러 온 게 아닌데요.",-1,"…흥."]]],
-    ["궁 밖은 어때? 나는 한 번도 나가 본 적이 없어.", [["장터엔 엿장수랑 광대가 있어요. 제가 그려 드릴게요!",3,"우와! 꼭 보여 줘!","gi",80],["시끄럽고 복잡해요.",0,"그래도 가 보고 싶은데…"],["마마는 못 나가시잖아요.",-1,"…알아."]]]
+    ["네가 상궁이 말한 아이구나! 나랑 놀아 줄 거야?", [["마마께서 좋아하시는 놀이로 해요.",2,"정말? 그럼 투호 놀이 하자!"],["공기놀이 가르쳐 드릴까요?",1,"공기? 그게 뭐야? 해 볼래!"],["투호 해요! 제가 일부러 져 드릴게요.",0,"일부러 져 주는 건 싫어!"],["무엇이든 시켜만 주셔요.",-1,"음… 너무 딱딱하다."],["저는 놀러 온 게 아닌데요.",-2,"…흥."]]],
+    ["궁 밖은 어때? 나는 한 번도 나가 본 적이 없어.", [["장터엔 엿장수랑 광대가 있어요. 제가 그려 드릴게요!",2,"우와! 꼭 보여 줘!","gi",200],["장터 이야기를 들려 드릴게요.",1,"응응, 더 해 줘!"],["시끄럽고 복잡해요.",0,"그래도 가 보고 싶은데…"],["제가 몰래 모시고 나가 드릴까요?",-1,"…그건 안 돼. 들키면 너도 나도 큰일이야."],["마마는 못 나가시잖아요.",-2,"…알아."]]]
   ]},
-  {who:"중전", img:"t_중전", bg:"bg_중궁전", need:{ye:150, gi:100}, needTxt:"예절 150 · 기예 100",
+  {who:"중전", img:"t_중전", bg:"bg_중궁전", need:{ye:300, gi:200}, needTxt:"예절 300 · 기예 200",
    promo:"공주가 너를 무척 아끼는구나. 언젠가 세자도 만나 보거라.",
    topics:[
-    ["공주가 네 이야기를 많이 하더구나. 어느 집 딸이냐.", [["(공손히 절을 올리고) 한양 사는 " + SURNAME() + "가의 딸 " + S.name + "이옵니다.",2,"단정하구나."],[S.name + JO(S.name, "이에요!", "예요!"),-1,"…예법은 더 배워야겠구나."],["(긴장해서 말을 잇지 못한다)",0,"편히 하거라."]]]
+    ["공주가 네 이야기를 많이 하더구나. 어느 집 딸이냐.", [["(공손히 절을 올리고) 한양 사는 " + SURNAME() + "가의 딸 " + S.name + "이옵니다.",2,"단정하구나."],["(절을 올린 뒤 아버지 함자를 아뢴다)",1,"…그래, 들어 본 이름이구나."],["(긴장해서 말을 잇지 못한다)",0,"편히 하거라."],[S.name + JO(S.name, "이에요!", "예요!"),-1,"…예법은 더 배워야겠구나."],["공주마마 친구예요!",-2,"…친구라 했느냐?"]]],
+    ["세자가 요즘 글공부를 게을리한다는구나. 어찌하면 좋겠느냐.", [["저하께서 좋아하시는 것과 엮어 공부하시게 하면 어떨지요.",2,"…슬기롭구나.","hak",300],["때가 되면 스스로 하실 것이옵니다.",1,"…그 느긋함도 일리는 있구나."],["스승을 바꾸어 보심이 어떠하온지요.",0,"…스승을 함부로 바꿀 수 있겠느냐."],["엄하게 꾸짖으셔야지요.",-1,"꾸짖어서 될 일이었으면 벌써 되었지."],["저도 공부 싫어요.",-2,"……."]]]
   ]}
 ];
 const ym = () => `${S.year}-${S.month}`;
 function palState(){ if (!S.pal) S.pal = {stage:0, fr:[0,0,0,0,0], visits:[0,0,0,0,0], last:""}; return S.pal; }
 function openPalace(){
   const P = palState(), st = PAL[P.stage];
-  $("palace").classList.add("show"); $("pgirl").src = ageImg();
+  $("palace").classList.add("show"); $("ladder").style.display = ""; $("pgirl").src = ageImg();
   $("pbg").src = BG(st.bg); $("pnpc").src = IMG[st.img]; $("pname").textContent = st.who; drawLadder(); drawHearts();
   if (P.last === ym()) return palSay(`오늘은 이미 다녀가지 않았소. 다음 달에 다시 오시오.`, [["궁을 나선다", closePalace]]);
   const tp = st.topics[P.visits[P.stage] % st.topics.length];
-  palSay(tp[0], tp[1].map(([txt, d, reply, sk, sv]) => [txt, () => answer(d, reply, sk, sv)]));
+  palSay(tp[0], shuffle(tp[1]).map(([txt, d, reply, sk, sv]) => [txt, () => answer(d, reply, sk, sv)]));
 }
 function answer(d, reply, sk, sv){
   const P = palState(), st = PAL[P.stage];
   if (sk && S[sk] < sv) { d = 0; reply = `(${({hak:"학문",gi:"기예",ye:"예절"})[sk]}이 모자라 말끝이 흐려졌다…) 흠, 그렇소?`; }
-  P.fr[P.stage] = clamp(P.fr[P.stage] + d, 0, 5); P.visits[P.stage]++; P.last = ym(); save(); drawHearts(d);
+  P.fr[P.stage] = clamp(P.fr[P.stage] + d, 0, 6); P.visits[P.stage]++; P.last = ym(); save(); drawHearts(d); sfx(d >= 2 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click", .7);
   palSay(reply, [["계속", () => afterTalk()]]);
 }
 function afterTalk(){
   const P = palState(), st = PAL[P.stage], nx = PAL[P.stage + 1];
-  if (P.fr[P.stage] >= 5 && nx) {
+  if (P.fr[P.stage] >= 6 && nx) {
     const ok = Object.entries(nx.need).every(([k, v]) => S[k] >= v);
     if (ok) return palSay(st.promo, [[`${nx.who}을(를) 만나러 간다`, () => { P.stage++; save(); kkSay("우쭐", `아씨! <b>${nx.who}</b>께 소개를 받으셨사옵니다! 궁 안으로 한 걸음 더 들어가셨사옵니다!`); openPalaceNext(); }]]);
     return palSay(`자네라면 소개해 주고 싶은데… 아직은 이르오. (필요: <b>${nx.needTxt}</b>)`, [["궁을 나선다", closePalace]]);
   }
-  palSay(P.fr[P.stage] >= 5 && !nx ? "세자 저하와의 만남은 다음 이야기에서 이어지옵니다." : "그럼 다음에 또 보시오.", [["궁을 나선다", closePalace]]);
+  palSay(P.fr[P.stage] >= 6 && !nx ? "세자 저하와의 만남은 다음 이야기에서 이어지옵니다." : "그럼 다음에 또 보시오.", [["궁을 나선다", closePalace]]);
 }
 function openPalaceNext(){ const P = palState(); P.last = ""; openPalace(); P.last = ym(); save(); }
 function palSay(text, choices){
@@ -2041,7 +2214,7 @@ function palSay(text, choices){
   $("pch").onclick = e => { const b = e.target.closest("button"); if (b) choices[+b.dataset.i][1](); };
 }
 function drawHearts(d){ const f = palState().fr[palState().stage];
-  $("hearts").innerHTML = `<span>친밀</span>` + Array.from({length: 5}, (_, i) => `<i class="${i < f ? "on" : ""}"></i>`).join("") + (d ? `<em class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" + d : d}</em>` : ""); }
+  $("hearts").innerHTML = `<span>친밀</span>` + Array.from({length: 6}, (_, i) => `<i class="${i < f ? "on" : ""}"></i>`).join("") + (d ? `<em class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" + d : d}</em>` : ""); }
 function drawLadder(){ const P = palState();
   $("ladder").innerHTML = PAL.map((p, i) => `<div class="rung ${i < P.stage ? "done" : i === P.stage ? "cur" : "lock"}"><i>${i <= P.stage ? p.who[0] : "?"}</i><span>${i <= P.stage ? p.who : (p.needTxt || "")}</span></div>`).join('<b class="ln"></b>') + '<b class="ln"></b><div class="rung lock"><i>?</i><span>세자 · 임금</span></div>'; }
 function closePalace(){ $("palace").classList.remove("show"); }
@@ -2165,6 +2338,7 @@ try { if (sessionStorage.getItem("yh_greet")) { sessionStorage.removeItem("yh_gr
   setTimeout(() => kkSay("웃음", `${SURNAME()} 나리 댁 <b>${S.name}</b> 아씨, ${S.bm}월 ${S.bd}일생이시라… <b>${s.se}</b>에 나신 <b>${s.d}</b>의 기운이옵니다. ${s.tr[2]}가 되시겠사옵니다!`), 300); } } catch(e) {}
 renderStats(); renderPlan(); report();
 }
+
 </script>
 </body>
 </html>
