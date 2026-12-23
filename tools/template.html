@@ -2728,6 +2728,7 @@ const YOUTH = {
     {age:16, L:[["","바람이가 빨래터 아낙들에게 실없는 농을 던지며 웃고 있다. 그런데 눈은 웃지 않는다."],["바람","요즘 다들 나 보고 난봉꾼이래. 하하, 그게 편해. 아무도 내가 밤에 뭐 하는지 안 묻거든."],["me","……."]], q:["바람","…너도 날 난봉꾼이라고 생각해?"],
      ch:[["아니. 넌 굶는 집 앞에 쌀 놓고 가는 애잖아.",3,"…(웃음기가 사라진다) …그 말은 너만 해 줘."],["농은 그만하고 몸 조심해.",2,"…응."],["반쯤은.",0,"하하, 정직하네."],["그런 소리 듣기 싫으면 조신하게 살아.",-1,"…너도 법도 타령이구나."],["응, 완전 난봉꾼.",-3,"…(쓴웃음을 짓고 돌아선다)"]]}]
 };
+const yImg = id => IMG[`y_${id}_${S.age >= 14 ? 14 : 10}`] || IMG[`y_${id}_10`] || IMG["y_" + id] || null;
 // ───── 어린 시절 자주 노는 장면 (10~17살, 우정) ─────
 const YPLAY = {
   songyun:[
@@ -2776,7 +2777,7 @@ const YPLAY = {
 async function playEvent(p, id){
   const L = LEADS[id], R = rmState(id), pool = YPLAY[id]; R.yp = R.yp || [];
   let left = pool.map((_, i) => i).filter(i => !R.yp.includes(i)); if (!left.length) { R.yp = []; left = pool.map((_, i) => i); }
-  const i = left[Math.floor(Math.random() * left.length)], ep = pool[i], him = IMG["y_" + id] || IMG[L.img];
+  const i = left[Math.floor(Math.random() * left.length)], ep = pool[i], him = yImg(id) || IMG[L.img];
   const st = (w, t) => vStep(w, t, him);
   const steps = [{L: ageImg(), t: `<b>${L.name}${JO(L.name,"과","와")} 노는 날</b> · ${p.n}`}, ...ep.L.map(([w, t]) => st(w, t))];
   steps.push(Object.assign(st(ep.q[0], ep.q[1]), {opts: shuffle(ep.ch), pick: ([txt, d, reply]) => {
@@ -2787,7 +2788,7 @@ async function playEvent(p, id){
   await vnPlay(BG(PLACE_BG[p.n] || "bg_장터"), steps); renderStats();
 }
 async function youthEvent(p, id, ep){
-  const L = LEADS[id], R = rmState(id), n = (R.yo || 0) + 1, him = IMG["y_" + id] || null, cg = IMG[`youth_${id}_${n}`];
+  const L = LEADS[id], R = rmState(id), n = (R.yo || 0) + 1, him = yImg(id), cg = IMG[`youth_${id}_${n}`];
   const st = (w, t) => { const s = vStep(w === "아낙들" ? "아낙들" : w, t, him); if (cg) { s.L = null; s.R = null; } return s; };
   const steps = [{L: cg ? null : ageImg(), t: `<b>어린 날의 인연 · ${L.name} ${n}/${YOUTH[id].length}</b> · ${p.n}`}, ...ep.L.map(([w, t]) => st(w, t))];
   steps.push(Object.assign(st(ep.q[0], ep.q[1]), {opts: shuffle(ep.ch), pick: ([txt, d, reply]) => {
