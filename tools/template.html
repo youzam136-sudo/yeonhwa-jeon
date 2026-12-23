@@ -1105,7 +1105,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .vn.asking .vnext{display:none}.vn.asking{cursor:default}
 .vn .vch.L:not(.R){max-width:40%}
 .st.ins b{color:#f0c879}.st.ins i{background:linear-gradient(90deg,#9fd3a0,#e8f0b0)!important}.card .pos{color:#a8e6a0}
-.vn.ghostC .vch.C.on{opacity:.62;height:72%;bottom:12%;filter:sepia(.25) drop-shadow(0 0 18px rgba(255,220,160,.35));z-index:0}
+.vn.ghostC .vch.C.on{opacity:.62;height:72%;bottom:12%;}.vn.ghostC .vch.C.kid.on{bottom:4%;}.vn.ghostC .vch.C.on{filter:sepia(.25) drop-shadow(0 0 18px rgba(255,220,160,.35));z-index:0}
 .vn .vch.L,.vn .vch.R{z-index:1}
 .vn.fC .vch.L,.vn.fC .vch.R,.vn.fL .vch.C,.vn.fR .vch.C{filter:brightness(.55) drop-shadow(0 10px 20px rgba(0,0,0,.5))}
 .vn .vch.C.on:not(.bust){height:80%}
@@ -2947,7 +2947,7 @@ function vnPlay(bg, steps){
     const setClose = c => { if (!c) return cl.classList.remove("on", "zoom");
       if (ci.getAttribute("src") !== c.src) ci.src = c.src; cl.classList.toggle("zoom", !!c.zoom); cl.classList.add("on"); };
     const KID = new Set(Object.keys(IMG).filter(x => /^y_/.test(x)).map(x => IMG[x]));
-    const set = (id, src) => { const el = $(id); if (src) { if (el.getAttribute("src") !== src) el.src = src; el.classList.add("on"); const kid = KID.has(src); el.classList.toggle("kid", kid); el.style.height = ""; if (kid) { const fit = () => { const L = $("vnL"); if (!L.classList.contains("on") || !L.naturalWidth || !L.offsetHeight) return; const lh = Math.min(L.clientHeight, L.clientWidth * L.naturalHeight / L.naturalWidth); el.style.height = Math.round(lh * 1.02) + "px"; };
+    const set = (id, src) => { const el = $(id); if (src) { if (el.getAttribute("src") !== src) el.src = src; el.classList.add("on"); const kid = KID.has(src); el.classList.toggle("kid", kid); el.style.height = ""; if (kid) { const fit = () => { const L = $("vnL"); if (!L.classList.contains("on") || !L.naturalWidth || !L.offsetHeight) { el.style.height = Math.round($("vn").clientHeight * (isPortrait() ? .36 : .58)) + "px"; return; } const lh = Math.min(L.clientHeight, L.clientWidth * L.naturalHeight / L.naturalWidth); el.style.height = Math.round(lh * 1.02) + "px"; };
         requestAnimationFrame(fit); $("vnL").addEventListener("load", fit, {once: true}); el.addEventListener("load", fit, {once: true}); } } else el.classList.remove("on"); };
     const next = () => { clearInterval(timer); k++; if (k >= steps.length) { v.classList.remove("show"); v.onclick = null; return done(); }
       const s = steps[k]; set("vnL", s.L); set("vnR", s.R); set("vnC", s.C);
