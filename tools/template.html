@@ -1636,7 +1636,7 @@ function pickEnding(){
 }
 function showEnding(){
   const e = pickEnding(), n = S.name;
-  $("eBg").src = BG(e.bg) || IMG[e.bg] || IMG["bg_연화방"]; $("eGirl").src = ageImg();
+  const ecg = IMG["end_" + e.id]; $("eBg").src = ecg || BG(e.bg) || IMG[e.bg] || IMG["bg_연화방"]; $("eGirl").src = ecg ? "" : ageImg(); $("eGirl").style.display = ecg ? "none" : "";
   $("eT").textContent = e.t; $("eP").textContent = e.p(n);
   $("eS").innerHTML = STATS.map(([nm, k]) => `<span><i>${nm}</i><b>${S[k]}</b></span>`).join("");
   S.ended = e.t; save(); $("ending").classList.add("show");
@@ -2173,12 +2173,13 @@ function visitPlace(p){
 }
 async function loreEvent(p, id, ep){
   const L = LEADS[id], R = rmState(id), other = ep.npc ? IMG[NPC_IMG[ep.npc]] : null;
-  const him = ep.noLead ? null : IMG[L.img];
+  const lcg = IMG[`lore_${id}_${(R.lore || 0) + 1}`], him = ep.noLead || lcg ? null : IMG[L.img];
   const steps = [{C: him, t: `<b>${L.tag} ${L.name}</b> 이야기 ${(R.lore || 0) + 1}/${LORE[id].length} · ${p.n}`},
     ...ep.L.map(([w, t]) => Object.assign(vStep(w, t, other), {C: him, ghost: true}))];
   bump(ep.e); const et = effTxt(ep.e); R.lore = (R.lore || 0) + 1; save();
   steps.push({L: ageImg(), R: other, C: him, ghost: true, t: (et ? `<b>${et}</b><br>` : "") + `<small>${L.name}에 대해 알게 되었다.` + (R.lore >= LORE[id].length ? " 언젠가 직접 만나게 될까…" : "") + `</small>`, sound: "success"});
-  await vnPlay(BG(PLACE_BG[p.n] || "bg_장터"), steps); renderStats();
+  if (lcg) steps.forEach(s => { s.L = null; s.R = null; s.C = null; });
+  await vnPlay(lcg || BG(PLACE_BG[p.n] || "bg_장터"), steps); renderStats();
 }
 function talkOpen(L, R){
   $("palace").classList.add("show"); $("ladder").style.display = "none"; $("pgirl").src = ageImg();

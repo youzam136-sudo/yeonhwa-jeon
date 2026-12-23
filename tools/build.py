@@ -25,6 +25,8 @@ for f in _gr.glob('/home/claude/proto2/sick/*.png'): imgs[os.path.basename(f)[:-
 for f in _gr.glob('/home/claude/proto2/fest/*.png'): imgs['fs_' + os.path.basename(f)[:-4]] = uri(f, 820, q=86)
 for f in _gr.glob('/home/claude/proto2/mapcut/*.png'): imgs['mc_' + os.path.basename(f)[:-4]] = uri(f, 900, q=86, trim=False)
 for f in _gr.glob('/home/claude/proto2/rivals_full/*.png'): imgs['rvf_' + os.path.basename(f)[:-4]] = uri(f, 820, q=86)
+for f in _gr.glob('/home/claude/proto2/endings/*.png'): imgs['end_' + os.path.basename(f)[:-4]] = uri(f, 1400, alpha=False, q=80)
+for f in _gr.glob('/home/claude/proto2/lore/*.png'): imgs['lore_' + os.path.basename(f)[:-4]] = uri(f, 1400, alpha=False, q=80)
 for f in _gr.glob('/home/claude/proto2/acc/*.png'): imgs['it_' + os.path.basename(f)[:-4]] = uri(f, 260, q=88)
 for f in _gr.glob('/home/claude/proto2/events/*.png'): imgs['ev_' + os.path.basename(f)[:-4]] = uri(f, 1400, alpha=False, q=80)
 for f in _gr.glob('/home/claude/proto2/rivals/*.png'): imgs['rv_' + os.path.basename(f)[:-4]] = uri(f, 520, q=88)
