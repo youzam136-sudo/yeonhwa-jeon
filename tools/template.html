@@ -1279,6 +1279,9 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .fwater{position:absolute;inset:0 0 25% 0;background:linear-gradient(#5f8f9a,#2f5a6a)}.bob{position:absolute;left:50%;top:45%;font-size:2.4em;transform:translateX(-50%);transition:top .15s}.bob img{height:1.4em}.bob.bite{top:55%;animation:bob .2s ease-in-out infinite alternate}
 .popts button.ok{background:#2f7a4a!important;color:#fff!important}.popts button.no{background:#8a2a2a!important;color:#fff!important}
 .album{display:flex;flex-direction:column;gap:.6em}.aimg{height:16em;border-radius:.5em;background:center/cover;box-shadow:inset 0 0 0 4px #fff8ea,0 4px 14px rgba(0,0,0,.25)}.acap b{display:block;color:#6e1620;font-size:1.15em}.acap small{color:#8a6a4a}.acap p{margin:.3em 0 0}
+.hasbg .fwater,.hasbg .ksky{background:linear-gradient(rgba(20,40,60,.15),rgba(20,30,50,.35))!important}
+.hasbg .poem{background:rgba(30,10,20,.55);border-radius:1em}
+.mgrh.img .mgl{background:transparent!important}
 .dbook{width:min(560px,94vw);background:linear-gradient(90deg,#efe0c2,#fbf3e2 8%,#fbf3e2)!important}.dbook h3{margin:0 0 .6em;font-family:"Busan Dandi",serif;font-weight:400;color:#6e1620;font-size:1.5em;text-align:center}
 .dpage{min-height:15em;padding:1em 1.3em;background:repeating-linear-gradient(#fffaf0 0 1.85em,#e6d3b0 1.85em calc(1.85em + 1px));border-radius:.3em;line-height:1.85em;color:#3a2414}
 .dpage p{margin:0}.ddate{font-weight:700;color:#8c2a36;display:flex;justify-content:space-between}.dempty{text-align:center;padding-top:4em;line-height:1.6}
@@ -2703,9 +2706,9 @@ function playMinigame(c, practice){
     const box = $("mg"), I = MG_INFO[c.id], help = mgHelp(c.id);
     box.innerHTML = `<div class="mgwrap"><div class="mghead"><b>${I.t}</b>${practice ? "<em>연습</em>" : ""}<span id="mgHud"></span></div>
       <div class="mgstage" id="mgStage"></div>
-      <div class="mgintro" id="mgIntro" ${(IMG["mgx_" + c.id + "_intro"] || IMG["fcg_" + MG_CG[c.id]]) ? `style="background:linear-gradient(rgba(30,10,20,.45),rgba(30,10,20,.85)),url(${IMG["mgx_" + c.id + "_intro"] || IMG["fcg_" + MG_CG[c.id]]}) center/cover"` : ""}><h3>${I.t}</h3><p>${I.how}</p><p class="mgh">${STAT_KO[MG_STAT[c.id]]} ${S[MG_STAT[c.id]] || 0} → 난이도 도움 <b>${Math.round(help * 100)}%</b>${practice ? "" : ` · 능력 보너스 <b>+${mgBonus(c)}점</b>`}</p><button id="mgGo">시작</button></div></div>`;
+      <div class="mgintro" id="mgIntro" ${(IMG["mgx_" + c.id + "_intro"] || IMG["fcg_" + MG_CG[c.id]] || IMG["mgx_" + c.id + "_bg"]) ? `style="background:linear-gradient(rgba(30,10,20,.45),rgba(30,10,20,.85)),url(${IMG["mgx_" + c.id + "_intro"] || IMG["fcg_" + MG_CG[c.id]] || IMG["mgx_" + c.id + "_bg"]}) center/cover"` : ""}><h3>${I.t}</h3><p>${I.how}</p><p class="mgh">${STAT_KO[MG_STAT[c.id]]} ${S[MG_STAT[c.id]] || 0} → 난이도 도움 <b>${Math.round(help * 100)}%</b>${practice ? "" : ` · 능력 보너스 <b>+${mgBonus(c)}점</b>`}</p><button id="mgGo">시작</button></div></div>`;
     box.classList.add("show"); SND.duck && SND.duck(true);
-    $("mgGo").onclick = () => { $("mgIntro").remove(); sfx("click", .5); const sbg = IMG["mgx_" + c.id + "_bg"]; if (sbg) $("mgStage").style.background = `linear-gradient(rgba(30,10,20,.35),rgba(30,10,20,.55)),url(${sbg}) center/cover`; (MG_RUN[c.id])($("mgStage"), help, finish); };
+    $("mgGo").onclick = () => { $("mgIntro").remove(); sfx("click", .5); const sbg = IMG["mgx_" + c.id + "_bg"] || IMG["mgx_" + c.id + "_intro"]; if (sbg) { $("mgStage").style.background = `linear-gradient(rgba(30,10,20,.3),rgba(30,10,20,.5)),url(${sbg}) center/cover`; $("mgStage").classList.add("hasbg"); } (MG_RUN[c.id])($("mgStage"), help, finish); };
     function finish(score){ score = Math.max(0, Math.min(80, Math.round(score)));
       const rank = score >= 70 ? "신기에 가깝사옵니다!" : score >= 55 ? "훌륭하옵니다!" : score >= 35 ? "무난하옵니다." : "아쉽사옵니다…";
       sfx(score >= 55 ? "great" : score >= 35 ? "success" : "fail", .7);
@@ -2730,7 +2733,7 @@ MG_RUN.mu = (st, help, fin) => {
     g.clearRect(0, 0, 960, 540); if (MUI.bg) { const s = Math.max(960 / MUI.bg.width, 540 / MUI.bg.height); g.drawImage(MUI.bg, (960 - MUI.bg.width * s) / 2, (540 - MUI.bg.height * s) / 2, MUI.bg.width * s, MUI.bg.height * s); } else { const sky = g.createLinearGradient(0, 0, 0, 540); sky.addColorStop(0, "#f7e3c4"); sky.addColorStop(1, "#c9d6a3"); g.fillStyle = sky; g.fillRect(0, 0, 960, 540);
     g.fillStyle = "#8ba05a"; g.fillRect(0, 430, 960, 110); }
     const cols = ["#f4efe2", "#2b2b2b", "#2f6fb5", "#c8362f", "#f2c23a"];
-    if (MUI.target) g.drawImage(MUI.target, T.x - T.r * 1.15, T.y - T.r * 1.15, T.r * 2.3, T.r * 2.3 * MUI.target.height / MUI.target.width); else { for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(T.x, T.y, T.r * (1 - i / 5), 0, 7); g.fillStyle = cols[i]; g.fill(); }
+    if (MUI.target) { const w = T.r * 2.25, h = w * MUI.target.height / MUI.target.width; g.drawImage(MUI.target, T.x - w / 2, T.y - w * .5, w, h); } else { for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(T.x, T.y, T.r * (1 - i / 5), 0, 7); g.fillStyle = cols[i]; g.fill(); }
     g.strokeStyle = "#6b4a2a"; g.lineWidth = 6; g.beginPath(); g.moveTo(T.x - 40, T.y + T.r); g.lineTo(T.x - 70, 470); g.moveTo(T.x + 40, T.y + T.r); g.lineTo(T.x + 70, 470); g.stroke(); }
     for (const s of shots) { g.fillStyle = "#3a2414"; g.beginPath(); g.arc(s.x, s.y, 5, 0, 7); g.fill(); g.strokeStyle = "#3a2414"; g.lineWidth = 3; g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x - 26, s.y + 8); g.stroke(); }
     // 바람 깃발
