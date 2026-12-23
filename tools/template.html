@@ -1093,6 +1093,11 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 @media (max-aspect-ratio:1/1){ .vn{position:fixed!important} .vn .vch{height:55%;bottom:22%;max-width:60%} .vn .vbig{height:48%;bottom:24%;max-width:94%} .vbox{left:3%;right:3%;font-size:13px} }
 .vn .vch.bust{height:60%;bottom:18%;border-radius:1em}.vn .vbig.bust{height:56%;bottom:22%}
 .card .neg{color:#ff9a8a}
+.vopts{display:flex;flex-direction:column;gap:.35em;margin-top:.6em}.vopts:empty{display:none}
+.vopts button{font:inherit;font-size:1.02em;text-align:left;cursor:pointer;padding:.5em 1em;border-radius:.6em .2em;border:1px solid rgba(190,154,103,.55);background:rgba(255,240,215,.06);color:#f6ead2;transition:background .2s,border-color .2s,transform .2s}
+.vopts button:hover{background:rgba(255,216,140,.16);border-color:#f0c879;transform:translateX(.3em)}
+.vn.asking .vnext{display:none}.vn.asking{cursor:default}
+.vn .vch.L:not(.R){max-width:40%}
 </style>
 </head>
 <body>
@@ -1200,7 +1205,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 
   <div class="vn" id="vn"><img class="vbg" id="vnBg" alt=""><div class="vshade"></div>
     <img class="vch L" id="vnL" alt=""><img class="vch R" id="vnR" alt=""><img class="vch C" id="vnC" alt=""><img class="vbig" id="vnBig" alt="">
-    <div class="vbox"><em id="vnWho"></em><p id="vnTxt"></p><span class="vnext">▼</span></div><button class="pskip" id="vnSkip">건너뛰기 ▸</button></div>
+    <div class="vbox"><em id="vnWho"></em><p id="vnTxt"></p><div class="vopts" id="vnOpts"></div><span class="vnext">▼</span></div><button class="pskip" id="vnSkip">건너뛰기 ▸</button></div>
   <div class="modal setupm" id="setup"><img class="subg" id="suBg" alt=""><div class="sushade"></div><img class="sugirl" id="suGirl" alt=""><img class="sukk" id="suKk" alt=""><div class="subub">아씨의 이름과 태어난 날을 정해 주시옵소서.<br>이름과 생일에 따라 <b>타고난 기운</b>이 달라지옵니다!</div><div class="notice wide">
     <img class="crest" data-u="m_pop_crest" alt="">
     <h3>새로 키우기</h3><div class="sub">NEW STORY</div>
@@ -1824,8 +1829,11 @@ function vnPlay(bg, steps){
       $("vnWho").textContent = s.who || ""; $("vnWho").style.visibility = s.who ? "visible" : "hidden";
       const tx = $("vnTxt"); tx.innerHTML = s.t; tx.classList.remove("in"); void tx.offsetWidth; tx.classList.add("in");
       if (s.score != null) sfx(s.me ? "success" : "click", .5); if (s.sound) sfx(s.sound, .7);
+      const box = $("vnOpts"); box.innerHTML = ""; v.classList.toggle("asking", !!s.opts); $("vnSkip").style.display = steps.some(x => x.opts) ? "none" : "";
+      if (s.opts) s.opts.forEach(o => { const b = document.createElement("button"); b.innerHTML = "◆ " + o[0]; b.onclick = ev => { ev.stopPropagation(); sfx("click", .5);
+        steps.splice(k + 1, 0, ...(s.pick(o) || [])); box.innerHTML = ""; v.classList.remove("asking"); next(); }; box.appendChild(b); });
     };
-    v.onclick = e => { if (e.target.id === "vnSkip") { k = steps.length - 2; } next(); };
+    v.onclick = e => { if (v.classList.contains("asking")) return; if (e.target.id === "vnSkip") { k = steps.length - 2; } next(); };
     next();
   });
 }
@@ -2131,40 +2139,96 @@ function visitPlace(p){
   }
   townEvent(p);
 }
-function townEvent(p, extra){
-  const pool = TOWN[p.n] || TOWN.장터, [txt, eff] = pool[rnd(0, pool.length - 1)];
-  bump(eff); sfx(Object.values(eff).some(v => v > 0) && !eff.ul ? "success" : "click", .5);
-  const eTxt = Object.entries(eff).map(([k, v]) => k === "money" ? `+${v}냥` : `${STAT_KO[k]} ${v > 0 ? "+" + v : v}`).join(" · ");
-  kkSay("웃음", `${txt}${eTxt ? ` <b>(${eTxt})</b>` : ""}` + (extra ? `<br>${extra}` : ""));
-}
 function talkOpen(L, R){
   $("palace").classList.add("show"); $("ladder").style.display = "none"; $("pgirl").src = ageImg();
   $("pbg").src = BG(L.bg); $("pnpc").src = IMG[L.img] || ""; $("pname").textContent = `${L.name} · ${L.tag}`; leadHearts(R);
 }
 function leadHearts(R, d){ const f = Math.min(5, Math.floor(R.aff / 4));
   $("hearts").innerHTML = `<span>인연 ${R.aff}</span>` + Array.from({length: 5}, (_, i) => `<i class="${i < f ? "on" : ""}"></i>`).join("") + (d ? `<em class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" + d : d}</em>` : ""); }
-function meetLead(id){
-  const L = LEADS[id], R = rmState(id); R.met = true; save(); talkOpen(L, R);
-  if (R.done) return palSay(`${L.name}: 왔소? 오늘도 그대 얼굴을 보니 좋구려.`, [["(미소 짓고 돌아선다)", closePalace]]);
-  const ev = L.ev[R.st], ok = ev && R.aff >= (ev.aff || 0) && S.age >= (ev.age || 18) && Object.entries(ev.need).every(([k, v]) => S[k] >= v);
+// 둘러보기 장면: [누가, 대사] — "me"는 아씨, ""는 해설
+const TOWNV = {
+  장터:[
+    {npc:"보부상", L:[["보부상","아씨! 저 멀리 동래에서 온 참빗이오. 구경만 해도 돈 안 받소!"],["me","우와, 빗살이 정말 고와요."],["보부상","눈썰미가 있구먼. 장사꾼 흥정 하나 알려 드리리다. 먼저 값을 부르는 쪽이 지는 거요."],["","흥정 요령을 하나 배웠다."]], e:{sang:1}},
+    {npc:"방물장수", L:[["방물장수","아씨, 오늘 새로 들어온 댕기 좀 보시오. 금박이 번쩍번쩍하지요?"],["me","에구… 오늘은 돈이 없어서요."],["방물장수","구경은 공짜요! 대신 다음엔 꼭 들르시오."],["","고운 물건 구경에 마음이 들떴다."]], e:{ul:-3}},
+    {npc:"", L:[["","장터 사람들 발밑에서 뭔가가 반짝인다."],["me","어? 엽전이다!"],["","주인을 찾아봤지만 아무도 없다. 엽전 한 닢을 주웠다."]], e:{money:1}}],
+  주막:[
+    {npc:"주모", L:[["주모","아이고, 아씨가 이런 데는 웬일이오? 국밥 한 숟갈 맛보고 가시오."],["me","후… 뜨끈하고 맛있어요!"],["주모","그렇지? 고단한 날엔 국밥이 보약이오."]], e:{hp:3}},
+    {npc:"황객주", L:[["황객주","팔도를 돌아 보니 말이오, 평양 냉면이 그리 시원하더이다."],["me","평양은 얼마나 멀어요?"],["황객주","걸어서 보름이오. 언제 아씨도 팔도 유람 한번 해 보시오."],["","나그네의 팔도 이야기를 들었다."]], e:{hak:1}},
+    {npc:"주모", L:[["","술 취한 손님이 비틀거리며 시비를 건다."],["me","(못 들은 척 얼른 자리를 뜨자…)"],["주모","이놈! 어디 아씨한테 술주정이야!"],["","놀란 가슴이 한참 쿵쾅거렸다."]], e:{ul:3}}],
+  활터:[
+    {npc:"최사범", L:[["최사범","활은 팔이 아니라 등으로 당기는 것이다."],["me","등으로요?"],["최사범","그래. 어깨를 펴고, 숨을 고르고… 놓아라."],["","시위 당기는 법을 배웠다."]], e:{mu:1}},
+    {npc:"강교관", L:[["강교관","구경 왔느냐? 마침 잘 왔다. 화살 줍는 것 좀 거들어 주겠느냐."],["me","네! 맡겨 주셔요!"],["","화살을 줍느라 온몸에 땀이 났다."]], e:{hp:-2, mu:1}},
+    {npc:"", L:[["","팽— 탁! 화살이 과녁에 꽂히는 소리가 시원하다."],["me","속이 다 후련해요!"]], e:{ul:-3}}],
+  서당:[
+    {npc:"김훈장", L:[["김훈장","담장 밖에서 엿듣는 게 누구냐? …허허, 아씨로구나."],["me","죄송해요, 글 읽는 소리가 좋아서요."],["김훈장","배우고 싶은 마음은 죄가 아니지. 오늘 구절은 '학이시습지'니라. 배우고 때때로 익히면…"],["me","…또한 기쁘지 아니한가!"],["김훈장","허허, 제법이구나!"]], e:{hak:1}},
+    {npc:"김훈장", L:[["김훈장","아씨, 어른을 뵈면 어찌 해야 하느냐?"],["me","(두 손을 공손히 모으고 절을 올린다)"],["김훈장","옳지, 옳지. 예는 몸이 먼저 기억하는 법이니라."]], e:{ye:1}},
+    {npc:"", L:[["","담장 너머 글 읽는 소리가 자장가처럼 들린다…"],["me","(꾸벅… 꾸벅…)"],["","깜빡 졸고 말았다."]], e:{}}],
+  빨래터:[
+    {npc:"빨래터아낙들", L:[["아낙들","얘, 들었어? 윗마을 김진사 댁 며느리가 글쎄…"],["me","(귀를 쫑긋 세운다)"],["아낙들","어머, 아씨! 이건 비밀이야~ 호호호!"],["","동네 소문을 실컷 들었다."]], e:{ul:-3}},
+    {npc:"빨래터아낙들", L:[["아낙들","아씨, 방망이질 한번 해 볼라우?"],["me","탕! 탕! …어때요?"],["아낙들","어머나, 야무지기도 하지!"]], e:{hp:-2, mae:1}},
+    {npc:"", L:[["","맑은 냇물에 납작한 돌을 던졌다."],["me","하나, 둘, 셋, 넷! 네 번이에요!"]], e:{ul:-3}}],
+  약방:[
+    {npc:"허의원", L:[["허의원","이건 감초다. 온갖 약에 다 들어가서 '약방의 감초'라 하지."],["me","아, 그래서 그런 말이 생겼군요!"],["허의원","허허, 하나 배웠구나."]], e:{ui:1}},
+    {npc:"약재상주인", L:[["약재상주인","아씨, 이 당귀 좀 썰어 주겠소? 품삯 대신 대추차 한 잔 드리리다."],["me","얇게, 고르게… 이렇게요?"],["약재상주인","손끝이 곱구려!"]], e:{ui:1, hp:-2}},
+    {npc:"", L:[["","은은한 약초 향이 약방 가득하다."],["me","마음이 차분해져요…"]], e:{ul:-2}}],
+  규방:[
+    {npc:"윤마님", L:[["윤마님","어서 오너라. 마침 아씨들끼리 이야기꽃을 피우던 참이란다."],["me","저도 끼워 주셔요!"],["","깔깔 웃다 보니 해 가는 줄도 몰랐다."]], e:{ul:-3}},
+    {npc:"윤마님", L:[["윤마님","바늘은 이렇게, 실은 이만큼만 당기거라."],["me","어머, 꽃잎이 살아 있는 것 같아요."],["윤마님","보는 눈이 있구나. 너도 한 땀 놓아 보거라."]], e:{gi:1}},
+    {npc:"곱단할멈", L:[["곱단할멈","에구, 고운 아씨로구먼. 어른께 인사는 했누?"],["me","(공손히 절을 올린다) 안녕하셔요, 할머니."],["곱단할멈","아이고, 예뻐라!"]], e:{ye:1}}]
+};
+const NPC_IMG = {보부상:"t_보부상", 방물장수:"t_방물장수", 주모:"t_주모", 황객주:"t_황객주", 최사범:"t_최사범", 강교관:"t_강교관", 김훈장:"t_김훈장", 빨래터아낙들:"t_빨래터아낙들", 아낙들:"t_빨래터아낙들", 허의원:"t_허의원", 약재상주인:"t_약재상주인", 윤마님:"t_윤마님", 곱단할멈:"t_곱단할멈"};
+const PLACE_BG = {장터:"bg_장터", 주막:"bg_주막", 활터:"bg_활터", 서당:"bg_서당", 빨래터:"bg_빨래터", 약방:"bg_약방", 규방:"bg_규방"};
+// 대사 한 줄 → 비주얼노벨 장면 한 칸
+function vStep(who, t, other, otherName){
+  const me = ageImg();
+  if (who === "me") return {L: me, R: other, focus: "L", who: S.name, t};
+  if (!who) return {L: me, R: other, t: `<i>${t}</i>`};
+  return {L: me, R: other, focus: "R", who: who === otherName || !otherName ? who : who, t};
+}
+const effTxt = eff => Object.entries(eff).map(([k, v]) => k === "money" ? `엽전 +${v}냥` : `${STAT_KO[k] || LABEL[k] || k} ${v > 0 ? "+" + v : v}`).join(" · ");
+async function townEvent(p, extra){
+  const pool = TOWNV[p.n] || TOWNV.장터, sc = pool[rnd(0, pool.length - 1)], other = sc.npc ? IMG[NPC_IMG[sc.npc]] : null;
+  const steps = sc.L.map(([w, t]) => vStep(w, t, other));
+  bump(sc.e); const et = effTxt(sc.e);
+  if (et) steps.push({L: ageImg(), R: other, t: `<b>${et}</b>`, sound: Object.keys(sc.e).some(k => k !== "ul" && k !== "hp" && sc.e[k] < 0) ? "fail" : "success"});
+  if (extra) steps.push({L: ageImg(), t: `<small>${extra}</small>`});
+  await vnPlay(BG(PLACE_BG[p.n] || "bg_장터"), steps); save(); renderStats();
+}
+const PRE = {
+  songyun:[[["me","저… 그림 구경해도 돼요?"],["송윤","구경은 공짜요. 보는 눈만 있으면 되지."]], [["me","송윤 나리! 이쪽 처마로요!"]], [["me","이건… 제 얼굴이잖아요?"]]],
+  hwang:[[["me","제가요? 셈이라면 조금 할 줄 알아요."]], [["me","청나라 비단이요? 우와…"],["황도현","그런데 문제는 값이오."]], [["me","도련님, 이건…?"]]],
+  kang:[[["me","(앗, 보고 말았다…)"]], [["me","저랑요? 정말요?"],["강휘","진심으로 겨루고 싶소."]], [["me","나리, 오늘은 갑옷을 안 입으셨네요?"]]],
+  seon:[[["me","저한테 물으시는 거예요?"],["이선","그렇소. 그대 생각이 궁금하오."]], [["me","원님이요? 음…"]], [["me","나리… 표정이 왜 그리 무거우셔요?"]]],
+  baram:[[["me","(피…! 다치셨나 봐…)"]], [["me","또 다치셨어요? 이번엔 무슨 일이에요?"]], [["me","칼을… 내려놓으시는 거예요?"]]],
+  seojin:[[["me","(해진 도포인데… 말씨는 참 점잖으시네.)"]], [["me","사또님이요? 갑자기 왜요?"]], [["me","그건… 마패?!"]]]
+};
+const MEET_HI = ["어? 또 만났구려.", "마침 그대 생각을 하던 참이었소.", "오늘은 날이 좋구려. 그대도 그리 생각하오?"];
+const ME_HI = ["네, 저도 반가워요!", "우연이네요. 정말이에요!", "(살짝 고개를 숙여 인사한다)"];
+function parseLine(s){ const m = s.match(/^([^:：]{1,6})[:：]\s*(.*)$/); return m ? [m[1].trim(), m[2]] : ["", s]; }
+async function meetLead(id){
+  const L = LEADS[id], R = rmState(id); R.met = true; save();
+  const ev = L.done ? null : L.ev[R.st], ok = ev && !R.done && R.aff >= (ev.aff || 0) && S.age >= (ev.age || 18) && Object.entries(ev.need).every(([k, v]) => S[k] >= v);
+  const cg = ok && IMG[`ev_${id}_${R.st + 1}`], him = cg ? null : IMG[L.img], st = (w, t) => { const s = vStep(w, t, him); if (cg) { s.L = null; s.R = null; } return s; };
+  const bg = cg || BG(L.bg), hearts = () => `<small style="color:#f0c879">${L.name}${JO(L.name,"과","와")}의 인연 ${R.aff} ${"♥".repeat(Math.min(5, Math.floor(R.aff / 4)))}${"♡".repeat(5 - Math.min(5, Math.floor(R.aff / 4)))}</small>`;
+  if (R.done) return vnPlay(bg, [st(L.name, "왔소? 오늘도 그대 얼굴을 보니 좋구려."), st("me", "저도요. 매일 봐도 좋아요."), st("", hearts())]);
   if (!ok) {
     const miss = ev ? [...Object.entries(ev.need).filter(([k, v]) => S[k] < v).map(([k, v]) => `${STAT_KO[k]} ${v}`), ...(R.aff < (ev.aff || 0) ? [`인연 ${ev.aff}`] : []), ...(S.age < (ev.age || 18) ? [`${ev.age}살`] : [])] : [];
-    R.aff = clamp(R.aff + 1, 0, 20); save(); leadHearts(R, 1); sfx("success", .4);
-    return palSay(`${L.name}: ${L.talk[rnd(0, L.talk.length - 1)]}` + (miss.length ? `<br><small style="color:#d9b874">(더 가까워지려면 <b>${miss.join(" · ")}</b>)</small>` : ""), [["가볍게 이야기를 나눈다", closePalace]]);
+    R.aff = clamp(R.aff + 1, 0, 20); save();
+    return vnPlay(bg, [st(L.name, MEET_HI[rnd(0, MEET_HI.length - 1)]), st("me", ME_HI[rnd(0, ME_HI.length - 1)]), st(L.name, L.talk[rnd(0, L.talk.length - 1)]),
+      Object.assign(st("", `가볍게 이야기를 나눴다. <b>인연 +1</b><br>${hearts()}` + (miss.length ? `<br><small>더 가까워지려면 <b>${miss.join(" · ")}</b></small>` : "")), {sound: "success"})]);
   }
-  const cg = IMG[`ev_${id}_${R.st + 1}`]; if (cg) { $("pbg").src = cg; $("pgirl").src = ""; $("pnpc").src = ""; }
-  const lines = ev.lines.map(s => s.replace("{N}", S.name)); let i = 0;
-  const next = () => { if (i < lines.length - 1) return palSay(lines[i++], [["…", next]]);
-    palSay(lines[i], shuffle(ev.ch).map(([txt, d, reply]) => [txt, () => leadAnswer(id, d, reply)])); };
-  next();
-}
-function leadAnswer(id, d, reply){
-  const L = LEADS[id], R = rmState(id), last = R.st === L.ev.length - 1;
-  R.aff = clamp(R.aff + d, 0, 20); sfx(d >= 4 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click", .7);
-  let msg = `${L.name}: ${reply}`;
-  if (last ? d >= 4 : d >= 2) { R.st++; if (last) { R.done = true; msg += `<br><b>${L.name}${JO(L.name,"과","와")} 평생을 약조했사옵니다!</b>`; } else msg += `<br><small style="color:#d9b874">(인연이 한 걸음 깊어졌다)</small>`; }
-  else if (d <= 0) msg += `<br><small style="color:#d9b874">(다음에 다시 기회가 올지도…)</small>`;
-  save(); leadHearts(R, d); palSay(msg, [["돌아선다", closePalace]]);
+  const lines = ev.lines.map(s => parseLine(s.replace("{N}", S.name))), q = lines.pop();
+  const steps = [...lines, ...(PRE[id] && PRE[id][R.st] || [])].map(([w, t]) => st(w, t));
+  const last = R.st === L.ev.length - 1;
+  steps.push(Object.assign(st(q[0], q[1]), {opts: shuffle(ev.ch), pick: ([txt, d, reply]) => {
+    R.aff = clamp(R.aff + d, 0, 20); let res = d >= 4 ? "마음이 크게 움직였다." : d > 0 ? "분위기가 한결 따뜻해졌다." : d < 0 ? "어색한 바람이 지나간다…" : "그저 그런 대답이었던 모양이다.";
+    if (last ? d >= 4 : d >= 2) { R.st++; if (last) { R.done = true; res = `<b>${L.name}${JO(L.name,"과","와")} 평생을 약조했다!</b>`; } else res += " <b>인연이 한 걸음 깊어졌다.</b>"; }
+    else if (d <= 0) res += " <small>(다음에 다시 기회가 올지도…)</small>";
+    save();
+    const said = txt.startsWith("(") ? st("", `${S.name}${JO(S.name,"은","는")} ${txt.replace(/^\(|\)$/g, "")}`) : st("me", txt);
+    return [said, st(L.name, reply), Object.assign(st("", `${res} <b>인연 ${d > 0 ? "+" + d : d}</b><br>${hearts()}`), {sound: d >= 4 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click"})];
+  }}));
+  await vnPlay(bg, steps);
 }
 
 // ───── 궁궐 나들이: 단계별로 친해져 소개받기 ─────
