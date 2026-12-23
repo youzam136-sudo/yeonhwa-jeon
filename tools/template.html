@@ -1119,6 +1119,38 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 @keyframes vzoomIn{from{transform:scale(1.08);opacity:.4}to{transform:scale(1);opacity:1}}
 .vclose.zoom img{animation:vzoomIn2 1.2s ease-out}@keyframes vzoomIn2{from{transform:translateX(-50%) scale(.9);opacity:.3}to{transform:translateX(-50%) scale(1);opacity:1}}
 .vn .vbox{z-index:5}
+.mg{position:fixed;inset:0;z-index:80;display:none;background:rgba(20,8,14,.92);align-items:center;justify-content:center}
+.mg.show{display:flex}
+.mgwrap{position:relative;width:min(1180px,96vw);aspect-ratio:16/10;max-height:94vh;background:linear-gradient(#3a1626,#22101a);border:1px solid #b9945a;border-radius:1.2em;box-shadow:0 30px 80px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;color:#f6ead2}
+.mghead{display:flex;align-items:center;gap:1em;padding:.8em 1.3em;border-bottom:1px solid rgba(185,148,90,.4);font-size:1.15em}
+.mghead em{font-style:normal;font-size:.75em;padding:.1em .6em;border-radius:99px;background:#b0204e}
+.mghead #mgHud{margin-left:auto;font-size:.85em;color:#f0c879}
+.mgstage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mgstage canvas{width:100%;height:100%;object-fit:contain;touch-action:none;cursor:crosshair}
+.mgintro,.mgend{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6em;text-align:center;background:rgba(30,10,20,.82);padding:2em;z-index:4}
+.mgintro h3,.mgend h3{font-family:"Busan Dandi",serif;font-size:2em;color:#f0c879;margin:0}
+.mgintro p{max-width:34em;line-height:1.7;margin:0}.mgintro .mgh{font-size:.9em;color:#d9c2a0}
+.mgintro button,.mgend button{font:inherit;font-size:1.15em;padding:.6em 2.4em;border-radius:.6em .2em;border:1px solid #f0c879;background:linear-gradient(#b0204e,#7a1236);color:#fff;cursor:pointer;margin-top:.6em}
+.mgpop{position:absolute;transform:translate(-50%,-120%);font-family:"Busan Dandi",serif;font-size:1.6em;color:#fff;text-shadow:0 2px 6px #000;animation:mgp .7s ease-out forwards;pointer-events:none}
+@keyframes mgp{from{opacity:0;transform:translate(-50%,-60%)}20%{opacity:1}to{opacity:0;transform:translate(-50%,-180%)}}
+.rh{position:relative;width:100%;height:100%;align-self:stretch;display:grid;grid-template-rows:100%;grid-template-columns:repeat(var(--L),1fr);gap:.5em;padding:0 8%;background:linear-gradient(180deg,rgba(255,240,215,.03),rgba(255,240,215,.08))}
+.rh .mgl{position:relative;height:100%;border-left:1px solid rgba(240,200,121,.25);border-right:1px solid rgba(240,200,121,.25);background:linear-gradient(180deg,transparent,rgba(176,32,78,.12));cursor:pointer;overflow:hidden;touch-action:none}
+.rh .mgl.pr{background:linear-gradient(180deg,transparent,rgba(240,200,121,.35))}
+.rh .lk{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);font-size:1.5em;font-weight:700;color:#f0c879;white-space:nowrap}
+.rh .mgn{position:absolute;top:0;left:12%;right:12%;height:2.2em;margin-top:-1.1em;border-radius:.6em;background:radial-gradient(circle at 50% 35%,#fff3d0,#f0c879 55%,#b0204e);box-shadow:0 0 14px rgba(240,200,121,.7);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;color:#5a1030;will-change:transform}
+.rh .mgn.gone{opacity:0!important;transition:opacity .15s}.rh .mgn.ms{opacity:0!important}
+.rh .hitline{position:absolute;left:6%;right:6%;top:82%;height:4px;background:#f0c879;box-shadow:0 0 16px #f0c879;border-radius:4px;pointer-events:none}
+.rhj{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%) scale(.8);font-family:"Busan Dandi",serif;font-size:2.4em;opacity:0;pointer-events:none;transition:all .15s}
+.rhj.on{opacity:1;transform:translate(-50%,-50%) scale(1)}.rhj.p{color:#ffe08a}.rhj.g{color:#bfe8b0}.rhj.m{color:#ff9a8a}
+.poem{display:flex;flex-direction:column;align-items:center;gap:1em;text-align:center;padding:2em;width:100%}
+.poem em{font-style:normal;color:#d9c2a0}.poem h3{font-family:"Busan Dandi",serif;font-size:2em;line-height:1.5;margin:0;color:#fff4dc}
+.poem u{text-decoration:none;border-bottom:3px solid #f0c879;padding:0 1.5em}
+.ptime{width:60%;height:6px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden}.ptime i{display:block;height:100%;width:100%;background:#f0c879}
+.popts{display:grid;grid-template-columns:repeat(2,minmax(12em,1fr));gap:.7em}
+.popts button{font:inherit;font-size:1.2em;padding:.7em 1.2em;border-radius:.6em .2em;border:1px solid rgba(240,200,121,.55);background:rgba(255,240,215,.06);color:#f6ead2;cursor:pointer}
+.popts button:hover:not(:disabled){background:rgba(240,200,121,.18)}.popts button.ok{background:rgba(120,190,120,.35);border-color:#a8e6a0}.popts button.no{background:rgba(220,90,80,.35)}.popts button.gone{opacity:.25;text-decoration:line-through}
+.poem small{color:#d9c2a0}
+@media (max-width:700px){.mgwrap{aspect-ratio:auto;height:92vh}.popts{grid-template-columns:1fr}.poem h3{font-size:1.4em}}
 </style>
 </head>
 <body>
@@ -1224,6 +1256,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
     <div class="bbox"><small>SICK BED</small><h2 id="bdT"></h2><p id="bdP"></p><div class="bstat" id="bdS"></div><button id="bdGo">한 달이 지났다</button></div>
   </div>
 
+  <div class="mg" id="mg"></div>
   <div class="vn" id="vn"><img class="vbg" id="vnBg" alt=""><div class="vshade"></div><div class="vclose" id="vnClose"><img alt=""></div>
     <img class="vch L" id="vnL" alt=""><img class="vch R" id="vnR" alt=""><img class="vch C" id="vnC" alt=""><img class="vbig" id="vnBig" alt="">
     <div class="vbox"><em id="vnWho"></em><p id="vnTxt"></p><div class="vopts" id="vnOpts"></div><span class="vnext">▼</span></div><button class="pskip" id="vnSkip">건너뛰기 ▸</button></div>
@@ -1618,7 +1651,9 @@ function gameMenu(){ choose("메뉴", `${S.name} · ${S.age}살 · ${S.year}년�
   {t: SND.on ? "소리 끄기" : "소리 켜기", s:"배경음악·효과음", f: toggleSound},
   {t:"타이틀로", s:"자동 저장됨", f:() => { save(); location.reload(); }},
   {t:"새로 시작", s:"처음부터", f:() => ask("새로 시작", "처음부터 다시 키우시겠습니까?<br><small style=\"color:#8a7355\">저장하지 않은 기록은 사라집니다.</small>", () => { startNew(); }, "새로 시작")},
+  {t:"재주 연습", s:"축제 미니게임 연습 (점수에 안 들어감)", f: practiceMenu},
   {t:"닫기", s:"", f:() => {}}]); }
+function practiceMenu(){ choose("재주 연습", "어떤 재주를 연습하시겠사옵니까? 연습은 축제 점수에 들어가지 않사옵니다.", [...CONTESTS.map(c => ({t:c.n, s:MG_INFO[c.id].t.split(" — ")[1], f:() => playMinigame(c, true)})), {t:"닫기", s:"", f:() => {}}]); }
 
 // ───── 엔딩 ─────
 const ENDINGS = [
@@ -1743,8 +1778,8 @@ function openFest(){
   S.festArm = false; const bg = "bg_추석대회장";
   $("fBg").src = BG(bg) || IMG[bg] || BG("bg_장터"); $("fTitle").textContent = "한가위 재주 겨루기"; $("fSub").textContent = "CHUSEOK FESTIVAL";
   $("fLead").innerHTML = `${S.year}년차 한가위, 한양 저잣거리에 재주 겨루기가 열렸사옵니다!<br>${S.name} 아씨는 어느 마당에 나가시겠사옵니까?<br><small>올해 장원 상금 <b>${Math.round(40 * (1 + (S.age - 8) * .35))}냥</b> · 참가비 <b>${feeOf()}냥</b> · 준비물은 상점 <b>방물</b> 칸에서 사 두셔야 하옵니다</small>`;
-  $("fBody").innerHTML = `<div class="fcards">` + CONTESTS.map(c => { const R = RIVALS[c.rv], sc = cScore(c), rvE = 105 + (S.age - 8) * 45 + (S.age - 8) ** 2 * 1.5, star = sc >= rvE ? "★★★" : sc >= rvE * .7 ? "★★☆" : "★☆☆";
-    return `<button class="fcard" data-c="${c.id}"><i>${c.ico}</i><b>${c.n}</b><small>${c.sub}</small><span class="fs">아씨 실력 ${star}</span>
+  $("fBody").innerHTML = `<div class="fcards">` + CONTESTS.map(c => { const R = RIVALS[c.rv], sc = cScore(c), star = `재주 겨루기 + 능력 보너스 ${mgBonus(c)}점`;
+    return `<button class="fcard" data-c="${c.id}"><i>${c.ico}</i><b>${c.n}</b><small>${c.sub}</small><span class="fs">${star}</span>
       <span class="frv">${rvPic(c.rv)}<em>맞수 · ${R.full}</em></span>
       <span class="fneed ${hasNeed(c) ? "ok" : "no"}">${hasNeed(c) ? "✔" : "✖"} ${NEEDS[c.id].n} · 참가비 ${feeOf()}냥</span></button>`; }).join("") +
     `</div><button class="fskip" id="fSkip">이번엔 구경만 한다 <small>스트레스 −15</small></button>`;
@@ -1761,11 +1796,168 @@ $("fest").addEventListener("click", e => {
   if (e.target.closest("#fDone")) closeFest();
 });
 function closeFest(msg){ $("fest").classList.remove("show"); renderPlan(); if (msg) kkSay("웃음", msg); else report(); }
+// ───── 축제 미니게임 ─────
+// 점수: 미니게임 0~80 + 능력 보너스 0~20 (기획서). 능력이 높으면 미니게임도 살짝 쉬워진다.
+const MG_STAT = {si:"hak", gr:"gi", ga:"gi", mu:"mu", ch:"gi", mi:"mae"};
+const mgHelp = id => Math.max(0, Math.min(1, (S[MG_STAT[id]] || 0) / 500));
+const mgBonus = c => Math.min(20, Math.round(cScore(c) / 25));
+const MG_INFO = {
+  si:{t:"백일장 — 시구 채우기", how:"시제에 맞는 낱말을 골라 시구를 완성하세요. 빠를수록 점수가 높아요. (6문제)"},
+  gr:{t:"그림 겨루기 — 붓길 따라 긋기", how:"흐린 밑그림을 마우스(손가락)로 누른 채 따라 그으세요. 시작점(●)에서 출발해요. (3획)"},
+  ga:{t:"가야금 경연 — 가락 맞추기", how:"내려오는 음표가 줄에 닿을 때 <b>D F J K</b> 키(또는 화면의 줄)를 누르세요."},
+  mu:{t:"활쏘기 대회 — 과녁 다섯 발", how:"흔들리는 조준점을 보고 클릭해 쏘세요. <b>바람</b> 방향만큼 화살이 밀리니 반대로 겨누세요."},
+  ch:{t:"춤 마당 — 장단 맞추기", how:"내려오는 표시가 줄에 닿을 때 <b>← ↓ ↑ →</b> 키(또는 화면의 줄)를 누르세요."},
+  mi:{t:"꽃맵시 겨루기 — 사뿐사뿐 걸음", how:"박자에 맞춰 <b>스페이스</b>(걸음)와 <b>엔터</b>(절)를 누르세요. 화면의 두 줄을 눌러도 돼요."}
+};
+let AC2 = null;
+function tone(f, dur = .35, type = "triangle", vol = .12){ try { AC2 = AC2 || (typeof AC !== "undefined" && AC) || new (window.AudioContext || window.webkitAudioContext)(); if (!SND.on) return;
+  const t = AC2.currentTime, o = AC2.createOscillator(), g = AC2.createGain(); o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(AC2.destination); o.start(t); o.stop(t + dur + .02); } catch(e) {} }
+function playMinigame(c, practice){
+  return new Promise(done => {
+    const box = $("mg"), I = MG_INFO[c.id], help = mgHelp(c.id);
+    box.innerHTML = `<div class="mgwrap"><div class="mghead"><b>${I.t}</b>${practice ? "<em>연습</em>" : ""}<span id="mgHud"></span></div>
+      <div class="mgstage" id="mgStage"></div>
+      <div class="mgintro" id="mgIntro"><h3>${I.t}</h3><p>${I.how}</p><p class="mgh">${STAT_KO[MG_STAT[c.id]]} ${S[MG_STAT[c.id]] || 0} → 난이도 도움 <b>${Math.round(help * 100)}%</b>${practice ? "" : ` · 능력 보너스 <b>+${mgBonus(c)}점</b>`}</p><button id="mgGo">시작</button></div></div>`;
+    box.classList.add("show"); SND.duck && SND.duck(true);
+    $("mgGo").onclick = () => { $("mgIntro").remove(); sfx("click", .5); (MG_RUN[c.id])($("mgStage"), help, finish); };
+    function finish(score){ score = Math.max(0, Math.min(80, Math.round(score)));
+      const rank = score >= 70 ? "신기(神技)!" : score >= 55 ? "훌륭하옵니다!" : score >= 35 ? "무난하옵니다." : "아쉽사옵니다…";
+      sfx(score >= 55 ? "great" : score >= 35 ? "success" : "fail", .7);
+      $("mgStage").insertAdjacentHTML("beforeend", `<div class="mgend"><h3>${rank}</h3><p>재주 점수 <b>${score}</b> / 80${practice ? "" : ` · 능력 보너스 <b>+${mgBonus(c)}</b>`}</p><button id="mgDone">${practice ? "연습 끝" : "심사 받으러 가기"}</button></div>`);
+      $("mgDone").onclick = () => { box.classList.remove("show"); box.innerHTML = ""; SND.duck && SND.duck(false); done(score); };
+    }
+  });
+}
+const MG_RUN = {};
+// ── 활쏘기 ──
+MG_RUN.mu = (st, help, fin) => {
+  st.innerHTML = `<canvas id="mgC" width="960" height="540"></canvas>`; const cv = $("mgC"), g = cv.getContext("2d");
+  const T = {x:700, y:270, r:150}, A = 78 * (1 - help * .6); let shots = [], wind = 0, t0 = performance.now(), fly = null, total = 0, raf;
+  const newWind = () => { wind = Math.round((Math.random() * 2 - 1) * 4); };
+  newWind();
+  const aim = t => ({x: T.x + A * (Math.sin(t / 530) + .6 * Math.sin(t / 211 + 1.3)), y: T.y + A * (.8 * Math.cos(t / 470 + .5) + .5 * Math.sin(t / 173))});
+  const hud = () => $("mgHud").innerHTML = `화살 ${5 - shots.length}발 · 점수 ${total}`;
+  hud();
+  function draw(now){
+    g.clearRect(0, 0, 960, 540); const sky = g.createLinearGradient(0, 0, 0, 540); sky.addColorStop(0, "#f7e3c4"); sky.addColorStop(1, "#c9d6a3"); g.fillStyle = sky; g.fillRect(0, 0, 960, 540);
+    g.fillStyle = "#8ba05a"; g.fillRect(0, 430, 960, 110);
+    const cols = ["#f4efe2", "#2b2b2b", "#2f6fb5", "#c8362f", "#f2c23a"];
+    for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(T.x, T.y, T.r * (1 - i / 5), 0, 7); g.fillStyle = cols[i]; g.fill(); }
+    g.strokeStyle = "#6b4a2a"; g.lineWidth = 6; g.beginPath(); g.moveTo(T.x - 40, T.y + T.r); g.lineTo(T.x - 70, 470); g.moveTo(T.x + 40, T.y + T.r); g.lineTo(T.x + 70, 470); g.stroke();
+    for (const s of shots) { g.fillStyle = "#3a2414"; g.beginPath(); g.arc(s.x, s.y, 5, 0, 7); g.fill(); g.strokeStyle = "#3a2414"; g.lineWidth = 3; g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x - 26, s.y + 8); g.stroke(); }
+    // 바람 깃발
+    g.save(); g.translate(150, 120); g.fillStyle = "#5a3b22"; g.fillRect(-3, 0, 6, 160);
+    g.fillStyle = "#c8362f"; g.beginPath(); g.moveTo(0, 0); g.lineTo(wind * 18 || 4, 18); g.lineTo(0, 36); g.fill(); g.restore();
+    g.font = "bold 26px 'Busan Dandi', serif"; g.fillStyle = "#4a2a18"; g.fillText(`바람 ${wind > 0 ? "→" : wind < 0 ? "←" : "·"} ${Math.abs(wind)}`, 96, 320);
+    if (fly) { const k = Math.min(1, (now - fly.t) / 420); g.strokeStyle = "#3a2414"; g.lineWidth = 3; const x = 60 + (fly.x - 60) * k, y = 460 + (fly.y - 460) * k - Math.sin(k * Math.PI) * 60;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x - 30, y + 6); g.stroke(); if (k >= 1) land(); }
+    else if (shots.length < 5) { const a = aim(now - t0); g.strokeStyle = "rgba(120,20,40,.9)"; g.lineWidth = 3; g.beginPath(); g.arc(a.x, a.y, 18, 0, 7); g.moveTo(a.x - 28, a.y); g.lineTo(a.x + 28, a.y); g.moveTo(a.x, a.y - 28); g.lineTo(a.x, a.y + 28); g.stroke(); }
+    if (shots.length < 5 || fly) raf = requestAnimationFrame(draw);
+  }
+  function land(){ const s = {x: fly.x, y: fly.y}; fly = null; shots.push(s); const d = Math.hypot(s.x - T.x, s.y - T.y), pts = d > T.r ? 0 : Math.max(1, 10 - Math.floor(d / (T.r / 10)));
+    total += pts; tone(pts >= 8 ? 880 : pts >= 4 ? 660 : 300, .25, "square", .08); hud(); newWind();
+    st.insertAdjacentHTML("beforeend", `<div class="mgpop" style="left:${s.x / 9.6}%;top:${s.y / 5.4}%">${pts ? pts + "점" : "빗나감"}</div>`); setTimeout(() => { const p = st.querySelector(".mgpop"); p && p.remove(); }, 700);
+    if (shots.length >= 5) { cancelAnimationFrame(raf); draw(performance.now()); setTimeout(() => fin(total / 50 * 80), 700); } }
+  cv.onpointerdown = e => { if (fly || shots.length >= 5) return; const a = aim(performance.now() - t0); fly = {x: a.x + wind * 16, y: a.y + 6, t: performance.now()}; tone(220, .15, "sawtooth", .05); };
+  raf = requestAnimationFrame(draw);
+};
+// ── 리듬 (가야금 · 춤 · 맵시) ──
+function rhythm(st, help, fin, o){
+  const L = o.lanes.length, N = [], spb = 60 / o.bpm, dur = o.len;
+  let tt = 1.6; while (tt < dur) { const pat = Math.random(); N.push({t: tt, l: Math.floor(Math.random() * L), hit: 0});
+    if (pat > .82 && tt + spb / 2 < dur) N.push({t: tt + spb / 2, l: Math.floor(Math.random() * L), hit: 0}); tt += spb * (pat < .25 ? 2 : 1); }
+  const W1 = .06 * (1 + help * .6), W2 = .13 * (1 + help * .6), FALL = 1.8, notes = o.notes;
+  st.innerHTML = `<div class="rh" style="--L:${L}">${o.lanes.map((k, i) => `<div class="mgl" data-l="${i}"><span class="lk">${k}</span></div>`).join("")}<div class="hitline"></div><div class="rhj" id="rhJ"></div></div>`;
+  const rh = st.querySelector(".rh"), lanes = [...rh.querySelectorAll(".mgl")]; let start = performance.now() / 1000 + .3, per = 0, good = 0, miss = 0, combo = 0, raf;
+  N.forEach(n => { n.el = document.createElement("i"); n.el.className = "mgn"; n.el.textContent = o.glyph ? o.glyph[n.l] : ""; lanes[n.l].appendChild(n.el); });
+  const hud = () => $("mgHud").innerHTML = `${o.word} ${combo}연속 · 정확 ${per} · 좋음 ${good} · 놓침 ${miss}`;
+  const judge = (txt, cls) => { const j = $("rhJ"); j.textContent = txt; j.className = "rhj on " + cls; clearTimeout(j._t); j._t = setTimeout(() => j.className = "rhj", 380); };
+  function press(l){ const now = performance.now() / 1000 - start; let best = null;
+    for (const n of N) if (!n.hit && n.l === l && Math.abs(n.t - now) < W2 + .05) { if (!best || Math.abs(n.t - now) < Math.abs(best.t - now)) best = n; }
+    lanes[l].classList.add("pr"); setTimeout(() => lanes[l].classList.remove("pr"), 90);
+    if (!best) return; const d = Math.abs(best.t - now); best.hit = d <= W1 ? 2 : d <= W2 ? 1 : -1;
+    if (best.hit === 2) { per++; combo++; judge("정확!", "p"); tone(notes[l] * 2, .45, "triangle", .13); }
+    else if (best.hit === 1) { good++; combo++; judge("좋음", "g"); tone(notes[l] * 2, .3, "triangle", .09); }
+    else { miss++; combo = 0; judge("어긋남", "m"); }
+    best.el.classList.add("gone"); hud(); }
+  const keyH = e => { const i = o.keys.indexOf(e.key.length === 1 ? e.key.toLowerCase() : e.key); if (i >= 0) { e.preventDefault(); if (!e.repeat) press(i); } };
+  document.addEventListener("keydown", keyH); lanes.forEach((ln, i) => ln.onpointerdown = e => { e.preventDefault(); press(i); });
+  function frame(){ const now = performance.now() / 1000 - start, H = rh.clientHeight * .82;
+    for (const n of N) { if (n.hit) continue; const y = (1 - (n.t - now) / FALL) * H; n.el.style.transform = `translateY(${y}px)`; n.el.style.opacity = y < -20 ? 0 : 1;
+      if (now - n.t > W2 + .05) { n.hit = -2; miss++; combo = 0; n.el.classList.add("gone", "ms"); hud(); } }
+    if (now > dur + 1) { document.removeEventListener("keydown", keyH); const tot = N.length; return fin((per + good * .6) / tot * 80); }
+    raf = requestAnimationFrame(frame); }
+  hud(); raf = requestAnimationFrame(frame);
+}
+MG_RUN.ga = (st, h, f) => rhythm(st, h, f, {lanes:["D","F","J","K"], keys:["d","f","j","k"], bpm:92, len:30, notes:[196, 220, 262, 294], word:"가락", glyph:["宮","商","角","徵"]});
+MG_RUN.ch = (st, h, f) => rhythm(st, h, f, {lanes:["←","↓","↑","→"], keys:["ArrowLeft","ArrowDown","ArrowUp","ArrowRight"], bpm:108, len:30, notes:[262, 294, 330, 392], word:"장단", glyph:["◀","▼","▲","▶"]});
+MG_RUN.mi = (st, h, f) => rhythm(st, h, f, {lanes:["걸음 (스페이스)","절 (엔터)"], keys:[" ","Enter"], bpm:84, len:28, notes:[330, 440], word:"걸음", glyph:["✿","❀"]});
+// ── 그림 (붓길 따라 긋기) ──
+MG_RUN.gr = (st, help, fin) => {
+  st.innerHTML = `<canvas id="mgC" width="960" height="540"></canvas>`; const cv = $("mgC"), g = cv.getContext("2d");
+  const bez = (p, n = 90) => { const out = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; out.push({x: u*u*u*p[0][0] + 3*u*u*t*p[1][0] + 3*u*t*t*p[2][0] + t*t*t*p[3][0], y: u*u*u*p[0][1] + 3*u*u*t*p[1][1] + 3*u*t*t*p[2][1] + t*t*t*p[3][1]}); } return out; };
+  const STROKES = [{n:"매화 가지", p:[[180,440],[330,300],[520,420],[760,180]]}, {n:"난초 잎", p:[[250,470],[300,200],[560,120],[800,260]]}, {n:"대나무 마디", p:[[480,500],[470,370],[500,240],[480,70]]}];
+  const TOL = 18 * (1 + help * .6); let k = 0, drawing = false, pts = [], scores = [], tLeft = 12, timer;
+  const toC = e => { const r = cv.getBoundingClientRect(); return {x: (e.clientX - r.left) * 960 / r.width, y: (e.clientY - r.top) * 540 / r.height}; };
+  function paint(){ if (k >= STROKES.length) return; g.fillStyle = "#f6eedb"; g.fillRect(0, 0, 960, 540); g.fillStyle = "rgba(120,90,50,.06)"; for (let i = 0; i < 60; i++) g.fillRect(Math.random() * 960, Math.random() * 540, 2, 2);
+    const G = bez(STROKES[k].p); g.strokeStyle = "rgba(90,60,40,.22)"; g.lineWidth = TOL * 1.4; g.lineCap = "round"; g.beginPath(); G.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.stroke();
+    g.fillStyle = "#b0204e"; g.beginPath(); g.arc(G[0].x, G[0].y, 10, 0, 7); g.fill();
+    g.strokeStyle = "#1d1410"; g.lineWidth = 9; g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.stroke();
+    $("mgHud").innerHTML = `${k + 1}/3 획 · ${STROKES[k].n} · 남은 시간 ${tLeft}초`; }
+  function grade(){ const G = bez(STROKES[k].p); if (pts.length < 5) return 0;
+    const near = (a, B) => B.some(b => Math.hypot(a.x - b.x, a.y - b.y) < TOL);
+    const cov = G.filter(q => near(q, pts)).length / G.length, acc = pts.filter(q => near(q, G)).length / pts.length; return cov * acc; }
+  function next(){ clearInterval(timer); const s = grade(); scores.push(s); tone(s > .75 ? 880 : s > .45 ? 660 : 330, .3, "sine", .1);
+    st.insertAdjacentHTML("beforeend", `<div class="mgpop" style="left:50%;top:12%">${STROKES[k].n} ${Math.round(s * 100)}점</div>`); setTimeout(() => { const p = st.querySelector(".mgpop"); p && p.remove(); }, 800);
+    k++; pts = []; if (k >= STROKES.length) { cv.onpointerdown = cv.onpointermove = cv.onpointerup = null; return setTimeout(() => fin(scores.reduce((a, b) => a + b, 0) / scores.length * 80), 800); }
+    tLeft = 12; start(); }
+  function start(){ paint(); timer = setInterval(() => { tLeft--; paint(); if (tLeft <= 0) next(); }, 1000); }
+  cv.onpointerdown = e => { drawing = true; pts = [toC(e)]; cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => { if (!drawing) return; pts.push(toC(e)); paint(); };
+  cv.onpointerup = () => { if (!drawing) return; drawing = false; next(); };
+  start();
+};
+// ── 백일장 (시구 채우기) ──
+const POEMS = [
+  ["시제: 한가위 달", "둥근 달 떠오르니 ___ 위에 은빛 물결 이네", ["강물", "부뚜막", "짚신", "장독 뚜껑"]],
+  ["시제: 가을 들녘", "고개 숙인 ___ 이삭마다 해마다 같은 감사", ["벼", "갈대", "소나무", "엿가락"]],
+  ["시제: 어머니", "등잔불 아래 ___ 소리 밤새 그치지 않네", ["다듬이", "장구", "꽹과리", "말발굽"]],
+  ["시제: 첫눈", "밤새 내린 흰 눈에 ___ 발자국 하나 없네", ["사람", "고래", "구름", "달빛"]],
+  ["시제: 봄비", "봄비 지나간 자리 ___ 망울 터지는 소리", ["꽃", "솥", "돌", "기와"]],
+  ["시제: 나그네", "고갯마루 쉬어 가니 ___ 한 점 따라오네", ["흰 구름", "붉은 떡", "놋그릇", "엽전"]],
+  ["시제: 송편", "솔잎 향 배인 송편 ___ 손끝마다 정이 묻네", ["빚는", "깨는", "쏘는", "베는"]],
+  ["시제: 귀뚜라미", "섬돌 밑 귀뚜라미 ___ 가을밤을 깁고 있네", ["울음으로", "방망이로", "붓으로", "칼로"]],
+  ["시제: 벗", "천 리 길 떨어져도 ___ 같은 마음일세", ["한 달빛 아래", "한 솥밥 속", "한 짚신 안", "한 우물 밑"]],
+  ["시제: 강가", "노 젓는 소리 따라 ___ 날아오르네", ["물새", "두꺼비", "망아지", "다람쥐"]],
+  ["시제: 아버지", "말없이 지게 지고 ___ 넘어가시던 뒷모습", ["고개", "구름", "바다", "담장"]],
+  ["시제: 그리움", "편지 한 장 접어 ___ 에 띄워 보내네", ["바람", "가마솥", "장독", "쟁기"]]
+];
+MG_RUN.si = (st, help, fin) => {
+  const Q = [...POEMS].sort(() => Math.random() - .5).slice(0, 6); let i = 0, sc = 0, tl, t0;
+  function show(){ const [ti, line, opts] = Q[i]; let o = opts.map((x, j) => ({x, ok: j === 0})).sort(() => Math.random() - .5);
+    if (help > .5) { const w = o.findIndex(q => !q.ok); o[w].gone = true; }
+    st.innerHTML = `<div class="poem"><em>${i + 1} / 6 · ${ti}</em><h3>${line.replace("___", "<u>　　　</u>")}</h3><div class="ptime"><i id="pT"></i></div>
+      <div class="popts">${o.map((q, j) => `<button data-j="${j}" ${q.gone ? "disabled class=gone" : ""}>${q.x}</button>`).join("")}</div>${help > .5 ? `<small>학문 덕분에 어색한 낱말 하나가 지워졌사옵니다.</small>` : ""}</div>`;
+    t0 = performance.now(); const lim = 12000;
+    tl = setInterval(() => { const r = 1 - (performance.now() - t0) / lim; $("pT").style.width = Math.max(0, r * 100) + "%"; if (r <= 0) pick(null); }, 50);
+    st.querySelectorAll(".popts button").forEach(b => b.onclick = () => pick(o[+b.dataset.j]));
+    function pick(q){ clearInterval(tl); const r = Math.max(0, 1 - (performance.now() - t0) / lim);
+      if (q && q.ok) { sc += 10 + 3 * r; tone(784, .3, "sine", .1); } else tone(247, .3, "sawtooth", .06);
+      st.querySelectorAll(".popts button").forEach(b => { const qq = o[+b.dataset.j]; b.disabled = true; if (qq.ok) b.classList.add("ok"); else if (qq === q) b.classList.add("no"); });
+      $("mgHud").innerHTML = `점수 ${Math.round(sc)}`; i++; setTimeout(() => i < Q.length ? show() : fin(sc / 78 * 80), 900); }
+  };
+  show();
+};
+
+// 맞수 점수 (기획서): 첫해 55~65 → 마지막 해 75~88. 자기 분야 맞수는 +5
+const rvScore = (c, yr) => Math.round(55 + yr * 1.8 + Math.random() * (10 + yr * .3)) + (c.rv === "가윤" ? 0 : 5);
 async function runFest(c){
+  const mgS = await playMinigame(c);
   S.festY = S.year; const R = RIVALS[c.rv], yr = S.age - 8;
-  const me = {n:S.name, me:true, s: cScore(c) + rnd(0, 20)};
-  const rv = {n:R.full, rk:c.rv, s: Math.round(90 + yr * 45 + yr * yr * 1.5 + rnd(0, 30))};
-  const ex = [...EXTRAS].sort(() => Math.random() - .5).slice(0, 3).map(n => ({n, s: Math.round((60 + yr * 32 + yr * yr) * (.75 + Math.random() * .35))}));
+  const me = {n:S.name, me:true, s: Math.round(mgS + mgBonus(c)), mg: mgS};
+  const rv = {n:R.full, rk:c.rv, s: rvScore(c, yr)};
+  const ex = [...EXTRAS].sort(() => Math.random() - .5).slice(0, 3).map(n => ({n, s: Math.round(28 + yr * 2.4 + Math.random() * 26)}));
   const all = [me, rv, ...ex].sort(() => Math.random() - .5), mx = Math.max(...all.map(x => x.s), 1);
   $("fTitle").textContent = c.n; $("fSub").textContent = c.sub.toUpperCase ? "CONTEST" : "";
   $("fLead").innerHTML = `${all.length}명이 겨루옵니다. 맞수는 <b>${R.full}</b> — ${R.who}.`;
