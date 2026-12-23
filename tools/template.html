@@ -1151,6 +1151,31 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .popts button:hover:not(:disabled){background:rgba(240,200,121,.18)}.popts button.ok{background:rgba(120,190,120,.35);border-color:#a8e6a0}.popts button.no{background:rgba(220,90,80,.35)}.popts button.gone{opacity:.25;text-decoration:line-through}
 .poem small{color:#d9c2a0}
 @media (max-width:700px){.mgwrap{aspect-ratio:auto;height:92vh}.popts{grid-template-columns:1fr}.poem h3{font-size:1.4em}}
+.side .lring{display:flex;align-items:center;justify-content:center;font-size:1.6em;color:#f0c879}
+.letter{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(20,8,14,.78)}
+.letter.show{display:flex}
+.lpaper{position:relative;width:min(760px,94vw);max-height:90vh;overflow:auto;padding:1.6em 2em 2em;border-radius:.4em;color:#3a2414;
+  background:linear-gradient(rgba(255,250,238,.96),rgba(246,234,210,.96)),repeating-linear-gradient(0deg,transparent 0 31px,rgba(150,110,70,.12) 31px 32px);box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 60px rgba(160,120,70,.25);border:1px solid #c9a77a}
+.lx{position:absolute;right:.6em;top:.4em;font-size:1.6em;background:none;border:0;color:#7a1236;cursor:pointer}
+.ltabs{display:flex;gap:.4em;margin-bottom:1em;border-bottom:1px solid #c9a77a}
+.ltabs button{font:inherit;font-size:1.05em;padding:.4em 1.2em;border:0;background:none;color:#8a6a4a;cursor:pointer;border-bottom:3px solid transparent}
+.ltabs button.on{color:#7a1236;border-color:#b0204e;font-weight:700}.ltabs em{font-style:normal;font-size:.8em;background:#b0204e;color:#fff;border-radius:99px;padding:0 .5em}
+.lempty{text-align:center;padding:2.5em 1em;line-height:1.8}.lempty small{color:#8a6a4a}
+.lform{display:flex;flex-direction:column;gap:.5em}.lform label{font-weight:700;color:#7a1236}.lform label small{font-weight:400;color:#8a6a4a}
+.lto{display:flex;flex-wrap:wrap;gap:.5em}.lto button{display:flex;align-items:center;gap:.4em;font:inherit;padding:.3em .8em .3em .3em;border-radius:99px;border:1px solid #c9a77a;background:#fffaf0;cursor:pointer;color:#3a2414}
+.lto button img{width:2.2em;height:2.2em;object-fit:cover;object-position:top;border-radius:50%;background:#efe0c4}.lto button small{color:#8a6a4a;font-size:.75em}
+.lto button.on{background:#7a1236;color:#fff;border-color:#7a1236}.lto button.on small{color:#f0d6a0}
+.ltip{margin:.2em 0;font-size:.9em;color:#8a4a2a;background:rgba(240,200,121,.18);padding:.5em .8em;border-radius:.4em}
+.lform textarea{font:inherit;font-family:"Busan Dandi",serif;font-size:1.15em;line-height:1.9;min-height:9em;padding:.8em 1em;border:1px solid #c9a77a;border-radius:.3em;background:repeating-linear-gradient(0deg,#fffaf0 0 33px,#ead8b8 33px 34px);color:#2a1a10;resize:vertical}
+.lcount{text-align:right;font-size:.8em;color:#8a6a4a;margin-top:-.3em}
+.lform select{font:inherit;padding:.4em;border:1px solid #c9a77a;border-radius:.3em;background:#fffaf0}
+.lsend{font:inherit;font-size:1.15em;margin-top:.6em;padding:.6em;border-radius:.6em .2em;border:1px solid #7a1236;background:linear-gradient(#b0204e,#7a1236);color:#fff;cursor:pointer}
+.lbox{display:flex;flex-direction:column;gap:.8em}.lmsg{padding:.8em 1em;border-radius:.4em;background:rgba(255,255,255,.6);border-left:4px solid #b0204e}
+.lmsg.me{border-left-color:#c9a77a;background:rgba(240,225,195,.6)}
+.lmh{display:flex;align-items:center;gap:.5em}.lmh img{width:2em;height:2em;object-fit:cover;object-position:top;border-radius:50%}.lmh span{margin-left:auto;font-size:.8em;color:#8a6a4a}
+.lmsg p{font-family:"Busan Dandi",serif;font-size:1.08em;line-height:1.8;margin:.4em 0 0;white-space:pre-wrap}.lmsg small{color:#8a6a4a}
+.lreply{display:flex;gap:1em;align-items:flex-start;text-align:left}.lreply img{width:5em;height:5em;object-fit:cover;object-position:top;border-radius:50%;background:#3a1626;flex:none}
+.lreply p{font-family:"Busan Dandi",serif;font-size:1.1em;line-height:1.8;margin:0}
 </style>
 </head>
 <body>
@@ -1177,6 +1202,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
     <hr>
     <button data-x="stats"><span class="ring"><img data-u="m_menu_stats" alt=""></span><span class="lbl">능력</span></button>
     <button data-x="shop"><span class="ring"><img data-u="m_menu_shop" alt=""></span><span class="lbl">상점</span></button>
+    <button data-x="letter"><span class="ring lring">✉</span><span class="lbl">서찰</span></button>
   </nav>
 
   <div class="kk"><img id="kkBody" alt="깨비"></div>
@@ -1257,6 +1283,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
   </div>
 
   <div class="mg" id="mg"></div>
+  <div class="letter" id="letter"></div>
   <div class="vn" id="vn"><img class="vbg" id="vnBg" alt=""><div class="vshade"></div><div class="vclose" id="vnClose"><img alt=""></div>
     <img class="vch L" id="vnL" alt=""><img class="vch R" id="vnR" alt=""><img class="vch C" id="vnC" alt=""><img class="vbig" id="vnBig" alt="">
     <div class="vbox"><em id="vnWho"></em><p id="vnTxt"></p><div class="vopts" id="vnOpts"></div><span class="vnext">▼</span></div><button class="pskip" id="vnSkip">건너뛰기 ▸</button></div>
@@ -1493,6 +1520,7 @@ $("menu").addEventListener("click", e => {
   if (b.dataset.v) { $("cpanel").classList.remove("show"); if (b.dataset.v !== "home" && !outing()) return; return setView(b.dataset.v); }
   if (b.dataset.x === "stats") return $("cpanel").classList.toggle("show");
   if (b.dataset.x === "shop") { if (!outing()) return; passTime(); return openShop(); }
+  if (b.dataset.x === "letter") return openLetters(S.let && S.let.sent === ym() ? "box" : "write");
 });
 $("cpClose").addEventListener("click", () => $("cpanel").classList.remove("show"));
 // 알림 팝업
@@ -1590,6 +1618,7 @@ function monthEvents(bday){
         {t:"용돈을 쥐여 준다 (−5냥)", s:"매력 +2 · 스트레스 −20", ok: S.money >= 5, f:() => { bump({money:-5, mae:2, ul:-20}); kkSay("우쭐", "아씨가 그 돈으로 깨비 엿도 사 주셨사옵니다. 흐흐."); }}]);
     }
     return true; }
+  if (deliverLetter()) return true;
   // 3) 태어난 계절이 돌아옴 (그 계절 첫 달)
   const first = {봄:3, 여름:6, 가을:9, 겨울:12}[S.saju && S.saju.se];
   if (first === S.month) { const tr = SEA_TRAIT[S.saju.se];
@@ -1796,8 +1825,106 @@ $("fest").addEventListener("click", e => {
   if (e.target.closest("#fDone")) closeFest();
 });
 function closeFest(msg){ $("fest").classList.remove("show"); renderPlan(); if (msg) kkSay("웃음", msg); else report(); }
+// ───── 서찰 주고받기 · 서찰함 ─────
+// 인연 4 이상인 남주에게 한 달에 한 통. 남주마다 좋아하는 말·싫어하는 말이 달라 답장이 갈린다. 답장은 다음 달 초에 도착.
+const LETTER = {
+  songyun:{like:["그림","노을","학","꽃","매화","달","바람","먹","붓","하늘","별","눈","산","강","아름답","곱","시"], hate:["돈","냥","값","비싸","도화서","벼슬","얼마"], gift:["화구","춤부채","댕기"],
+    tip:"감성적이고 시적인 말을 좋아하고, 돈·값 이야기를 싫어하오.",
+    re:{great:"그대 글을 읽고 붓을 들었소. 글자 사이로 노을이 번지더이다. 다음에 만나면 그 노을을 꼭 보여 주리다.",
+        good:"서찰 잘 받았소. 그대 말투가 꼭 봄바람 같아서, 몇 번을 다시 읽었구려.",
+        plain:"서찰 고맙소. 요즘은 장터 처마 그림자를 그리고 있소. 그대도 잘 지내시오.",
+        bad:"…그대 서찰을 읽고 한참 붓을 못 들었소. 그림을 값으로 보는 이는 많으니, 그대만은 아니길 바랐는데."}},
+  hwang:{like:["셈","장부","약속","정직","장사","비단","믿","계획","흥정","값어치","똑똑","배우"], hate:["손해","공짜","귀찮","몰라","순진","대충"], gift:["노리개","필묵","향낭"],
+    tip:"영리하고 셈이 빠른 말을 좋아하고, 순진하거나 손해 보는 말을 싫어하오.",
+    re:{great:"그대 서찰은 장부보다 정확하구려. 한 글자도 버릴 데가 없소. 이 서찰은 내 금고에 넣어 두겠소.",
+        good:"잘 받았소. 그대 말대로 이번 흥정은 천천히 해 보리다. 고맙소.",
+        plain:"서찰 고맙소. 요즘 소금 값이 수상하니 그대도 장 볼 때 조심하시오.",
+        bad:"…셈도 없고 약속도 없는 서찰이구려. 장사꾼은 이런 글에 답하기가 제일 어렵소."}},
+  kang:{like:["걱정","다치지","기다","떠나지","곁","믿","고맙","조심","무사","지키"], hate:["ㅋ","하하","호호","소문","예쁘","옷","수다","재미"], gift:["은장도","향낭"], short:true,
+    tip:"짧고 진심 어린 말을 좋아하고, 수다와 겉치레를 싫어하오. 길게 쓰면 오히려 안 읽소.",
+    re:{great:"…읽었소. 짧은 글인데 오래 들여다보았소. 다치지 않겠소. 그대도.",
+        good:"받았소. 고맙소.",
+        plain:"…잘 받았소. 활터에 바람이 차니 그대도 고뿔 조심하시오.",
+        bad:"…긴 글은 잘 읽지 않소. 하고 싶은 말이 있으면 활터로 오시오."}},
+  seon:{like:["솔직","장터","놀","숨","웃","하늘","같이","자유","팽이","엿","궁금","편히","그냥"], hate:["저하","세자","마마","신분","높으신","황공","분부","전하"], gift:["필묵","댕기","춤부채"],
+    tip:"신분 앞에 굽히지 않는 솔직한 말을 좋아하고, 아첨과 신분 따지기를 싫어하오.",
+    re:{great:"그대 서찰을 품에 넣고 하루를 버텼소. 이 안에서도 숨이 쉬어지더이다. 다음 장날엔 엿을 두 개 사 주시오.",
+        good:"잘 받았소. 그대 글을 읽으니 담장 밖 바람 냄새가 나는구려.",
+        plain:"서찰 고맙소. 요즘은 책만 보고 지내오. 그대 장터 이야기를 또 듣고 싶소.",
+        bad:"…그대마저 나를 높이 부르니, 서찰인데도 숨이 막히는구려."}},
+  baram:{like:["진심","믿","쌀","마을","자유","웃","당돌","거짓말","바람","몰래","같이"], hate:["법도","예절","도둑","양반","난봉꾼","체면","관아","포졸"], gift:["향낭","은장도"],
+    tip:"당돌하고 반항적인 말을 좋아하고, 법도·예절을 강요하는 말을 싫어하오.",
+    re:{great:"하! 이 서찰은 아무 아낙한테도 안 보여 주고 나만 볼 거요. 그대한텐 농 대신 진심만 쓰겠소.",
+        good:"잘 받았소. 그대 글씨처럼 꼿꼿한 사람은 처음이구려. 다음에 국밥 사리다.",
+        plain:"서찰 고맙소~ 오늘도 빨래터는 평화롭소. 순덕 어멈 방망이 소리만 빼면.",
+        bad:"…법도 얘기는 빨래터 아낙들한테도 질리게 들었소. 그대만은 다를 줄 알았지."}},
+  seojin:{like:["어릴","약초","감초","기억","돌아","친구","약방","보고 싶","그리","정의","약속","옛날"], hate:["벼슬","출세","높으","마패","모르","어사님","나리"], gift:["향낭","필묵","노리개"],
+    tip:"어릴 적 이야기와 정의로운 말을 좋아하고, 벼슬·출세 이야기와 남처럼 부르는 걸 싫어해.",
+    re:{great:"연화야, 네 서찰 읽다가 길에서 혼자 웃었어. 감초 씹던 그날 냄새가 나더라. 금방 갈게.",
+        good:"잘 받았어. 너는 글씨도 어릴 때 그대로네. 보고 싶다.",
+        plain:"서찰 고마워. 여기는 비가 많이 와. 너도 고뿔 조심해.",
+        bad:"…'나리'라니. 너한테까지 그렇게 불릴 줄은 몰랐다. 우리 사이에."}}
+};
+const TIER_D = {great:3, good:2, plain:1, bad:-1}, TIER_KO = {great:"마음이 크게 움직였사옵니다", good:"기뻐하는 듯하옵니다", plain:"무난한 답장이옵니다", bad:"서운해하는 듯하옵니다…"};
+function lstate(){ if (!S.let) S.let = {box: [], sent: null, pending: null}; return S.let; }
+const letterOK = id => { const R = S.rm && S.rm[id]; return R && R.met && R.aff >= 4; };
+function judgeLetter(id, text, gift){
+  const L = LETTER[id], t = text.replace(/\s+/g, " ");
+  const likes = L.like.filter(w => t.includes(w)), hates = L.hate.filter(w => t.includes(w));
+  let s = likes.length * 2 - hates.length * 3;
+  const n = t.trim().length;
+  if (L.short) s += n <= 60 ? 2 : n > 120 ? -2 : 0; else s += n >= 60 ? 2 : n >= 25 ? 1 : -1;
+  if (t.includes(S.name) || t.includes(LEADS[id].name)) s += 1;
+  if (gift) s += L.gift.includes(gift) ? 3 : 1;
+  return {tier: s >= 6 ? "great" : s >= 3 ? "good" : s >= 1 ? "plain" : "bad", likes, hates};
+}
+function openLetters(tab = "write"){
+  const box = $("letter"), st = lstate(), ok = Object.keys(LETTER).filter(letterOK), sentNow = st.sent === ym();
+  const nm = id => `${LEADS[id].name} <small>${LEADS[id].tag}</small>`;
+  let html = `<div class="lpaper"><button class="lx" id="lClose">×</button><div class="ltabs"><button data-t="write" class="${tab === "write" ? "on" : ""}">서찰 쓰기</button><button data-t="box" class="${tab === "box" ? "on" : ""}">서찰함 <em>${st.box.length}</em></button></div>`;
+  if (tab === "write") {
+    if (!ok.length) html += `<div class="lempty">아직 서찰을 주고받을 만큼 가까운 분이 없사옵니다.<br><small>한양에서 인연을 만나 <b>인연 4</b> 이상이 되면 서찰을 보낼 수 있사옵니다.</small></div>`;
+    else if (sentNow) html += `<div class="lempty">이번 달 서찰은 이미 보냈사옵니다.<br><small>답장은 다음 달 초에 도착하옵니다. 서찰은 한 달에 한 통이옵니다.</small></div>`;
+    else { invFix(); const gifts = ACC.filter(a => S.inv.own.includes(a.id));
+      html += `<div class="lform"><label>받는 이</label><div class="lto">${ok.map((id, i) => `<button data-id="${id}" class="${i ? "" : "on"}"><img src="${IMG[LEADS[id].img]}" alt=""><span>${nm(id)}</span></button>`).join("")}</div>
+        <p class="ltip" id="lTip">${LETTER[ok[0]].tip}</p>
+        <textarea id="lText" maxlength="200" placeholder="${LEADS[ok[0]].name}에게 하고 싶은 말을 적어 보시옵소서… (200자)"></textarea><div class="lcount"><span id="lCnt">0</span>/200</div>
+        <label>동봉할 선물 <small>(방물가게에서 산 물건 · 보내면 사라짐)</small></label>
+        <select id="lGift"><option value="">선물 없이</option>${gifts.map(g => `<option value="${g.id}">${g.name}</option>`).join("")}</select>
+        <button class="lsend" id="lSend">서찰 보내기</button></div>`; }
+  } else {
+    html += st.box.length ? `<div class="lbox">${[...st.box].reverse().map((m, i) => `<div class="lmsg ${m.me ? "me" : ""}"><div class="lmh"><img src="${IMG[LEADS[m.to].img]}" alt=""><b>${m.me ? `→ ${LEADS[m.to].name}에게` : `${LEADS[m.to].name}의 답장`}</b><span>${m.when}</span></div><p>${m.text.replace(/</g, "&lt;")}</p>${m.gift ? `<small>동봉: ${ACC.find(a => a.id === m.gift).name}</small>` : ""}</div>`).join("")}</div>`
+      : `<div class="lempty">아직 주고받은 서찰이 없사옵니다.</div>`;
+  }
+  box.innerHTML = html + `</div>`; box.classList.add("show");
+  let to = ok[0];
+  $("lClose").onclick = () => box.classList.remove("show");
+  box.querySelectorAll(".ltabs button").forEach(b => b.onclick = () => openLetters(b.dataset.t));
+  box.querySelectorAll(".lto button").forEach(b => b.onclick = () => { to = b.dataset.id; box.querySelectorAll(".lto button").forEach(x => x.classList.toggle("on", x === b)); $("lTip").textContent = LETTER[to].tip; $("lText").placeholder = `${LEADS[to].name}에게 하고 싶은 말을 적어 보시옵소서… (200자)`; });
+  if ($("lText")) $("lText").oninput = e => $("lCnt").textContent = e.target.value.length;
+  if ($("lSend")) $("lSend").onclick = () => { const text = $("lText").value.trim(), gift = $("lGift").value;
+    if (text.length < 5) { sfx("fail", .5); $("lTip").innerHTML = "<b>조금 더 길게 적어 보시옵소서.</b>"; return; }
+    const j = judgeLetter(to, text, gift);
+    st.box.push({to, me: true, text, gift, when: `${S.year}년차 ${S.month}월`}); st.sent = ym(); st.pending = {to, tier: j.tier, gift, ym: ym()};
+    if (gift) { S.inv.own = S.inv.own.filter(x => x !== gift); }
+    save(); sfx("success", .6); box.classList.remove("show");
+    kkSay("웃음", `서찰을 곱게 접어 <b>${LEADS[to].name}</b>에게 보냈사옵니다.${gift ? ` ${ACC.find(a => a.id === gift).name}도 함께요.` : ""} 답장은 다음 달 초에 올 것이옵니다.`); };
+}
+// 다음 달 초 답장 도착 — monthEvents 에서 부름
+function deliverLetter(){
+  const st = S.let; if (!st || !st.pending || st.pending.ym === ym()) return false;
+  const {to, tier, gift} = st.pending, L = LETTER[to], R = rmState(to), d = TIER_D[tier];
+  let text = L.re[tier]; if (gift) text += ` 보내 준 ${ACC.find(a => a.id === gift).name}, 잘 받았소.`.replace("받았소.", to === "seojin" ? "받았어. 고마워." : "받았소. 소중히 간직하리다.");
+  st.box.push({to, me: false, text, when: `${S.year}년차 ${S.month}월`}); st.pending = null;
+  R.aff = clamp(R.aff + d, 0, 20); save();
+  choose(`${LEADS[to].name}의 답장`, `<div class="lreply"><img src="${IMG[LEADS[to].img]}" alt=""><p>“${text}”</p></div><small>${TIER_KO[tier]} · <b>인연 ${d > 0 ? "+" + d : d}</b></small>`,
+    [{t:"서찰함에 넣어 둔다", s:"", f:() => {}}, {t:"답장을 쓴다", s:"이번 달 서찰", f:() => openLetters("write")}]);
+  sfx(d > 0 ? "success" : "fail", .6); return true;
+}
+
 // ───── 축제 미니게임 ─────
 // 점수: 미니게임 0~80 + 능력 보너스 0~20 (기획서). 능력이 높으면 미니게임도 살짝 쉬워진다.
+const MG_CG = {si:"백일장", mu:"활쏘기"};
 const MG_STAT = {si:"hak", gr:"gi", ga:"gi", mu:"mu", ch:"gi", mi:"mae"};
 const mgHelp = id => Math.max(0, Math.min(1, (S[MG_STAT[id]] || 0) / 500));
 const mgBonus = c => Math.min(20, Math.round(cScore(c) / 25));
@@ -1818,7 +1945,7 @@ function playMinigame(c, practice){
     const box = $("mg"), I = MG_INFO[c.id], help = mgHelp(c.id);
     box.innerHTML = `<div class="mgwrap"><div class="mghead"><b>${I.t}</b>${practice ? "<em>연습</em>" : ""}<span id="mgHud"></span></div>
       <div class="mgstage" id="mgStage"></div>
-      <div class="mgintro" id="mgIntro"><h3>${I.t}</h3><p>${I.how}</p><p class="mgh">${STAT_KO[MG_STAT[c.id]]} ${S[MG_STAT[c.id]] || 0} → 난이도 도움 <b>${Math.round(help * 100)}%</b>${practice ? "" : ` · 능력 보너스 <b>+${mgBonus(c)}점</b>`}</p><button id="mgGo">시작</button></div></div>`;
+      <div class="mgintro" id="mgIntro" ${IMG["fcg_" + MG_CG[c.id]] ? `style="background:linear-gradient(rgba(30,10,20,.55),rgba(30,10,20,.85)),url(${IMG["fcg_" + MG_CG[c.id]]}) center/cover"` : ""}><h3>${I.t}</h3><p>${I.how}</p><p class="mgh">${STAT_KO[MG_STAT[c.id]]} ${S[MG_STAT[c.id]] || 0} → 난이도 도움 <b>${Math.round(help * 100)}%</b>${practice ? "" : ` · 능력 보너스 <b>+${mgBonus(c)}점</b>`}</p><button id="mgGo">시작</button></div></div>`;
     box.classList.add("show"); SND.duck && SND.duck(true);
     $("mgGo").onclick = () => { $("mgIntro").remove(); sfx("click", .5); (MG_RUN[c.id])($("mgStage"), help, finish); };
     function finish(score){ score = Math.max(0, Math.min(80, Math.round(score)));
@@ -2000,7 +2127,8 @@ async function runFest(c){
   const win = [...all].sort((a, b) => b.s - a.s)[0];
   steps.push({C: judge, who: "심사관", t: `모두 수고하였소. 그럼… 올해 <b>${c.n}</b>의 장원은…`});
   steps.push({C: judge, who: "", t: `<span class="drumroll">두구두구두구두구…</span>`, dark: true});
-  steps.push({frames: [win.me ? ageImg() : win.rk ? rvPort(win.rk) : exPort(win.n)].filter(Boolean), who: "심사관", t: `<b class="win">${win.n}</b>!! 장원이오!`, big: true, burst: true, sound: win.me ? "great" : "fail"});
+  const winCg = win.me && IMG["fcg_" + (MG_CG[c.id] || "")];
+  steps.push(winCg ? {bg: winCg, who: "심사관", t: `<b class="win">${win.n}</b>!! 장원이오!`, burst: true, sound: "great"} : {frames: [win.me ? ageImg() : win.rk ? rvPort(win.rk) : exPort(win.n)].filter(Boolean), who: "심사관", t: `<b class="win">${win.n}</b>!! 장원이오!`, big: true, burst: true, sound: win.me ? "great" : "fail"});
   await vnPlay(fbg, steps);
   $("fBody").innerHTML = rowsHTML; $("fLead").innerHTML = `심사 결과를 발표하옵니다!`;
   for (let i = 0; i < all.length; i++) { await wait(150); const r = $("fBody").querySelector(`.frow[data-i="${i}"]`); r.classList.add("on");
@@ -2053,7 +2181,7 @@ function vnPlay(bg, steps){
     const set = (id, src) => { const el = $(id); if (src) { if (el.getAttribute("src") !== src) el.src = src; el.classList.add("on"); } else el.classList.remove("on"); };
     const next = () => { clearInterval(timer); k++; if (k >= steps.length) { v.classList.remove("show"); v.onclick = null; return done(); }
       const s = steps[k]; set("vnL", s.L); set("vnR", s.R); set("vnC", s.C);
-      setClose(s.close); v.classList.toggle("fL", s.focus === "L"); v.classList.toggle("fR", s.focus === "R"); v.classList.toggle("fC", s.focus === "C"); v.classList.toggle("dark", !!s.dark); v.classList.toggle("vburst", !!s.burst); v.classList.toggle("ghostC", !!s.ghost);
+      if (s.bg) $("vnBg").src = s.bg; setClose(s.close); v.classList.toggle("fL", s.focus === "L"); v.classList.toggle("fR", s.focus === "R"); v.classList.toggle("fC", s.focus === "C"); v.classList.toggle("dark", !!s.dark); v.classList.toggle("vburst", !!s.burst); v.classList.toggle("ghostC", !!s.ghost);
       const big = $("vnBig");
       if (s.frames && s.frames.length) { let f = 0; big.src = s.frames[0]; big.classList.add("on"); if (s.frames.length > 1) timer = setInterval(() => { f = (f + 1) % s.frames.length; big.src = s.frames[f]; }, 650); }
       else big.classList.remove("on");
