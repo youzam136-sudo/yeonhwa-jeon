@@ -1258,6 +1258,14 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
   .mgwrap{height:94svh!important;display:flex;flex-direction:column}
   #mgStage,.mgstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 }
+.dance,.dress{font-size:1.35em;width:100%;box-sizing:border-box}.dance{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1em;padding:1em;color:#f6ead2}
+.dsay2{margin:0;font-size:1.1em;text-align:center}.dshow{font-size:5em;height:1.3em;line-height:1.3em;transition:transform .15s}.dshow.pop{transform:scale(1.25)}
+.dbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em;width:min(40em,100%)}.dbtns button{display:flex;flex-direction:column;align-items:center;gap:.2em;padding:.8em .3em;border-radius:.8em;border:1.5px solid #c9a565;background:rgba(58,20,36,.85);color:#fff3e0;font:inherit;cursor:pointer;transition:transform .1s,background .1s}
+.dbtns button span{font-size:2em}.dbtns button small{opacity:.6}.dbtns button.on{background:#b0204e;transform:scale(1.08)}
+.dress{height:100%;overflow:auto;display:flex;flex-direction:column;gap:.7em;padding:1em 1.3em;color:#f6ead2}.dtheme{text-align:center}.dtheme small{color:#f0c879}.dtheme h3{margin:.1em 0;font-family:"Busan Dandi",serif;font-size:1.8em}.dtheme p{margin:0;opacity:.85}
+.drow b{display:block;color:#f0c879;margin-bottom:.3em}.drow div{display:flex;flex-wrap:wrap;gap:.4em}.drow button{padding:.5em .9em;border-radius:99px;border:1px solid #c9a565;background:rgba(255,248,236,.08);color:#fff3e0;font:inherit;cursor:pointer}.drow button.on{background:#b0204e;border-color:#f0c879}
+.dgo{margin:.4em auto 0;padding:.7em 2em;border-radius:.6em;border:0;background:linear-gradient(180deg,#a8323a,#6e1620);color:#fff3e0;font:inherit;font-size:1.05em;cursor:pointer}.dgo:disabled{opacity:.4}
+@media (max-aspect-ratio:1/1){.dance,.dress{font-size:1em}.dbtns{grid-template-columns:repeat(2,1fr)}.dshow{font-size:4em}}
 .dbook{width:min(560px,94vw);background:linear-gradient(90deg,#efe0c2,#fbf3e2 8%,#fbf3e2)!important}.dbook h3{margin:0 0 .6em;font-family:"Busan Dandi",serif;font-weight:400;color:#6e1620;font-size:1.5em;text-align:center}
 .dpage{min-height:15em;padding:1em 1.3em;background:repeating-linear-gradient(#fffaf0 0 1.85em,#e6d3b0 1.85em calc(1.85em + 1px));border-radius:.3em;line-height:1.85em;color:#3a2414}
 .dpage p{margin:0}.ddate{font-weight:700;color:#8c2a36;display:flex;justify-content:space-between}.dempty{text-align:center;padding-top:4em;line-height:1.6}
@@ -1339,7 +1347,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 
   <aside class="cpanel" id="cpanel">
     <button class="icbtn x" id="cpClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="who"><i>蓮</i><span id="cpName">연화</span></div><div class="sajuline" id="sajuLine"></div>
+    <div class="who"><i>연</i><span id="cpName">연화</span></div><div class="sajuline" id="sajuLine"></div>
     <div class="sec">✦ 능력치 <small>STATUS</small></div>
     <div id="statList"></div>
   </aside>
@@ -1521,7 +1529,7 @@ ACTS.forEach(a => { if (a.kind !== "class") return; for (const k in a.gain) a.ga
   Object.defineProperty(a, "side", {get(){ const T = tierOf(this), s = Object.assign({}, this.side0); s.ul = (s.ul || 0) + T.u; if (T.hp) s.hp = (s.hp || 0) + T.hp; return s; }}); });
 
 const SLOT_NAMES = ["첫째 주","둘째 주","셋째 주","넷째 주"];
-const GLYPH = {sanhak:"算", seoye:"筆", jasu:"繡", geom:"劍", chum:"舞", si:"詩", gung:"宮", chim:"鍼", byeong:"兵", laundry:"濯", copy:"書", cloth:"緞", smith:"鐵", ledger:"帳", gibang:"妓", errand:"藥", market:"市", tavern:"酒", rest:"休", walk:"蓮", street:"街", boat:"舟", valley:"溪", sea:"海"};
+const GLYPH = {sanhak:"셈", seoye:"붓", jasu:"수", geom:"검", chum:"춤", si:"시", gung:"궁", chim:"침", byeong:"병", laundry:"빨", copy:"서", cloth:"비", smith:"쇠", ledger:"장", gibang:"기", errand:"약", market:"시", tavern:"술", rest:"휴", walk:"연", street:"거", boat:"배", valley:"계", sea:"해"};
 const STAT_KO = {fame:"명성", hak:"학문", ye:"예절", gi:"기예", ui:"의술", mu:"무예", sang:"상재", mae:"매력", hp:"체력", ul:"스트레스", ins:"인성"};
 const CAP100 = k => k === "hp" || k === "ul" || k === "ins";
 const gainText = a => { const g = Object.entries(a.gain).map(([k, v]) => `${STAT_KO[k]} +${v}`);
@@ -1570,15 +1578,15 @@ function fxText(c){ const t = [];
   if (c.fx.cozy) t.push(`${COZY[c.season]} +${c.fx.cozy}`); for (const k in FXN) if (c.fx[k]) t.push(`${FXN[k]} +${c.fx[k]}/월`); if (c.fx.def) t.push(`방어 +${c.fx.def}`);
   if (c.season === "사철") t.push("사철"); return t; }
 const ACC = [
-  {id:"필묵", name:"붓과 벼루", price:15, fx:{hak:2}, tag:"백일장 준비물", desc:"족제비털 붓과 단단한 남포 벼루", ico:"筆"},
-  {id:"화구", name:"채색 화구", price:25, fx:{gi:2}, tag:"그림 겨루기 준비물", desc:"석채 물감 다섯 빛과 세필 화필", ico:"畫"},
-  {id:"가야금", name:"가야금", price:60, fx:{gi:3}, tag:"가야금 경연 준비물", desc:"오동나무 울림통에 명주실 열두 줄", ico:"琴"},
-  {id:"춤부채", name:"춤 부채", price:12, fx:{mae:1}, tag:"춤 마당 준비물", desc:"모란을 그린 커다란 비단 부채", ico:"扇"},
-  {id:"댕기", name:"비단 댕기", price:10, fx:{mae:2}, desc:"금박을 찍은 자줏빛 도투락댕기", ico:"帶"},
-  {id:"노리개", name:"삼작 노리개", price:30, fx:{mae:2, ye:2}, desc:"산호·비취·호박을 엮은 노리개", ico:"玉"},
-  {id:"향낭", name:"향낭", price:18, fx:{mae:1, ul:-10}, desc:"말린 꽃잎을 넣은 수놓은 향주머니", ico:"香"},
-  {id:"비녀", name:"은비녀", price:35, age:15, fx:{mae:4}, desc:"매화를 새긴 은비녀", ico:"簪"},
-  {id:"은장도", name:"은장도", price:40, age:14, fx:{mu:2, ye:1}, desc:"몸을 지키는 작은 은칼", ico:"刀"}];
+  {id:"필묵", name:"붓과 벼루", price:15, fx:{hak:2}, tag:"백일장 준비물", desc:"족제비털 붓과 단단한 남포 벼루", ico:"붓"},
+  {id:"화구", name:"채색 화구", price:25, fx:{gi:2}, tag:"그림 겨루기 준비물", desc:"석채 물감 다섯 빛과 세필 화필", ico:"그"},
+  {id:"가야금", name:"가야금", price:60, fx:{gi:3}, tag:"가야금 경연 준비물", desc:"오동나무 울림통에 명주실 열두 줄", ico:"가"},
+  {id:"춤부채", name:"춤 부채", price:12, fx:{mae:1}, tag:"춤 마당 준비물", desc:"모란을 그린 커다란 비단 부채", ico:"부"},
+  {id:"댕기", name:"비단 댕기", price:10, fx:{mae:2}, desc:"금박을 찍은 자줏빛 도투락댕기", ico:"댕"},
+  {id:"노리개", name:"삼작 노리개", price:30, fx:{mae:2, ye:2}, desc:"산호·비취·호박을 엮은 노리개", ico:"옥"},
+  {id:"향낭", name:"향낭", price:18, fx:{mae:1, ul:-10}, desc:"말린 꽃잎을 넣은 수놓은 향주머니", ico:"향"},
+  {id:"비녀", name:"은비녀", price:35, age:15, fx:{mae:4}, desc:"매화를 새긴 은비녀", ico:"비"},
+  {id:"은장도", name:"은장도", price:40, age:14, fx:{mu:2, ye:1}, desc:"몸을 지키는 작은 은칼", ico:"칼"}];
 const GEAR = [
   {id:"목검", name:"목검", slot:"weapon", atk:3, price:8, age:10, desc:"연습용 나무 칼. 뒷산 오솔길에 갈 수 있어요"},
   {id:"각궁", name:"각궁", slot:"weapon", atk:5, price:25, age:12, desc:"물소 뿔로 만든 조선 활"},
@@ -1702,7 +1710,7 @@ $("pins").addEventListener("click", e => {
 // ───── 이름·생일·사주 ─────
 const JO = (w, a, b) => { w = w || "연화"; const c = w.charCodeAt(w.length - 1) - 0xac00; return c >= 0 && c <= 11171 && c % 28 ? a : b; };
 const SURNAME = () => (S.pa || "이").charAt(0);
-const OH = ["목", "화", "토", "금", "수"], OHH = {목:"木", 화:"火", 토:"土", 금:"金", 수:"水"};
+const OH = ["목", "화", "토", "금", "수"], OHH = {목:"목", 화:"화", 토:"토", 금:"금", 수:"수"};
 const OH_M = m => ({3:"목",4:"목",5:"토",6:"화",7:"화",8:"토",9:"금",10:"금",11:"토",12:"수",1:"수",2:"토"})[m];
 const OH_N = n => OH[[...n].reduce((s, c) => s + c.charCodeAt(0), 0) % 5];
 const SAENG = {목:"화", 화:"토", 토:"금", 금:"수", 수:"목"}, GEUK = {목:"토", 토:"수", 수:"화", 화:"금", 금:"목"};
@@ -1713,15 +1721,15 @@ function sajuOf(o){ const se = SEASON(o.bm), d = OH_M(o.bm), n = OH_N(o.name), f
 function sajuHTML(o){ const s = sajuOf(o);
   return `<div class="sj"><b>${OHH[s.d]}</b><span>${s.se} 태생 · <em>${s.d}</em> 기운<br><small>${s.tr[2]} — ${s.tr[0]} +5</small></span></div>
     <div class="sj"><b>${OHH[s.n]}</b><span>이름 '${o.name}'의 기운 · <em>${s.n}</em><br><small>${s.ns[0]} +3</small></span></div>
-    <div class="sj ${s.g === "상극" ? "warn" : ""}"><b>${s.g === "상생" ? "生" : s.g === "상극" ? "剋" : "和"}</b><span>부녀 궁합 · <em>${s.g}</em><br><small>${s.g === "상생" ? "아버지와 잘 맞아 매달 스트레스 −2" : s.g === "상극" ? "티격태격 — 아버지 생일에 화해 이벤트" : "닮은 꼴 부녀 — 무난하게 지냄"}</small></span></div>`; }
+    <div class="sj ${s.g === "상극" ? "warn" : ""}"><b>${s.g === "상생" ? "생" : s.g === "상극" ? "극" : "화"}</b><span>부녀 궁합 · <em>${s.g}</em><br><small>${s.g === "상생" ? "아버지와 잘 맞아 매달 스트레스 −2" : s.g === "상극" ? "티격태격 — 아버지 생일에 화해 이벤트" : "닮은 꼴 부녀 — 무난하게 지냄"}</small></span></div>`; }
 // ───── 띠 (타고난 능력) ─────
 const TTI = [
-  ["쥐","子","hak",10,"학문 +10","눈치 빠르고 글을 금방 깨친다"],["소","丑","ins",10,"인성 +10","우직하고 마음이 곧다"],
-  ["범","寅","mu",10,"무예 +10","겁이 없고 기운이 세다"],["토끼","卯","mae",10,"매력 +10","곱고 사람을 잘 따른다"],
-  ["용","辰","fame",10,"명성 +10","어딜 가나 이름이 난다"],["뱀","巳","ui",10,"의술 +10","손끝이 섬세하고 약초에 밝다"],
-  ["말","午","hp",10,"체력 +10 · 매달 체력 +2","지치지 않고 뛰어다닌다"],["양","未","ye",10,"예절 +10","온순하고 예의가 바르다"],
-  ["원숭이","申","sang",10,"상재 +10","셈이 빠르고 재주가 많다"],["닭","酉","gi",10,"기예 +10","노래와 손재주가 뛰어나다"],
-  ["개","戌","ul",0,"스트레스 쌓이는 양 −10%","속이 깊고 잘 참는다"],["돼지","亥","money",30,"시작 돈 +30냥","복이 많아 재물이 따른다"]];
+  ["쥐","🐭","hak",10,"학문 +10","눈치 빠르고 글을 금방 깨친다"],["소","🐮","ins",10,"인성 +10","우직하고 마음이 곧다"],
+  ["범","🐯","mu",10,"무예 +10","겁이 없고 기운이 세다"],["토끼","🐰","mae",10,"매력 +10","곱고 사람을 잘 따른다"],
+  ["용","🐲","fame",10,"명성 +10","어딜 가나 이름이 난다"],["뱀","🐍","ui",10,"의술 +10","손끝이 섬세하고 약초에 밝다"],
+  ["말","🐴","hp",10,"체력 +10 · 매달 체력 +2","지치지 않고 뛰어다닌다"],["양","🐑","ye",10,"예절 +10","온순하고 예의가 바르다"],
+  ["원숭이","🐵","sang",10,"상재 +10","셈이 빠르고 재주가 많다"],["닭","🐔","gi",10,"기예 +10","노래와 손재주가 뛰어나다"],
+  ["개","🐶","ul",0,"스트레스 쌓이는 양 −10%","속이 깊고 잘 참는다"],["돼지","🐷","money",30,"시작 돈 +30냥","복이 많아 재물이 따른다"]];
 const ttiOf = n => TTI.find(t => t[0] === n) || TTI[0];
 function ttiHTML(n){ const t = ttiOf(n); return `<div class="sj"><b>${t[1]}</b><span>${t[0]}띠 · <em>${t[5]}</em><br><small>${t[4]}</small></span></div>`; }
 // ───── 무당집 사주 풀이 ─────
@@ -2020,7 +2028,7 @@ const RIDDLES = [
   ["깨뜨려야 먹을 수 있는 것은?", "호두", ["호두", "떡", "국수"]],
   ["다리는 넷인데 걷지 못하는 것은?", "책상", ["책상", "두꺼비", "말"]]];
 const SAGE_Q = [
-  ["효(孝)란 무엇이냐?", "부모의 마음을 편케 하는 것", ["부모의 마음을 편케 하는 것", "부모 말씀에 무조건 따르는 것", "부모께 비싼 선물을 드리는 것"], "ye"],
+  ["효란 무엇이냐?", "부모의 마음을 편케 하는 것", ["부모의 마음을 편케 하는 것", "부모 말씀에 무조건 따르는 것", "부모께 비싼 선물을 드리는 것"], "ye"],
   ["굶주린 백성 앞에 쌀 한 가마가 있다. 어찌하겠느냐?", "가장 배고픈 이부터 나눈다", ["가장 배고픈 이부터 나눈다", "값을 올려 판다", "내 곳간에 둔다"], "ins"],
   ["산에서 길을 잃었다. 무엇부터 하겠느냐?", "물길을 따라 내려간다", ["물길을 따라 내려간다", "가장 높은 나무에 오른다", "크게 울며 기다린다"], "hak"],
   ["금도끼와 쇠도끼 중 무엇이 네 것이냐? (너는 쇠도끼를 빠뜨렸다)", "쇠도끼", ["쇠도끼", "금도끼", "둘 다"], "ins"],
@@ -2517,19 +2525,19 @@ function toggleSound(){ SND.on = !SND.on; try { localStorage.setItem("yh_mute", 
 
 // ───── 한가위 재주 겨루기 (매년 9월) ─────
 const RIVALS = {
-  서희:{full:"윤서희", who:"이조판서 댁 고명딸", ch:"徐", win:"흥, 운이 좋았을 뿐이에요. 내년엔 두고 봐요.", lose:"이 정도로는 어림없지요. 호호."},
-  소윤:{full:"한소윤", who:"도화서 화원의 딸", ch:"素", win:"…붓끝이 저보다 살아 있었어요. 인정할게요.", lose:"그림은 손이 아니라 눈으로 그리는 거예요."},
-  매향:{full:"매향", who:"장안 기방의 어린 예인", ch:"梅", win:"아가씨 손끝, 제법이시네요. 또 겨뤄요.", lose:"가락은 하루아침에 익는 게 아니랍니다."},
-  다온:{full:"최다온", who:"훈련대장 댁 막내딸", ch:"溫", win:"좋은 승부였다! 다음엔 내가 이긴다!", lose:"하하! 더 단련하고 오시오!"},
-  가윤:{full:"정가윤", who:"좌의정 댁 아씨", ch:"佳", win:"…오늘만큼은 아씨가 더 고우셨어요.", lose:"맵시는 옷이 아니라 몸가짐에서 나온답니다."},
-  홍련:{full:"홍련", who:"남사당패의 꽃", ch:"紅", win:"어머, 저보다 더 신명 나셨네!", lose:"춤은 마음이 먼저 날아야 해요~"}};
+  서희:{full:"윤서희", who:"이조판서 댁 고명딸", ch:"서", win:"흥, 운이 좋았을 뿐이에요. 내년엔 두고 봐요.", lose:"이 정도로는 어림없지요. 호호."},
+  소윤:{full:"한소윤", who:"도화서 화원의 딸", ch:"소", win:"…붓끝이 저보다 살아 있었어요. 인정할게요.", lose:"그림은 손이 아니라 눈으로 그리는 거예요."},
+  매향:{full:"매향", who:"장안 기방의 어린 예인", ch:"매", win:"아가씨 손끝, 제법이시네요. 또 겨뤄요.", lose:"가락은 하루아침에 익는 게 아니랍니다."},
+  다온:{full:"최다온", who:"훈련대장 댁 막내딸", ch:"다", win:"좋은 승부였다! 다음엔 내가 이긴다!", lose:"하하! 더 단련하고 오시오!"},
+  가윤:{full:"정가윤", who:"좌의정 댁 아씨", ch:"가", win:"…오늘만큼은 아씨가 더 고우셨어요.", lose:"맵시는 옷이 아니라 몸가짐에서 나온답니다."},
+  홍련:{full:"홍련", who:"남사당패의 꽃", ch:"홍", win:"어머, 저보다 더 신명 나셨네!", lose:"춤은 마음이 먼저 날아야 해요~"}};
 const CONTESTS = [
-  {id:"si", n:"백일장", sub:"시 짓기", st:{hak:.7, ye:.3}, rv:"서희", ico:"筆"},
-  {id:"gr", n:"그림 겨루기", sub:"산수화", st:{gi:.7, mae:.3}, rv:"소윤", ico:"畫"},
-  {id:"ga", n:"가야금 경연", sub:"산조 한 가락", st:{gi:.8, ye:.2}, rv:"매향", ico:"琴"},
-  {id:"mu", n:"활쏘기 대회", sub:"과녁 맞히기", st:{mu:.85, hp:.15}, rv:"다온", ico:"弓"},
-  {id:"ch", n:"춤 마당", sub:"부채춤", st:{gi:.5, mae:.5}, rv:"홍련", ico:"舞"},
-  {id:"mi", n:"꽃맵시 겨루기", sub:"한양 미인 대회", st:{mae:.7, ye:.3}, rv:"가윤", ico:"花"}];
+  {id:"si", n:"백일장", sub:"시 짓기", st:{hak:.7, ye:.3}, rv:"서희", ico:"붓"},
+  {id:"gr", n:"그림 겨루기", sub:"산수화", st:{gi:.7, mae:.3}, rv:"소윤", ico:"그"},
+  {id:"ga", n:"가야금 경연", sub:"산조 한 가락", st:{gi:.8, ye:.2}, rv:"매향", ico:"가"},
+  {id:"mu", n:"활쏘기 대회", sub:"과녁 맞히기", st:{mu:.85, hp:.15}, rv:"다온", ico:"활"},
+  {id:"ch", n:"춤 마당", sub:"부채춤", st:{gi:.5, mae:.5}, rv:"홍련", ico:"춤"},
+  {id:"mi", n:"꽃맵시 겨루기", sub:"한양 미인 대회", st:{mae:.7, ye:.3}, rv:"가윤", ico:"꽃"}];
 const NEEDS = {si:{it:"필묵", n:"붓과 벼루"}, gr:{it:"화구", n:"채색 화구"}, ga:{it:"가야금", n:"가야금"}, mu:{it:"각궁", n:"각궁(대장간)"}, ch:{it:"춤부채", n:"춤 부채"}, mi:{party:true, n:"연회복 한 벌"}};
 const feeOf = () => 5 + (S.age - 10) * 3;
 const hasNeed = c => { invFix(); const q = NEEDS[c.id]; if (!q) return true; return q.party ? S.inv.own.some(id => (CLOTHES.find(x => x.id === id) || {}).cat === "연회복") : S.inv.own.includes(q.it); };
@@ -2667,8 +2675,8 @@ const MG_INFO = {
   gr:{t:"그림 겨루기 — 붓길 따라 긋기", how:"흐린 밑그림을 마우스(손가락)로 누른 채 따라 그으세요. 시작점(●)에서 출발해요. (3획)"},
   ga:{t:"가야금 경연 — 가락 맞추기", how:"내려오는 음표가 줄에 닿을 때 <b>D F J K</b> 키(또는 화면의 줄)를 누르세요."},
   mu:{t:"활쏘기 대회 — 과녁 다섯 발", how:"흔들리는 조준점을 보고 클릭해 쏘세요. <b>바람</b> 방향만큼 화살이 밀리니 반대로 겨누세요."},
-  ch:{t:"춤 마당 — 장단 맞추기", how:"내려오는 표시가 줄에 닿을 때 <b>← ↓ ↑ →</b> 키(또는 화면의 줄)를 누르세요."},
-  mi:{t:"꽃맵시 겨루기 — 사뿐사뿐 걸음", how:"박자에 맞춰 <b>스페이스</b>(걸음)와 <b>엔터</b>(절)를 누르세요. 화면의 두 줄을 눌러도 돼요."}
+  ch:{t:"춤 마당 — 춤사위 따라 하기", how:"홍련이 보여 주는 춤사위 순서를 잘 기억했다가 똑같이 따라 하세요. 가락마다 동작이 하나씩 늘어나요. (6가락)"},
+  mi:{t:"꽃맵시 겨루기 — 주제에 맞게 꾸미기", how:"그날의 주제(봄 꽃놀이, 단오 그네, 궁중 잔치…)에 어울리는 저고리·치마·꾸밈을 골라 입으세요. 빨리 맞힐수록 점수가 높아요. (3판)"}
 };
 let AC2 = null;
 function tone(f, dur = .35, type = "triangle", vol = .12){ try { AC2 = AC2 || (typeof AC !== "undefined" && AC) || new (window.AudioContext || window.webkitAudioContext)(); if (!SND.on) return;
@@ -2683,7 +2691,7 @@ function playMinigame(c, practice){
     box.classList.add("show"); SND.duck && SND.duck(true);
     $("mgGo").onclick = () => { $("mgIntro").remove(); sfx("click", .5); (MG_RUN[c.id])($("mgStage"), help, finish); };
     function finish(score){ score = Math.max(0, Math.min(80, Math.round(score)));
-      const rank = score >= 70 ? "신기(神技)!" : score >= 55 ? "훌륭하옵니다!" : score >= 35 ? "무난하옵니다." : "아쉽사옵니다…";
+      const rank = score >= 70 ? "신기에 가깝사옵니다!" : score >= 55 ? "훌륭하옵니다!" : score >= 35 ? "무난하옵니다." : "아쉽사옵니다…";
       sfx(score >= 55 ? "great" : score >= 35 ? "success" : "fail", .7);
       $("mgStage").insertAdjacentHTML("beforeend", `<div class="mgend"><h3>${rank}</h3><p>재주 점수 <b>${score}</b> / 80${practice ? "" : ` · 능력 보너스 <b>+${mgBonus(c)}</b>`}</p><button id="mgDone">${practice ? "연습 끝" : "심사 받으러 가기"}</button></div>`);
       $("mgDone").onclick = () => { box.classList.remove("show"); box.innerHTML = ""; SND.duck && SND.duck(false); done(score); };
@@ -2751,15 +2759,61 @@ function rhythm(st, help, fin, o){
     raf = requestAnimationFrame(frame); }
   hud(); raf = requestAnimationFrame(frame);
 }
-MG_RUN.ga = (st, h, f) => rhythm(st, h, f, {lanes:["D","F","J","K"], keys:["d","f","j","k"], bpm:92, len:30, notes:[196, 220, 262, 294], word:"가락", glyph:["宮","商","角","徵"]});
-MG_RUN.ch = (st, h, f) => rhythm(st, h, f, {lanes:["←","↓","↑","→"], keys:["ArrowLeft","ArrowDown","ArrowUp","ArrowRight"], bpm:108, len:30, notes:[262, 294, 330, 392], word:"장단", glyph:["◀","▼","▲","▶"]});
-MG_RUN.mi = (st, h, f) => rhythm(st, h, f, {lanes:["걸음 (스페이스)","절 (엔터)"], keys:[" ","Enter"], bpm:84, len:28, notes:[330, 440], word:"걸음", glyph:["✿","❀"]});
+MG_RUN.ga = (st, h, f) => rhythm(st, h, f, {lanes:["D","F","J","K"], keys:["d","f","j","k"], bpm:92, len:30, notes:[196, 220, 262, 294], word:"가락", glyph:["궁","상","각","치"]});
+// ── 춤 마당 (춤사위 따라 하기 · 기억 놀이) ──
+MG_RUN.ch = (st, help, fin) => {
+  const MV = [["부채 펴기", "🌸", "ArrowLeft", 262], ["한 바퀴 돌기", "🌀", "ArrowUp", 330], ["살포시 앉기", "🙇", "ArrowDown", 294], ["사뿐 뛰기", "💫", "ArrowRight", 392]];
+  st.innerHTML = `<div class="dance" style="background:linear-gradient(rgba(30,8,18,.72),rgba(30,8,18,.88)),url(${BG("bg_잔칫집마당") || IMG.bg_장터}) center/cover"><p class="dsay2" id="dSay">홍련이 먼저 춤사위를 보여 줍니다. 잘 보고 똑같이 따라 하세요!</p>
+    <div class="dshow" id="dShow">🙂</div><div class="dbtns">${MV.map((m, i) => `<button data-i="${i}"><span>${m[1]}</span><b>${m[0]}</b><small>${["←", "↑", "↓", "→"][i]}</small></button>`).join("")}</div></div>`;
+  const show = $("dShow"), say = $("dSay"), btns = [...st.querySelectorAll(".dbtns button")];
+  let seq = [], pos = 0, round = 0, score = 0, lock = true; const ROUNDS = 6, gap = 700 - help * 200;
+  const lit = (i, on) => btns[i].classList.toggle("on", on);
+  const play = async () => { lock = true; say.innerHTML = `<b>${round + 1}째 가락</b> — 홍련의 춤사위를 잘 보세요`; await wait(500);
+    for (const i of seq) { show.textContent = MV[i][1]; show.classList.add("pop"); lit(i, true); tone(MV[i][3], .25, "triangle", .12); await wait(gap); lit(i, false); show.classList.remove("pop"); show.textContent = "·"; await wait(180); }
+    show.textContent = "🙂"; say.innerHTML = `이제 아씨 차례! <b>${seq.length}</b>동작을 따라 하세요`; pos = 0; lock = false; };
+  const nextRound = () => { round++; $("mgHud").innerHTML = `${round}/${ROUNDS} 가락 · 점수 ${Math.round(score)}`;
+    if (round > ROUNDS) return end(); seq.push(rnd(0, 3)); if (round === 1) seq.push(rnd(0, 3)); play(); };
+  const end = () => { btns.forEach(b => b.disabled = true); document.removeEventListener("keydown", kd); say.innerHTML = "얼씨구! 춤이 끝났습니다."; setTimeout(() => fin(Math.min(80, score)), 900); };
+  const press = i => { if (lock) return; lit(i, true); setTimeout(() => lit(i, false), 160); tone(MV[i][3], .18, "triangle", .1);
+    if (i !== seq[pos]) { lock = true; tone(160, .35, "sawtooth", .08); say.innerHTML = `앗, 발이 꼬였다! (${pos}/${seq.length})`; score += pos * 1.2; setTimeout(nextRound, 900); return; }
+    pos++; if (pos >= seq.length) { lock = true; score += seq.length * 2.4; tone(880, .2, "sine", .1); say.innerHTML = "얼쑤! 잘 따라 했습니다!"; setTimeout(nextRound, 700); } };
+  btns.forEach(b => b.onclick = () => press(+b.dataset.i));
+  const kd = e => { const i = MV.findIndex(m => m[2] === e.key); if (i >= 0) { e.preventDefault(); press(i); } }; document.addEventListener("keydown", kd);
+  nextRound();
+};
+// ── 꽃맵시 겨루기 (주제에 맞게 꾸미기) ──
+MG_RUN.mi = (st, help, fin) => {
+  const THEMES = [
+    {n:"봄 꽃놀이", d:"진달래 핀 산으로 화전놀이 가는 날", best:{j:"연분홍 저고리", c:"연두 치마", a:"진달래 꽃핀"}},
+    {n:"단오 그네", d:"창포물에 머리 감고 그네 뛰는 날", best:{j:"다홍 저고리", c:"초록 치마", a:"창포 비녀"}},
+    {n:"한가위 달맞이", d:"보름달 아래 강강술래 하는 밤", best:{j:"노랑 저고리", c:"자주 치마", a:"달 모양 노리개"}},
+    {n:"궁중 잔치", d:"대비마마 생신 잔치에 초대받은 날", best:{j:"금박 당의", c:"남색 스란치마", a:"떨잠"}},
+    {n:"첫눈 오는 날", d:"하얀 눈길을 걸어 서당에 가는 날", best:{j:"흰 털배자", c:"쪽빛 치마", a:"털 남바위"}},
+    {n:"혼례 구경", d:"이웃집 언니 시집가는 날 잔치 구경", best:{j:"색동 저고리", c:"다홍 치마", a:"도투락댕기"}}];
+  const POOL = {j:["연분홍 저고리", "다홍 저고리", "노랑 저고리", "금박 당의", "흰 털배자", "색동 저고리", "검정 저고리"], c:["연두 치마", "초록 치마", "자주 치마", "남색 스란치마", "쪽빛 치마", "다홍 치마", "회색 치마"],
+    a:["진달래 꽃핀", "창포 비녀", "달 모양 노리개", "떨잠", "털 남바위", "도투락댕기", "짚신"]};
+  const CAT = [["j", "저고리"], ["c", "치마"], ["a", "꾸밈"]];
+  const R = shuffle([...THEMES]).slice(0, 3); let r = 0, score = 0, tLeft, timer, pick;
+  const draw = () => { const T = R[r]; pick = {};
+    st.innerHTML = `<div class="dress" style="background:linear-gradient(rgba(30,8,18,.74),rgba(30,8,18,.9)),url(${BG("bg_포목점") || IMG.bg_장터}) center/cover"><div class="dtheme"><small>${r + 1}/3 · 오늘의 주제</small><h3>${T.n}</h3><p>${T.d}</p></div>
+      ${CAT.map(([k, n]) => { const opts = shuffle([T.best[k], ...shuffle(POOL[k].filter(x => x !== T.best[k])).slice(0, 2 + (help < .3 ? 1 : 0))]);
+        return `<div class="drow"><b>${n}</b><div>${opts.map(o => `<button data-k="${k}" data-v="${o}">${o}</button>`).join("")}</div></div>`; }).join("")}
+      <button class="dgo" id="dGo" disabled>이렇게 입고 나간다</button></div>`;
+    st.querySelectorAll(".drow button").forEach(b => b.onclick = () => { st.querySelectorAll(`.drow button[data-k="${b.dataset.k}"]`).forEach(x => x.classList.remove("on")); b.classList.add("on"); pick[b.dataset.k] = b.dataset.v; tone(520, .08, "sine", .06); $("dGo").disabled = Object.keys(pick).length < 3; });
+    $("dGo").onclick = judge; tLeft = 15; hud(); clearInterval(timer); timer = setInterval(() => { tLeft--; hud(); if (tLeft <= 0) judge(); }, 1000); };
+  const hud = () => $("mgHud").innerHTML = `${r + 1}/3 · 남은 시간 ${tLeft}초 · 점수 ${Math.round(score)}`;
+  const judge = () => { clearInterval(timer); const T = R[r]; const hit = CAT.filter(([k]) => pick[k] === T.best[k]).length, got = hit * 7 + Math.max(0, tLeft) * .4 * (hit / 3);
+    score += got; tone(hit === 3 ? 880 : hit ? 660 : 220, .3, "sine", .1);
+    st.insertAdjacentHTML("beforeend", `<div class="mgpop" style="left:50%;top:40%">${["에구…", "조금 아쉽사옵니다", "곱사옵니다!", "한양 제일 맵시!"][hit]}</div>`);
+    setTimeout(() => { r++; if (r >= 3) return fin(Math.min(80, score * 1.15)); draw(); }, 1000); };
+  draw();
+};
 // ── 그림 (붓길 따라 긋기) ──
 MG_RUN.gr = (st, help, fin) => {
   const PT = isPortrait(), W = PT ? 540 : 960, H = PT ? 900 : 540;
   st.innerHTML = `<canvas id="mgC" width="${W}" height="${H}" style="touch-action:none;${PT ? "width:auto;height:100%;max-width:100%;margin:0 auto;display:block" : ""}"></canvas>`; const cv = $("mgC"), g = cv.getContext("2d");
   const bez = (p, n = 90) => { const out = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; out.push({x: u*u*u*p[0][0] + 3*u*u*t*p[1][0] + 3*u*t*t*p[2][0] + t*t*t*p[3][0], y: u*u*u*p[0][1] + 3*u*u*t*p[1][1] + 3*u*t*t*p[2][1] + t*t*t*p[3][1]}); } return out; };
-  const STROKES0 = [{n:"매화 가지", p:[[180,440],[330,300],[520,420],[760,180]]}, {n:"난초 잎", p:[[250,470],[300,200],[560,120],[800,260]]}, {n:"대나무 마디", p:[[480,500],[470,370],[500,240],[480,70]]}];
+  const STROKES0 = shuffle([{n:"매화 가지", p:[[180,440],[330,300],[520,420],[760,180]]}, {n:"난초 잎", p:[[250,470],[300,200],[560,120],[800,260]]}, {n:"대나무 마디", p:[[480,500],[470,370],[500,240],[480,70]]}, {n:"먼 산 능선", p:[[120,380],[330,120],[560,420],[860,200]]}, {n:"흐르는 시냇물", p:[[100,300],[380,480],[560,120],[880,320]]}, {n:"국화 꽃잎", p:[[480,460],[200,330],[340,120],[560,230]]}, {n:"초가지붕", p:[[140,400],[360,140],[620,140],[840,400]]}]).slice(0, 3);
   const STROKES = STROKES0.map(s => ({n: s.n, p: PT ? s.p.map(([x, y]) => [540 - y, x * 900 / 960]) : s.p}));
   const TOL = 18 * (1 + help * .6); let k = 0, drawing = false, pts = [], scores = [], tLeft = 12, timer;
   const toC = e => { const r = cv.getBoundingClientRect(); return {x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height}; };
@@ -3009,7 +3063,7 @@ function renderPlan(){
     const off = young || (a.season && !a.season.includes(S.month));
     const sub = young ? `<img class="lk" src="${IMG.u_D18_lock}" alt="">${a.age}세부터` : off ? "여름에만" : a.kind === "job" ? `+${a.pay}냥` : a.cost ? `-${a.cost}냥` : "무료";
     const cant = off || (a.cost && S.money - spent < a.cost && S.plan[S.cur] !== a.id);
-    const pic = IMG["ic_" + a.id] ? `<img class="icn" src="${IMG["ic_" + a.id]}" alt="">` : a.anim && IMG["c_" + a.anim + "_1"] ? `<img src="${IMG["c_" + a.anim + "_1"]}" alt="">` : `<i>${GLYPH[a.id] || "事"}</i>`;
+    const pic = IMG["ic_" + a.id] ? `<img class="icn" src="${IMG["ic_" + a.id]}" alt="">` : a.anim && IMG["c_" + a.anim + "_1"] ? `<img src="${IMG["c_" + a.anim + "_1"]}" alt="">` : `<i>${GLYPH[a.id] || "일"}</i>`;
     const used = S.plan.includes(a.id);
     return `<button class="card ${a.kind} ${used ? "used" : ""} ${a.risk ? "risk" : ""}" data-id="${a.id}" ${cant ? "disabled" : ""}><span class="bgart" style="--art:url(${BG(a.bg)})"></span><span class="ic">${pic}</span><span class="tx"><b>${a.name}${tierOf(a) ? ` <em class="tier t${tierOf(a).i}">${tierOf(a).n}${a.kind === "job" && tierOf(a).i < 2 ? ` ${jobN(a.id)}/${JTIERS[tierOf(a).i + 1].at}` : ""}</em>` : ""}${a.risk ? ' <em class="rk">위험</em>' : ""}</b><small>${gainText(a).replace(/ · \+\d+냥/, "")}</small><span class="pr">${off ? sub : cant ? "돈 부족" : sub}</span></span></button>`;
   }).join("");
@@ -3036,7 +3090,7 @@ async function sickScene(i){
   const fee = Math.min(6, S.money); S.money -= fee; const dUl = 45 - S.ul, dHp = Math.max(S.hp, 50) - S.hp; S.ul = 45; S.hp += dHp;
   showImpact("sick");
   const b = $("badge"); b.innerHTML = "앓아<br>누움"; b.className = "badge"; void b.offsetWidth; b.className = "badge show sick";
-  $("res").innerHTML = `<div class="rh"><span>병치레</span>의원 다녀옴</div>` + [["ul","火","스트레스",dUl],["hp","力","체력",dHp],["money","錢","약값",-fee]].map(([k,g,n,d], j) =>
+  $("res").innerHTML = `<div class="rh"><span>병치레</span>의원 다녀옴</div>` + [["ul","화","스트레스",dUl],["hp","체","체력",dHp],["money","돈","약값",-fee]].map(([k,g,n,d], j) =>
     `<div class="rr ${k === "ul" ? (d < 0 ? "up" : "down") : d >= 0 ? "up" : "down"}" style="--d:${j * 120 + 150}ms"><i class="ri">${g}</i><span class="rn">${n}</span><span class="rb money">${k === "money" ? S.money + "냥 남음" : k === "ul" ? "45로 내려감" : "50까지 회복"}</span><b class="rv">${d > 0 ? "+" : d < 0 ? "−" : ""}${Math.abs(d)}${k === "money" ? "냥" : ""}</b></div>`).join("");
   $("res").classList.add("show"); renderStats(); await wait(4200);
 }
@@ -3105,7 +3159,7 @@ async function runSlot(i){
   showImpact(cls);
   if (result === "fail") { const scn = document.querySelector(".scene"); scn.classList.remove("shake"); void scn.offsetWidth; scn.classList.add("shake"); }
   const U3 = {money:"coin", hp:"health", ul:"anger"};
-  const GL = {ins:"仁", hak:"學", ye:"禮", gi:"藝", ui:"醫", mu:"武", sang:"商", mae:"魅", hp:"力", ul:"火", money:"錢"};
+  const GL = {ins:"인", hak:"학", ye:"예", gi:"기", ui:"의", mu:"무", sang:"상", mae:"매", hp:"체", ul:"화", money:"돈"};
   const head = {great:"대성공", ok:"결과", fail:"실패", rest:"휴식"}[cls];
   $("res").innerHTML = `<div class="rh"><span>${head}</span>${a.name} 결과</div>` + lines.map(([k, d], j) => {
     const good = k === "ul" ? d < 0 : d > 0;
@@ -3366,7 +3420,7 @@ const TOWN_ADD = {
     {npc:"최사범", L:[["최사범","무예를 배우는 까닭이 무엇이냐?"]], q:["최사범","네 생각을 말해 보거라."], ch:[["\"약한 사람을 지키려고요\"", {mu:2, ins:3}, "\"그 마음을 잊지 마라.\" 사범이 고개를 끄덕였다."], ["\"이기려고요!\"", {mu:2, ins:-1}, "\"이기는 건 그다음이다.\""], ["\"몸이 튼튼해지려고요\"", {hp:3, mu:1}, "\"그것도 좋은 까닭이지.\""]]},
     {npc:"", L:[["","활터 정자에 한량들이 모여 시조를 읊는다."],["","\"청산리 벽계수야~ 수이 감을 자랑 마라~\""]], q:["","어떻게 할까?"], ch:[["뒷구절을 이어 부른다", {gi:2, hak:2}, "\"일도창해 하면 다시 오기 어려우니~\" 한량들이 \"얼씨구!\" 했다."], ["박수를 친다", {ul:-3}, "한량들이 신이 나서 한 수 더 읊었다."], ["활 쏘는 걸 더 구경한다", {mu:1}, "시보다 화살 소리가 더 좋다."]]}],
   서당:[
-    {npc:"김훈장", L:[["김훈장","오늘은 '사자소학' 한 구절을 내마. '부생아신(父生我身)하시고…' 그다음은?"]], q:["김훈장","이어 보거라."], ch:[["\"모국오신(母鞠吾身)이로다!\"", {hak:3, ye:1}, "\"옳거니! 아버지 날 낳으시고 어머니 날 기르셨으니.\""], ["\"…밥 주시고?\"", {ul:-2}, "서당 아이들이 와르르 웃었다."], ["\"모르겠사옵니다\"", {ye:1}, "\"모르는 걸 안다고 하는 것도 앎이니라.\""]]},
+    {npc:"김훈장", L:[["김훈장","오늘은 '사자소학' 한 구절을 내마. '부생아신 하시고…' 그다음은?"]], q:["김훈장","이어 보거라."], ch:[["\"모국오신이로다!\"", {hak:3, ye:1}, "\"옳거니! 아버지 날 낳으시고 어머니 날 기르셨으니.\""], ["\"…밥 주시고?\"", {ul:-2}, "서당 아이들이 와르르 웃었다."], ["\"모르겠사옵니다\"", {ye:1}, "\"모르는 걸 안다고 하는 것도 앎이니라.\""]]},
     {npc:"", L:[["","서당 마루. 꼬마 학동이 회초리 맞을까 봐 벌벌 떨고 있다."],["","\"천자문… 하늘 천 따 지… 그다음이… 그다음이…\""]], q:["","몰래 알려 줄까?"], ch:[["입 모양으로 '검을 현' 알려 준다", {hak:1, ins:2}, "학동이 무사히 외웠다. 쉬는 시간에 곶감을 나눠 줬다."], ["모른 척한다", {}, "철썩. 회초리 소리가 났다…"], ["훈장님께 \"저 아이 어제 아팠어요\" 한다", {ye:1, ins:1}, "훈장님이 \"그럼 내일 외워 오너라\" 하셨다."]]},
     {npc:"김훈장", L:[["김훈장","수수께끼 하나 내마. 입은 있어도 말을 못 하고, 배는 불러도 밥을 안 먹는 것은?"]], q:["김훈장","무엇이냐?"], ch:[["항아리", {hak:3}, "\"허허, 제법이로다!\""], ["돼지", {ul:-2}, "\"돼지는 밥을 잘 먹지 않느냐!\" 다들 웃었다."], ["깨비", {ul:-1}, "\"깨비가 누구냐?\" …비밀이다."]]},
     {npc:"", L:[["","서당 마당에서 학동들이 투호 놀이를 한다."],["","\"아씨도 던져 봐요! 병에 들어가면 이기는 거예요!\""]], q:["","어떻게 던질까?"], ch:[["포물선을 그리며 살살", {gi:2, mu:1}, "쏙! 병 속으로 쏙 들어갔다."], ["힘껏 세게", {ul:1}, "병이 넘어졌다… 훈장님 기침 소리가 들렸다."], ["눈 감고 감으로", {ul:-3}, "기적처럼 들어갔다! 다들 입이 쩍 벌어졌다."]]},
@@ -3447,13 +3501,13 @@ const LORE = {
 // ───── 인연 에피소드: 우연한 만남(부딪힘) + 맞수 아씨 등장 ─────
 // 줄: [누가, 대사] — "me" 아씨, "" 해설, 남주 이름, 맞수 이름(rival 의 full)
 const MEET_EP = {
-  songyun:{need:{gi:120}, lines:[["","장터 방물전. 마지막 남은 진사(辰砂) 물감 한 봉지에 손을 뻗는데—"],["","탁. 다른 손이 먼저 겹쳤다."],["송윤","…아. 실례했소. 이것만은 양보하기 어려운데."],["me","저, 저도 꼭 필요한 건데요!"],["송윤","붉은 물감이 없으면 노을을 못 그리오."]],
+  songyun:{need:{gi:120}, lines:[["","장터 방물전. 마지막 남은 붉은 진사 물감 한 봉지에 손을 뻗는데—"],["","탁. 다른 손이 먼저 겹쳤다."],["송윤","…아. 실례했소. 이것만은 양보하기 어려운데."],["me","저, 저도 꼭 필요한 건데요!"],["송윤","붉은 물감이 없으면 노을을 못 그리오."]],
     q:["송윤","…어찌하면 좋겠소?"], ch:[["반씩 나눠요. 대신 그 노을, 다 그리면 꼭 보여 주세요.",4,"…좋소, 약조하리다. 이름이 어찌 되오?"],["그럼 나리가 가져가세요. 대신 하나 빚지신 거예요.",2,"허, 빚이라. 그 빚, 그림으로 갚아도 되겠소?"],["제 손이 먼저였어요. 그렇죠?",0,"…그런가. 손끝이 닿은 건 같았는데."],["물감 하나 가지고 왜 이러세요.",-1,"그대에겐 물감 하나겠지만…"],["돈 더 낼 테니 저한테 파세요, 아저씨!",-3,"(송윤이 말없이 손을 거둔다)"]]},
   hwang:{need:{sang:120}, lines:[["","주막 앞 골목. 바구니를 안고 모퉁이를 도는 순간—"],["","쿵! 누군가의 엽전 꾸러미가 터지며 사방으로 굴러간다."],["황도현","아이고, 내 엽전! …서른일곱, 서른여덟…"],["me","죄, 죄송해요! 같이 주울게요!"],["황도현","(엽전을 세다 말고 고개를 든다) …한 닢이 모자라는데."]],
     q:["황도현","혹시 그대 치마폭에 들어간 건 아니겠지?"], ch:[["(치마를 털어 엽전 한 닢을 찾아 건넨다) 여기요. 마흔 닢 맞죠?",4,"…세는 것까지 보았소? 눈이 빠르구려. 이름이나 압시다."],["제 실수니까 한 닢은 제가 물어 드릴게요.",2,"허, 정직하구려. 됐소, 그 마음이면 충분하오."],["엽전 한 닢 가지고 너무 깐깐하시네요.",0,"장사꾼에게 한 닢은 한 닢이오."],["앞을 보고 다니셨어야죠!",-1,"…부딪힌 건 그쪽 같은데."],["설마 제가 훔쳤다는 거예요?",-3,"그런 말은 안 했소만…"]]},
   kang:{need:{mu:120}, lines:[["","활터 옆 오솔길. 어디선가 '피하시오!' 하는 고함이 들린다."],["","휘익— 빗나간 화살이 날아오는 순간, 누군가 손목을 잡아끌었다."],["강휘","…다친 데 없으면 됐소. (손을 탁 놓는다)"],["me","(고맙다는 말도 하기 전에…)"],["강휘","여인이 이런 데를 왜 다니오. 귀찮게."]],
     q:["강휘","대답하시오."], ch:[["구해 주셔서 고마워요. 그런데 여인이라 다니면 안 되는 길은 없어요.",4,"…(잠시 멈칫한다) …말대꾸는 잘하는군. 표지는 내가 고쳐 두겠소."],["고맙습니다… (고개 숙여 인사한다)",2,"…됐소."],["(손목을 잡혔던 채 멍하니 쳐다본다)",0,"…돌처럼 서 있지 말고 비키시오."],["놀랐잖아요! 좀 다정하게 말하면 안 돼요?",-1,"…그런 건 할 줄 모르오."],["무관이면 다예요? 무례하시네요!",-3,"(강휘가 대꾸 없이 돌아선다)"]]},
-  seon:{need:{bal:60}, lines:[["","규방 마님 심부름으로 서책 꾸러미를 안고 서당 앞을 지나는데—"],["","모퉁이에서 뛰어오던 선비와 정면으로 부딪혔다! 책들이 와르르 쏟아진다."],["이선","이런, 미안하오! 다친 데는—"],["","흩어진 책들 사이로… 붉은 글씨로 『운우야담(雲雨野談)』이라 적힌 얇은 책 한 권."],["이선","……."],["me","……."]],
+  seon:{need:{bal:60}, lines:[["","규방 마님 심부름으로 서책 꾸러미를 안고 서당 앞을 지나는데—"],["","모퉁이에서 뛰어오던 선비와 정면으로 부딪혔다! 책들이 와르르 쏟아진다."],["이선","이런, 미안하오! 다친 데는—"],["","흩어진 책들 사이로… 붉은 글씨로 『운우야담(운우야담)』이라 적힌 얇은 책 한 권."],["이선","……."],["me","……."]],
     q:["이선","…그, 그대 책이오?"], ch:[["(재빨리 책을 집어 그의 품에 안긴다) 나리 거죠? 다 봤어요.",4,"아, 아니오! 이건 친구 녀석이… 허, 정말이오! (얼굴이 새빨개진다) …나는 선이라 하오."],["아니에요! 마님 심부름인데 그 책은 제 게 아니라고요!",2,"…하하, 알겠소. 그렇다면 내 것도 아니오."],["(말없이 책을 치마 밑에 숨긴다)",0,"…지금 숨기는 걸 보았소만."],["선비님이 이런 걸 보시다니, 실망이에요.",-1,"…억울하오. 정말 내 것이 아니오."],["관아에 고발할 거예요!",-3,"고, 고발까지?! (선비가 황급히 사라졌다)"]]},
   baram:{need:{mae:120}, lines:[["","아씨 체면에 빨래라니— 그래도 일손이 모자란다는 말에 소매를 걷고 빨래터에 앉았다."],["아낙들","어머, 아씨가 손수? 고맙기도 하지!"],["바람","(다리 난간에 걸터앉아) 아이고, 순덕 어멈! 방망이 소리가 장구 장단이구려! 연이 어멈은 오늘따라 볼이 복사꽃이고!"],["아낙들","어머머, 저 난봉꾼 또 왔네~ 호호호!"],["바람","(연화 앞에 쪼그려 앉으며) 그런데 이 고운 손은 처음 보는데… 빨래 말고 내 마음도 좀 헹궈 주시려오?"]],
     q:["바람","어떻소, 아씨?"], ch:[["(방망이를 멈추고 똑바로 본다) 방금 그 말, 순덕 어멈님께도 하셨잖아요. 사양할게요.",4,"…하! 단칼이구려. 이 빨래터에서 날 거절한 사람은 그대가 처음이오. (처음으로 진짜 웃음을 짓는다)"],["(대답 없이 빨래만 계속한다)",2,"…허, 대꾸도 안 해 주시오? 거참 재미있는 아씨일세."],["(얼굴이 빨개진다) 무, 무슨 소리예요!",0,"하하, 이리 금방 빨개지시면 내가 곤란하지."],["말씀 참 예쁘게 하시네요. 또 해 주세요.",-1,"그럼 내일 또 오리다~ (곧장 다른 아낙에게 손을 흔든다)"],["난봉꾼 주제에 감히 양반 댁 아씨한테!",-3,"…아이고, 양반 아씨가 빨래는 왜 하셨소? (휘파람 불며 가 버린다)"]]},
@@ -3829,7 +3883,7 @@ function startTrip(){ passTime();
   tSay("뒷산 오솔길로 들어섰다. 새소리, 바람 소리… 무슨 일이 생길지 모른다.", [["▶ 앞으로 나아간다", nextStep]]);
 }
 function tripHud(){ $("tMeBar").style.width = S.hp + "%"; $("tMeNum").textContent = S.hp;
-  $("tSteps").innerHTML = T.steps.map((_, k) => `<i class="${k < T.i ? "done" : k === T.i ? "cur" : ""}"></i>`).join('<b></b>') + '<b></b><i class="home">家</i>';
+  $("tSteps").innerHTML = T.steps.map((_, k) => `<i class="${k < T.i ? "done" : k === T.i ? "cur" : ""}"></i>`).join('<b></b>') + '<b></b><i class="home">집</i>';
   if (T.foe) { $("tFoeBar").style.width = Math.max(0, T.foe.hp / T.foe.max * 100) + "%"; $("tFoeNum").textContent = Math.max(0, T.foe.hp); } }
 function tSay(text, ch){ $("tLog").innerHTML = text; $("tLog").classList.remove("pop"); void $("tLog").offsetWidth; $("tLog").classList.add("pop");
   $("tCh").innerHTML = ch.map((c, k) => `<button data-k="${k}">${c[0]}</button>`).join(""); $("tCh").onclick = e => { const b = e.target.closest("button"); if (b) ch[+b.dataset.k][1](); }; }
