@@ -1110,6 +1110,15 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .vn.fC .vch.L,.vn.fC .vch.R,.vn.fL .vch.C,.vn.fR .vch.C{filter:brightness(.55) drop-shadow(0 10px 20px rgba(0,0,0,.5))}
 .vn .vch.C.on:not(.bust){height:80%}
 .vn .vch.C.bust.on{height:52%;bottom:16%;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
+.vclose{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;transition:opacity .45s;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,rgba(255,220,200,.12),rgba(20,8,14,.55))}
+.vclose.on{opacity:1}
+.vclose img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:vzoomIn 1.2s ease-out}
+.vclose.zoom{backdrop-filter:blur(6px) brightness(.7)}
+.vclose.zoom img{inset:auto;object-fit:contain;width:auto;height:290%;left:50%;top:-3%;transform:translateX(-50%);filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+.vclose::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,transparent 45%,rgba(40,10,25,.55));pointer-events:none}
+@keyframes vzoomIn{from{transform:scale(1.08);opacity:.4}to{transform:scale(1);opacity:1}}
+.vclose.zoom img{animation:vzoomIn2 1.2s ease-out}@keyframes vzoomIn2{from{transform:translateX(-50%) scale(.9);opacity:.3}to{transform:translateX(-50%) scale(1);opacity:1}}
+.vn .vbox{z-index:5}
 </style>
 </head>
 <body>
@@ -1215,7 +1224,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
     <div class="bbox"><small>SICK BED</small><h2 id="bdT"></h2><p id="bdP"></p><div class="bstat" id="bdS"></div><button id="bdGo">한 달이 지났다</button></div>
   </div>
 
-  <div class="vn" id="vn"><img class="vbg" id="vnBg" alt=""><div class="vshade"></div>
+  <div class="vn" id="vn"><img class="vbg" id="vnBg" alt=""><div class="vshade"></div><div class="vclose" id="vnClose"><img alt=""></div>
     <img class="vch L" id="vnL" alt=""><img class="vch R" id="vnR" alt=""><img class="vch C" id="vnC" alt=""><img class="vbig" id="vnBig" alt="">
     <div class="vbox"><em id="vnWho"></em><p id="vnTxt"></p><div class="vopts" id="vnOpts"></div><span class="vnext">▼</span></div><button class="pskip" id="vnSkip">건너뛰기 ▸</button></div>
   <div class="modal setupm" id="setup"><img class="subg" id="suBg" alt=""><div class="sushade"></div><img class="sugirl" id="suGirl" alt=""><img class="sukk" id="suKk" alt=""><div class="subub">아씨의 이름과 태어난 날을 정해 주시옵소서.<br>이름과 생일에 따라 <b>타고난 기운</b>이 달라지옵니다!</div><div class="notice wide">
@@ -1846,10 +1855,13 @@ document.addEventListener("load", e => { const i = e.target; if (i.classList && 
 function vnPlay(bg, steps){
   return new Promise(done => {
     const v = $("vn"); v.classList.add("show"); $("vnBg").src = bg || IMG.bg_저잣거리 || IMG.bg_장터; let k = -1, timer = null;
+    const cl = $("vnClose"), ci = cl.querySelector("img");
+    const setClose = c => { if (!c) return cl.classList.remove("on", "zoom");
+      if (ci.getAttribute("src") !== c.src) ci.src = c.src; cl.classList.toggle("zoom", !!c.zoom); cl.classList.add("on"); };
     const set = (id, src) => { const el = $(id); if (src) { if (el.getAttribute("src") !== src) el.src = src; el.classList.add("on"); } else el.classList.remove("on"); };
     const next = () => { clearInterval(timer); k++; if (k >= steps.length) { v.classList.remove("show"); v.onclick = null; return done(); }
       const s = steps[k]; set("vnL", s.L); set("vnR", s.R); set("vnC", s.C);
-      v.classList.toggle("fL", s.focus === "L"); v.classList.toggle("fR", s.focus === "R"); v.classList.toggle("fC", s.focus === "C"); v.classList.toggle("dark", !!s.dark); v.classList.toggle("vburst", !!s.burst); v.classList.toggle("ghostC", !!s.ghost);
+      setClose(s.close); v.classList.toggle("fL", s.focus === "L"); v.classList.toggle("fR", s.focus === "R"); v.classList.toggle("fC", s.focus === "C"); v.classList.toggle("dark", !!s.dark); v.classList.toggle("vburst", !!s.burst); v.classList.toggle("ghostC", !!s.ghost);
       const big = $("vnBig");
       if (s.frames && s.frames.length) { let f = 0; big.src = s.frames[0]; big.classList.add("on"); if (s.frames.length > 1) timer = setInterval(() => { f = (f + 1) % s.frames.length; big.src = s.frames[f]; }, 650); }
       else big.classList.remove("on");
@@ -2307,7 +2319,7 @@ const RIVAL_EP = {
     const rv = Object.assign({}, RIVAL_EP[id], {need: Object.assign({}, o2.need), aff: 8});
     if (id === "seon") { o1.need = {bal:100}; o1.aff = 4; o2.need = {bal:190, ins:70}; o2.aff = 12; }
     else { const [m, s] = main[id]; o1.need = {[m]:200}; o1.aff = 4; o2.need = {[m]:380, [s]:130, ins: o2.need.ins}; o2.aff = 12; }
-    rv.cg = "rival"; MEET_EP[id].cg = "meet";
+    rv.cg = "rival"; MEET_EP[id].cg = "meet"; o2.closeQ = true;
     L.ev = [MEET_EP[id], o1, rv, o2, o3]; } })();
 const MEET_HI = ["어? 또 만났구려.", "마침 그대 생각을 하던 참이었소.", "오늘은 날이 좋구려. 그대도 그리 생각하오?"];
 const ME_HI = ["네, 저도 반가워요!", "우연이네요. 정말이에요!", "(살짝 고개를 숙여 인사한다)"];
@@ -2330,14 +2342,16 @@ async function meetLead(id){
   const q = ev.q ? ev.q : lines.pop();
   const steps = [...lines, ...(PRE[id] && PRE[id][R.st] || [])].map(([w, t]) => st(w, t));
   const last = R.st === L.ev.length - 1;
-  steps.push(Object.assign(st(q[0], q[1]), {opts: shuffle(ev.ch), pick: ([txt, d, reply]) => {
+  const closeImg = ev.closeQ ? (IMG[`ev_${id}_close`] ? {src: IMG[`ev_${id}_close`]} : {src: IMG[L.img], zoom: true}) : null;
+  if (closeImg) steps.push(Object.assign(st("", `<i>${L.name}${JO(L.name,"이","가")} 성큼 다가와 얼굴을 가까이 들이민다…</i>`), {close: closeImg}));
+  steps.push(Object.assign(st(q[0], q[1]), {close: closeImg, opts: shuffle(ev.ch), pick: ([txt, d, reply]) => {
     R.aff = clamp(R.aff + d, 0, 20); const di = d >= 4 ? 2 : d > 0 ? 1 : d <= -3 ? -3 : d < 0 ? -1 : 0; S.ins = clamp((S.ins ?? 50) + di, 0, 100); let res = d >= 4 ? "마음이 크게 움직였다." : d > 0 ? "분위기가 한결 따뜻해졌다." : d < 0 ? "어색한 바람이 지나간다…" : "그저 그런 대답이었던 모양이다.";
     if (last ? d >= 4 : d >= 2) { R.st++; if (last) { R.done = true; res = `<b>${L.name}${JO(L.name,"과","와")} 평생을 약조했다!</b>`; } else res += " <b>인연이 한 걸음 깊어졌다.</b>"; }
     else if (d <= 0) res += " <small>(다음에 다시 기회가 올지도…)</small>";
     save();
     const said = txt.startsWith("(") ? st("", `${S.name}${JO(S.name,"은","는")} ${txt.replace(/^\(|\)$/g, "")}`) : st("me", txt);
     const rp = parseLine(reply), rw = rp[0] && rp[0].length <= 4 ? rp : [L.name, reply];
-    return [said, st(rw[0], rw[1]), Object.assign(st("", `${res} <b>인연 ${d > 0 ? "+" + d : d}</b>${di ? ` · <b>인성 ${di > 0 ? "+" + di : di}</b>` : ""}<br>${hearts()}`), {sound: d >= 4 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click"})];
+    return [said, Object.assign(st(rw[0], rw[1]), {close: rw[0] === L.name ? closeImg : null}), Object.assign(st("", `${res} <b>인연 ${d > 0 ? "+" + d : d}</b>${di ? ` · <b>인성 ${di > 0 ? "+" + di : di}</b>` : ""}<br>${hearts()}`), {sound: d >= 4 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click"})];
   }}));
   await vnPlay(bg, steps);
 }
