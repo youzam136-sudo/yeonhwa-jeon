@@ -1374,8 +1374,8 @@ const ACTS = [
   {id:"byeong", anim:"병법", age:16, tch:"강교관", tline:"싸움은 칼보다 머리로 이기는 것이오.", name:"병법", kind:"class", cost:8, bg:"bg_연습마당", gain:{mu:10, hak:8}, side:{ul:15, hp:-5}},
   {id:"errand", anim:"심부름", tch:"허의원", tline:"이 약첩을 윗마을 김 진사 댁에 전해 다오.", name:"약방 심부름", kind:"job", pay:2, bg:"bg_약방", gain:{ui:5}, side:{ins:1, ul:3, hp:-6}},
   {id:"market", anim:"장사", tch:"방물장수", tline:"아가씨, 목청 좋게 손님 좀 불러 주시오!", name:"장터 장사", kind:"job", pay:5, bg:"bg_장터", gain:{sang:8}, side:{ul:5, hp:-4, ye:-1}},
-  {id:"tavern", age:12, anim:"주막", tch:"주모", tline:"어서 오시게! 국밥 두 그릇 날라 주게.", name:"주막 일", kind:"job", pay:8, bg:"bg_주막", gain:{sang:4, mae:2}, side:{ins:-1, ye:-4, mae:-1, ul:6, hp:-5}},
-  {id:"laundry", anim:"빨래", age:10, tch:"빨래터아낙들", tline:"얘, 방망이는 이렇게 두드리는 거란다!", name:"빨래터 일", kind:"job", pay:3, bg:"bg_빨래터", gain:{mae:1}, side:{ins:1, ul:3, hp:-8, mae:-2}},
+  {id:"tavern", age:12, anim:"주막", tch:"주모", tline:"어서 오시게! 국밥 두 그릇 날라 주게.", name:"주막 일", kind:"job", pay:8, bg:"bg_주막", gain:{sang:4, mae:2}, side:{ins:-1, ye:-4, ul:6, hp:-5}},
+  {id:"laundry", anim:"빨래", age:10, tch:"빨래터아낙들", tline:"얘, 방망이는 이렇게 두드리는 거란다!", name:"빨래터 일", kind:"job", pay:3, bg:"bg_빨래터", gain:{mu:3}, side:{ins:1, ul:3, hp:-8, mae:-2}},
   {id:"copy", anim:"필사", age:12, tch:"서책방주인", tline:"한 글자라도 틀리면 품삯은 없소.", name:"서책 필사", kind:"job", pay:6, bg:"bg_서책방", gain:{hak:4}, side:{ul:6, hp:-2, mu:-1}},
   {id:"cloth", anim:"포목", age:14, tch:"포목점주인", tline:"비단은 손끝으로 살살 만지시오.", name:"포목점 점원", kind:"job", pay:9, bg:"bg_포목점", gain:{sang:6, ye:2}, side:{ul:5, hp:-3}},
   {id:"smith", anim:"대장간", age:14, tch:"대장장이", tline:"풀무질 멈추면 쇠가 식는다!", name:"대장간 일", kind:"job", pay:10, bg:"bg_대장간", gain:{mu:6}, side:{ul:5, hp:-12, mae:-4, ye:-2}},
@@ -1691,6 +1691,7 @@ function monthEvents(bday){
         {t:"용돈을 쥐여 준다 (−5냥)", s:"매력 +2 · 스트레스 −20", ok: S.money >= 5, f:() => { bump({money:-5, mae:2, ul:-20}); kkSay("우쭐", "아씨가 그 돈으로 깨비 엿도 사 주셨사옵니다. 흐흐."); }}]);
     }
     return true; }
+  if (mapaDue()) { setTimeout(mapaEvent, 400); return true; }
   if (deliverLetter()) return true;
   // 3) 태어난 계절이 돌아옴 (그 계절 첫 달)
   const first = {봄:3, 여름:6, 가을:9, 겨울:12}[S.saju && S.saju.se];
@@ -1701,6 +1702,35 @@ function monthEvents(bday){
     bump({[ns[1]]:2}); kkSay("기본", `이번 달은 <b>${S.saju.n}</b>의 기운이 도는 달이옵니다. 이름에 <b>${S.saju.n}</b> 기운을 지니신 아씨는 ${ns[0]} 공부가 술술 되시옵니다. (${ns[0]} +2)`); return true; }
   if (S.month === 1 && S.year > 1 && S.talkYm !== ym()) { setTimeout(openTalk, 600); return true; }
   return false;
+}
+
+// ───── 매파의 혼담 (14살부터 찾아옴 · 혼인은 계례를 앞둔 18살부터) ─────
+const MAPA_TIER = [
+  {k:0, n:"이웃 고을 선비 집안", who:"글 읽는 착실한 선비 댁 둘째 도령", gift:"떡 한 시루"},
+  {k:1, n:"부자 양반가", who:"논이 백 마지기나 되는 진사 댁 맏아들", gift:"비단 두 필"},
+  {k:2, n:"정승 댁", who:"좌의정 대감 댁 손자 도령", gift:"옥가락지 한 쌍"}];
+const mapaTier = () => { const v = (S.fame || 0) + (S.mae || 0) / 3; return v >= 120 ? 2 : v >= 55 ? 1 : 0; };
+function mapaDue(){ if (S.age < 14 || ![4, 10].includes(S.month)) return false; const k = `${S.year}-${S.month}`; if (S.mapaK === k) return false;
+  if (Math.random() < .65) { S.mapaK = k; return true; } return false; }
+function mapaEvent(){
+  const nm = S.name, T = MAPA_TIER[mapaTier()], pa = SURNAME(), young = S.age < 18;
+  S.mapaN = (S.mapaN || 0) + 1; save();
+  const head = `${pa} 나리 댁 대문을 두드리는 소리. 분칠을 곱게 한 <b>매파</b>가 ${T.gift}${JO(T.gift,"을","를")} 들고 들어온다.<br><br>
+    "에구머니, 나리! 경사요, 경사! <b>${T.n}</b>에서 우리 ${nm} 아씨 소문을 듣고 ${T.who}${JO(T.who,"과","와")} 혼담을 넣었지 뭐예요!"`;
+  if (young) return choose("매파가 찾아왔다", head + `<br><br><small>${nm}${JO(nm,"은","는")} 아직 ${S.age}살. 혼담은 계례(성년)를 치르기 전엔 이르다.</small>`, [
+    {t:"\"아직 어린아이요. 계례 뒤에나 다시 오시오.\"", s:"명성 +2 · 점잖게 돌려보냄", f:() => { bump({fame: 2}); kkSay("기본", `나리께서 점잖게 돌려보내셨사옵니다. 매파가 "계례 날 꼭 다시 올게요~" 하고 갔사옵니다. ${nm} 아씨는 무슨 일인지도 모르고 깨비랑 공기놀이 중이시옵니다.`); }},
+    {t:"빗자루를 들고 쫓아낸다", s:"명성 −2 · 스트레스 −5", f:() => { bump({fame: -2, ul: -5}); kkSay("웃음", `나리께서 빗자루를 휘두르며 "우리 딸은 시집 안 보내!" 하고 쫓아내셨사옵니다! 온 동네가 다 봤사옵니다… 아씨는 배를 잡고 웃으셨사옵니다.`); }},
+    {t:"차 한잔 대접하고 소문만 듣는다 (−2냥)", s:"매파가 한양 소문을 들려줌", ok: S.money >= 2, f:() => { bump({money: -2}); kkSay("기본", `매파 말로는 ${nm} 아씨가 '${T.n}에서도 탐낼 만큼' 소문이 났다 하옵니다. 명성이 높고 고울수록 더 좋은 집안에서 혼담이 온다 하옵니다.`); }}]);
+  const has = Object.keys(LEADS).filter(id => S.rm && S.rm[id] && (S.rm[id].aff || 0) >= 12), heart = has[0] && LEADS[has[0]];
+  choose("매파의 혼담", head + `<br><br><small>혼담을 받아들이면 그대로 <b>혼인</b>하여 이야기가 끝나옵니다.</small>`, [
+    {t:"혼담을 받아들인다", s:`${T.n} 혼인 엔딩 · 이야기가 끝남`, f:() => ask("혼담 수락", `정말 <b>${T.n}</b>과 혼인을 정하시겠사옵니까?<br><small style="color:#8a7355">수락하면 바로 엔딩으로 넘어가옵니다.</small>`, () => { S.wed = T.k; save(); showEnding(); }, "혼인을 정한다")},
+    {t:`${nm}에게 먼저 물어본다`, s: heart ? "아씨의 속마음을 듣는다" : "아씨 뜻에 맡긴다", f:() => {
+      if (heart) { bump({fame: -5, ul: -8, ins: 2}); kkSay("걱정", `아씨가 고개를 푹 숙이고 "…아버지, 저 마음에 둔 분이 있어요." 하셨사옵니다. 나리께서 한숨을 쉬고 혼담을 물리셨사옵니다. 매파가 "어머, ${T.n}을 차다니!" 하며 온 동네에 소문을 냈사옵니다. (명성 −5 · 스트레스 −8 · 인성 +2)`); }
+      else { bump({ul: 5}); choose("아씨의 대답", `${nm}${JO(nm,"이","가")} 한참 망설이다 말했다. "…아버지 뜻에 따를게요. 그래도 조금만 더 생각해 보면 안 될까요?"`, [
+        {t:"딸의 뜻대로 미룬다", s:"명성 −5", f:() => { bump({fame: -5}); kkSay("기본", "나리께서 매파에게 내년에 다시 오라 하셨사옵니다. 매파 표정이 영 떨떠름하옵니다."); }},
+        {t:"혼담을 받아들인다", s:`${T.n} 혼인 엔딩`, f:() => { S.wed = T.k; save(); showEnding(); }}]); } }},
+    {t:"정중히 거절한다", s:"명성 −5 · 나리 체면이 구겨짐", f:() => { bump({fame: -5});
+      const g = Math.floor(Math.random() * 3); if (g === 2) bump({money: -3}); kkSay("웃음", ([`나리께서 "우리 딸은 아직…" 하시다 매파 말솜씨에 밀려 큰절까지 하셨사옵니다. 결국 거절은 했는데 갓이 비뚤어지셨사옵니다.`, `거절당한 매파가 대문 밖에서 "${pa} 나리 댁은 눈이 하늘에 붙었다네!" 하고 소리쳤사옵니다. 나리께서 사흘 동안 장터에 못 나가셨사옵니다.`, `나리께서 거절하다 그만 매파가 가져온 떡을 다 드셔 버렸사옵니다… 떡값을 물어 주셨사옵니다. (돈 −3)`])[g]); }}]);
 }
 
 // ───── 암행어사 출두 구경 ─────
@@ -1947,6 +1977,9 @@ function practiceMenu(){ choose("재주 연습", "어떤 재주를 연습하시�
 
 // ───── 엔딩 ─────
 const ENDINGS = [
+  {id:"혼인_정승", bg:"bg_연화집", t:"정승 댁 며느리", ok:() => S.wed === 2, p:n => `매파가 맺어 준 정승 댁으로 ${n}${JO(n,"이","가")} 시집갔다. 가마가 떠나던 날, 한양 사람들이 길을 메웠다. 아버지는 대문 앞에서 끝내 눈물을 보이셨다.`},
+  {id:"혼인_양반", bg:"bg_연화집", t:"부잣집 맏며느리", ok:() => S.wed === 1, p:n => `${n}${JO(n,"은","는")} 진사 댁 맏며느리가 되었다. 넉넉한 살림에 곳간 열쇠를 쥐었지만, 가끔은 장터를 뛰어다니던 시절이 그립다고 했다.`},
+  {id:"혼인_선비", bg:"bg_연화집", t:"선비의 아내", ok:() => S.wed === 0, p:n => `${n}${JO(n,"은","는")} 이웃 고을 착실한 선비에게 시집갔다. 가난하지만 다정한 집, 밤마다 함께 책을 읽는 소리가 담장을 넘었다.`},
   {id:"송윤", bg:"bg_화실", t:"화원의 아내", ok:() => S.rm && S.rm.songyun && S.rm.songyun.done, p:n => `${n}${JO(n,"은","는")} 화원 송윤과 혼인했다. 두 사람이 함께 그린 팔도 산수는 훗날 '부부첩'이라 불리며 대대로 전해졌다.`},
   {id:"황도현", bg:"bg_객주", t:"상단의 안주인", ok:() => S.rm && S.rm.hwang && S.rm.hwang.done, p:n => `황씨 상단의 장부는 이제 ${n}의 손에서 맞아떨어진다. 한양 상인들은 '셈은 안주인께 여쭈라'고 했다.`},
   {id:"강휘", bg:"bg_활터", t:"돌부처의 봄", ok:() => S.rm && S.rm.kang && S.rm.kang.done, p:n => `여인을 돌로 보던 무관은 어머니의 노리개를 ${n}에게 건넸다. 새벽 활터에는 이제 두 사람의 화살 소리가 울린다. 그는 다시는 누구도 떠나보내지 않았다.`},
