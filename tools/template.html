@@ -1160,7 +1160,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .tpaper{width:min(640px,94vw)}.thead{display:flex;gap:1em;align-items:center;border-bottom:1px dashed #b89a6e;padding-bottom:.8em;margin-bottom:.8em}
 .thead img{width:84px;height:110px;object-fit:cover;object-position:top;border-radius:.4em;background:#f3e3c8}.thead b{display:block;font-size:1.25em;color:#6e1620}.thead small{color:#8a6a4a}
 .dsay,.tme{margin:.6em 0;padding:.7em 1em;border-radius:.5em;background:#fff7ea;line-height:1.6}.tme{background:#efe2cc;text-align:right}.dsay em,.tme em{display:block;font-style:normal;font-weight:700;color:#8c2a36;font-size:.85em}
-#tText{width:100%;min-height:4.2em;padding:.6em;border:1px solid #c7a978;border-radius:.4em;font:inherit;background:#fffdf7;box-sizing:border-box}
+#tText,#wText{width:100%;min-height:4.2em;padding:.6em;border:1px solid #c7a978;border-radius:.4em;font:inherit;background:#fffdf7;box-sizing:border-box}
 .tquick{display:flex;gap:.4em;flex-wrap:wrap;margin:.5em 0}.tquick button{padding:.3em .9em;border-radius:99px;border:1px solid #b0204e;background:#fff;color:#8c2a36;cursor:pointer;font:inherit;font-size:.9em}.tquick button:hover{background:#b0204e;color:#fff}
 .tbtn{display:flex;gap:.5em;justify-content:flex-end;margin-top:.6em}.tbtn button{padding:.55em 1.2em;border-radius:.4em;border:1px solid #8c6a44;background:#f6ead4;cursor:pointer;font:inherit}.tbtn button.on{background:linear-gradient(180deg,#a8323a,#6e1620);color:#fff3e0;border-color:#6e1620}
 .tfx{font-size:.95em;color:#5a3b22;margin:.4em 0}.twarn{color:#b0204e}
@@ -1399,7 +1399,7 @@ ACTS.forEach(a => { if (a.kind !== "class") return; for (const k in a.gain) a.ga
 
 const SLOT_NAMES = ["첫째 주","둘째 주","셋째 주","넷째 주"];
 const GLYPH = {sanhak:"算", seoye:"筆", jasu:"繡", geom:"劍", chum:"舞", si:"詩", gung:"宮", chim:"鍼", byeong:"兵", laundry:"濯", copy:"書", cloth:"緞", smith:"鐵", ledger:"帳", gibang:"妓", errand:"藥", market:"市", tavern:"酒", rest:"休", walk:"蓮", street:"街", boat:"舟", valley:"溪", sea:"海"};
-const STAT_KO = {hak:"학문", ye:"예절", gi:"기예", ui:"의술", mu:"무예", sang:"상재", mae:"매력", hp:"체력", ul:"스트레스", ins:"인성"};
+const STAT_KO = {fame:"명성", hak:"학문", ye:"예절", gi:"기예", ui:"의술", mu:"무예", sang:"상재", mae:"매력", hp:"체력", ul:"스트레스", ins:"인성"};
 const CAP100 = k => k === "hp" || k === "ul" || k === "ins";
 const gainText = a => { const g = Object.entries(a.gain).map(([k, v]) => `${STAT_KO[k]} +${v}`);
   if (a.side.ul) g.push(`스트레스 ${a.side.ul > 0 ? "+" : "−"}${Math.abs(a.side.ul)}`); if (a.kind === "rest" && a.side.hp) g.push(`체력 +${a.side.hp}`); if (a.side.ins) g.push(`<span class="${a.side.ins < 0 ? "neg" : "pos"}">인성 ${a.side.ins > 0 ? "+" : ""}${a.side.ins}</span>`); for (const k of ["mae","ye","mu","hak","gi"]) if (a.side[k] < 0) g.push(`<span class="neg">${STAT_KO[k]} ${a.side[k]}</span>`); if (a.kind !== "rest" && a.side.hp <= -8) g.push(`<span class="neg">체력 ${a.side.hp}</span>`); if (a.pay) g.push(`+${a.pay}냥`); if (a.kind !== "rest" && typeof S !== "undefined" && S) g.push(`<span class="neg">실패 ${Math.round(odds(a).failP * 100)}%</span>`); return g.join(" · "); };
@@ -1471,7 +1471,7 @@ function renderStats(){
   const rows = STATS.map(([n,k]) => `<div class="st"><b>${n}</b><span><i style="width:${S[k]/MAX*100}%"></i></span><em>${S[k]}</em></div>`).join("")
   ;
   if (S.ins == null) S.ins = 50;
-  $("statList").innerHTML = rows + `<div class="st ins"><b>인성</b><span><i style="width:${S.ins}%"></i></span><em>${S.ins}</em></div>`; $("money").textContent = S.money + "냥";
+  $("statList").innerHTML = rows + `<div class="st ins"><b>인성</b><span><i style="width:${S.ins}%"></i></span><em>${S.ins}</em></div><div class="st ins"><b>명성</b><span><i style="width:${Math.min(100, (S.fame || 0) / 2)}%"></i></span><em>${S.fame || 0}</em></div>`; $("money").textContent = S.money + "냥";
   $("hpBar").style.width = S.hp + "%"; $("hpNum").textContent = S.hp; $("ulBar").style.width = S.ul + "%"; $("ulNum").textContent = S.ul;
   $("date").textContent = `${S.year}년차 · ${S.month}월 · ${SEASON(S.month)} · ${TIMES[S.time || 0]}`; applyTime(); $("ageNum").textContent = S.age;
   $("girl").src = ageImg();
@@ -1632,7 +1632,7 @@ async function openMudang(){
     if (b) return [st(M, "돈이 모자라잖아! 다음에 와.")];
     return [st(M, "그래, 운은 결국 제 손으로 여는 거야.")]; }}));
   bump(luck[2]);
-  await vnPlay(BG("bg_장터"), steps); renderStats();
+  await vnPlay(IMG["ev_mudang"] || BG("bg_장터"), steps); renderStats();
   kkSay("기본", `올해 운세는 <b>${luck[0]}</b>이옵니다.${Object.keys(luck[2]).length ? " (" + Object.entries(luck[2]).map(([k, v]) => `${STAT_KO[k] || (k === "fame" ? "명성" : k === "ul" ? "스트레스" : k === "hp" ? "체력" : k)} ${v > 0 ? "+" : ""}${v}`).join(", ") + ")" : ""} 사주 풀이는 한 해에 한 번 볼 수 있사옵니다.`);
 }
 function openSetup(){
@@ -1662,7 +1662,7 @@ function choose(title, html, opts){ $("cT").textContent = title; $("cSub").textC
   $("cO").innerHTML = opts.map((o, i) => `<button data-i="${i}" ${o.ok === false ? "disabled" : ""}><b>${o.t}</b>${o.s ? `<small>${o.s}</small>` : ""}</button>`).join("");
   $("cO").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; $("choice").classList.remove("show"); opts[+b.dataset.i].f(); if (S.festArm && festDue()) setTimeout(openFest, 900); };
   $("choice").classList.add("show"); }
-const bump = (o) => { if (S.tti === "개" && o.ul > 0) o = Object.assign({}, o, {ul: Math.round(o.ul * .9)}); for (const k in o) { if (k === "money") S.money += o[k]; else if (CAP100(k)) S[k] = clamp((S[k] ?? 50) + o[k], 0, 100); else S[k] = clamp(S[k] + o[k], 0, MAX); } save(); renderStats(); renderPlan(); };
+const bump = (o) => { if (S.tti === "개" && o.ul > 0) o = Object.assign({}, o, {ul: Math.round(o.ul * .9)}); for (const k in o) { if (k === "money") S.money += o[k]; else if (CAP100(k)) S[k] = clamp((S[k] ?? 50) + o[k], 0, 100); else S[k] = clamp((S[k] || 0) + o[k], 0, MAX); } save(); renderStats(); renderPlan(); };
 function monthEvents(bday){
   if (!S.setup) return false;
   if (!bday && festDue()) { setTimeout(openFest, 300); return true; }
@@ -1703,6 +1703,53 @@ function monthEvents(bday){
   return false;
 }
 
+// ───── 암행어사 출두 구경 ─────
+const EOSA_KW = {good: /사또|아전|이방|호방|세금|곡식|쌀|뇌물|엽전|장부|빼앗|뺏|때렸|매질|창고|가마니|억울|백성|봤|보았|똑똑히|눈으로/, bad: /모르|몰라|못 ?봤|안 ?봤|싫|무서워서|기억 ?안/};
+function eosaDue(p){ if (S.age < 12 || (S.eosaY || 0) === S.year || !["장터","빨래터","주막"].includes(p.n)) return false;
+  return Math.random() < ((S.eosaN || 0) === 0 && S.age >= 14 ? .5 : .2); }
+function askWitness(){ return new Promise(res => {
+  const box = $("talk"), nm = S.name;
+  box.innerHTML = `<div class="lpaper tpaper"><div class="thead"><img src="${IMG["t_암행어사"] || ""}" alt=""><div><b>증언</b><small>어사 나리 앞에서 본 것을 말하시오</small></div></div>
+    <p class="dsay"><em>암행어사</em>아씨. 그날 장터 창고 앞에서 무엇을 보았소? 본 대로만 말하시오.</p>
+    <textarea id="wText" maxlength="100" placeholder="${nm}${JO(nm,"이","가")} 본 것을 적어 보시옵소서… (예: 아전이 백성 쌀가마니를 빼앗는 걸 봤습니다)"></textarea>
+    <div class="tbtn"><button id="wNo">…무서워서 말 못 하겠어요</button><button id="wGo" class="on">증언한다</button></div></div>`;
+  box.style.display = "flex"; setTimeout(() => $("wText").focus(), 50);
+  const end = v => { box.style.display = "none"; res(v); };
+  $("wGo").onclick = () => { const s = $("wText").value.trim(); if (!s) return $("wText").focus(); end(s); };
+  $("wNo").onclick = () => end(""); }); }
+async function eosaEvent(p){
+  S.eosaY = S.year; S.eosaN = (S.eosaN || 0) + 1; save();
+  const nm = S.name, R = rmState("seojin"), adult = S.age >= 18, known = adult && R.met, wit = known && (R.aff || 0) >= 8;
+  const E = IMG["t_암행어사"], him = S.age >= 16 ? E : null, cg = IMG["ev_eosa"] || null;
+  const st = (w, t, img) => vStep(w, t, img === undefined ? null : img);
+  const steps = [
+    {t: `<b>암행어사 출두</b> · ${p.n}`},
+    st("", `${p.n} 어귀가 웅성웅성하다. 사또 댁 아전이 백성들 쌀가마니를 창고로 끌고 가고 있다.`),
+    st("아전", "세금을 못 냈으면 쌀이라도 내놔야지! 비켜, 비켜!"),
+    st("아낙", "아이고, 그건 내년 씨나락이오! 그것까지 가져가면 우린 굶어 죽소!"),
+    st("", "그때, 장터 저편에서 쩌렁쩌렁한 외침이 울렸다."),
+    Object.assign({bg: cg || undefined, who: "역졸들", t: "<b>암행어사 출두요——!!!</b>", big: true, burst: true, sound: "great"}, cg ? {} : {C: E}),
+    st("", "육모방망이를 든 역졸들이 사방에서 쏟아져 나온다. 아전이 쌀가마니를 떨어뜨리고 털썩 주저앉았다."),
+    st("암행어사", "이 고을 아전은 들으라! 백성의 씨앗까지 빼앗은 죄, 마패 아래 낱낱이 밝히겠다!", E)];
+  if (!adult) steps.push(st("", S.age >= 16 ? `삿갓 아래 어사의 눈매가… 어디서 많이 본 것 같다. 서진이를 닮았나? …설마.` : `${nm}${JO(nm,"은","는")} 사람들 틈에서 발뒤꿈치를 들고 구경했다. 가슴이 두근두근 뛴다.`, him));
+  if (known && !wit) steps.push(st("me", "(…서진이? 저 마패, 저 목소리… 서진이야!)", E), st("", "서진이 군중 속의 연화를 알아보고 아주 잠깐 눈짓을 보냈다.", E));
+  steps.push(Object.assign(st("", `백성들이 만세를 부르며 쌀가마니를 되찾았다. 정의가 살아 있다는 걸 눈으로 보았다.<br><small style="color:#f0c879">인성 +5 · 명성 +2</small>`), {sound: "success"}));
+  await vnPlay(BG(PLACE_BG[p.n] || "bg_장터"), steps);
+  bump({ins: 5, fame: 2}); mlog("eosa", 1);
+  if (!wit) { kkSay("우쭐", `암행어사 출두를 구경했사옵니다! 아씨가 "나쁜 사람은 꼭 벌을 받는구나" 하셨사옵니다. (인성 +5, 명성 +2)`); return renderStats(); }
+  // 증인 이벤트 (서진과 인연이 깊을 때)
+  await vnPlay(BG(PLACE_BG[p.n] || "bg_장터"), [st("서진", "…아씨. 아니, 연화야. 네가 그 자리에 있었지?", E), st("서진", "아전이 끝까지 발뺌하고 있어. 증인이 필요해. 네가 본 걸 말해 줄 수 있겠어?", E)]);
+  const said = await askWitness(), good = said && EOSA_KW.good.test(said) && !EOSA_KW.bad.test(said) && said.length >= 8, bad = !said || EOSA_KW.bad.test(said);
+  const d = good ? {aff: 3, fame: 12} : bad ? {aff: 0, fame: 0} : {aff: 1, fame: 5};
+  R.aff = clamp((R.aff || 0) + d.aff, 0, 20); bump({fame: d.fame}); save();
+  const out = good ? [st("me", said.replace(/</g, "&lt;"), E), st("", "동헌 마당이 술렁인다. 아전의 얼굴이 하얗게 질렸다.", E), st("서진", "…고맙다. 네 한마디가 이 고을을 살렸어. (아주 잠깐, 어릴 때처럼 웃는다)", E)]
+    : bad ? [st("me", said ? said.replace(/</g, "&lt;") : "…(입술이 떨려 말이 나오지 않는다)", E), st("서진", "…괜찮아. 무서운 게 당연해. 다른 증인을 찾아볼게.", E)]
+    : [st("me", said.replace(/</g, "&lt;"), E), st("서진", "…그래, 알겠어. 조금만 더 자세히 알았으면 좋았을 텐데. 그래도 고마워.", E)];
+  out.push(Object.assign(st("", `<small style="color:#f0c879">${good ? "똑똑한 증언! " : ""}서진과의 인연 ${d.aff ? "+" + d.aff : "그대로"} · 명성 ${d.fame ? "+" + d.fame : "그대로"}</small>`), {sound: good ? "great" : bad ? "fail" : "success"}));
+  await vnPlay(BG(PLACE_BG[p.n] || "bg_장터"), out); renderStats();
+  kkSay(good ? "우쭐" : "기본", good ? "아씨 증언 덕에 탐관오리가 잡혔다고 온 한양에 소문이 났사옵니다!" : "어사 출두 소동이 지나갔사옵니다.");
+}
+
 // ───── 연화의 일기장 ─────
 const ML = () => { const k = ym(); if (!S.ml || S.ml.k !== k) S.ml = {k, acts: [], vis: []}; return S.ml; };
 const mlog = (key, v) => { const m = ML(); if (Array.isArray(m[key])) m[key].push(v); else m[key] = v; };
@@ -1735,6 +1782,7 @@ function writeDiary(sick){
     else if (fail === 1) L.push("한 번 크게 실수했다. 다음엔 안 그럴 거다."); }
   else if (m.acts.length) L.push("이번 달은 푹 쉬었다. 게으른 게 아니라 쉬는 거다.");
   if (m.fest) L.push(m.fest.pos === 0 ? `${m.fest.c}에서 장원을 했다!!! 꿈인가 싶어서 볼을 꼬집어 봤다.` : m.fest.pos < 3 ? `${m.fest.c}에서 상을 탔다. 장원은 아니지만 그래도 뿌듯하다.` : `${m.fest.c}에 나갔는데 상을 못 탔다. …내년엔 꼭.`);
+  if (m.eosa) L.push(S.age >= 16 ? "장터에서 암행어사 출두를 봤다! 삿갓 아래 그 눈매… 자꾸 마음에 걸린다." : "장터에서 암행어사 출두를 봤다! 나쁜 아전이 벌벌 떠는 게 속이 다 시원했다.");
   if (sick) L.push("몸이 아파서 며칠을 누워 있었다. 깨비가 죽을 쑤어 왔는데 반은 깨비가 먹었다.");
   if (m.talk) L.push((b === 1 && DI_TALK_TEEN[m.talk]) || DI_TALK[m.talk]);
   // 인연 한 줄
@@ -2711,6 +2759,7 @@ function planAct(a){
 }
 function visitPlace(p){
   if (!canVisit()) return; const t0 = S.time || 0; useVisit(); passTime();
+  if (eosaDue(p)) return eosaEvent(p);
   const id = PLACE_LEAD[p.n], L = id && LEADS[id]; if (id) mlog("vis", id);
   if (L && S.age >= 18 && L.times.includes(t0) && (!rmState(id).met || Math.random() < .6)) return meetLead(id);
   if (L && S.age < 18) { const R = rmState(id), y = YOUTH[id] && YOUTH[id][R.yo || 0]; if (y && S.age >= y.age) return youthEvent(p, id, y); }
