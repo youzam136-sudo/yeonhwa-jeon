@@ -1152,6 +1152,9 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .poem small{color:#d9c2a0}
 @media (max-width:700px){.mgwrap{aspect-ratio:auto;height:92vh}.popts{grid-template-columns:1fr}.poem h3{font-size:1.4em}}
 
+.fbook{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em}.fcard{background:#fffaf0;border:1px solid #d9c29a;border-radius:.5em;padding:.6em;text-align:center;font-size:.9em}
+.fcard .fimg{height:86px;display:grid;place-items:center;font-size:2.8em}.fcard .fimg img{max-height:86px;max-width:100%;object-fit:contain}.fcard b{display:block;color:#6e1620;font-size:1.1em}
+.fcard small{color:#8a6a4a}.fcard p{margin:.35em 0;font-size:.85em;line-height:1.45;color:#4a3020}.fcard em{font-style:normal;color:#b0204e;font-size:.82em}.fcard.lock{opacity:.55;filter:grayscale(1)}.fdone{text-align:center;color:#b0204e;font-weight:700}
 .dbook{width:min(560px,94vw);background:linear-gradient(90deg,#efe0c2,#fbf3e2 8%,#fbf3e2)!important}.dbook h3{margin:0 0 .6em;font-family:"Busan Dandi",serif;font-weight:400;color:#6e1620;font-size:1.5em;text-align:center}
 .dpage{min-height:15em;padding:1em 1.3em;background:repeating-linear-gradient(#fffaf0 0 1.85em,#e6d3b0 1.85em calc(1.85em + 1px));border-radius:.3em;line-height:1.85em;color:#3a2414}
 .dpage p{margin:0}.ddate{font-weight:700;color:#8c2a36;display:flex;justify-content:space-between}.dempty{text-align:center;padding-top:4em;line-height:1.6}
@@ -1665,6 +1668,7 @@ function choose(title, html, opts){ $("cT").textContent = title; $("cSub").textC
 const bump = (o) => { if (S.tti === "개" && o.ul > 0) o = Object.assign({}, o, {ul: Math.round(o.ul * .9)}); for (const k in o) { if (k === "money") S.money += o[k]; else if (CAP100(k)) S[k] = clamp((S[k] ?? 50) + o[k], 0, 100); else S[k] = clamp((S[k] || 0) + o[k], 0, MAX); } save(); renderStats(); renderPlan(); };
 function monthEvents(bday){
   if (!S.setup) return false;
+  { const fd = foodDue(); if (fd) { if (festDue()) S.festArm = true; setTimeout(() => foodEvent(fd, bday), 300); return true; } }
   if (!bday && festDue()) { setTimeout(openFest, 300); return true; }
   if (bday && festDue()) S.festArm = true;
   const nm = S.name, J = JO(nm, "이", "가");
@@ -1755,11 +1759,11 @@ async function eosaEvent(p){
   const steps = [
     {t: `<b>암행어사 출두</b> · ${p.n}`},
     st("", `${p.n} 어귀가 웅성웅성하다. 사또 댁 아전이 백성들 쌀가마니를 창고로 끌고 가고 있다.`),
-    st("아전", "세금을 못 냈으면 쌀이라도 내놔야지! 비켜, 비켜!"),
+    st("아전", "세금을 못 냈으면 쌀이라도 내놔야지! 비켜, 비켜!", IMG["t_아전"] || null),
     st("아낙", "아이고, 그건 내년 씨나락이오! 그것까지 가져가면 우린 굶어 죽소!"),
     st("", "그때, 장터 저편에서 쩌렁쩌렁한 외침이 울렸다."),
     Object.assign({bg: cg || undefined, who: "역졸들", t: "<b>암행어사 출두요——!!!</b>", big: true, burst: true, sound: "great"}, cg ? {} : {C: E}),
-    st("", "육모방망이를 든 역졸들이 사방에서 쏟아져 나온다. 아전이 쌀가마니를 떨어뜨리고 털썩 주저앉았다."),
+    Object.assign(st("", "육모방망이를 든 역졸들이 사방에서 쏟아져 나온다. 아전이 쌀가마니를 떨어뜨리고 털썩 주저앉았다."), cg ? {bg: cg, L: null, R: null} : {}),
     st("암행어사", "이 고을 아전은 들으라! 백성의 씨앗까지 빼앗은 죄, 마패 아래 낱낱이 밝히겠다!", E)];
   if (!adult) steps.push(st("", S.age >= 16 ? `삿갓 아래 어사의 눈매가… 어디서 많이 본 것 같다. 서진이를 닮았나? …설마.` : `${nm}${JO(nm,"은","는")} 사람들 틈에서 발뒤꿈치를 들고 구경했다. 가슴이 두근두근 뛴다.`, him));
   if (known && !wit) steps.push(st("me", "(…서진이? 저 마패, 저 목소리… 서진이야!)", E), st("", "서진이 군중 속의 연화를 알아보고 아주 잠깐 눈짓을 보냈다.", E));
@@ -1778,6 +1782,46 @@ async function eosaEvent(p){
   out.push(Object.assign(st("", `<small style="color:#f0c879">${good ? "똑똑한 증언! " : ""}서진과의 인연 ${d.aff ? "+" + d.aff : "그대로"} · 명성 ${d.fame ? "+" + d.fame : "그대로"}</small>`), {sound: good ? "great" : bad ? "fail" : "success"}));
   await vnPlay(BG(PLACE_BG[p.n] || "bg_장터"), out); renderStats();
   kkSay(good ? "우쭐" : "기본", good ? "아씨 증언 덕에 탐관오리가 잡혔다고 온 한양에 소문이 났사옵니다!" : "어사 출두 소동이 지나갔사옵니다.");
+}
+
+// ───── 세시 음식 모으기 + 음식 도감 ─────
+const FOODS = [
+  {id:"떡국", m:1, day:"설날", e:"🍲", cost:3, fx:{hp:10}, fxT:"체력 +10", d:"하얀 가래떡을 어슷하게 썰어 끓인 설날 떡국. 한 그릇 먹으면 한 살을 더 먹는다.", say:"떡국 한 그릇에 한 살! 아씨가 '그럼 두 그릇이면 두 살이에요?' 하시옵니다."},
+  {id:"부럼", m:2, day:"정월 대보름", e:"🥜", cost:2, fx:{}, fxT:"올해 병치레를 한 번 막아 줌", d:"호두·땅콩·잣을 깨물어 한 해의 부스럼을 쫓는다. 딱! 소리가 클수록 좋다.", say:"아씨가 호두를 딱! 깨무셨사옵니다. 올해는 병치레를 한 번 막아 주실 것이옵니다."},
+  {id:"수리취떡", m:6, day:"단오", e:"🟢", cost:3, fx:{hp:10}, fxT:"체력 +10", d:"수리취 잎을 넣어 수레바퀴 모양으로 찍어 낸 단오 떡. 쑥 향이 은은하다.", say:"수레바퀴 무늬 떡이 예쁘다고 아씨가 한참 들여다보시옵니다."},
+  {id:"삼계탕", m:7, day:"삼복", e:"🐔", cost:6, fx:{hp:20}, fxT:"체력 +20", d:"영계에 인삼·찹쌀·대추를 넣어 푹 고았다. 이열치열, 복더위를 이기는 보양식.", say:"아씨가 땀을 뻘뻘 흘리며 국물까지 다 드셨사옵니다. 소인은 닭 날개를 얻어먹었사옵니다!"},
+  {id:"송편", m:9, day:"추석", e:"🌙", cost:3, fx:{ul:-10}, fxT:"스트레스 −10 · 예쁘게 빚으면 매력 +5", d:"햅쌀 반죽에 깨·콩·밤을 넣어 반달 모양으로 빚는다. 예쁘게 빚으면 예쁜 딸을 낳는다나.", say:""},
+  {id:"팥죽", m:12, day:"동지", e:"🥣", cost:3, fx:{ul:-10, hp:5}, fxT:"스트레스 −10 · 체력 +5 · 잡귀를 물리침", d:"붉은 팥으로 쑨 동지 팥죽. 새알심을 나이만큼 넣어 먹고, 대문에 뿌려 잡귀를 쫓는다.", say:"아씨가 새알심을 나이만큼 세어 드셨사옵니다. 대문에도 뿌려 잡귀를 쫓았사옵니다!"}];
+const foodDue = () => { const f = FOODS.find(x => x.m === S.month); return f && S.foodYm !== ym() ? f : null; };
+function foodEvent(f, bday){
+  S.foodYm = ym(); save(); S.food = S.food || {};
+  const nm = S.name, first = !S.food[f.id], cont = () => setTimeout(() => { if (!monthEvents(bday)) report(); }, 700);
+  const eat = extra => { S.food[f.id] = (S.food[f.id] || 0) + 1; bump(f.fx); if (f.id === "부럼") S.burum = S.year; if (f.id === "팥죽") S.patjuk = true;
+    const done = FOODS.every(x => S.food[x.id]), msg = (extra || f.say) + (first ? ` <b>음식 도감에 '${f.id}'${JO(f.id,"이","가")} 새로 올랐사옵니다!</b> (${FOODS.filter(x => S.food[x.id]).length}/${FOODS.length})` : "");
+    kkSay("웃음", msg); sfx(first ? "great" : "success");
+    if (done && !S.foodAll) { S.foodAll = true; save(); setTimeout(() => kkSay("우쭐", `아씨, 이제 조선의 사계를 다 맛보셨사옵니다! <b>음식 도감 완성!</b> (매력 +5 · 명성 +5)`), 2600); bump({mae: 5, fame: 5}); setTimeout(cont, 2600); return; }
+    cont(); };
+  const head = `오늘은 <b>${f.day}</b>이옵니다! 집집마다 <b>${f.id}</b> ${f.e} 냄새가 솔솔 나옵니다.<br><small>${f.d}</small>${first ? `<br><small style="color:#b0204e">처음 먹으면 음식 도감에 오르옵니다</small>` : ""}`;
+  const skip = {t:"올해는 그냥 넘어간다", s:"아무 일 없음", f:() => { kkSay("걱정", `${nm} 아씨가 이웃집 담 너머로 ${f.id} 냄새만 맡으셨사옵니다…`); cont(); }};
+  if (f.id === "송편") return choose("한가위 송편 빚기", head, [
+    {t:`송편을 빚는다 (−${f.cost}냥)`, s:f.fxT, ok: S.money >= f.cost, f:() => { bump({money: -f.cost});
+      choose("어떤 모양으로 빚을까?", `${nm}${JO(nm,"이","가")} 반죽을 조물조물… 어떤 모양으로 빚을까요?`, shuffle([
+        {t:"반달 모양으로 곱게 오므린다", s:"", f:() => { const ok = Math.random() < .55 + (S.gi || 0) / 600; if (ok) bump({mae: 5}); eat(ok ? `아씨가 빚은 반달 송편이 장터 떡집 것보다 곱사옵니다! <b>매력 +5</b>` : "반달을 빚으려다 터져서 소가 다 나왔사옵니다… 그래도 맛은 좋사옵니다!"); }},
+        {t:"보름달처럼 동그랗게 빚는다", s:"", f:() => eat("동그란 송편… 이건 경단 아니옵니까? 아씨가 '보름달 송편이에요!' 하고 우기시옵니다.") },
+        {t:"깨비 얼굴 모양으로 빚는다", s:"", f:() => { bump({ul: -5}); eat("뿔 달린 깨비 송편이옵니다! 소인을 먹으시다니… 그래도 웃음이 터졌사옵니다. (스트레스 −5 더)"); }}])); }},
+    skip]);
+  choose(`${f.day} · ${f.id}`, head, [
+    {t:`${f.id}${JO(f.id,"을","를")} 먹는다 (−${f.cost}냥)`, s:f.fxT, ok: S.money >= f.cost, f:() => { bump({money: -f.cost}); eat(); }}, skip]);
+}
+function openFoodBook(){
+  const box = $("diary"), F = S.food || {}, n = FOODS.filter(x => F[x.id]).length;
+  box.innerHTML = `<div class="lpaper dbook"><button class="lx" id="dClose">×</button><div class="ltabs"><button data-t="d">일기장</button><button class="on">음식 도감 <em>${n}/${FOODS.length}</em></button></div>
+    <div class="fbook">${FOODS.map(f => F[f.id] ? `<div class="fcard"><div class="fimg">${IMG["food_" + f.id] ? `<img src="${IMG["food_" + f.id]}" alt="">` : `<span>${f.e}</span>`}</div><b>${f.id}</b><small>${f.day} · ${F[f.id]}번 먹음</small><p>${f.d}</p><em>${f.fxT}</em></div>`
+      : `<div class="fcard lock"><div class="fimg"><span>?</span></div><b>???</b><small>${f.day} (${f.m}월)</small><p>아직 맛보지 못했다.</p></div>`).join("")}</div>
+    ${n === FOODS.length ? `<p class="fdone">조선의 사계를 다 맛보았다! 🎉</p>` : ""}</div>`;
+  box.style.display = "flex";
+  $("dClose").onclick = () => box.style.display = "none";
+  box.querySelector('[data-t="d"]').onclick = () => { sfx("click"); openDiary(); };
 }
 
 // ───── 연화의 일기장 ─────
@@ -1812,6 +1856,7 @@ function writeDiary(sick){
     else if (fail === 1) L.push("한 번 크게 실수했다. 다음엔 안 그럴 거다."); }
   else if (m.acts.length) L.push("이번 달은 푹 쉬었다. 게으른 게 아니라 쉬는 거다.");
   if (m.fest) L.push(m.fest.pos === 0 ? `${m.fest.c}에서 장원을 했다!!! 꿈인가 싶어서 볼을 꼬집어 봤다.` : m.fest.pos < 3 ? `${m.fest.c}에서 상을 탔다. 장원은 아니지만 그래도 뿌듯하다.` : `${m.fest.c}에 나갔는데 상을 못 탔다. …내년엔 꼭.`);
+  { const fd = FOODS.find(x => x.m === S.month); if (fd && S.foodYm === ym() && S.food && S.food[fd.id]) L.push(`${fd.day}이라 ${fd.id}${JO(fd.id,"을","를")} 먹었다. ${fd.id === "떡국" ? "이제 한 살 더 먹었다!" : fd.id === "팥죽" ? "새알심을 나이만큼 먹었다. 배불러." : "맛있었다!"}`); }
   if (m.eosa) L.push(S.age >= 16 ? "장터에서 암행어사 출두를 봤다! 삿갓 아래 그 눈매… 자꾸 마음에 걸린다." : "장터에서 암행어사 출두를 봤다! 나쁜 아전이 벌벌 떠는 게 속이 다 시원했다.");
   if (sick) L.push("몸이 아파서 며칠을 누워 있었다. 깨비가 죽을 쑤어 왔는데 반은 깨비가 먹었다.");
   if (m.talk) L.push((b === 1 && DI_TALK_TEEN[m.talk]) || DI_TALK[m.talk]);
@@ -1830,13 +1875,14 @@ function openDiary(i){
   const box = $("diary"), d = S.diary || []; S.diaryNew = false; renderDiaryDot();
   if (i == null) i = d.length - 1;
   const e = d[i];
-  box.innerHTML = `<div class="lpaper dbook"><button class="lx" id="dClose">×</button><h3>${S.name}의 일기장</h3>` + (e ?
+  box.innerHTML = `<div class="lpaper dbook"><button class="lx" id="dClose">×</button><div class="ltabs"><button class="on">일기장</button><button data-t="f">음식 도감 <em>${FOODS.filter(x => (S.food || {})[x.id]).length}/${FOODS.length}</em></button></div>` + (e ?
     `<div class="dpage"><div class="ddate">${e.y}년차 ${e.m}월 · ${e.age}살 <span>${e.mood}</span></div>${e.t.map(s => `<p>${s}</p>`).join("")}</div>
      <div class="dnav"><button id="dPrev" ${i <= 0 ? "disabled" : ""}>◀ 지난 장</button><span>${i + 1} / ${d.length}</span><button id="dNext" ${i >= d.length - 1 ? "disabled" : ""}>다음 장 ▶</button></div>` :
     `<div class="dpage dempty">아직 아무것도 적히지 않았다.<br><small>한 달이 지나면 ${S.name}${JO(S.name,"이","가")} 일기를 쓰옵니다.</small></div>`) + `</div>`;
   box.style.display = "flex";
   $("dClose").onclick = () => box.style.display = "none";
   box.onclick = ev => { if (ev.target === box) box.style.display = "none"; };
+  box.querySelector('[data-t="f"]').onclick = () => { sfx("click"); openFoodBook(); };
   if (e) { $("dPrev").onclick = () => { sfx("click"); openDiary(i - 1); }; $("dNext").onclick = () => { sfx("click"); openDiary(i + 1); }; }
 }
 function renderDiaryDot(){ const b = document.querySelector('[data-x="diary"] .ring'); if (b) b.classList.toggle("dnew", !!(S && S.diaryNew)); }
@@ -2661,7 +2707,8 @@ async function startMonth(){
   $("goBtn").disabled = true; $("play").classList.add("show"); document.querySelector(".stage").classList.add("playing");
   kkSay("우쭐", `자, ${S.month}월 일정을 시작하옵니다! 아씨, 힘내시옵소서!`);
   let sick = false;
-  for (let i = 0; i < 4; i++) { await runSlot(i); if (S.ul >= 100 || S.hp <= 0) { if (i < 2 || true) { await sickScene(i); sick = true; } break; } }
+  for (let i = 0; i < 4; i++) { await runSlot(i); if ((S.ul >= 100 || S.hp <= 0) && S.burum === S.year && S.burumUsed !== S.year) { S.burumUsed = S.year; S.hp = Math.max(S.hp, 20); S.ul = Math.min(S.ul, 85); save(); renderStats(); kkSay("우쭐", "쓰러지실 뻔했는데… 정월에 깨문 <b>부럼</b> 덕에 버티셨사옵니다! (올해 한 번)"); continue; }
+    if (S.ul >= 100 || S.hp <= 0) { if (i < 2 || true) { await sickScene(i); sick = true; } break; } }
   $("play").classList.remove("show"); document.querySelector(".stage").classList.remove("playing");
   endMonth(sick ? "한 달이 지났사옵니다. 이번 달엔 꼭 <b>휴식</b>을 섞어 주시옵소서. 공부만 하면 또 병이 나옵니다." : "", sick);
 }
@@ -2805,7 +2852,7 @@ function visitPlace(p){
 }
 async function loreEvent(p, id, ep){
   const L = LEADS[id], R = rmState(id), other = ep.npc ? IMG[NPC_IMG[ep.npc]] : null;
-  const lcg = IMG[`lore_${id}_${(R.lore || 0) + 1}`], him = ep.noLead || lcg ? null : IMG[L.img];
+  const lcg = IMG[`lore_${id}_${(R.lore || 0) + 1}`], him = ep.noLead || lcg ? null : (S.age < 18 ? yImg(id) : IMG[L.img]);
   const steps = [{C: him, t: `<b>${L.tag} ${L.name}</b> 이야기 ${(R.lore || 0) + 1}/${LORE[id].length} · ${p.n}`},
     ...ep.L.map(([w, t]) => Object.assign(vStep(w, t, other), {C: him, ghost: true}))];
   bump(ep.e); const et = effTxt(ep.e); R.lore = (R.lore || 0) + 1; save();
@@ -2879,25 +2926,25 @@ const PRE = {
 // 남자 주인공별 이야기 (만나기 전, 동네 사람들에게 듣는 그 사람의 사연) — 순서대로 한 번씩
 const LORE = {
   songyun:[
-    {age:10, npc:"방물장수", L:[["방물장수","아씨, 저기 장터 끝에 걸린 그림 보이시오? 떠돌이 화원 송윤이 두고 간 그림이라오."],["me","학이 구름 위를 날아가요!"],["방물장수","그 화원, 그림값은 안 받고 쌀 한 됫박만 받는다지 뭐요. 배곯는 집에 그림을 걸어 주고 간다고."],["","어쩐지 그림 속 학이 따뜻해 보였다."]], e:{gi:1}},
-    {age:13, npc:"보부상", L:[["보부상","강원도 고갯길에서 그 송윤이란 화원을 만났소. 비를 쫄딱 맞으면서도 그림 보따리만은 품에 꼭 안고 있더이다."],["me","그림이 그렇게 소중한가 봐요."],["보부상","제 스승이 남긴 마지막 그림이 그 안에 있다 하더이다. 그 그림을 완성하는 게 소원이라나."],["","송윤이라는 이름이 마음에 남았다."]], e:{}},
-    {age:15, npc:"방물장수", L:[["방물장수","글쎄, 도화서에서 송윤을 부르러 왔는데 안 갔다지 뭐요!"],["me","왜요? 나라 화원이 되면 좋잖아요."],["방물장수","궁궐 그림만 그리긴 싫다고. 저잣거리 사람들 웃는 얼굴을 그리고 싶다고 했대요."],["","언젠가 그 사람의 그림을 직접 보고 싶어졌다."]], e:{}}],
+    {age:10, npc:"방물장수", L:[["방물장수","아씨, 저 장터 바닥 숯 그림 보이시오? 떠돌이 화공 밑에서 심부름하는 윤이라는 사내아이가 그린 거라오."],["me","학이 구름 위를 날아가요! 진짜 아이가 그렸어요?"],["방물장수","글쎄 아씨 또래라니까. 종이 살 돈이 없어서 매일 바닥에 그리고, 비 오면 지워지고, 또 그리고."],["","어쩐지 바닥 위 학이 따뜻해 보였다."]], e:{gi:1}},
+    {age:13, npc:"보부상", L:[["보부상","강원도 고갯길에서 그 윤이란 아이를 봤소. 비를 쫄딱 맞으면서도 스승 그림 보따리만은 품에 꼭 안고 있더이다."],["me","그림이 그렇게 소중한가 봐요."],["보부상","스승이 병이 들어서, 그 아이가 대신 그림을 팔아 약값을 댄다 하더이다."],["","윤이라는 이름이 마음에 남았다."]], e:{}},
+    {age:15, npc:"방물장수", L:[["방물장수","글쎄, 도화서 화원이 윤이 그림을 보고 데려가려 했는데 안 갔다지 뭐요!"],["me","왜요? 나라 화원이 되면 좋잖아요."],["방물장수","궁궐 그림만 그리긴 싫다고. 저잣거리 사람들 웃는 얼굴을 그리고 싶다나."],["","윤이다운 대답이라고 생각했다."]], e:{}}],
   hwang:[
-    {age:10, npc:"주모", L:[["주모","황씨 상단 도련님 알지? 그 도련님이 어릴 적에 우리 주막 장부를 맞춰 줬다우."],["me","어릴 때부터 셈을 잘했나 봐요."],["주모","셈만 잘하나. 외상 진 사람 이름은 장부에서 슬쩍 지워 줬다니까. 그러고 아버지한테 경을 쳤지 뭐야."],["","셈은 차갑지만 사람은 따뜻한 도련님인가 보다."]], e:{sang:1}},
-    {age:13, npc:"황객주", L:[["황객주","도현이 그 녀석, 상단을 물려받기 싫다고 집을 나간 적이 있지."],["me","왜요?"],["황객주","장사가 사람을 울리는 게 싫다고. …돌아와서는 값을 정직하게 매기는 상단을 만들겠다더군."],["","황도현이라는 이름을 기억해 두었다."]], e:{}},
-    {age:15, npc:"주모", L:[["주모","요즘 황 도련님이 장부를 들고 와서 한숨만 푹푹 쉬어. 청나라 비단 흥정이 영 안 풀리는 모양이야."],["me","(셈이라면 나도 도울 수 있을 텐데…)"],["","주막 툇마루에 놓인 두꺼운 장부가 눈에 밟혔다."]], e:{}}],
+    {age:10, npc:"주모", L:[["주모","황씨 상단 꼬마 도련님 알지? 아씨 또래인데, 글쎄 우리 주막 장부를 다 맞춰 놨다우."],["me","저만 한 애가요?"],["주모","셈만 잘하나. 외상 진 집 이름은 장부에서 슬쩍 지워 줬다니까. 그러고 아버지한테 혼쭐이 났지 뭐야."],["","셈은 차갑지만 마음은 따뜻한 아이인가 보다."]], e:{sang:1}},
+    {age:13, npc:"황객주", L:[["황객주","도현이 그 녀석, 장사는 싫다고 사흘이나 집을 나갔지 뭐냐."],["me","왜요?"],["황객주","장사가 사람을 울리는 게 싫다고. …돌아와서는 커서 값을 정직하게 매기는 상단을 만들겠다더군."],["","도현이가 조금 달라 보였다."]], e:{}},
+    {age:15, npc:"주모", L:[["주모","요즘 황 도련님이 아버지 대신 장부를 들고 와서 한숨만 푹푹 쉬어. 열다섯에 벌써 흥정을 떠맡았대."],["me","(셈이라면 나도 도울 수 있을 텐데…)"],["","주막 툇마루에 놓인 두꺼운 장부가 눈에 밟혔다."]], e:{}}],
   kang:[
-    {age:10, npc:"최사범", L:[["최사범","내금위 강휘는 여인이 말을 걸면 대꾸도 안 한다. 저잣거리 아씨들이 '돌부처'라고 부르지."],["me","왜요?"],["최사범","글쎄다… 사연이 있다더구나."],["","새벽 활터의 화살 소리가 유난히 차갑게 들렸다."]], e:{mu:1}},
-    {age:13, npc:"강교관", L:[["강교관","강휘 어미가 그 녀석 일곱 살 때 집을 나갔다더구나. 그 뒤로 누구에게도 곁을 안 줘."],["me","…슬프네요."],["강교관","그래서 활만 쏘는 게지. 활은 떠나지 않으니까."]], e:{}},
-    {age:15, npc:"최사범", L:[["최사범","요즘 강휘가 활터 구석에서 낡은 노리개를 꺼내 보더구나. 버리지도 못하고."],["me","(돌부처한테도 버리지 못하는 게 있구나…)"]], e:{}}],
+    {age:10, npc:"최사범", L:[["최사범","활터 강씨네 아들 휘는 또래 아이들이 말을 걸어도 대꾸를 안 해. 아이들이 '꼬마 돌부처'라고 부르지."],["me","왜요?"],["최사범","글쎄다… 사연이 있다더구나."],["","새벽 활터의 화살 소리가 유난히 차갑게 들렸다."]], e:{mu:1}},
+    {age:13, npc:"강교관", L:[["강교관","휘 어미가 그 녀석 일곱 살 때 집을 나갔다더구나. 그 뒤로 누구에게도 곁을 안 줘."],["me","…슬프네요."],["강교관","그래서 활만 쏘는 게지. 활은 떠나지 않으니까."]], e:{}},
+    {age:15, npc:"최사범", L:[["최사범","요즘 휘가 활터 구석에서 낡은 노리개를 꺼내 보더구나. 어미 것이라는데, 버리지도 못하고."],["me","(돌부처한테도 버리지 못하는 게 있구나…)"]], e:{}}],
   seon:[
-    {age:10, npc:"김훈장", L:[["김훈장","요즘 담장 밖에서 한 선비가 아이들 노는 걸 그리 부럽게 보는구나."],["me","같이 놀자고 하면 되잖아요."],["김훈장","허허, 어른은 그게 어려운 법이란다."]], e:{hak:1}},
-    {age:13, npc:"김훈장", L:[["김훈장","그 선비가 아이들 팽이를 빌려 한참을 돌리다 갔다더구나. 난생처음 해 본다면서."],["me","팽이를 처음이요? 어떻게 그럴 수가 있어요?"],["김훈장","그러게 말이다. 어디서 무얼 하며 자랐기에…"]], e:{}},
-    {age:15, npc:"김훈장", L:[["김훈장","어제 그 선비를 모시러 가마가 왔는데… 가마꾼들 옷차림이 궁궐 것이더구나."],["me","네에?!"],["김훈장","쉿. 못 본 걸로 하자꾸나."],["","가마에 오르던 선비의 뒷모습이, 어쩐지 갇히러 가는 사람 같았다고 한다."]], e:{}}],
+    {age:10, npc:"김훈장", L:[["김훈장","요즘 비단옷 입은 도령 하나가 서당 담장 위에서 아이들 노는 걸 그리 부럽게 보는구나."],["me","같이 놀자고 하면 되잖아요."],["김훈장","허허, 그 도령은 노는 법을 모르는 것 같더구나."]], e:{hak:1}},
+    {age:13, npc:"김훈장", L:[["김훈장","그 도령이 아이들 팽이를 빌려 한참을 돌리다 갔다더구나. 난생처음 해 본다면서."],["me","팽이를 처음이요? 어떻게 그럴 수가 있어요?"],["김훈장","그러게 말이다. 어디서 무얼 하며 자랐기에…"]], e:{}},
+    {age:15, npc:"김훈장", L:[["김훈장","어제 그 도령을 데리러 가마가 왔는데… 가마꾼들 옷차림이 궁궐 것이더구나."],["me","네에?!"],["김훈장","쉿. 못 본 걸로 하자꾸나."],["","가마에 오르던 도령의 뒷모습이, 어쩐지 갇히러 가는 사람 같았다고 한다."]], e:{}}],
   baram:[
-    {age:10, npc:"빨래터아낙들", L:[["아낙들","또 왔다, 또 왔어! 빨래터 난봉꾼 바람이 오늘은 순덕 어멈한테 '방망이 소리가 장구 장단 같다'고 했대~"],["me","난봉꾼이 뭐예요?"],["아낙들","온 동네 여자한테 다 고운 말 하는 사내를 그렇게 부르지. 아씨는 저런 사내 조심해야 해요~ 호호!"],["","빨래터에 그런 사람이 다 있구나…"]], e:{ul:-2}},
-    {age:13, npc:"빨래터아낙들", L:[["아낙들","근데 이상하지? 그 난봉꾼 오는 날이면 아랫마을 굶는 집 문 앞에 쌀가마가 놓여 있어."],["me","우연이겠죠?"],["아낙들","그러게… 우연치고는 참 자주야."]], e:{}},
-    {age:15, npc:"빨래터아낙들", L:[["아낙들","요새 포졸들이 빨래터까지 뒤지고 다녀. 그 난봉꾼은 며칠째 안 보이고."],["me","(…실없는 사람이라더니, 왜 자꾸 신경이 쓰이지.)"],["","빨래터 다리 난간이 오늘따라 텅 비어 보였다."]], e:{}}],
+    {age:10, npc:"빨래터아낙들", L:[["아낙들","또 왔다, 또 왔어! 빨래터 개구쟁이 바람이가 오늘은 순덕 어멈 빨래방망이를 숨겼대~"],["me","바람이가 누구예요?"],["아낙들","부모 없이 빨래터에서 크다시피 한 사내아이야. 말썽꾸러기지만 밉지는 않지. 호호!"],["","빨래터에 그런 아이가 다 있구나."]], e:{mae:1}},
+    {age:13, npc:"빨래터아낙들", L:[["아낙들","근데 이상하지? 그 말썽꾸러기 다녀간 날이면 아랫마을 굶는 집 문 앞에 쌀 한 바가지가 놓여 있어."],["me","우연이겠죠?"],["아낙들","그러게… 우연치고는 참 자주야."]], e:{}},
+    {age:15, npc:"빨래터아낙들", L:[["아낙들","요새 바람이가 동네 처녀들한테 실없는 농을 그렇게 던진다니까. 그런데 눈은 하나도 안 웃어."],["me","(…실없는 애라더니, 왜 자꾸 신경이 쓰이지.)"],["","빨래터 다리 난간이 오늘따라 텅 비어 보였다."]], e:{}}],
   seojin:[
     {age:10, npc:"허의원", noLead:true, L:[["허의원","서진아! 연화 아씨 왔다!"],["me","서진아, 오늘은 무슨 약초 놀이 할까?"],["허의원","허허, 둘이 붙어 다니는 게 꼭 감초와 대추 같구나."],["","약방집 아들 서진이와는 걸음마 때부터 함께 자랐다."]], e:{ui:1}},
     {age:14, npc:"허의원", noLead:true, L:[["허의원","서진이가 과거 공부하러 멀리 떠났단다. 너한테 주라고 이걸 두고 갔다."],["","작은 약초 주머니. 삐뚤빼뚤한 글씨로 '꼭 돌아올게'라고 적혀 있다."],["me","…바보. 인사도 없이."]], e:{ins:1}},

@@ -30,6 +30,7 @@ for f in _gr.glob('/home/claude/proto2/young/*.png'): imgs['y_' + os.path.basena
 for f in _gr.glob('/home/claude/proto2/endings/*.png'): imgs['end_' + os.path.basename(f)[:-4]] = uri(f, 1400, alpha=False, q=80)
 for f in _gr.glob('/home/claude/proto2/lore/*.png'): imgs['lore_' + os.path.basename(f)[:-4]] = uri(f, 1400, alpha=False, q=80)
 for f in _gr.glob('/home/claude/proto2/acc/*.png'): imgs['it_' + os.path.basename(f)[:-4]] = uri(f, 260, q=88)
+for f in _gr.glob('/home/claude/proto2/food/*.png'): imgs['food_' + os.path.basename(f)[:-4]] = uri(f, 400, q=86)
 for f in _gr.glob('/home/claude/proto2/events/*.png'): imgs['ev_' + os.path.basename(f)[:-4]] = uri(f, 1400, alpha=False, q=80)
 for f in _gr.glob('/home/claude/proto2/rivals/*.png'): imgs['rv_' + os.path.basename(f)[:-4]] = uri(f, 520, q=88)
 imgs['kk_sleepy'] = uri('/home/claude/proto2/kk_sleepy.png', 640, q=90)
@@ -99,7 +100,7 @@ def font_uri(path):
 F = '/home/claude/fonts/'
 fontcss = ''.join(f"@font-face{{font-family:'{fam}';src:url({font_uri(F + fn)}) format('woff2');font-weight:{w};font-display:block}}"
     for fam, fn, w in [('Busan Dandi', 'BusanDandi-L.ttf', 300), ('Busan Dandi', 'BusanDandi-M.ttf', 400), ('Busan Dandi', 'BusanDandi-B.ttf', 700), ('Busan Dandi', 'BusanDandi-B.ttf', 800)])
-for n in ['김훈장','윤마님','박악사','송화원','허의원','강교관','방물장수','주모','빨래터아낙들','서책방주인','포목점주인','대장장이','황객주','기방예인','운정선생','최사범','김상궁','수문장','내관','공주','중전','떠돌이화원','상단행수아들','내금위무관','세자_잠행','의적두령','암행어사','보부상','약재상주인','곱단할멈','무당']:
+for n in ['김훈장','윤마님','박악사','송화원','허의원','강교관','방물장수','주모','빨래터아낙들','서책방주인','포목점주인','대장장이','황객주','기방예인','운정선생','최사범','김상궁','수문장','내관','공주','중전','떠돌이화원','상단행수아들','내금위무관','세자_잠행','의적두령','암행어사','보부상','약재상주인','곱단할멈','무당','아전']:
     if os.path.exists(f'{T}/02_등장인물/{n}.png'): imgs['t_' + n] = uri(f'{T}/02_등장인물/{n}.png', 900, q=92)
 import hashlib, shutil
 D = '/home/claude/yeonhwa-jeon'; shutil.rmtree(D + '/img', ignore_errors=True); os.makedirs(D + '/img', exist_ok=True)
