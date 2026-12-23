@@ -1311,6 +1311,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
         <h5>딸</h5>
         <label>이름<input id="fName" maxlength="4" value="연화" autocomplete="off"></label>
         <label>생일<span class="dd"><select id="fBm"></select><select id="fBd"></select></span></label>
+        <label>띠<select id="fTti"></select></label>
       </div>
       <div class="col">
         <h5>아버지 (나)</h5>
@@ -1486,6 +1487,7 @@ const MAPS = {
     {n:"활터", x:81, y:39, act:"arch"}, {n:"주막", x:26, y:71, act:"tavern"},
     {n:"빨래터", x:81, y:77, act:"laundry"},
     {n:"저잣거리 상점", x:60, y:42, shop:true},
+    {n:"무당집", x:20, y:28, mudang:true},
     {n:"성문 · 팔도로", x:51, y:88, go:"paldo"}
   ]},
   paldo: { img: "map_팔도", pins: [
@@ -1551,7 +1553,8 @@ $("setBtn").addEventListener("click", gameMenu);
 $("pins").addEventListener("click", e => {
   const b = e.target.closest(".pin"); if (!b) return; const p = MAPS[view].pins[+b.dataset.i];
   if (p.go) return setView(p.go);
-  if ((p.palace || p.shop || p.trip) && !outing()) return;
+  if ((p.palace || p.shop || p.trip || p.mudang) && !outing()) return;
+  if (p.mudang) return openMudang();
   if (p.palace) { if (!canVisit()) return; if (palState().last === ym()) return kkSay("걱정", "궁궐은 한 달에 한 번만 들를 수 있사옵니다."); useVisit(); passTime(); return openPalace(); }
   if (p.act || p.say) return visitPlace(p);
   if (p.shop) { passTime(); return openShop(); }
@@ -1582,12 +1585,63 @@ function sajuHTML(o){ const s = sajuOf(o);
   return `<div class="sj"><b>${OHH[s.d]}</b><span>${s.se} 태생 · <em>${s.d}</em> 기운<br><small>${s.tr[2]} — ${s.tr[0]} +5</small></span></div>
     <div class="sj"><b>${OHH[s.n]}</b><span>이름 '${o.name}'의 기운 · <em>${s.n}</em><br><small>${s.ns[0]} +3</small></span></div>
     <div class="sj ${s.g === "상극" ? "warn" : ""}"><b>${s.g === "상생" ? "生" : s.g === "상극" ? "剋" : "和"}</b><span>부녀 궁합 · <em>${s.g}</em><br><small>${s.g === "상생" ? "아버지와 잘 맞아 매달 스트레스 −2" : s.g === "상극" ? "티격태격 — 아버지 생일에 화해 이벤트" : "닮은 꼴 부녀 — 무난하게 지냄"}</small></span></div>`; }
+// ───── 띠 (타고난 능력) ─────
+const TTI = [
+  ["쥐","子","hak",10,"학문 +10","눈치 빠르고 글을 금방 깨친다"],["소","丑","ins",10,"인성 +10","우직하고 마음이 곧다"],
+  ["범","寅","mu",10,"무예 +10","겁이 없고 기운이 세다"],["토끼","卯","mae",10,"매력 +10","곱고 사람을 잘 따른다"],
+  ["용","辰","fame",10,"명성 +10","어딜 가나 이름이 난다"],["뱀","巳","ui",10,"의술 +10","손끝이 섬세하고 약초에 밝다"],
+  ["말","午","hp",10,"체력 +10 · 매달 체력 +2","지치지 않고 뛰어다닌다"],["양","未","ye",10,"예절 +10","온순하고 예의가 바르다"],
+  ["원숭이","申","sang",10,"상재 +10","셈이 빠르고 재주가 많다"],["닭","酉","gi",10,"기예 +10","노래와 손재주가 뛰어나다"],
+  ["개","戌","ul",0,"스트레스 쌓이는 양 −10%","속이 깊고 잘 참는다"],["돼지","亥","money",30,"시작 돈 +30냥","복이 많아 재물이 따른다"]];
+const ttiOf = n => TTI.find(t => t[0] === n) || TTI[0];
+function ttiHTML(n){ const t = ttiOf(n); return `<div class="sj"><b>${t[1]}</b><span>${t[0]}띠 · <em>${t[5]}</em><br><small>${t[4]}</small></span></div>`; }
+// ───── 무당집 사주 풀이 ─────
+const MU_PATH = {
+  hak:["붓과 책에 복이 붙었구나. 글로 이름을 날릴 팔자야.", "학문을 더 갈고닦으면 과거장 문턱도 넘보겠어."],
+  ye:["몸가짐에 위엄이 서려 있구나. 높은 담장 안이 어울리는 상이야.", "예절을 지키되, 다른 재주도 고루 길러야 큰 자리에 앉는다."],
+  gi:["손끝에 신명이 깃들었어. 그림이든 가락이든 재주로 먹고살 팔자야.", "기예를 놓지 말아. 붓 냄새 나는 길에 복이 있어."],
+  mu:["허허, 기운이 장군감이구나! 칼바람 속에서도 꺾이지 않을 상이야.", "무예를 더 닦으면 활터에서 이름을 떨치겠어."],
+  sang:["엽전 소리가 들려! 셈 밝고 손 큰 장사꾼 팔자야.", "상재를 살려. 장터와 주막 길에 재물이 굴러온다."],
+  ui:["약초 향이 몸에 배었구나. 사람 살리는 손이야.", "의술을 더 익히면 약방 문지방이 닳도록 사람이 찾아올 게야."],
+  mae:["사람 마음을 훔치는 상이야. 웃기만 해도 길이 열려.", "매력이 큰 무기지. 다만 사람을 너무 믿지는 말거라."]};
+const MU_LEAD = {hak:"서당 담장 너머", ye:"서당 담장 너머", gi:"장터 물감 냄새 나는 곳", mu:"활터 과녁 앞", sang:"주막 앞 엽전 소리 나는 곳", ui:"약방 감초 냄새 나는 곳", mae:"빨래터 방망이 소리 나는 곳"};
+const MU_LUCK = [["대길","올해는 하는 일마다 술술 풀릴 게야!",{ul:-10, fame:3}],["길","무난하니 좋은 해야. 큰 탈 없겠어.",{ul:-5}],["평","좋지도 나쁘지도 않아. 노력한 만큼 돌아와.",{}],["흉","에구… 올해 몸조심해야겠어. 부적 하나 지니고 다녀.",{hp:-5}]];
+async function openMudang(){
+  const nm = S.name, t = ttiOf(S.tti), sj = S.saju || {}, yr = S.year, seen = (S.mudang || 0) === yr;
+  if (seen) return kkSay("걱정", "무당 할멈이 '올해 점괘는 이미 봤잖아. 같은 걸 두 번 물으면 신령님이 노하셔.' 하며 문을 닫았사옵니다. (사주 풀이는 한 해에 한 번)");
+  if (S.money < 5) return kkSay("걱정", "복채가 <b>5냥</b> 드는데 돈이 모자라옵니다…");
+  if (!canVisit()) return; useVisit(); passTime(); S.money -= 5; S.mudang = yr; save(); renderStats();
+  const top = STAT_KEYS.filter(k => MU_PATH[k]).sort((a, b) => S[b] - S[a]), k1 = top[0], k2 = top[1], low = top[top.length - 1];
+  const luck = MU_LUCK[[0,1,1,2,2,2,3][Math.floor(Math.random() * 7)]], bal = Math.min(...STAT_KEYS.map(k => S[k] || 0));
+  const M = "무당 할멈", st = (w, tx) => vStep(w, tx, IMG["t_무당"] || IMG["t_곱단할멈"] || null), mood = S.ul >= 60;
+  const steps = [
+    {t: `<b>무당집</b> · 복채 5냥`},
+    st("", "향 연기가 자욱한 방. 방울 소리가 짤랑, 하고 울린다."),
+    st(M, `어서 와. ${nm}${JO(nm,"이","가")}구나. …${t[0]}띠, ${sj.se || "봄"}에 났고 ${sj.d || "목"}의 기운이라.`),
+    st(M, `${t[0]}띠는 ${t[5].replace(/다$/, "지")}. 이름엔 <b>${sj.n || "목"}</b>의 기운이 흐르고… 아버지와는 <b>${sj.g || "같음"}</b>이로구나.`),
+    st(M, `어디 보자… (쌀알을 흩뿌린다) …${MU_PATH[k1][0]}`),
+    st(M, MU_PATH[k2] ? `${STAT_KO[k2]} 쪽으로도 기운이 뻗어 있어. ${MU_PATH[k2][1]}` : MU_PATH[k1][1]),
+    st(M, `다만 <b>${STAT_KO[low]}</b>${JO(STAT_KO[low],"이","가")} 약해. ${bal < 60 ? "한쪽으로만 치우치면 큰 그릇은 못 돼." : "고루 갖췄으니 큰 자리도 넘볼 만해."}`)];
+  if (S.age >= 18) steps.push(st(M, `그리고… 흐흐, 인연 줄이 보이는구나. <b>${MU_LEAD[k1]}</b>에서 붉은 실이 반짝여.`));
+  else steps.push(st(M, `인연은 아직 일러. 지금은 재주를 닦을 때야. 꽃은 때가 되면 피는 법이지.`));
+  if (sj.g === "상극") steps.push(st(M, "아버지랑은 기운이 부딪혀. 말 한마디도 부드럽게 해야 탈이 없어."));
+  if (mood) steps.push(st(M, "얼굴에 그늘이 졌구나. 마음이 무거우면 운도 막혀. 좀 쉬어 가."));
+  steps.push(Object.assign(st(M, `올해 운세는… <b>${luck[0]}</b>! ${luck[1]}`), {sound: luck[0] === "흉" ? "fail" : "great"}));
+  steps.push(Object.assign(st(M, "부적 하나 써 줄까? 10냥이면 액운을 막아 주지."), {opts: [["부적을 산다 (10냥)", 1], ["괜찮아요, 그냥 갈게요", 0]], pick: ([, b]) => {
+    if (b && S.money >= 10) { bump({money: -10, ul: -8, hp: 5}); return [st(M, "옜다. 베개 밑에 두고 자. (스트레스 −8 · 체력 +5)")]; }
+    if (b) return [st(M, "돈이 모자라잖아! 다음에 와.")];
+    return [st(M, "그래, 운은 결국 제 손으로 여는 거야.")]; }}));
+  bump(luck[2]);
+  await vnPlay(BG("bg_장터"), steps); renderStats();
+  kkSay("기본", `올해 운세는 <b>${luck[0]}</b>이옵니다.${Object.keys(luck[2]).length ? " (" + Object.entries(luck[2]).map(([k, v]) => `${STAT_KO[k] || (k === "fame" ? "명성" : k === "ul" ? "스트레스" : k === "hp" ? "체력" : k)} ${v > 0 ? "+" : ""}${v}`).join(", ") + ")" : ""} 사주 풀이는 한 해에 한 번 볼 수 있사옵니다.`);
+}
 function openSetup(){
   const opt = (n, sel) => Array.from({length:n}, (_, i) => `<option ${i + 1 === sel ? "selected" : ""}>${i + 1}</option>`).join("");
   $("fBm").innerHTML = opt(12, S.bm || 3); $("fBd").innerHTML = opt(31, S.bd || 15); $("fPm").innerHTML = opt(12, S.pm || 10); $("fPd").innerHTML = opt(31, S.pd || 3);
   if (S.name) $("fName").value = S.name; if (S.pa) $("fPa").value = S.pa;
-  const upd = () => { $("saju").innerHTML = sajuHTML({name: $("fName").value.trim() || "연화", bm: +$("fBm").value, pm: +$("fPm").value}); };
-  ["fName","fBm","fPm"].forEach(id => $(id).oninput = $(id).onchange = upd); upd();
+  $("fTti").innerHTML = TTI.map(x => `<option value="${x[0]}" ${x[0] === (S.tti || "용") ? "selected" : ""}>${x[0]}띠 (${x[1]})</option>`).join("");
+  const upd = () => { $("saju").innerHTML = ttiHTML($("fTti").value) + sajuHTML({name: $("fName").value.trim() || "연화", bm: +$("fBm").value, pm: +$("fPm").value}); };
+  ["fName","fBm","fPm","fTti"].forEach(id => $(id).oninput = $(id).onchange = upd); upd();
   $("suBg").src = IMG["bg_연화집"] || BG("bg_연화방"); $("suGirl").src = ageImg(); $("suKk").src = IMG.kk_full;
   $("setup").classList.add("show");
 }
@@ -1595,18 +1649,20 @@ $("fGo").addEventListener("click", () => {
   const name = $("fName").value.trim() || "연화", pa = $("fPa").value.trim() || "이도윤";
   S.name = name; S.pa = pa; S.bm = +$("fBm").value; S.bd = +$("fBd").value; S.pm = +$("fPm").value; S.pd = +$("fPd").value;
   const s = sajuOf(S); S.saju = {se: s.se, d: s.d, n: s.n, g: s.g};
-  if (!S.setup) { S[s.tr[1]] += 5; S[s.ns[1]] += 3; if (s.se === "여름") S.hp = Math.min(100, S.hp + 10); }
+  S.tti = $("fTti").value;
+  if (!S.setup) { S[s.tr[1]] += 5; S[s.ns[1]] += 3; if (s.se === "여름") S.hp = Math.min(100, S.hp + 10);
+    const T = ttiOf(S.tti); if (T[2] === "money") S.money += T[3]; else if (T[2] === "ins") S.ins = clamp((S.ins ?? 50) + T[3], 0, 100); else if (T[2] === "hp") S.hp = Math.min(100, S.hp + T[3]); else if (T[2] !== "ul") S[T[2]] = (S[T[2]] || 0) + T[3]; }
   S.setup = true; save(); $("setup").classList.remove("show"); applyName(); renderStats(); renderPlan(); setView("home");
   try { $("girl").src = ageImg(); } catch(e) {}
-  kkSay("웃음", `${SURNAME()} 나리 댁 <b>${name}</b> 아씨, ${S.bm}월 ${S.bd}일생이시라… <b>${s.se}</b>에 나신 <b>${s.d}</b>의 기운이옵니다. ${s.tr[2]}가 되시겠사옵니다!`);
+  kkSay("웃음", `${SURNAME()} 나리 댁 <b>${name}</b> 아씨, ${S.bm}월 ${S.bd}일생이시라… <b>${s.se}</b>에 나신 <b>${s.d}</b>의 기운, 게다가 <b>${S.tti}띠</b>이시니 ${ttiOf(S.tti)[5].replace(/다$/, "는")} 아이가 되시겠사옵니다!`);
 });
 function applyName(){ $("nmTxt").textContent = S.name || "연화"; $("cpName").textContent = S.name || "연화";
-  $("sajuLine").innerHTML = S.saju ? `${S.bm}월 ${S.bd}일생 · ${S.saju.se} 태생 <em>${S.saju.d}</em> · 이름 <em>${S.saju.n}</em> · 부녀 궁합 <em>${S.saju.g}</em>` : ""; }
+  $("sajuLine").innerHTML = S.saju ? `${S.tti ? S.tti + "띠 · " : ""}${S.bm}월 ${S.bd}일생 · ${S.saju.se} 태생 <em>${S.saju.d}</em> · 이름 <em>${S.saju.n}</em> · 부녀 궁합 <em>${S.saju.g}</em>` : ""; }
 function choose(title, html, opts){ $("cT").textContent = title; $("cSub").textContent = /메뉴|저장|불러/.test(title) ? "MENU" : "EVENT"; $("cP").innerHTML = html;
   $("cO").innerHTML = opts.map((o, i) => `<button data-i="${i}" ${o.ok === false ? "disabled" : ""}><b>${o.t}</b>${o.s ? `<small>${o.s}</small>` : ""}</button>`).join("");
   $("cO").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; $("choice").classList.remove("show"); opts[+b.dataset.i].f(); if (S.festArm && festDue()) setTimeout(openFest, 900); };
   $("choice").classList.add("show"); }
-const bump = (o) => { for (const k in o) { if (k === "money") S.money += o[k]; else if (CAP100(k)) S[k] = clamp((S[k] ?? 50) + o[k], 0, 100); else S[k] = clamp(S[k] + o[k], 0, MAX); } save(); renderStats(); renderPlan(); };
+const bump = (o) => { if (S.tti === "개" && o.ul > 0) o = Object.assign({}, o, {ul: Math.round(o.ul * .9)}); for (const k in o) { if (k === "money") S.money += o[k]; else if (CAP100(k)) S[k] = clamp((S[k] ?? 50) + o[k], 0, 100); else S[k] = clamp(S[k] + o[k], 0, MAX); } save(); renderStats(); renderPlan(); };
 function monthEvents(bday){
   if (!S.setup) return false;
   if (!bday && festDue()) { setTimeout(openFest, 300); return true; }
@@ -2538,6 +2594,7 @@ function endMonth(msg, sick){
     S.hp = clamp(S.hp - dh, 0, 100); S.ul = clamp(S.ul + du, 0, 100);
     pen += ` 그런데 철에 안 맞는 옷 때문에 ${opp ? (se === "겨울" ? "고뿔이 드셨사옵니다" : "더위를 드셨사옵니다") : "몸이 찌뿌둥하시옵니다"} (체력 −${dh}, 스트레스 +${du}).`; }
   if (S.ul >= 80) { S.ins = clamp((S.ins ?? 50) - 2, 0, 100); pen += " 스트레스 때문에 짜증이 늘어 <b>인성 −2</b>."; }
+  if (S.tti === "말") S.hp = clamp(S.hp + 2, 0, 100);
   try { writeDiary(sick); } catch(e) { console.warn(e); }
   S.money += 5; S.month++;
   if (S.month > 12) { S.month = 1; S.year++; }
