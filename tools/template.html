@@ -1105,6 +1105,8 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .vn.asking .vnext{display:none}.vn.asking{cursor:default}
 .vn .vch.L:not(.R){max-width:40%}
 .st.ins b{color:#f0c879}.st.ins i{background:linear-gradient(90deg,#9fd3a0,#e8f0b0)!important}.card .pos{color:#a8e6a0}
+.vn.ghostC .vch.C.on{opacity:.62;height:72%;bottom:12%;filter:sepia(.25) drop-shadow(0 0 18px rgba(255,220,160,.35));z-index:0}
+.vn .vch.L,.vn .vch.R{z-index:1}
 </style>
 </head>
 <body>
@@ -1844,7 +1846,7 @@ function vnPlay(bg, steps){
     const set = (id, src) => { const el = $(id); if (src) { if (el.getAttribute("src") !== src) el.src = src; el.classList.add("on"); } else el.classList.remove("on"); };
     const next = () => { clearInterval(timer); k++; if (k >= steps.length) { v.classList.remove("show"); v.onclick = null; return done(); }
       const s = steps[k]; set("vnL", s.L); set("vnR", s.R); set("vnC", s.C);
-      v.classList.toggle("fL", s.focus === "L"); v.classList.toggle("fR", s.focus === "R"); v.classList.toggle("dark", !!s.dark); v.classList.toggle("vburst", !!s.burst);
+      v.classList.toggle("fL", s.focus === "L"); v.classList.toggle("fR", s.focus === "R"); v.classList.toggle("dark", !!s.dark); v.classList.toggle("vburst", !!s.burst); v.classList.toggle("ghostC", !!s.ghost);
       const big = $("vnBig");
       if (s.frames && s.frames.length) { let f = 0; big.src = s.frames[0]; big.classList.add("on"); if (s.frames.length > 1) timer = setInterval(() => { f = (f + 1) % s.frames.length; big.src = s.frames[f]; }, 650); }
       else big.classList.remove("on");
@@ -2168,9 +2170,11 @@ function visitPlace(p){
 }
 async function loreEvent(p, id, ep){
   const L = LEADS[id], R = rmState(id), other = ep.npc ? IMG[NPC_IMG[ep.npc]] : null;
-  const steps = [{L: ageImg(), t: `<b>${L.name} 이야기 ${(R.lore || 0) + 1}/${LORE[id].length}</b> · ${p.n}`}, ...ep.L.map(([w, t]) => vStep(w, t, other))];
+  const him = IMG[L.img];
+  const steps = [{C: him, t: `<b>${L.tag} ${L.name}</b> 이야기 ${(R.lore || 0) + 1}/${LORE[id].length} · ${p.n}`},
+    ...ep.L.map(([w, t]) => Object.assign(vStep(w, t, other), {C: him, ghost: true}))];
   bump(ep.e); const et = effTxt(ep.e); R.lore = (R.lore || 0) + 1; save();
-  steps.push({L: ageImg(), R: other, t: (et ? `<b>${et}</b><br>` : "") + `<small>${L.name}에 대해 알게 되었다.` + (R.lore >= LORE[id].length ? " 언젠가 직접 만나게 될까…" : "") + `</small>`, sound: "success"});
+  steps.push({L: ageImg(), R: other, C: him, ghost: true, t: (et ? `<b>${et}</b><br>` : "") + `<small>${L.name}에 대해 알게 되었다.` + (R.lore >= LORE[id].length ? " 언젠가 직접 만나게 될까…" : "") + `</small>`, sound: "success"});
   await vnPlay(BG(PLACE_BG[p.n] || "bg_장터"), steps); renderStats();
 }
 function talkOpen(L, R){
