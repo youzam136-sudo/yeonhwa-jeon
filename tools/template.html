@@ -1533,7 +1533,7 @@ function setView(v){
     const locked = p.ok && !p.ok();
     return `<button class="pin ${locked ? "lock" : ""}" data-i="${i}" style="left:${p.x}%;top:${p.y}%">${p.n}</button>`;
   }).join("");
-  kkSay("기본", v === "hanyang" ? `한양이옵니다! 장소를 누르면 그곳으로 <b>나들이</b>를 가옵니다. 장소마다 숨은 <b>이야기</b>가 있사옵니다. 오늘 나들이는 <b>${2 - hvState().n}/2번</b> 남았사옵니다.` + (S.age >= 18 ? " 장소마다 <b>인연</b>이 기다릴지도 모르옵니다…" : "")
+  kkSay("기본", v === "hanyang" ? `한양이옵니다! 장소를 누르면 그곳으로 <b>나들이</b>를 가옵니다. 장소마다 숨은 <b>이야기</b>가 있사옵니다. 오늘 나들이는 <b>${3 - hvState().n}/3번</b> 남았사옵니다.` + (S.age >= 18 ? " 장소마다 <b>인연</b>이 기다릴지도 모르옵니다…" : "")
     : "팔도 유람이옵니다. 무예를 쌓으면 더 먼 길이 열리옵니다.");
 }
 $("menu").addEventListener("click", e => {
@@ -2885,13 +2885,13 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 function hvState(){ if (!S.hv || S.hv.ym !== ym()) S.hv = {ym: ym(), n: 0}; return S.hv; }
 function rmState(id){ if (!S.rm) S.rm = {}; if (!S.rm[id]) S.rm[id] = {aff:0, st:0, met:false}; return S.rm[id]; }
 function canVisit(){ if (!outing()) return false; const H = hvState();
-  if (H.n >= 2) { kkSay("걱정", "아씨, 오늘 나들이는 <b>두 번</b>까지이옵니다. 다음 달에 또 나서시지요."); return false; } return true; }
+  if (H.n >= 3) { kkSay("걱정", "아씨, 오늘 나들이는 <b>세 번</b>까지이옵니다. 다음 달에 또 나서시지요."); return false; } return true; }
 function useVisit(){ hvState().n++; save(); }
 function placeMenu(p){
-  const a = p.act && ACTS.find(x => x.id === p.act), H = hvState(), left = 2 - H.n, L = PLACE_LEAD[p.n] && LEADS[PLACE_LEAD[p.n]];
+  const a = p.act && ACTS.find(x => x.id === p.act), H = hvState(), left = 3 - H.n, L = PLACE_LEAD[p.n] && LEADS[PLACE_LEAD[p.n]];
   const opts = [];
   if (a) opts.push({t:`일정에 넣기 — ${a.name}`, s:"이번 달 일정 칸에 넣사옵니다", f:() => planAct(a)});
-  opts.push({t:`둘러보기`, s:`오늘 나들이 ${left}/2번 남음` + (L && S.age >= 18 && rmState(PLACE_LEAD[p.n]).met ? ` · ${L.name}${JO(L.name,"을","를")} 만날지도…` : ""), ok: left > 0 && (S.time || 0) < 3, f:() => visitPlace(p)});
+  opts.push({t:`둘러보기`, s:`오늘 나들이 ${left}/3번 남음` + (L && S.age >= 18 && rmState(PLACE_LEAD[p.n]).met ? ` · ${L.name}${JO(L.name,"을","를")} 만날지도…` : ""), ok: left > 0 && (S.time || 0) < 3, f:() => visitPlace(p)});
   opts.push({t:"그만두기", s:"", f:() => {}});
   choose(p.n, `<b>${p.n}</b>에 왔사옵니다. 무엇을 하시겠사옵니까?`, opts);
 }
