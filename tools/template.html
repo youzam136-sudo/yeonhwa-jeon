@@ -1192,6 +1192,72 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
   .palace .ladder{top:1%!important;left:2%!important;right:2%!important;transform:none!important;justify-content:space-between;padding:.4em .5em!important;font-size:11px}
   .palace .rung{min-width:0!important}.palace .ln{width:.8em!important}
 }
+@media (max-aspect-ratio:1/1){
+  .stage .plan{padding:1.4em 1.1em 0!important}
+  .stage .ptitle{padding:0 .2em;gap:.5em;align-items:baseline}
+  .stage .slots{grid-template-columns:1fr 1fr!important;gap:.7em!important;padding:.2em .1em 0!important}
+  .stage .week{aspect-ratio:auto!important;height:8.4em!important;max-height:none!important;font-size:.95em!important;padding-top:1.5em!important}
+  .stage .week.full{padding:1.4em .4em 1.3em!important}
+  .stage .week.full strong{font-size:1.15em;line-height:1.25;text-align:center;padding:0 .4em;word-break:keep-all}
+  .stage .week.full b{font-size:.85em}
+  .stage .week .wgirl{height:62%;bottom:6%;opacity:.55}
+  .stage .week .add{margin:.7em auto .4em!important}
+  .stage .drawer{padding:1.1em 1.1em 0!important}
+  .stage .drawer .dh{padding:0 .2em;gap:.4em}
+  .stage .grid{gap:.7em!important}
+  .stage .card small{white-space:normal!important;line-height:1.35}
+  .stage .foot{padding-left:1.2em!important;padding-right:1.1em!important}
+  .stage .bubble{line-height:1.55}
+}
+@media (max-aspect-ratio:1/1){
+  .stage{grid-template-rows:auto auto auto 42svh auto auto auto auto!important}
+  .stage .side{grid-row:3!important;grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(4,1fr);gap:.45em!important;margin:.6em .6em 0!important;font-size:.92em!important;align-self:auto!important}
+  .stage .side hr{display:none!important}
+  .stage .side button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:.15em;min-height:4.6em;padding:.35em .2em!important;border-radius:.8em;background:rgba(40,14,26,.78)!important;border:1px solid rgba(214,186,128,.45)!important}
+  .stage .side button[aria-current="true"],.stage .side button.on{border-color:#f0c879!important;background:rgba(110,22,32,.85)!important}
+  .stage .side .ring{width:2.5em!important;height:2.5em!important;margin:0!important}.stage .side .ring img,.stage .side .ring svg{width:1.6em!important;height:1.6em!important}
+  .stage .side .lbl{font-size:.95em!important;margin:0!important;white-space:nowrap}
+  .stage .girl{grid-row:4!important;height:42svh!important;transform:none!important}
+  .stage .kk{grid-row:5!important}.stage .bubble{grid-row:5!important}
+  .stage .board{grid-row:6/9!important}.stage .plan{grid-row:6!important}.stage .drawer{grid-row:7!important}.stage .foot{grid-row:8!important}
+  .stage .bg,.stage .vig{height:72svh!important}
+  .stage .foot{align-items:center!important}
+  .stage .foot .go{display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;padding:0!important}
+  .stage .foot .go>*{line-height:1!important;margin:0!important}
+}
+/* ───── 모바일 UI 정리 ───── */
+@media (max-aspect-ratio:1/1){
+  /* 선택지·메뉴·저장 칸: 제목 위, 설명 아래로 */
+  .copts button{flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:.15em!important;padding:.75em 1.1em!important;min-height:3.2em}
+  .copts button small{white-space:normal!important;text-align:left;line-height:1.35}
+  .choicem .notice{width:90%!important;max-height:86svh;overflow:auto}
+  /* 새로 키우기 */
+  .stage .setupm .notice.wide{width:94%!important;max-width:none!important;padding-left:1.1em!important;padding-right:1.1em!important}
+  .setupm .sf{grid-template-columns:1fr 1fr!important;gap:.8em!important}
+  .setupm .sf label{display:flex;align-items:center;gap:.5em;white-space:nowrap}
+  .setupm .sf label input,.setupm .sf label select{min-width:0;flex:1}
+  .setupm .sf .dd{display:flex;gap:.3em;flex:1}.setupm .sf .dd select{flex:1;min-width:3.2em}
+  .setupm .saju{grid-template-columns:1fr 1fr!important;gap:.5em!important}
+  .setupm .sj{padding:.55em!important;gap:.5em!important;font-size:.92em}
+  .setupm .sj b{width:2.2em!important;height:2.2em!important;font-size:1em!important}
+  /* 상점·보부상: 아래쪽 시트 */
+  .stage .ov.shop .opanel{left:0!important;right:0!important;width:auto!important;top:auto!important;bottom:0!important;height:64svh;padding:1em 1em calc(1em + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(34,12,22,.96),rgba(20,6,14,.98));border-top:1.5px solid #c9a565;border-radius:1.2em 1.2em 0 0;z-index:3}
+  .stage .ov.shop .ohead{flex-wrap:wrap;gap:.5em .8em}.stage .ov.shop .ohead h3{font-size:1.5em;white-space:nowrap}
+  .stage .ov.shop .ohead .tabs{order:3;width:100%;display:flex;gap:.3em}.stage .ov.shop .ohead .tabs button{flex:1;width:auto!important;padding:.45em 0}
+  .stage .ov.shop .omoney{margin-left:auto;white-space:nowrap}
+  .stage .ov.shop .okeep{height:38svh!important;bottom:62svh!important;right:2%!important}
+  .stage .ov.shop .otry{left:4%!important;width:40%!important;height:38svh!important;bottom:62svh!important}
+  .stage .ov.shop .ogrid{grid-template-columns:1fr 1fr!important}
+  .stage .ov.shop .osay{font-size:.9em;margin:.4em 0}
+  /* 여백·글자 간격 */
+  .stage .card .tx b{font-size:1.15em}
+}
+@media (max-aspect-ratio:1/1){
+  .mghead{flex-wrap:wrap;gap:.3em .6em!important;padding:.7em 1em!important;font-size:1em!important}
+  .mghead b{width:100%;font-size:1.05em}.mghead #mgHud{margin-left:0!important;font-size:.85em}
+  .mgwrap{height:94svh!important;display:flex;flex-direction:column}
+  #mgStage,.mgstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+}
 .dbook{width:min(560px,94vw);background:linear-gradient(90deg,#efe0c2,#fbf3e2 8%,#fbf3e2)!important}.dbook h3{margin:0 0 .6em;font-family:"Busan Dandi",serif;font-weight:400;color:#6e1620;font-size:1.5em;text-align:center}
 .dpage{min-height:15em;padding:1em 1.3em;background:repeating-linear-gradient(#fffaf0 0 1.85em,#e6d3b0 1.85em calc(1.85em + 1px));border-radius:.3em;line-height:1.85em;color:#3a2414}
 .dpage p{margin:0}.ddate{font-weight:700;color:#8c2a36;display:flex;justify-content:space-between}.dempty{text-align:center;padding-top:4em;line-height:1.6}
@@ -2690,12 +2756,14 @@ MG_RUN.ch = (st, h, f) => rhythm(st, h, f, {lanes:["←","↓","↑","→"], key
 MG_RUN.mi = (st, h, f) => rhythm(st, h, f, {lanes:["걸음 (스페이스)","절 (엔터)"], keys:[" ","Enter"], bpm:84, len:28, notes:[330, 440], word:"걸음", glyph:["✿","❀"]});
 // ── 그림 (붓길 따라 긋기) ──
 MG_RUN.gr = (st, help, fin) => {
-  st.innerHTML = `<canvas id="mgC" width="960" height="540"></canvas>`; const cv = $("mgC"), g = cv.getContext("2d");
+  const PT = isPortrait(), W = PT ? 540 : 960, H = PT ? 900 : 540;
+  st.innerHTML = `<canvas id="mgC" width="${W}" height="${H}" style="touch-action:none;${PT ? "width:auto;height:100%;max-width:100%;margin:0 auto;display:block" : ""}"></canvas>`; const cv = $("mgC"), g = cv.getContext("2d");
   const bez = (p, n = 90) => { const out = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; out.push({x: u*u*u*p[0][0] + 3*u*u*t*p[1][0] + 3*u*t*t*p[2][0] + t*t*t*p[3][0], y: u*u*u*p[0][1] + 3*u*u*t*p[1][1] + 3*u*t*t*p[2][1] + t*t*t*p[3][1]}); } return out; };
-  const STROKES = [{n:"매화 가지", p:[[180,440],[330,300],[520,420],[760,180]]}, {n:"난초 잎", p:[[250,470],[300,200],[560,120],[800,260]]}, {n:"대나무 마디", p:[[480,500],[470,370],[500,240],[480,70]]}];
+  const STROKES0 = [{n:"매화 가지", p:[[180,440],[330,300],[520,420],[760,180]]}, {n:"난초 잎", p:[[250,470],[300,200],[560,120],[800,260]]}, {n:"대나무 마디", p:[[480,500],[470,370],[500,240],[480,70]]}];
+  const STROKES = STROKES0.map(s => ({n: s.n, p: PT ? s.p.map(([x, y]) => [540 - y, x * 900 / 960]) : s.p}));
   const TOL = 18 * (1 + help * .6); let k = 0, drawing = false, pts = [], scores = [], tLeft = 12, timer;
-  const toC = e => { const r = cv.getBoundingClientRect(); return {x: (e.clientX - r.left) * 960 / r.width, y: (e.clientY - r.top) * 540 / r.height}; };
-  function paint(){ if (k >= STROKES.length) return; g.fillStyle = "#f6eedb"; g.fillRect(0, 0, 960, 540); g.fillStyle = "rgba(120,90,50,.06)"; for (let i = 0; i < 60; i++) g.fillRect(Math.random() * 960, Math.random() * 540, 2, 2);
+  const toC = e => { const r = cv.getBoundingClientRect(); return {x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height}; };
+  function paint(){ if (k >= STROKES.length) return; g.fillStyle = "#f6eedb"; g.fillRect(0, 0, W, H); g.fillStyle = "rgba(120,90,50,.06)"; for (let i = 0; i < 60; i++) g.fillRect(Math.random() * W, Math.random() * H, 2, 2);
     const G = bez(STROKES[k].p); g.strokeStyle = "rgba(90,60,40,.22)"; g.lineWidth = TOL * 1.4; g.lineCap = "round"; g.beginPath(); G.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.stroke();
     g.fillStyle = "#b0204e"; g.beginPath(); g.arc(G[0].x, G[0].y, 10, 0, 7); g.fill();
     g.strokeStyle = "#1d1410"; g.lineWidth = 9; g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.stroke();
@@ -2878,7 +2946,8 @@ function vnPlay(bg, steps){
     const cl = $("vnClose"), ci = cl.querySelector("img");
     const setClose = c => { if (!c) return cl.classList.remove("on", "zoom");
       if (ci.getAttribute("src") !== c.src) ci.src = c.src; cl.classList.toggle("zoom", !!c.zoom); cl.classList.add("on"); };
-    const set = (id, src) => { const el = $(id); if (src) { if (el.getAttribute("src") !== src) el.src = src; el.classList.add("on"); } else el.classList.remove("on"); };
+    const KID = new Set(Object.keys(IMG).filter(x => /^y_/.test(x)).map(x => IMG[x]));
+    const set = (id, src) => { const el = $(id); if (src) { if (el.getAttribute("src") !== src) el.src = src; el.classList.add("on"); const kid = KID.has(src); el.classList.toggle("kid", kid); el.style.height = ""; if (kid) requestAnimationFrame(() => { const L = $("vnL"); if (L.classList.contains("on") && L.offsetHeight) el.style.height = Math.round(L.offsetHeight * .92) + "px"; }); } else el.classList.remove("on"); };
     const next = () => { clearInterval(timer); k++; if (k >= steps.length) { v.classList.remove("show"); v.onclick = null; return done(); }
       const s = steps[k]; set("vnL", s.L); set("vnR", s.R); set("vnC", s.C);
       if (s.bg) $("vnBg").src = s.bg; setClose(s.close); v.classList.toggle("fL", s.focus === "L"); v.classList.toggle("fR", s.focus === "R"); v.classList.toggle("fC", s.focus === "C"); v.classList.toggle("dark", !!s.dark); v.classList.toggle("vburst", !!s.burst); v.classList.toggle("ghostC", !!s.ghost);
