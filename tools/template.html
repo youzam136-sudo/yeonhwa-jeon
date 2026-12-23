@@ -1107,6 +1107,9 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .st.ins b{color:#f0c879}.st.ins i{background:linear-gradient(90deg,#9fd3a0,#e8f0b0)!important}.card .pos{color:#a8e6a0}
 .vn.ghostC .vch.C.on{opacity:.62;height:72%;bottom:12%;filter:sepia(.25) drop-shadow(0 0 18px rgba(255,220,160,.35));z-index:0}
 .vn .vch.L,.vn .vch.R{z-index:1}
+.vn.fC .vch.L,.vn.fC .vch.R,.vn.fL .vch.C,.vn.fR .vch.C{filter:brightness(.55) drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+.vn .vch.C.on:not(.bust){height:80%}
+.vn .vch.C.bust.on{height:52%;bottom:16%;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
 </style>
 </head>
 <body>
@@ -1842,11 +1845,11 @@ $("bdGo").addEventListener("click", () => {
 document.addEventListener("load", e => { const i = e.target; if (i.classList && (i.classList.contains("vch") || i.classList.contains("vbig"))) i.classList.toggle("bust", i.naturalWidth / i.naturalHeight > .8); }, true);
 function vnPlay(bg, steps){
   return new Promise(done => {
-    const v = $("vn"); v.classList.add("show"); $("vnBg").src = bg; let k = -1, timer = null;
+    const v = $("vn"); v.classList.add("show"); $("vnBg").src = bg || IMG.bg_저잣거리 || IMG.bg_장터; let k = -1, timer = null;
     const set = (id, src) => { const el = $(id); if (src) { if (el.getAttribute("src") !== src) el.src = src; el.classList.add("on"); } else el.classList.remove("on"); };
     const next = () => { clearInterval(timer); k++; if (k >= steps.length) { v.classList.remove("show"); v.onclick = null; return done(); }
       const s = steps[k]; set("vnL", s.L); set("vnR", s.R); set("vnC", s.C);
-      v.classList.toggle("fL", s.focus === "L"); v.classList.toggle("fR", s.focus === "R"); v.classList.toggle("dark", !!s.dark); v.classList.toggle("vburst", !!s.burst); v.classList.toggle("ghostC", !!s.ghost);
+      v.classList.toggle("fL", s.focus === "L"); v.classList.toggle("fR", s.focus === "R"); v.classList.toggle("fC", s.focus === "C"); v.classList.toggle("dark", !!s.dark); v.classList.toggle("vburst", !!s.burst); v.classList.toggle("ghostC", !!s.ghost);
       const big = $("vnBig");
       if (s.frames && s.frames.length) { let f = 0; big.src = s.frames[0]; big.classList.add("on"); if (s.frames.length > 1) timer = setInterval(() => { f = (f + 1) % s.frames.length; big.src = s.frames[f]; }, 650); }
       else big.classList.remove("on");
@@ -2215,7 +2218,7 @@ const TOWNV = {
     {npc:"곱단할멈", L:[["곱단할멈","에구, 고운 아씨로구먼. 어른께 인사는 했누?"],["me","(공손히 절을 올린다) 안녕하셔요, 할머니."],["곱단할멈","아이고, 예뻐라!"]], e:{ye:1, ins:1}}]
 };
 const NPC_IMG = {보부상:"t_보부상", 방물장수:"t_방물장수", 주모:"t_주모", 황객주:"t_황객주", 최사범:"t_최사범", 강교관:"t_강교관", 김훈장:"t_김훈장", 빨래터아낙들:"t_빨래터아낙들", 아낙들:"t_빨래터아낙들", 허의원:"t_허의원", 약재상주인:"t_약재상주인", 윤마님:"t_윤마님", 곱단할멈:"t_곱단할멈"};
-const PLACE_BG = {장터:"bg_장터", 주막:"bg_주막", 활터:"bg_활터", 서당:"bg_서당", 빨래터:"bg_빨래터", 약방:"bg_약방", 규방:"bg_규방"};
+const PLACE_BG = {장터:"bg_장터", 주막:"bg_주막", 활터:"bg_활터", 서당:"bg_서당", 빨래터:"bg_빨래터", 약방:"bg_약방", 규방:"bg_규방대청"};
 // 대사 한 줄 → 비주얼노벨 장면 한 칸
 function vStep(who, t, other, otherName){
   const me = ageImg();
@@ -2267,13 +2270,53 @@ const LORE = {
     {age:11, npc:"약재상주인", L:[["약재상주인","그 선비가 쌀값, 약값, 소금값을 꼬치꼬치 묻고는 적어 가더이다. 장사꾼도 아닌데."],["me","뭘 하시는 분일까요?"],["약재상주인","글쎄요… 부채 속에 뭘 숨기고 다니는 것 같기도 하고."]], e:{}},
     {age:15, npc:"허의원", L:[["허의원","그 선비가 다녀간 고을마다 못된 사또가 갈렸다는구나."],["me","설마…"],["허의원","허허, 설마가 사람 잡는 법이지."],["","부채를 든 그 선비가 궁금해졌다."]], e:{}}]
 };
+// ───── 인연 에피소드: 우연한 만남(부딪힘) + 맞수 아씨 등장 ─────
+// 줄: [누가, 대사] — "me" 아씨, "" 해설, 남주 이름, 맞수 이름(rival 의 full)
+const MEET_EP = {
+  songyun:{need:{gi:120}, lines:[["","장터 방물전. 마지막 남은 진사(辰砂) 물감 한 봉지에 손을 뻗는데—"],["","탁. 다른 손이 먼저 겹쳤다."],["송윤","…아. 실례했소. 이것만은 양보하기 어려운데."],["me","저, 저도 꼭 필요한 건데요!"],["송윤","붉은 물감이 없으면 노을을 못 그리오."]],
+    q:["송윤","…어찌하면 좋겠소?"], ch:[["반씩 나눠요. 대신 그 노을, 다 그리면 꼭 보여 주세요.",4,"…좋소, 약조하리다. 이름이 어찌 되오?"],["그럼 나리가 가져가세요. 대신 하나 빚지신 거예요.",2,"허, 빚이라. 그 빚, 그림으로 갚아도 되겠소?"],["제 손이 먼저였어요. 그렇죠?",0,"…그런가. 손끝이 닿은 건 같았는데."],["물감 하나 가지고 왜 이러세요.",-1,"그대에겐 물감 하나겠지만…"],["돈 더 낼 테니 저한테 파세요, 아저씨!",-3,"(송윤이 말없이 손을 거둔다)"]]},
+  hwang:{need:{sang:120}, lines:[["","주막 앞 골목. 바구니를 안고 모퉁이를 도는 순간—"],["","쿵! 누군가의 엽전 꾸러미가 터지며 사방으로 굴러간다."],["황도현","아이고, 내 엽전! …서른일곱, 서른여덟…"],["me","죄, 죄송해요! 같이 주울게요!"],["황도현","(엽전을 세다 말고 고개를 든다) …한 닢이 모자라는데."]],
+    q:["황도현","혹시 그대 치마폭에 들어간 건 아니겠지?"], ch:[["(치마를 털어 엽전 한 닢을 찾아 건넨다) 여기요. 마흔 닢 맞죠?",4,"…세는 것까지 보았소? 눈이 빠르구려. 이름이나 압시다."],["제 실수니까 한 닢은 제가 물어 드릴게요.",2,"허, 정직하구려. 됐소, 그 마음이면 충분하오."],["엽전 한 닢 가지고 너무 깐깐하시네요.",0,"장사꾼에게 한 닢은 한 닢이오."],["앞을 보고 다니셨어야죠!",-1,"…부딪힌 건 그쪽 같은데."],["설마 제가 훔쳤다는 거예요?",-3,"그런 말은 안 했소만…"]]},
+  kang:{need:{mu:120}, lines:[["","활터 옆 오솔길. 어디선가 '피하시오!' 하는 고함이 들린다."],["","휘익— 빗나간 화살이 날아오는 순간, 누군가 손목을 잡아끌었다."],["강휘","…다친 데는 없소?"],["me","(코앞에 무관 나리의 갑옷이…)"],["강휘","이 길은 활터 사선이오. 표지도 못 보았소?"]],
+    q:["강휘","대답해 보시오."], ch:[["제가 부주의했어요. 구해 주셔서 고맙습니다.",4,"…아니오. 표지를 더 크게 세워야겠소. (귀가 빨개진다)"],["표지가 너무 작던데요? 나리 탓도 있어요.",2,"…틀린 말은 아니구려. 고치겠소."],["(손목을 잡힌 채 멍하니 쳐다본다)",0,"…손을, 놓아도 되겠소?"],["놀랐잖아요! 화살을 왜 그렇게 쏴요!",-1,"쏜 건 내가 아니오만."],["무관이면 다예요? 손 놓으세요!",-3,"(강휘가 굳은 얼굴로 손을 놓는다)"]]},
+  seon:{need:{bal:60}, lines:[["","규방 마님 심부름으로 서책 꾸러미를 안고 서당 앞을 지나는데—"],["","모퉁이에서 뛰어오던 선비와 정면으로 부딪혔다! 책들이 와르르 쏟아진다."],["이선","이런, 미안하오! 다친 데는—"],["","흩어진 책들 사이로… 붉은 글씨로 『운우야담(雲雨野談)』이라 적힌 얇은 책 한 권."],["이선","……."],["me","……."]],
+    q:["이선","…그, 그대 책이오?"], ch:[["(재빨리 책을 집어 그의 품에 안긴다) 나리 거죠? 다 봤어요.",4,"아, 아니오! 이건 친구 녀석이… 허, 정말이오! (얼굴이 새빨개진다) …나는 선이라 하오."],["아니에요! 마님 심부름인데 그 책은 제 게 아니라고요!",2,"…하하, 알겠소. 그렇다면 내 것도 아니오."],["(말없이 책을 치마 밑에 숨긴다)",0,"…지금 숨기는 걸 보았소만."],["선비님이 이런 걸 보시다니, 실망이에요.",-1,"…억울하오. 정말 내 것이 아니오."],["관아에 고발할 거예요!",-3,"고, 고발까지?! (선비가 황급히 사라졌다)"]]},
+  baram:{need:{mae:120}, lines:[["","해 질 녘 빨래터. 세찬 바람에 널어 둔 비단 손수건이 훨훨 날아간다."],["me","아, 안 돼! 어머니가 주신 건데!"],["","다리 난간 위에서 누군가 몸을 날려 손수건을 낚아챘다— 그리고 그대로 냇물에 풍덩."],["바람","…푸하! 이거, 그대 것이오?"],["me","(흠뻑 젖은 사내가 손수건을 흔들며 웃고 있다)"]],
+    q:["바람","물에 빠진 값은 쳐 주는 거요?"], ch:[["(웃음을 터뜨리며 손을 내민다) 일단 나오세요. 고뿔 드시겠어요.",4,"…하하, 고맙소. 이리 웃는 얼굴이면 한 번 더 빠질 만하구려."],["값이요? 국밥 한 그릇 살게요.",2,"좋소! 그 약조, 잊지 마시오."],["누가 뛰어들라고 했어요?",0,"…그건 그렇구려."],["옷이 다 젖으셨네… 수상한 분 같아요.",-1,"수상하다니, 섭섭하구려."],["그거 비싼 비단이에요. 구겨졌으면 물어내세요.",-3,"…(손수건만 던져 주고 사라진다)"]]},
+  seojin:{need:{ye:120}, lines:[["","약첩을 받아 약방을 나서는데, 문턱에서 들어오던 선비와 어깨가 부딪혔다."],["","툭— 두 사람의 약첩이 바닥에 나란히 떨어진다."],["서진","이런, 실례했소. …어느 것이 그대 것이오?"],["me","(똑같이 생긴 약첩 두 개…)"],["서진","하나는 노모께 드릴 보약이오."]],
+    q:["서진","어찌 가려내면 좋겠소?"], ch:[["약 냄새를 맡아 볼게요. 이쪽이 감초 향이 진하니 보약이에요.",4,"…! 약재를 아는구려. 고맙소, 아가씨."],["의원님께 다시 여쭤 봐요.",2,"그게 옳겠구려. 신중하시오."],["(아무 말 없이 하나를 집어 든다)",0,"…그게 그대 것이 맞소?"],["아무거나 가져가세요. 다 약이잖아요.",-1,"…노모께 드릴 약이라 그럴 순 없소."],["부딪힌 사람이 잘못이죠. 알아서 하세요.",-3,"…알겠소."]]}
+};
+const RIVAL_EP = {
+  songyun:{rival:"소윤", lines:[["","장터 그림 좌판 앞. 송윤 곁에 고운 아씨가 서 있다."],["한소윤","송윤 오라버니, 도화서에서 또 부르셨어요. 이번엔 꼭 오시래요."],["송윤","…소윤 아씨, 그 얘긴 그만하자 했잖소."],["한소윤","(연화를 훑어보며) 그런데 이분은 누구세요? 그림도 모르는 분이랑 무슨 이야기를 하시는지."],["me","(…뭐라고?)"]],
+    q:["한소윤","아씨도 그림을 좀 아세요?"], ch:[["잘은 몰라요. 그래도 송윤 나리 그림이 사람을 웃게 한다는 건 알아요.",4,"송윤: …그 말이면 됐소. (소윤이 입술을 깨문다)"],["오늘 그린 이 매화, 가지 끝 먹빛이 참 좋네요.",2,"한소윤: …보는 눈은 있으시네요."],["도화서가 그렇게 좋으면 아씨나 가세요.",0,"한소윤: 어머, 말씀이 거치시네요. (송윤이 쓴웃음을 짓는다)"],["저 그림 몰라요. 그냥 지나가던 길이에요.",-1,"한소윤: 그럼 가던 길 가세요~"],["(소윤의 그림을 보며) 이건 별로네요.",-3,"한소윤: 뭐, 뭐라고요?! (송윤이 난처해한다)"]]},
+  hwang:{rival:"매향", lines:[["","주막 안쪽 연회 자리. 황도현 곁에서 매향이 가야금 줄을 고르고 있다."],["매향","도련님, 오늘 흥정 잘 끝나면 비단 한 필 주시기로 한 거 잊지 마셔요~"],["황도현","허허, 셈은 정확히 하리다."],["매향","(연화를 보고) 어머, 이 아씨가 도련님 장부 맞춰 준다는 그 아씨?"]],
+    q:["매향","셈만 잘하면 뭐해요. 장사는 결국 사람 마음 얻는 거잖아요?"], ch:[["맞아요. 그래서 저는 셈보다 약속 지키는 걸 먼저 해요.",4,"황도현: …내가 하고 싶던 말이오."],["사람 마음도 정직한 값이면 얻을 수 있어요.",2,"황도현: 하하, 그것도 맞소."],["저는 가야금은 못 해요…",0,"매향: 호호, 그럼 셈이나 하셔요~"],["도련님, 저도 비단 주실 거예요?",-1,"황도현: …허허."],["기방 사람이 장사를 알아요?",-3,"매향: …(가야금 줄이 툭 끊긴다) 황도현의 얼굴이 굳었다."]]},
+  kang:{rival:"다온", lines:[["","활터. 강휘 옆에서 털털한 아씨가 활시위를 당기고 있다."],["최다온","강휘 오라버니! 오늘도 내가 이겼지? 하하!"],["강휘","…다온 아씨, 오늘은 바람이 셌소."],["최다온","핑계는! (연화를 보고) 어, 그때 화살 맞을 뻔한 아씨지?"]],
+    q:["최다온","나랑 한 판 붙을래? 지는 사람이 국밥 사기!"], ch:[["좋아요! 대신 저 봐주지 마세요.",4,"최다온: 하하! 마음에 든다! (강휘가 피식 웃는다)"],["활은 아직 서툴러요. 한 수 배우고 싶어요.",2,"최다온: 오, 솔직하네! 오라버니, 같이 가르쳐 주자!"],["저는 구경만 할게요.",0,"최다온: 에이, 재미없게~"],["나리랑만 쏘고 싶은데요.",-1,"최다온: 어머머? (강휘가 헛기침을 한다)"],["여자가 무슨 활쏘기 내기예요.",-3,"최다온: …뭐? (강휘의 눈빛도 차가워졌다)"]]},
+  seon:{rival:"가윤", lines:[["","서당 앞 정자. 이선 곁에 비단옷 차림의 아씨가 앉아 있다."],["정가윤","선 도령, 아버님께서 이번 간택 이야기를 하시던데… 혹시 들으셨어요?"],["이선","…글쎄요. 나는 모르는 일이오."],["정가윤","(연화를 내려다보며) 어머, 이분이 서당 앞에서 책을 떨어뜨렸다는 그 아씨인가요? 호호."]],
+    q:["정가윤","간택에 나가려면 예법부터 익히셔야 할 텐데. 아씨는 어떠세요?"], ch:[["예법은 아직 배우는 중이에요. 그래도 사람 앞에서 남을 낮추지는 않아요.",4,"이선: …그대 말이 옳소. (정가윤이 입을 다문다)"],["간택은 관심 없어요. 이 정자 바람이 좋아서 왔어요.",2,"이선: 하하, 나도 그렇소."],["아씨야말로 예법을 잘 아시네요. 부러워요.",0,"정가윤: 호호, 당연하지요."],["간택에 나가면 제가 이길 걸요?",-1,"정가윤: 어머, 두고 보죠. (이선이 곤란해한다)"],["좌의정 댁이면 다예요?",-3,"정가윤: …무례하시네요. (이선의 표정이 굳는다)"]]},
+  baram:{rival:"홍련", lines:[["","해 질 녘 빨래터 뒤 언덕. 바람 곁에 장구를 멘 여인이 서 있다."],["홍련","오라버니, 또 다쳤다며? 남사당패로 돌아와. 거기선 아무도 안 쫓아와."],["바람","…홍련아, 난 아직 할 일이 남았다."],["홍련","(연화를 보며) 이 아씨 때문이야? 양반 댁 아씨가 오라버니 같은 사람을 감당할 수 있을까?"]],
+    q:["홍련","아씨, 오라버니가 어떤 사람인지 알긴 해요?"], ch:[["다는 몰라요. 그래도 굶는 사람 곁에 서는 분이라는 건 알아요.",4,"바람: …(말없이 연화를 바라본다) 홍련: …흥, 알긴 아네."],["궁금해서 알아 가는 중이에요.",2,"홍련: …솔직하긴 하네요."],["저도 남사당패 들어가면 되나요?",0,"홍련: 호호, 장구는 칠 줄 알아요?"],["양반이라고 무시하지 마세요.",-1,"홍련: 무시한 적 없는데~"],["도둑이랑 어울리는 사람은 다 똑같죠.",-3,"바람: …(등을 돌린다)"]]},
+  seojin:{rival:"서희", lines:[["","약방 앞. 서진 곁에 단정한 아씨가 서 있다."],["윤서희","서진 나리, 아버님께서 혼담 답을 기다리세요. 언제까지 이렇게 떠도실 거예요?"],["서진","…서희 아씨, 그 일은 나중에 이야기합시다."],["윤서희","(연화를 바라보며) 혹시 이분 때문인가요? 어느 댁 아씨신지 여쭤도 될까요?"]],
+    q:["윤서희","나리 같은 분께는 집안 어울리는 혼처가 맞지 않을까요?"], ch:[["혼처는 집안이 아니라 마음이 정하는 거라고 배웠어요.",4,"서진: …(조용히 웃는다) 옳은 말이오."],["(공손히 인사하며) 한양 사는 한 아씨예요. 말씀 중에 실례했어요.",2,"윤서희: …예의는 바르시네요."],["저는 그런 사이 아니에요…",0,"윤서희: 그렇다면 다행이고요."],["이조판서 댁이라고 다 좋은 건 아니잖아요.",-1,"윤서희: …말씀이 지나치시네요."],["떠돌이 선비를 누가 데려가겠어요, 아씨나 가지세요.",-3,"서진: …(씁쓸하게 웃으며 돌아선다)"]]}
+};
+// 순서: 우연한 만남 → 기존1(그림1) → 맞수 등장 → 기존2(그림2) → 고백(그림3)
+(() => { const main = {songyun:["gi","mae"], hwang:["sang","hak"], kang:["mu","ye"], baram:["mae","mu"], seojin:["ye","hak"]};
+  for (const id in LEADS) { const L = LEADS[id], [o1, o2, o3] = L.ev; o1.cg = 1; o2.cg = 2; o3.cg = 3;
+    const rv = Object.assign({}, RIVAL_EP[id], {need: Object.assign({}, o2.need), aff: 8});
+    if (id === "seon") { o1.need = {bal:100}; o1.aff = 4; o2.need = {bal:190, ins:70}; o2.aff = 12; }
+    else { const [m, s] = main[id]; o1.need = {[m]:200}; o1.aff = 4; o2.need = {[m]:380, [s]:130, ins: o2.need.ins}; o2.aff = 12; }
+    rv.cg = "rival"; MEET_EP[id].cg = "meet";
+    L.ev = [MEET_EP[id], o1, rv, o2, o3]; } })();
 const MEET_HI = ["어? 또 만났구려.", "마침 그대 생각을 하던 참이었소.", "오늘은 날이 좋구려. 그대도 그리 생각하오?"];
 const ME_HI = ["네, 저도 반가워요!", "우연이네요. 정말이에요!", "(살짝 고개를 숙여 인사한다)"];
 function parseLine(s){ const m = s.match(/^([^:：]{1,6})[:：]\s*(.*)$/); return m ? [m[1].trim(), m[2]] : ["", s]; }
 async function meetLead(id){
   const L = LEADS[id], R = rmState(id); if (!R.met && R.lore) R.aff += R.lore; R.met = true; save();
   const ev = L.done ? null : L.ev[R.st], ok = ev && !R.done && R.aff >= (ev.aff || 0) && S.age >= (ev.age || 18) && needOk(ev);
-  const cg = ok && IMG[`ev_${id}_${R.st + 1}`], him = cg ? null : IMG[L.img], st = (w, t) => { const s = vStep(w, t, him); if (cg) { s.L = null; s.R = null; } return s; };
+  const cg = ok && ev.cg && IMG[`ev_${id}_${ev.cg}`], him = cg ? null : IMG[L.img], rvK = ok && ev.rival, RV = rvK && RIVALS[rvK];
+  const rvImg = RV ? (IMG["rv_" + rvK + "_18"] || IMG["rv_" + rvK]) : null;
+  const st = (w, t) => { const s = vStep(w, t, him); if (cg) { s.L = null; s.R = null; } if (rvImg) { s.C = rvImg; if (w && RV && (w === RV.full || w === rvK)) s.focus = "C"; } return s; };
   const bg = cg || BG(L.bg), hearts = () => `<small style="color:#f0c879">${L.name}${JO(L.name,"과","와")}의 인연 ${R.aff} ${"♥".repeat(Math.min(5, Math.floor(R.aff / 4)))}${"♡".repeat(5 - Math.min(5, Math.floor(R.aff / 4)))}</small>`;
   if (R.done) return vnPlay(bg, [st(L.name, "왔소? 오늘도 그대 얼굴을 보니 좋구려."), st("me", "저도요. 매일 봐도 좋아요."), st("", hearts())]);
   if (!ok) {
@@ -2282,7 +2325,8 @@ async function meetLead(id){
     return vnPlay(bg, [st(L.name, MEET_HI[rnd(0, MEET_HI.length - 1)]), st("me", ME_HI[rnd(0, ME_HI.length - 1)]), st(L.name, L.talk[rnd(0, L.talk.length - 1)]),
       Object.assign(st("", `가볍게 이야기를 나눴다. <b>인연 +1</b><br>${hearts()}` + (miss.length ? `<br><small>더 가까워지려면 <b>${miss.join(" · ")}</b></small>` : "")), {sound: "success"})]);
   }
-  const lines = ev.lines.map(s => parseLine(s.replace("{N}", S.name))), q = lines.pop();
+  const lines = ev.lines.map(s => Array.isArray(s) ? [s[0], s[1].replace("{N}", S.name)] : parseLine(s.replace("{N}", S.name)));
+  const q = ev.q ? ev.q : lines.pop();
   const steps = [...lines, ...(PRE[id] && PRE[id][R.st] || [])].map(([w, t]) => st(w, t));
   const last = R.st === L.ev.length - 1;
   steps.push(Object.assign(st(q[0], q[1]), {opts: shuffle(ev.ch), pick: ([txt, d, reply]) => {
@@ -2291,7 +2335,8 @@ async function meetLead(id){
     else if (d <= 0) res += " <small>(다음에 다시 기회가 올지도…)</small>";
     save();
     const said = txt.startsWith("(") ? st("", `${S.name}${JO(S.name,"은","는")} ${txt.replace(/^\(|\)$/g, "")}`) : st("me", txt);
-    return [said, st(L.name, reply), Object.assign(st("", `${res} <b>인연 ${d > 0 ? "+" + d : d}</b>${di ? ` · <b>인성 ${di > 0 ? "+" + di : di}</b>` : ""}<br>${hearts()}`), {sound: d >= 4 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click"})];
+    const rp = parseLine(reply), rw = rp[0] && rp[0].length <= 4 ? rp : [L.name, reply];
+    return [said, st(rw[0], rw[1]), Object.assign(st("", `${res} <b>인연 ${d > 0 ? "+" + d : d}</b>${di ? ` · <b>인성 ${di > 0 ? "+" + di : di}</b>` : ""}<br>${hearts()}`), {sound: d >= 4 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click"})];
   }}));
   await vnPlay(bg, steps);
 }
