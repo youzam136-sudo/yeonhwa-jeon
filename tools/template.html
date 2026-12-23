@@ -1266,6 +1266,19 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .drow b{display:block;color:#f0c879;margin-bottom:.3em}.drow div{display:flex;flex-wrap:wrap;gap:.4em}.drow button{padding:.5em .9em;border-radius:99px;border:1px solid #c9a565;background:rgba(255,248,236,.08);color:#fff3e0;font:inherit;cursor:pointer}.drow button.on{background:#b0204e;border-color:#f0c879}
 .dgo{margin:.4em auto 0;padding:.7em 2em;border-radius:.6em;border:0;background:linear-gradient(180deg,#a8323a,#6e1620);color:#fff3e0;font:inherit;font-size:1.05em;cursor:pointer}.dgo:disabled{opacity:.4}
 @media (max-aspect-ratio:1/1){.dance,.dress{font-size:1em}.dbtns{grid-template-columns:repeat(2,1fr)}.dshow{font-size:4em}}
+.mgstamp{width:7em;height:7em;object-fit:contain;margin:0 auto -.4em;display:block;animation:pop .5s ease}
+.mgn.img{background:center/contain no-repeat!important;color:transparent!important;box-shadow:none!important;border-radius:0!important}
+.dbtns button span img{height:2.6em;width:auto}.dshow img{height:3.6em;width:auto}.dshow{height:3.8em!important}
+.mgtap{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);padding:.9em 2.6em;border-radius:99px;border:2px solid #f0c879;background:linear-gradient(180deg,#a8323a,#6e1620);color:#fff3e0;font:inherit;font-size:1.25em;cursor:pointer;z-index:3;touch-action:manipulation}
+.kite,.swing,.fish{position:relative;width:100%;height:100%;overflow:hidden;color:#f6ead2}
+.ksky{position:absolute;inset:0 0 22% 0;background:linear-gradient(#2a2350,#6a4a7a 60%,#c98a6a)}.kk2{position:absolute;left:50%;bottom:30%;font-size:4em;transition:bottom .2s}.kk2 img{height:1.6em}
+.kmeter{position:absolute;left:10%;right:10%;bottom:14%;height:1.1em;border-radius:99px;background:rgba(255,255,255,.15);border:1px solid #c9a565}.kzone{position:absolute;top:0;bottom:0;background:#4fbf7a;border-radius:99px}.kneedle{position:absolute;top:-.4em;bottom:-.4em;width:.3em;background:#fff3e0;transform:translateX(-50%);box-shadow:0 0 6px #fff}
+.sw{position:absolute;left:50%;top:6%;height:62%;width:6em;margin-left:-3em;transform-origin:50% 0;display:flex;align-items:flex-end;justify-content:center;font-size:3.4em;border-left:2px solid #c9a565;border-right:2px solid #c9a565}.sw img{height:1.8em}
+.spow{position:absolute;right:8%;top:12%;height:55%;width:1.3em;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid #c9a565;overflow:hidden;display:flex;align-items:flex-end}.spow i{display:block;width:100%;background:linear-gradient(0deg,#f0c879,#e0284e)}.spow b{position:absolute;top:0;left:0;right:0;height:12%;border-bottom:2px dashed #fff}
+.ssay{position:absolute;left:0;right:0;top:72%;text-align:center;font-size:1.1em}
+.fwater{position:absolute;inset:0 0 25% 0;background:linear-gradient(#5f8f9a,#2f5a6a)}.bob{position:absolute;left:50%;top:45%;font-size:2.4em;transform:translateX(-50%);transition:top .15s}.bob img{height:1.4em}.bob.bite{top:55%;animation:bob .2s ease-in-out infinite alternate}
+.popts button.ok{background:#2f7a4a!important;color:#fff!important}.popts button.no{background:#8a2a2a!important;color:#fff!important}
+.album{display:flex;flex-direction:column;gap:.6em}.aimg{height:16em;border-radius:.5em;background:center/cover;box-shadow:inset 0 0 0 4px #fff8ea,0 4px 14px rgba(0,0,0,.25)}.acap b{display:block;color:#6e1620;font-size:1.15em}.acap small{color:#8a6a4a}.acap p{margin:.3em 0 0}
 .dbook{width:min(560px,94vw);background:linear-gradient(90deg,#efe0c2,#fbf3e2 8%,#fbf3e2)!important}.dbook h3{margin:0 0 .6em;font-family:"Busan Dandi",serif;font-weight:400;color:#6e1620;font-size:1.5em;text-align:center}
 .dpage{min-height:15em;padding:1em 1.3em;background:repeating-linear-gradient(#fffaf0 0 1.85em,#e6d3b0 1.85em calc(1.85em + 1px));border-radius:.3em;line-height:1.85em;color:#3a2414}
 .dpage p{margin:0}.ddate{font-weight:700;color:#8c2a36;display:flex;justify-content:space-between}.dempty{text-align:center;padding-top:4em;line-height:1.6}
@@ -1803,6 +1816,9 @@ const bump = (o) => { if (S.tti === "개" && o.ul > 0) o = Object.assign({}, o, 
 function monthEvents(bday){
   if (!S.setup) return false;
   { const fd = foodDue(); if (fd) { if (festDue()) S.festArm = true; setTimeout(() => foodEvent(fd, bday), 300); return true; } }
+  { const again = () => setTimeout(() => { if (!monthEvents(bday)) report(); }, 600);
+    const sf = sfestDue(); if (sf) { setTimeout(() => sfestEvent(sf, again), 300); return true; }
+    if (summerDue()) { setTimeout(() => summerEvent(again), 300); return true; } }
   if (!bday && festDue()) { setTimeout(openFest, 300); return true; }
   if (bday && festDue()) S.festArm = true;
   const nm = S.name, J = JO(nm, "이", "가");
@@ -2082,13 +2098,13 @@ function foodEvent(f, bday){
 }
 function openFoodBook(){
   const box = $("diary"), F = S.food || {}, n = FOODS.filter(x => F[x.id]).length;
-  box.innerHTML = `<div class="lpaper dbook"><button class="lx" id="dClose">×</button><div class="ltabs"><button data-t="d">일기장</button><button class="on">음식 도감 <em>${n}/${FOODS.length}</em></button></div>
+  box.innerHTML = `<div class="lpaper dbook"><button class="lx" id="dClose">×</button><div class="ltabs"><button data-t="d">일기장</button><button class="on">음식 도감 <em>${n}/${FOODS.length}</em></button><button data-t="a">추억 화첩 <em>${(S.album || []).length}</em></button></div>
     <div class="fbook">${FOODS.map(f => F[f.id] ? `<div class="fcard"><div class="fimg">${IMG["food_" + f.id] ? `<img src="${IMG["food_" + f.id]}" alt="">` : `<span>${f.e}</span>`}</div><b>${f.id}</b><small>${f.day} · ${F[f.id]}번 먹음</small><p>${f.d}</p><em>${f.fxT}</em></div>`
       : `<div class="fcard lock"><div class="fimg"><span>?</span></div><b>???</b><small>${f.day} (${f.m}월)</small><p>아직 맛보지 못했다.</p></div>`).join("")}</div>
     ${n === FOODS.length ? `<p class="fdone">조선의 사계를 다 맛보았다! 🎉</p>` : ""}</div>`;
   box.style.display = "flex";
   $("dClose").onclick = () => box.style.display = "none";
-  box.querySelector('[data-t="d"]').onclick = () => { sfx("click"); openDiary(); };
+  box.querySelector('[data-t="d"]').onclick = () => { sfx("click"); openDiary(); }; box.querySelector('[data-t="a"]').onclick = () => { sfx("click"); openAlbum(); };
 }
 
 // ───── 도전과제 (스팀 연동 대비: id = 스팀 API 이름) ─────
@@ -2275,14 +2291,14 @@ function openDiary(i){
   const box = $("diary"), d = S.diary || []; S.diaryNew = false; renderDiaryDot();
   if (i == null) i = d.length - 1;
   const e = d[i];
-  box.innerHTML = `<div class="lpaper dbook"><button class="lx" id="dClose">×</button><div class="ltabs"><button class="on">일기장</button><button data-t="f">음식 도감 <em>${FOODS.filter(x => (S.food || {})[x.id]).length}/${FOODS.length}</em></button></div>` + (e ?
+  box.innerHTML = `<div class="lpaper dbook"><button class="lx" id="dClose">×</button><div class="ltabs"><button class="on">일기장</button><button data-t="f">음식 도감 <em>${FOODS.filter(x => (S.food || {})[x.id]).length}/${FOODS.length}</em></button><button data-t="a">추억 화첩 <em>${(S.album || []).length}</em></button></div>` + (e ?
     `<div class="dpage"><div class="ddate">${e.y}년차 ${e.m}월 · ${e.age}살 <span>${e.mood}</span></div>${e.t.map(s => `<p>${s}</p>`).join("")}</div>
      <div class="dnav"><button id="dPrev" ${i <= 0 ? "disabled" : ""}>◀ 지난 장</button><span>${i + 1} / ${d.length}</span><button id="dNext" ${i >= d.length - 1 ? "disabled" : ""}>다음 장 ▶</button></div>` :
     `<div class="dpage dempty">아직 아무것도 적히지 않았다.<br><small>한 달이 지나면 ${S.name}${JO(S.name,"이","가")} 일기를 쓰옵니다.</small></div>`) + `</div>`;
   box.style.display = "flex";
   $("dClose").onclick = () => box.style.display = "none";
   box.onclick = ev => { if (ev.target === box) box.style.display = "none"; };
-  box.querySelector('[data-t="f"]').onclick = () => { sfx("click"); openFoodBook(); };
+  box.querySelector('[data-t="f"]').onclick = () => { sfx("click"); openFoodBook(); }; box.querySelector('[data-t="a"]').onclick = () => { sfx("click"); openAlbum(); };
   if (e) { $("dPrev").onclick = () => { sfx("click"); openDiary(i - 1); }; $("dNext").onclick = () => { sfx("click"); openDiary(i + 1); }; }
 }
 function renderDiaryDot(){ const b = document.querySelector('[data-x="diary"] .ring'); if (b) b.classList.toggle("dnew", !!(S && S.diaryNew)); }
@@ -2687,21 +2703,23 @@ function playMinigame(c, practice){
     const box = $("mg"), I = MG_INFO[c.id], help = mgHelp(c.id);
     box.innerHTML = `<div class="mgwrap"><div class="mghead"><b>${I.t}</b>${practice ? "<em>연습</em>" : ""}<span id="mgHud"></span></div>
       <div class="mgstage" id="mgStage"></div>
-      <div class="mgintro" id="mgIntro" ${IMG["fcg_" + MG_CG[c.id]] ? `style="background:linear-gradient(rgba(30,10,20,.55),rgba(30,10,20,.85)),url(${IMG["fcg_" + MG_CG[c.id]]}) center/cover"` : ""}><h3>${I.t}</h3><p>${I.how}</p><p class="mgh">${STAT_KO[MG_STAT[c.id]]} ${S[MG_STAT[c.id]] || 0} → 난이도 도움 <b>${Math.round(help * 100)}%</b>${practice ? "" : ` · 능력 보너스 <b>+${mgBonus(c)}점</b>`}</p><button id="mgGo">시작</button></div></div>`;
+      <div class="mgintro" id="mgIntro" ${(IMG["mgx_" + c.id + "_intro"] || IMG["fcg_" + MG_CG[c.id]]) ? `style="background:linear-gradient(rgba(30,10,20,.45),rgba(30,10,20,.85)),url(${IMG["mgx_" + c.id + "_intro"] || IMG["fcg_" + MG_CG[c.id]]}) center/cover"` : ""}><h3>${I.t}</h3><p>${I.how}</p><p class="mgh">${STAT_KO[MG_STAT[c.id]]} ${S[MG_STAT[c.id]] || 0} → 난이도 도움 <b>${Math.round(help * 100)}%</b>${practice ? "" : ` · 능력 보너스 <b>+${mgBonus(c)}점</b>`}</p><button id="mgGo">시작</button></div></div>`;
     box.classList.add("show"); SND.duck && SND.duck(true);
-    $("mgGo").onclick = () => { $("mgIntro").remove(); sfx("click", .5); (MG_RUN[c.id])($("mgStage"), help, finish); };
+    $("mgGo").onclick = () => { $("mgIntro").remove(); sfx("click", .5); const sbg = IMG["mgx_" + c.id + "_bg"]; if (sbg) $("mgStage").style.background = `linear-gradient(rgba(30,10,20,.35),rgba(30,10,20,.55)),url(${sbg}) center/cover`; (MG_RUN[c.id])($("mgStage"), help, finish); };
     function finish(score){ score = Math.max(0, Math.min(80, Math.round(score)));
       const rank = score >= 70 ? "신기에 가깝사옵니다!" : score >= 55 ? "훌륭하옵니다!" : score >= 35 ? "무난하옵니다." : "아쉽사옵니다…";
       sfx(score >= 55 ? "great" : score >= 35 ? "success" : "fail", .7);
-      $("mgStage").insertAdjacentHTML("beforeend", `<div class="mgend"><h3>${rank}</h3><p>재주 점수 <b>${score}</b> / 80${practice ? "" : ` · 능력 보너스 <b>+${mgBonus(c)}</b>`}</p><button id="mgDone">${practice ? "연습 끝" : "심사 받으러 가기"}</button></div>`);
+      $("mgStage").insertAdjacentHTML("beforeend", `<div class="mgend">${IMG["mgx_stamp_" + (score >= 70 ? 1 : score >= 55 ? 2 : score >= 35 ? 3 : 4)] ? `<img class="mgstamp" src="${IMG["mgx_stamp_" + (score >= 70 ? 1 : score >= 55 ? 2 : score >= 35 ? 3 : 4)]}" alt="">` : ""}<h3>${rank}</h3><p>재주 점수 <b>${score}</b> / 80${practice ? "" : ` · 능력 보너스 <b>+${mgBonus(c)}</b>`}</p><button id="mgDone">${practice ? "연습 끝" : "심사 받으러 가기"}</button></div>`);
       $("mgDone").onclick = () => { box.classList.remove("show"); box.innerHTML = ""; SND.duck && SND.duck(false); done(score); };
     }
   });
 }
+
 const MG_RUN = {};
 // ── 활쏘기 ──
 MG_RUN.mu = (st, help, fin) => {
   st.innerHTML = `<canvas id="mgC" width="960" height="540"></canvas>`; const cv = $("mgC"), g = cv.getContext("2d");
+  const MUI = {}; for (const k of ["bg", "target"]) if (IMG["mgx_mu_" + k]) { const im = new Image(); im.src = IMG["mgx_mu_" + k]; MUI[k] = im; }
   const T = {x:700, y:270, r:150}, A = 78 * (1 - help * .6); let shots = [], wind = 0, t0 = performance.now(), fly = null, total = 0, raf;
   const newWind = () => { wind = Math.round((Math.random() * 2 - 1) * 4); };
   newWind();
@@ -2709,11 +2727,11 @@ MG_RUN.mu = (st, help, fin) => {
   const hud = () => $("mgHud").innerHTML = `화살 ${5 - shots.length}발 · 점수 ${total}`;
   hud();
   function draw(now){
-    g.clearRect(0, 0, 960, 540); const sky = g.createLinearGradient(0, 0, 0, 540); sky.addColorStop(0, "#f7e3c4"); sky.addColorStop(1, "#c9d6a3"); g.fillStyle = sky; g.fillRect(0, 0, 960, 540);
-    g.fillStyle = "#8ba05a"; g.fillRect(0, 430, 960, 110);
+    g.clearRect(0, 0, 960, 540); if (MUI.bg) { const s = Math.max(960 / MUI.bg.width, 540 / MUI.bg.height); g.drawImage(MUI.bg, (960 - MUI.bg.width * s) / 2, (540 - MUI.bg.height * s) / 2, MUI.bg.width * s, MUI.bg.height * s); } else { const sky = g.createLinearGradient(0, 0, 0, 540); sky.addColorStop(0, "#f7e3c4"); sky.addColorStop(1, "#c9d6a3"); g.fillStyle = sky; g.fillRect(0, 0, 960, 540);
+    g.fillStyle = "#8ba05a"; g.fillRect(0, 430, 960, 110); }
     const cols = ["#f4efe2", "#2b2b2b", "#2f6fb5", "#c8362f", "#f2c23a"];
-    for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(T.x, T.y, T.r * (1 - i / 5), 0, 7); g.fillStyle = cols[i]; g.fill(); }
-    g.strokeStyle = "#6b4a2a"; g.lineWidth = 6; g.beginPath(); g.moveTo(T.x - 40, T.y + T.r); g.lineTo(T.x - 70, 470); g.moveTo(T.x + 40, T.y + T.r); g.lineTo(T.x + 70, 470); g.stroke();
+    if (MUI.target) g.drawImage(MUI.target, T.x - T.r * 1.15, T.y - T.r * 1.15, T.r * 2.3, T.r * 2.3 * MUI.target.height / MUI.target.width); else { for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(T.x, T.y, T.r * (1 - i / 5), 0, 7); g.fillStyle = cols[i]; g.fill(); }
+    g.strokeStyle = "#6b4a2a"; g.lineWidth = 6; g.beginPath(); g.moveTo(T.x - 40, T.y + T.r); g.lineTo(T.x - 70, 470); g.moveTo(T.x + 40, T.y + T.r); g.lineTo(T.x + 70, 470); g.stroke(); }
     for (const s of shots) { g.fillStyle = "#3a2414"; g.beginPath(); g.arc(s.x, s.y, 5, 0, 7); g.fill(); g.strokeStyle = "#3a2414"; g.lineWidth = 3; g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x - 26, s.y + 8); g.stroke(); }
     // 바람 깃발
     g.save(); g.translate(150, 120); g.fillStyle = "#5a3b22"; g.fillRect(-3, 0, 6, 160);
@@ -2739,7 +2757,8 @@ function rhythm(st, help, fin, o){
   const W1 = .06 * (1 + help * .6), W2 = .13 * (1 + help * .6), FALL = 1.8, notes = o.notes;
   st.innerHTML = `<div class="mgrh" style="--L:${L}">${o.lanes.map((k, i) => `<div class="mgl" data-l="${i}"><span class="lk">${k}</span></div>`).join("")}<div class="hitline"></div><div class="rhj" id="rhJ"></div></div>`;
   const rh = st.querySelector(".mgrh"), lanes = [...rh.querySelectorAll(".mgl")]; let start = performance.now() / 1000 + .3, per = 0, good = 0, miss = 0, combo = 0, raf;
-  N.forEach(n => { n.el = document.createElement("i"); n.el.className = "mgn"; n.el.textContent = o.glyph ? o.glyph[n.l] : ""; lanes[n.l].appendChild(n.el); });
+  const nimg = o.id && IMG["mgx_" + o.id + "_note"], simg = o.id && IMG["mgx_" + o.id + "_strings"]; if (simg) { rh.style.background = `url(${simg}) center/100% 100%`; rh.classList.add("img"); }
+  N.forEach(n => { n.el = document.createElement("i"); n.el.className = "mgn" + (nimg ? " img" : ""); if (nimg) n.el.style.backgroundImage = `url(${nimg})`; else n.el.textContent = o.glyph ? o.glyph[n.l] : ""; lanes[n.l].appendChild(n.el); });
   const hud = () => $("mgHud").innerHTML = `${o.word} ${combo}연속 · 정확 ${per} · 좋음 ${good} · 놓침 ${miss}`;
   const judge = (txt, cls) => { const j = $("rhJ"); j.textContent = txt; j.className = "rhj on " + cls; clearTimeout(j._t); j._t = setTimeout(() => j.className = "rhj", 380); };
   function press(l){ const now = performance.now() / 1000 - start; let best = null;
@@ -2759,18 +2778,18 @@ function rhythm(st, help, fin, o){
     raf = requestAnimationFrame(frame); }
   hud(); raf = requestAnimationFrame(frame);
 }
-MG_RUN.ga = (st, h, f) => rhythm(st, h, f, {lanes:["D","F","J","K"], keys:["d","f","j","k"], bpm:92, len:30, notes:[196, 220, 262, 294], word:"가락", glyph:["궁","상","각","치"]});
+MG_RUN.ga = (st, h, f) => rhythm(st, h, f, {id:"ga", lanes:["D","F","J","K"], keys:["d","f","j","k"], bpm:92, len:30, notes:[196, 220, 262, 294], word:"가락", glyph:["궁","상","각","치"]});
 // ── 춤 마당 (춤사위 따라 하기 · 기억 놀이) ──
 MG_RUN.ch = (st, help, fin) => {
   const MV = [["부채 펴기", "🌸", "ArrowLeft", 262], ["한 바퀴 돌기", "🌀", "ArrowUp", 330], ["살포시 앉기", "🙇", "ArrowDown", 294], ["사뿐 뛰기", "💫", "ArrowRight", 392]];
   st.innerHTML = `<div class="dance" style="background:linear-gradient(rgba(30,8,18,.72),rgba(30,8,18,.88)),url(${BG("bg_잔칫집마당") || IMG.bg_장터}) center/cover"><p class="dsay2" id="dSay">홍련이 먼저 춤사위를 보여 줍니다. 잘 보고 똑같이 따라 하세요!</p>
-    <div class="dshow" id="dShow">🙂</div><div class="dbtns">${MV.map((m, i) => `<button data-i="${i}"><span>${m[1]}</span><b>${m[0]}</b><small>${["←", "↑", "↓", "→"][i]}</small></button>`).join("")}</div></div>`;
-  const show = $("dShow"), say = $("dSay"), btns = [...st.querySelectorAll(".dbtns button")];
+    <div class="dshow" id="dShow">🙂</div><div class="dbtns">${MV.map((m, i) => `<button data-i="${i}"><span>${IMG["mgx_ch_" + (i + 1)] ? `<img src="${IMG["mgx_ch_" + (i + 1)]}" alt="">` : m[1]}</span><b>${m[0]}</b><small>${["←", "↑", "↓", "→"][i]}</small></button>`).join("")}</div></div>`;
+  const show = $("dShow"); if (IMG.mgx_ch_0) show.innerHTML = `<img src="${IMG.mgx_ch_0}" alt="">`; const say = $("dSay"), btns = [...st.querySelectorAll(".dbtns button")];
   let seq = [], pos = 0, round = 0, score = 0, lock = true; const ROUNDS = 6, gap = 700 - help * 200;
   const lit = (i, on) => btns[i].classList.toggle("on", on);
   const play = async () => { lock = true; say.innerHTML = `<b>${round + 1}째 가락</b> — 홍련의 춤사위를 잘 보세요`; await wait(500);
-    for (const i of seq) { show.textContent = MV[i][1]; show.classList.add("pop"); lit(i, true); tone(MV[i][3], .25, "triangle", .12); await wait(gap); lit(i, false); show.classList.remove("pop"); show.textContent = "·"; await wait(180); }
-    show.textContent = "🙂"; say.innerHTML = `이제 아씨 차례! <b>${seq.length}</b>동작을 따라 하세요`; pos = 0; lock = false; };
+    for (const i of seq) { if (IMG["mgx_ch_" + (i + 1)]) show.innerHTML = `<img src="${IMG["mgx_ch_" + (i + 1)]}" alt="">`; else show.textContent = MV[i][1]; show.classList.add("pop"); lit(i, true); tone(MV[i][3], .25, "triangle", .12); await wait(gap); lit(i, false); show.classList.remove("pop"); show.textContent = "·"; await wait(180); }
+    show.innerHTML = IMG.mgx_ch_0 ? `<img src="${IMG.mgx_ch_0}" alt="">` : "🙂"; say.innerHTML = `이제 아씨 차례! <b>${seq.length}</b>동작을 따라 하세요`; pos = 0; lock = false; };
   const nextRound = () => { round++; $("mgHud").innerHTML = `${round}/${ROUNDS} 가락 · 점수 ${Math.round(score)}`;
     if (round > ROUNDS) return end(); seq.push(rnd(0, 3)); if (round === 1) seq.push(rnd(0, 3)); play(); };
   const end = () => { btns.forEach(b => b.disabled = true); document.removeEventListener("keydown", kd); say.innerHTML = "얼씨구! 춤이 끝났습니다."; setTimeout(() => fin(Math.min(80, score)), 900); };
@@ -2802,10 +2821,10 @@ MG_RUN.mi = (st, help, fin) => {
     st.querySelectorAll(".drow button").forEach(b => b.onclick = () => { st.querySelectorAll(`.drow button[data-k="${b.dataset.k}"]`).forEach(x => x.classList.remove("on")); b.classList.add("on"); pick[b.dataset.k] = b.dataset.v; tone(520, .08, "sine", .06); $("dGo").disabled = Object.keys(pick).length < 3; });
     $("dGo").onclick = judge; tLeft = 15; hud(); clearInterval(timer); timer = setInterval(() => { tLeft--; hud(); if (tLeft <= 0) judge(); }, 1000); };
   const hud = () => $("mgHud").innerHTML = `${r + 1}/3 · 남은 시간 ${tLeft}초 · 점수 ${Math.round(score)}`;
-  const judge = () => { clearInterval(timer); const T = R[r]; const hit = CAT.filter(([k]) => pick[k] === T.best[k]).length, got = hit * 7 + Math.max(0, tLeft) * .4 * (hit / 3);
+  const judge = () => { clearInterval(timer); if (!st.isConnected || !R[r] || st.dataset.j == r) return; st.dataset.j = r; const T = R[r]; const hit = CAT.filter(([k]) => pick[k] === T.best[k]).length, got = hit * 7 + Math.max(0, tLeft) * .4 * (hit / 3);
     score += got; tone(hit === 3 ? 880 : hit ? 660 : 220, .3, "sine", .1);
-    st.insertAdjacentHTML("beforeend", `<div class="mgpop" style="left:50%;top:40%">${["에구…", "조금 아쉽사옵니다", "곱사옵니다!", "한양 제일 맵시!"][hit]}</div>`);
-    setTimeout(() => { r++; if (r >= 3) return fin(Math.min(80, score * 1.15)); draw(); }, 1000); };
+    st.isConnected && st.insertAdjacentHTML("beforeend", `<div class="mgpop" style="left:50%;top:40%">${["에구…", "조금 아쉽사옵니다", "곱사옵니다!", "한양 제일 맵시!"][hit]}</div>`);
+    setTimeout(() => { r++; if (r >= 3) return fin(Math.min(80, score * 1.15)); if (st.isConnected) draw(); }, 1000); };
   draw();
 };
 // ── 그림 (붓길 따라 긋기) ──
@@ -2814,10 +2833,11 @@ MG_RUN.gr = (st, help, fin) => {
   st.innerHTML = `<canvas id="mgC" width="${W}" height="${H}" style="touch-action:none;${PT ? "width:auto;height:100%;max-width:100%;margin:0 auto;display:block" : ""}"></canvas>`; const cv = $("mgC"), g = cv.getContext("2d");
   const bez = (p, n = 90) => { const out = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; out.push({x: u*u*u*p[0][0] + 3*u*u*t*p[1][0] + 3*u*t*t*p[2][0] + t*t*t*p[3][0], y: u*u*u*p[0][1] + 3*u*u*t*p[1][1] + 3*u*t*t*p[2][1] + t*t*t*p[3][1]}); } return out; };
   const STROKES0 = shuffle([{n:"매화 가지", p:[[180,440],[330,300],[520,420],[760,180]]}, {n:"난초 잎", p:[[250,470],[300,200],[560,120],[800,260]]}, {n:"대나무 마디", p:[[480,500],[470,370],[500,240],[480,70]]}, {n:"먼 산 능선", p:[[120,380],[330,120],[560,420],[860,200]]}, {n:"흐르는 시냇물", p:[[100,300],[380,480],[560,120],[880,320]]}, {n:"국화 꽃잎", p:[[480,460],[200,330],[340,120],[560,230]]}, {n:"초가지붕", p:[[140,400],[360,140],[620,140],[840,400]]}]).slice(0, 3);
+  const PAPER = IMG.mgx_gr_paper ? Object.assign(new Image(), {src: IMG.mgx_gr_paper}) : null;
   const STROKES = STROKES0.map(s => ({n: s.n, p: PT ? s.p.map(([x, y]) => [540 - y, x * 900 / 960]) : s.p}));
   const TOL = 18 * (1 + help * .6); let k = 0, drawing = false, pts = [], scores = [], tLeft = 12, timer;
   const toC = e => { const r = cv.getBoundingClientRect(); return {x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height}; };
-  function paint(){ if (k >= STROKES.length) return; g.fillStyle = "#f6eedb"; g.fillRect(0, 0, W, H); g.fillStyle = "rgba(120,90,50,.06)"; for (let i = 0; i < 60; i++) g.fillRect(Math.random() * W, Math.random() * H, 2, 2);
+  function paint(){ if (k >= STROKES.length) return; g.fillStyle = "#f6eedb"; g.fillRect(0, 0, W, H); if (PAPER && PAPER.complete) g.drawImage(PAPER, 0, 0, W, H); g.fillStyle = "rgba(120,90,50,.06)"; for (let i = 0; i < 60; i++) g.fillRect(Math.random() * W, Math.random() * H, 2, 2);
     const G = bez(STROKES[k].p); g.strokeStyle = "rgba(90,60,40,.22)"; g.lineWidth = TOL * 1.4; g.lineCap = "round"; g.beginPath(); G.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.stroke();
     g.fillStyle = "#b0204e"; g.beginPath(); g.arc(G[0].x, G[0].y, 10, 0, 7); g.fill();
     g.strokeStyle = "#1d1410"; g.lineWidth = 9; g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.stroke();
@@ -2826,7 +2846,7 @@ MG_RUN.gr = (st, help, fin) => {
     const near = (a, B) => B.some(b => Math.hypot(a.x - b.x, a.y - b.y) < TOL);
     const cov = G.filter(q => near(q, pts)).length / G.length, acc = pts.filter(q => near(q, G)).length / pts.length; return cov * acc; }
   function next(){ clearInterval(timer); const s = grade(); scores.push(s); tone(s > .75 ? 880 : s > .45 ? 660 : 330, .3, "sine", .1);
-    st.insertAdjacentHTML("beforeend", `<div class="mgpop" style="left:50%;top:12%">${STROKES[k].n} ${Math.round(s * 100)}점</div>`); setTimeout(() => { const p = st.querySelector(".mgpop"); p && p.remove(); }, 800);
+    if (!st.isConnected) return; st.insertAdjacentHTML("beforeend", `<div class="mgpop" style="left:50%;top:12%">${STROKES[k].n} ${Math.round(s * 100)}점</div>`); setTimeout(() => { const p = st.querySelector(".mgpop"); p && p.remove(); }, 800);
     k++; pts = []; if (k >= STROKES.length) { cv.onpointerdown = cv.onpointermove = cv.onpointerup = null; return setTimeout(() => fin(scores.reduce((a, b) => a + b, 0) / scores.length * 80), 800); }
     tLeft = 12; start(); }
   function start(){ paint(); timer = setInterval(() => { tLeft--; paint(); if (tLeft <= 0) next(); }, 1000); }
@@ -2898,6 +2918,137 @@ MG_RUN.si = (st, help, fin) => {
   };
   show();
 };
+// ───── 새 미니게임 (연날리기 · 그네 · 궁중 예법 · 장사) ─────
+Object.assign(MG_STAT, {kite:"mu", swing:"mu", court:"ye", trade:"sang", fish:"mu"});
+Object.assign(MG_INFO, {
+  kite:{t:"연날리기 — 바람 타기", how:"바늘이 <b>초록 칸</b>에 있을 때 눌러 연줄을 당기세요. 빗나가면 연이 내려가요. (15초)"},
+  swing:{t:"단오 그네 — 높이 구르기", how:"힘 막대가 <b>꼭대기</b>에 닿을 때 눌러 그네를 구르세요. 다섯 번 굴러 가장 높이! (5번)"},
+  court:{t:"궁중 연회 — 예법 문답", how:"상궁이 묻는 궁중 예법에 바르게 답하세요. 빨리 답할수록 점수가 높아요. (5문제)"},
+  trade:{t:"동지 장터 — 셈 겨루기", how:"손님이 산 물건 값을 셈하고 거스름돈을 바로 내주세요. (6명)"},
+  fish:{t:"냇가 천렵 — 물고기 낚기", how:"찌가 <b>쑥 들어갈 때</b>(입질!) 재빨리 누르세요. 너무 빨리 당기면 놓쳐요. (5번)"}});
+const tapZone = (st, label, onTap) => { st.insertAdjacentHTML("beforeend", `<button class="mgtap" id="mgTap">${label}</button>`); const b = $("mgTap");
+  b.onpointerdown = e => { e.preventDefault(); onTap(); }; const kd = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); onTap(); } }; document.addEventListener("keydown", kd); return () => document.removeEventListener("keydown", kd); };
+MG_RUN.kite = (st, help, fin) => {
+  st.innerHTML = `<div class="kite"><div class="ksky"><div class="kk2" id="kKite">${IMG.mgx_kite_kite ? `<img src="${IMG.mgx_kite_kite}" alt="">` : "🪁"}</div></div><div class="kmeter"><i class="kzone" id="kZone"></i><i class="kneedle" id="kNeedle"></i></div></div>`;
+  let alt = 30, t0 = performance.now(), raf, end = false, zone = .5; const W = .16 + help * .1, rmv = tapZone(st, "연줄 당기기!", () => { if (end) return; const p = pos(); if (Math.abs(p - zone) < W / 2) { alt = Math.min(100, alt + 9); tone(700 + alt * 3, .12, "sine", .1); zone = .2 + Math.random() * .6; } else { alt = Math.max(0, alt - 8); tone(200, .15, "sawtooth", .06); } });
+  const pos = () => (Math.sin((performance.now() - t0) / 380) + 1) / 2;
+  const loop = () => { if (end) return; const el = (performance.now() - t0) / 1000; alt = Math.max(0, alt - .045); const p = pos();
+    $("kNeedle").style.left = p * 100 + "%"; $("kZone").style.left = (zone - W / 2) * 100 + "%"; $("kZone").style.width = W * 100 + "%";
+    $("kKite").style.bottom = alt * .8 + "%"; $("kKite").style.transform = `translateX(-50%) rotate(${Math.sin(el * 3) * 10}deg)`;
+    $("mgHud").innerHTML = `높이 ${Math.round(alt)} · 남은 시간 ${Math.max(0, Math.ceil(15 - el))}초`;
+    if (el >= 15) { end = true; rmv(); return fin(alt * .8); } raf = requestAnimationFrame(loop); }; loop(); };
+MG_RUN.swing = (st, help, fin) => {
+  st.innerHTML = `<div class="swing"><div class="sw" id="swS">${IMG.mgx_swing_girl ? `<img src="${IMG.mgx_swing_girl}" alt="">` : "🌸"}</div><div class="spow"><i id="swP"></i><b></b></div><p class="ssay" id="swSay">다섯 번 굴러 높이 날아오르세요!</p></div>`;
+  let n = 0, h = 0, t0 = performance.now(), end = false, raf; const rmv = tapZone(st, "구르기!", () => { if (end) return; const p = pw(); const gain = Math.max(0, 1 - Math.abs(1 - p) * (2.2 - help)) ; h += gain * 16; n++; tone(400 + h * 6, .15, "triangle", .1);
+      $("swSay").innerHTML = gain > .85 ? "훨훨! 하늘까지 닿을 것 같다!" : gain > .5 ? "좋아요, 조금만 더!" : "에구, 박자가 어긋났다…"; if (n >= 5) { end = true; rmv(); setTimeout(() => fin(h), 900); } });
+  const pw = () => (Math.sin((performance.now() - t0) / 300 - Math.PI / 2) + 1) / 2;
+  const loop = () => { $("swP") && ($("swP").style.height = pw() * 100 + "%"); $("swS") && ($("swS").style.transform = `rotate(${Math.sin(performance.now() / 300) * (10 + h / 2)}deg)`);
+    $("mgHud") && ($("mgHud").innerHTML = `${n}/5번 · 높이 ${Math.round(h)}`); if (!end) raf = requestAnimationFrame(loop); }; loop(); };
+const COURT_Q = [
+  ["대비마마께 차를 올릴 때는?", "두 손으로 받쳐 올리고 고개를 숙인다", ["두 손으로 받쳐 올리고 고개를 숙인다", "한 손으로 공손히 건넨다", "마마 앞에 두고 물러난다"]],
+  ["궁궐 안에서 걸을 때는?", "소리 없이 종종걸음으로 걷는다", ["소리 없이 종종걸음으로 걷는다", "빨리 뛰어서 간다", "팔을 크게 흔들며 걷는다"]],
+  ["웃어른이 말씀하실 때는?", "눈을 내리깔고 귀 기울인다", ["눈을 내리깔고 귀 기울인다", "똑바로 눈을 맞춘다", "고개를 끄덕이며 맞장구친다"]],
+  ["연회 음식이 나오면?", "윗분이 수저를 드신 뒤에 든다", ["윗분이 수저를 드신 뒤에 든다", "먼저 맛을 보아 드린다", "배고프니 바로 먹는다"]],
+  ["상궁이 길을 물으면?", "자리에서 일어나 공손히 답한다", ["자리에서 일어나 공손히 답한다", "앉은 채로 손가락으로 가리킨다", "모른다고 한다"]],
+  ["절을 올릴 때 여인은?", "오른손을 위로 포개 이마에 댄다", ["오른손을 위로 포개 이마에 댄다", "왼손을 위로 포갠다", "두 손을 땅에 짚는다"]],
+  ["궁에서 물러날 때는?", "뒷걸음으로 세 걸음 물러난 뒤 돌아선다", ["뒷걸음으로 세 걸음 물러난 뒤 돌아선다", "바로 돌아서 나간다", "인사 없이 조용히 나간다"]],
+  ["대비마마께서 칭찬하시면?", "\"황공하옵니다\" 하고 고개를 숙인다", ["\"황공하옵니다\" 하고 고개를 숙인다", "\"감사합니다!\" 하고 활짝 웃는다", "\"별것 아니에요\" 한다"]]];
+MG_RUN.court = (st, help, fin) => { const Q = shuffle([...COURT_Q]).slice(0, 5); let i = 0, sc = 0, t0;
+  const ask = () => { if (i >= Q.length) return fin(sc); const q = Q[i]; t0 = performance.now();
+    st.innerHTML = `<div class="poem"><em>${i + 1}/5 · 김상궁의 물음</em><h3>${q[0]}</h3><div class="popts">${shuffle([...q[2]]).map(a => `<button>${a}</button>`).join("")}</div></div>`;
+    $("mgHud").innerHTML = `${i + 1}/5 · 점수 ${Math.round(sc)}`;
+    st.querySelectorAll(".popts button").forEach(b => b.onclick = () => { const ok = b.textContent === q[1], el = (performance.now() - t0) / 1000; if (ok) sc += Math.max(8, 16 - el * (1.2 - help * .5)); b.classList.add(ok ? "ok" : "no"); tone(ok ? 880 : 220, .2, "sine", .1); i++; setTimeout(ask, 600); }); };
+  ask(); };
+MG_RUN.trade = (st, help, fin) => { const ITEMS = [["엿", 1], ["떡", 2], ["부럼", 2], ["팥죽", 3], ["버선", 4], ["짚신", 3], ["참빗", 5]]; let i = 0, sc = 0, t0;
+  const ask = () => { if (i >= 6) return fin(sc); const a = ITEMS[rnd(0, 6)], b = ITEMS[rnd(0, 6)], na = rnd(1, 3), nb = rnd(1, 2), tot = a[1] * na + b[1] * nb, paid = Math.ceil((tot + 1) / 5) * 5 + (Math.random() < .3 ? 5 : 0), ch = paid - tot;
+    const opts = shuffle([ch, ch + 1, Math.max(0, ch - 1), ch + 2].filter((v, k, s) => s.indexOf(v) === k)).slice(0, 4); if (!opts.includes(ch)) opts[0] = ch; t0 = performance.now();
+    st.innerHTML = `<div class="poem"><em>${i + 1}/6번째 손님</em><h3>${a[0]} ${na}개(${a[1]}냥씩) + ${b[0]} ${nb}개(${b[1]}냥씩)<br><small>손님이 <b>${paid}냥</b>을 냈다. 거스름돈은?</small></h3><div class="popts">${shuffle(opts).map(v => `<button>${v}냥</button>`).join("")}</div></div>`;
+    $("mgHud").innerHTML = `${i + 1}/6 · 점수 ${Math.round(sc)}`;
+    st.querySelectorAll(".popts button").forEach(bt => bt.onclick = () => { const ok = parseInt(bt.textContent) === ch, el = (performance.now() - t0) / 1000; if (ok) sc += Math.max(6, 13.3 - el * (.9 - help * .4)); bt.classList.add(ok ? "ok" : "no"); tone(ok ? 880 : 220, .2, "sine", .1); i++; setTimeout(ask, 650); }); };
+  ask(); };
+MG_RUN.fish = (st, help, fin) => { let n = 0, sc = 0, state = "wait", tBite = 0, to;
+  st.innerHTML = `<div class="fish"><div class="fwater"><span class="bob" id="fBob">${IMG.mgx_fish_bob ? `<img src="${IMG.mgx_fish_bob}" alt="">` : "🔴"}</span></div><p class="ssay" id="fSay">찌를 던졌다… 조용히 기다리자.</p></div>`;
+  const cast = () => { if (n >= 5) { rmv(); return fin(Math.min(80, sc)); } state = "wait"; $("fBob").className = "bob"; $("fSay").innerHTML = `${n + 1}번째 낚시 — 기다리는 중…`; $("mgHud").innerHTML = `${n}/5마리 · 점수 ${Math.round(sc)}`;
+    to = setTimeout(() => { state = "bite"; tBite = performance.now(); $("fBob").className = "bob bite"; $("fSay").innerHTML = "<b>입질!</b>"; tone(660, .12, "square", .08);
+      to = setTimeout(() => { if (state === "bite") { state = "miss"; $("fSay").innerHTML = "에구, 물고기가 미끼만 먹고 달아났다…"; $("fBob").className = "bob"; n++; setTimeout(cast, 900); } }, 700 + help * 500); }, 1200 + Math.random() * 2600); };
+  const rmv = tapZone(st, "낚싯대 들기!", () => { if (state === "wait") { clearTimeout(to); $("fSay").innerHTML = "너무 일찍 당겼다! 물고기가 놀라 달아났다."; n++; tone(200, .15, "sawtooth", .06); setTimeout(cast, 900); state = "x"; return; }
+    if (state !== "bite") return; clearTimeout(to); state = "got"; const el = (performance.now() - tBite) / 1000, fish = el < .3 ? ["잉어", 18] : el < .5 ? ["붕어", 14] : ["피라미", 9]; sc += fish[1]; n++;
+    $("fSay").innerHTML = `<b>${fish[0]}</b>${JO(fish[0],"을","를")} 낚았다! 🐟`; tone(880, .25, "sine", .1); setTimeout(() => { if (n >= 5) { rmv(); fin(Math.min(80, sc)); } else cast(); }, 900); });
+  cast(); };
+// ───── 철마다 열리는 축제 ─────
+const SFEST = [
+  {id:"kite", m:2, n:"정월 대보름 연날리기", d:"보름달 아래 온 동네 아이들이 연을 날린다. 가장 높이 띄운 아이가 장원!", age:10, fee:2, game:"kite", st:{mu:.5, gi:.5}, lead:"baram", item:["방패연", {mu:3, mae:2}], bg:"bg_장터"},
+  {id:"spring", m:3, n:"봄 백일장", d:"매화가 피면 서당 마당에서 봄 백일장이 열린다.", age:10, fee:3, game:"si", st:{hak:.7, ye:.3}, lead:"seon", item:["금박 붓", {hak:5}], bg:"bg_백일장"},
+  {id:"miin", m:5, n:"한양 규수 미인 대회", d:"성년이 된 규수들이 맵시와 몸가짐, 마음씨를 겨룬다. 얼굴만이 아니라 예절과 인성도 본다.", age:18, fee:15, game:"mi", st:{mae:.5, ye:.25, gi:.1}, ins:true, lead:"all", item:["한양 제일 꽃비녀", {mae:15, fame:15}], bg:"bg_잔칫집마당", big:true},
+  {id:"dano", m:6, n:"단오 그네뛰기", d:"창포물에 머리 감고 그네를 탄다. 가장 높이 구른 아씨가 장원!", age:10, fee:3, game:"swing", st:{mu:.5, mae:.5}, lead:"songyun", item:["창포 비녀", {mae:5, hp:10}], bg:"bg_연못정자"},
+  {id:"court", m:10, n:"궁중 연회", d:"대비마마 탄신 잔치에 예법이 바른 규수들이 초대받는다.", age:14, fee:0, need:() => S.ye >= 120 || (S.fame || 0) >= 30, needT:"예절 120 또는 명성 30", game:"court", st:{ye:.7, gi:.3}, lead:"seon", item:["대비마마 하사 노리개", {ye:8, fame:10}], bg:"bg_궁궐"},
+  {id:"dongji", m:12, n:"동지 장터 장사 대회", d:"동짓날 장터에서 누가 셈 빠르게 장사를 잘하나 겨룬다.", age:12, fee:3, game:"trade", st:{sang:.8, hak:.2}, lead:"hwang", item:["황금 주판", {sang:8}], bg:"bg_장터"}];
+const sfestDue = () => { const f = SFEST.find(x => x.m === S.month && S.age >= x.age); return f && S.sfYm !== ym() ? f : null; };
+function addAlbum(t, d, img){ S.album = S.album || []; S.album.push({t, d, img, when: `${S.year}년차 ${S.month}월 · ${S.age}살`}); save(); }
+function bondUp(id, n){ if (!id) return ""; const ids = id === "all" ? Object.keys(LEADS).filter(x => S.rm && S.rm[x] && S.rm[x].met) : [id]; if (!ids.length) return "";
+  for (const x of ids) { const R = rmState(x); if (S.age >= 18) R.aff = clamp((R.aff || 0) + n, 0, 20); else R.fr = (R.fr || 0) + n * 2; }
+  save(); return id === "all" ? (S.age >= 18 ? ` · 만난 남주 모두 호감 +${n * 5}%` : "") : ` · ${LEADS[id].name}${S.age >= 18 ? ` 호감 +${n * 5}%` : ` 우정 +${n * 5}%`}`; }
+function sfestEvent(f, cont){
+  S.sfYm = ym(); save(); const nm = S.name, can = !f.need || f.need();
+  const fee = f.fee, c = {id: f.game, n: f.n, st: f.st};
+  const run = async () => { bump({money: -fee}); const sc = await playMinigame(c, false);
+    const stat = Math.min(60, cScore(c) / (f.big ? 6 : 8)) + (f.ins ? ((S.ins ?? 50) - 50) / 2.5 : 0), me = sc + stat, yr = S.age - 10;
+    const rv = [0, 1, 2].map(() => 42 + yr * 3.2 + Math.random() * (18 + yr) + (f.big ? 15 : 0)).sort((a, b) => b - a), pos = rv.filter(x => x > me).length;
+    const mul = 1 + yr * .35, money = [Math.round((f.big ? 120 : 30) * mul), Math.round((f.big ? 50 : 14) * mul), Math.round((f.big ? 20 : 6) * mul)];
+    let msg = `<b>${f.n}</b> — 아씨 점수 <b>${Math.round(me)}</b> (재주 ${Math.round(sc)} + 능력 ${Math.round(stat)})<br>`;
+    if (pos === 0) { bump(Object.assign({money: money[0], fame: f.big ? 20 : 6, ul: -15}, f.item[1])); S.relic = S.relic || []; S.relic.push(f.item[0]); if (f.big) S.beauty = (S.beauty || 0) + 1;
+      msg += `🏆 <b>장원!</b> 상금 ${money[0]}냥 · <b>${f.item[0]}</b>(${fxStr(f.item[1])})${bondUp(f.lead, 2)}${f.big ? "<br><small>‘한양 제일 미인’이라는 소문이 돌아, 앞으로 남주들과 만날 때마다 호감이 조금 더 오르옵니다.</small>" : ""}`;
+      addAlbum(`${f.n} 장원`, `${nm}${JO(nm,"이","가")} ${f.n}에서 장원을 했다. ${f.item[0]}${JO(f.item[0],"을","를")} 받았다.`, IMG["mgx_" + f.game + "_intro"] ? "mgx_" + f.game + "_intro" : f.bg); cnt("festWin"); }
+    else if (pos === 1) { bump({money: money[1], fame: f.big ? 8 : 3, ul: -8}); msg += `🥈 <b>차상</b> · 상금 ${money[1]}냥${bondUp(f.lead === "all" ? null : f.lead, 1)}`; }
+    else if (pos === 2) { bump({money: money[2], ul: -4}); msg += `🥉 <b>차하</b> · 상금 ${money[2]}냥`; }
+    else { bump({ul: 5}); msg += `아쉽게 상을 못 탔사옵니다… 내년엔 꼭!`; }
+    mlog("fest", {c: f.n, pos}); choose(f.n, msg, [{t:"돌아간다", s:"", f: cont}]); };
+  const opts = [];
+  if (!can) opts.push({t:"초대장을 받지 못했다", s:`필요: ${f.needT}`, ok:false, f:() => {}});
+  else opts.push({t: fee ? `참가한다 (참가비 ${fee}냥)` : "참가한다", s:`${MG_INFO[f.game].t.split(" — ")[1]} · 장원 보상: ${f.item[0]}`, ok: S.money >= fee, f: run});
+  opts.push({t:"구경만 한다", s:"스트레스 −5", f:() => { bump({ul: -5}); kkSay("웃음", `${f.n}을(를) 구경하며 신나게 놀았사옵니다!`); cont(); }});
+  opts.push({t:"이번엔 쉰다", s:"", f: cont});
+  choose(f.n, `${IMG["mgx_" + f.game + "_intro"] ? `<img src="${IMG["mgx_" + f.game + "_intro"]}" alt="" style="display:block;width:100%;max-height:160px;object-fit:cover;border-radius:.4em;margin-bottom:.5em">` : ""}${f.d}${f.big ? `<br><small>심사: 매력 · 예절 · 기예 · <b>인성</b> + 맵시 꾸미기</small>` : ""}`, opts);
+}
+// ───── 여름 피서 ─────
+const SUMMER = [
+  {id:"valley", n:"계곡", e:"🏞️", cost:4, fx:{hp:20, ul:-35}, lead:"songyun", bg:"bg_계곡피서",
+    kid:[["","시원한 계곡물에 발을 담그는데, 바위 위에서 누가 물소리를 그리고 있다."],["송윤","어! 너 여기도 왔어? 이 물소리, 그림으로 그릴 수 있을까?"],["me","물소리를 어떻게 그려? 하하!"]],
+    adult:[["","계곡 바위 그늘. 송윤이 화첩을 펼친 채 졸고 있다."],["송윤","…아, 그대였소? 꿈에서 본 얼굴이라 깨기 싫었는데."],["me","(물보라가 햇살에 반짝인다)"]]},
+  {id:"stream", n:"냇가 천렵", e:"🎣", cost:2, fx:{hp:12, ul:-28}, lead:"kang", game:"fish", bg:"bg_계곡피서",
+    kid:[["","냇가에서 아이들이 천렵을 한다. 한쪽에서 휘가 말없이 낚싯대를 드리우고 있다."],["강휘","…조용히 해. 물고기 다 도망가."],["me","(옆에 살그머니 앉는다)"]],
+    adult:[["","냇가. 비번인 강휘가 소매를 걷고 물고기를 잡고 있다."],["강휘","…보지 마시오. 무관 체면이 말이 아니오."],["me","잘 잡으시는데요? 저도 해 볼래요!"]]},
+  {id:"sea", n:"바닷가", e:"🌊", cost:10, fx:{hp:15, ul:-50, mae:2}, lead:"hwang", bg:"bg_바닷가",
+    kid:[["","처음 보는 바다! 포구에서 도현이가 장부를 들고 배를 세고 있다."],["황도현","어? 너도 왔어? 저 배 열두 척이 다 우리 상단 거야!"],["me","우와… 바다는 셈할 수 없을 만큼 넓다!"]],
+    adult:[["","노을 지는 포구. 황도현이 장부를 덮고 바다를 보고 있다."],["황도현","셈할 수 없는 게 딱 두 개 있소. 바다 넓이랑… 그대 웃음."],["me","(파도 소리에 귀가 뜨거워진다)"]]},
+  {id:"river", n:"한강 뱃놀이", e:"🛶", cost:8, fx:{hp:10, ul:-40}, lead:"seon", bg:"bg_한강뱃놀이",
+    kid:[["","한강 나룻배. 옆 배에서 비단옷 도령이 손을 흔든다."],["이선","나 배 처음 타 봐! 물 위가 이렇게 넓구나!"],["me","노 저어 볼래? 내가 가르쳐 줄게!"]],
+    adult:[["","달 밝은 한강. 작은 배 위에서 이선이 물에 비친 달을 본다."],["이선","궁의 연못은 좁아서 달이 반쪽만 보였소. 여기선… 그대 얼굴까지 다 보이는구려."],["me","(노 젓는 소리만 조용히 들린다)"]]}];
+const summerDue = () => S.month === 8 && S.summerY !== S.year;
+function summerEvent(cont){
+  S.summerY = S.year; save(); const nm = S.name;
+  const go = async sp => { bump(Object.assign({money: -sp.cost}, sp.fx)); let extra = "";
+    if (sp.game) { const sc = await playMinigame({id: sp.game, n: sp.n, st:{mu:.6, hp:.4}}, false); const g = Math.round(sc / 4); bump({money: g}); extra = ` 낚은 물고기를 팔아 <b>${g}냥</b>을 벌었사옵니다.`; }
+    const L = LEADS[sp.lead], R = rmState(sp.lead), kid = S.age < 18, him = kid ? (yImg(sp.lead) || null) : IMG[L.img], cg = !kid && IMG["ev_summer_" + sp.id];
+    const lines = (kid ? sp.kid : sp.adult).map(([w, t]) => { const s = vStep(w, t, cg ? null : him); if (cg) { s.L = null; s.R = null; } return s; });
+    const d = kid ? 3 : 2; if (kid) R.fr = (R.fr || 0) + d; else { R.aff = clamp((R.aff || 0) + d, 0, 20); R.met = true; } save();
+    lines.push(Object.assign(vStep("", `${sp.n}에서 ${L.name}${JO(L.name,"과","와")} 함께한 여름.<br>${gaugeHTML(L.name, kid ? "우정" : "호감", kid ? frPct(R) : affPct(R), 1)}`, cg ? null : him), {sound: "great"}));
+    await vnPlay(cg || BG(sp.bg) || IMG[sp.bg] || IMG.bg_연못정자, lines);
+    addAlbum(`${S.age}살 여름, ${sp.n}`, `${sp.n}에서 ${L.name}${JO(L.name,"과","와")} 보낸 여름날.`, cg ? "ev_summer_" + sp.id : sp.bg);
+    kkSay("웃음", `${sp.n} 피서를 다녀왔사옵니다! (${fxStr(sp.fx)})${extra} 추억 화첩에 한 장 남겼사옵니다.`); renderStats(); cont(); };
+  choose("여름 피서", `${IMG.mgx_summer_intro ? `<img src="${IMG.mgx_summer_intro}" alt="" style="display:block;width:100%;max-height:150px;object-fit:cover;border-radius:.4em;margin-bottom:.5em">` : ""}삼복더위에 깨비가 부채질을 하며 묻는다.<br><b>"아씨, 어디로 피서 가시겠사옵니까?"</b>`,
+    [...SUMMER.map(sp => ({t:`${sp.e} ${sp.n} (${sp.cost}냥)`, s:`${fxStr(sp.fx)}${sp.game ? " · 낚시 놀이" : ""} · 누군가 만날지도…`, ok: S.money >= sp.cost, f:() => go(sp)})),
+     {t:"집 대청마루에서 수박 먹기", s:"무료 · 스트레스 −15", f:() => { bump({ul: -15}); kkSay("기본", "대청마루에서 수박을 쪼개 먹었사옵니다. 이것도 피서이옵니다!"); cont(); }}]);
+}
+// ───── 추억 화첩 ─────
+function openAlbum(i = 0){ const box = $("diary"), A = S.album || [];
+  box.innerHTML = `<div class="lpaper dbook albumbook"><button class="lx" id="dClose">×</button><div class="ltabs"><button data-t="d">일기장</button><button data-t="f">음식 도감</button><button class="on">추억 화첩 <em>${A.length}</em></button></div>` + (A.length ?
+    `<div class="album"><div class="aimg" style="background-image:url(${IMG[A[i].img] || BG(A[i].img) || IMG.bg_연못정자})"></div><div class="acap"><b>${A[i].t}</b><small>${A[i].when}</small><p>${A[i].d}</p></div></div>
+     <div class="dnav"><button id="aPrev" ${i <= 0 ? "disabled" : ""}>◀ 지난 장</button><span>${i + 1} / ${A.length}</span><button id="aNext" ${i >= A.length - 1 ? "disabled" : ""}>다음 장 ▶</button></div>`
+    : `<div class="dpage dempty">아직 빈 화첩이옵니다.<br><small>축제에서 장원을 하거나 여름 피서를 다녀오면 한 장씩 채워지옵니다.</small></div>`) + `</div>`;
+  box.style.display = "flex"; $("dClose").onclick = () => box.style.display = "none";
+  box.querySelector('[data-t="d"]').onclick = () => openDiary(); box.querySelector('[data-t="f"]').onclick = () => openFoodBook();
+  if (A.length) { $("aPrev").onclick = () => openAlbum(i - 1); $("aNext").onclick = () => openAlbum(i + 1); } }
 
 // 맞수 점수 (기획서): 첫해 55~65 → 마지막 해 75~88. 자기 분야 맞수는 +5
 const rvScore = (c, yr) => Math.round(55 + yr * 1.8 + Math.random() * (10 + yr * .3)) + (c.rv === "가윤" ? 0 : 5);
@@ -2959,7 +3110,7 @@ async function runFest(c){
   await wait(700);
   const rank = [...all].sort((a, b) => b.s - a.s); { const box = $("fBody").querySelector(".frows"); rank.forEach(x => box.appendChild(box.querySelector(`.frow[data-i="${all.indexOf(x)}"]`))); }
   rank.forEach((x, k) => { if (k < 3) { const r = $("fBody").querySelector(`.frow[data-i="${all.indexOf(x)}"]`); r.classList.add("p" + k); r.querySelector(".frk").textContent = PRIZE[k].n; } });
-  const pos = rank.indexOf(me), beat = me.s > rv.s; mlog("fest", {c: c.n, pos}); if (pos === 0) { cnt("festWin"); cnt("festWin_" + c.id); } S.yfest = S.yfest || {}; S.yfest[S.year] = `${c.n} ${pos < 3 ? PRIZE[pos].n : "입상 못함"}`; sfx(pos === 0 ? "great" : pos < 3 ? "success" : "fail", .7);
+  const pos = rank.indexOf(me), beat = me.s > rv.s; mlog("fest", {c: c.n, pos}); if (pos === 0) { cnt("festWin"); cnt("festWin_" + c.id); const LD = {si:"seon", gr:"songyun", ga:"hwang", mu:"kang", ch:"baram", mi:"all"}[c.id]; bondUp(LD, 2); addAlbum(`한가위 ${c.n} 장원`, `한가위 재주 겨루기 ${c.n}에서 장원을 했다.`, MG_CG[c.id] ? "fcg_" + MG_CG[c.id] : "bg_장터"); } S.yfest = S.yfest || {}; S.yfest[S.year] = `${c.n} ${pos < 3 ? PRIZE[pos].n : "입상 못함"}`; sfx(pos === 0 ? "great" : pos < 3 ? "success" : "fail", .7);
   let msg;
   if (pos < 3) { const P = Object.assign({}, PRIZE[pos], {m: Math.round(PRIZE[pos].m * (1 + yr * .35))}); S.money += P.m; for (const k in P.x) S[k] = clamp(S[k] + P.x[k], 0, MAX); S.ul = clamp(S.ul - 10, 0, 100);
     S.fame = (S.fame || 0) + (3 - pos); msg = `<b>${P.n}</b>이옵니다! 상금 <b>${P.m}냥</b>${Object.entries(P.x).map(([k, v]) => ` · ${STAT_KO[k]} +${v}`).join("")} · 스트레스 −10`; }
@@ -3701,7 +3852,7 @@ const MEET_HI = ["어? 또 만났구려.", "마침 그대 생각을 하던 참�
 const ME_HI = ["네, 저도 반가워요!", "우연이네요. 정말이에요!", "(살짝 고개를 숙여 인사한다)"];
 function parseLine(s){ const m = s.match(/^([^:：]{1,6})[:：]\s*(.*)$/); return m ? [m[1].trim(), m[2]] : ["", s]; }
 async function meetLead(id){
-  const L = LEADS[id], R = rmState(id), first = !R.met; let fb = 0; if (first) { fb = Math.round(frPct(R) / 100 * 7); R.aff += (R.lore || 0) + fb; } R.met = true; save();
+  const L = LEADS[id], R = rmState(id), first = !R.met; if (S.beauty && !first && Math.random() < .5) R.aff = clamp((R.aff || 0) + 1, 0, 20); let fb = 0; if (first) { fb = Math.round(frPct(R) / 100 * 7); R.aff += (R.lore || 0) + fb; } R.met = true; save();
   const ev = L.done ? null : L.ev[R.st], ok = ev && !R.done && R.aff >= (ev.aff || 0) && S.age >= (ev.age || 18) && needOk(ev);
   const cg = ok && ev.cg && IMG[`ev_${id}_${ev.cg}`], him = cg ? null : IMG[L.img], rvK = ok && ev.rival, RV = rvK && RIVALS[rvK];
   const rvImg = RV ? (IMG["rvf_" + rvK] || IMG["rv_" + rvK + "_18"] || IMG["rv_" + rvK]) : null;
