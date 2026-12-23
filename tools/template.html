@@ -2315,7 +2315,7 @@ async function meetLead(id){
   const L = LEADS[id], R = rmState(id); if (!R.met && R.lore) R.aff += R.lore; R.met = true; save();
   const ev = L.done ? null : L.ev[R.st], ok = ev && !R.done && R.aff >= (ev.aff || 0) && S.age >= (ev.age || 18) && needOk(ev);
   const cg = ok && ev.cg && IMG[`ev_${id}_${ev.cg}`], him = cg ? null : IMG[L.img], rvK = ok && ev.rival, RV = rvK && RIVALS[rvK];
-  const rvImg = RV ? (IMG["rv_" + rvK + "_18"] || IMG["rv_" + rvK]) : null;
+  const rvImg = RV ? (IMG["rvf_" + rvK] || IMG["rv_" + rvK + "_18"] || IMG["rv_" + rvK]) : null;
   const st = (w, t) => { const s = vStep(w, t, him); if (cg) { s.L = null; s.R = null; } if (rvImg) { s.C = rvImg; if (w && RV && (w === RV.full || w === rvK)) s.focus = "C"; } return s; };
   const bg = cg || BG(L.bg), hearts = () => `<small style="color:#f0c879">${L.name}${JO(L.name,"과","와")}의 인연 ${R.aff} ${"♥".repeat(Math.min(5, Math.floor(R.aff / 4)))}${"♡".repeat(5 - Math.min(5, Math.floor(R.aff / 4)))}</small>`;
   if (R.done) return vnPlay(bg, [st(L.name, "왔소? 오늘도 그대 얼굴을 보니 좋구려."), st("me", "저도요. 매일 봐도 좋아요."), st("", hearts())]);
