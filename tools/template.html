@@ -1282,6 +1282,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .hasbg .fwater,.hasbg .ksky{background:linear-gradient(rgba(20,40,60,.15),rgba(20,30,50,.35))!important}
 .hasbg .poem{background:rgba(30,10,20,.55);border-radius:1em}
 .mgrh.img .mgl{background:transparent!important}
+.erv{margin-top:.9em;padding-top:.7em;border-top:1px dashed rgba(240,200,121,.5);font-size:.85em;text-align:left;max-height:12em;overflow:auto}.erv b{color:#f0c879;display:block;margin-bottom:.3em}.erv p{margin:.25em 0;opacity:.9}
 .dbook{width:min(560px,94vw);background:linear-gradient(90deg,#efe0c2,#fbf3e2 8%,#fbf3e2)!important}.dbook h3{margin:0 0 .6em;font-family:"Busan Dandi",serif;font-weight:400;color:#6e1620;font-size:1.5em;text-align:center}
 .dpage{min-height:15em;padding:1em 1.3em;background:repeating-linear-gradient(#fffaf0 0 1.85em,#e6d3b0 1.85em calc(1.85em + 1px));border-radius:.3em;line-height:1.85em;color:#3a2414}
 .dpage p{margin:0}.ddate{font-weight:700;color:#8c2a36;display:flex;justify-content:space-between}.dempty{text-align:center;padding-top:4em;line-height:1.6}
@@ -1763,7 +1764,7 @@ async function openMudang(){
   const nm = S.name, t = ttiOf(S.tti), sj = S.saju || {}, yr = S.year, seen = (S.mudang || 0) === yr;
   if (seen) return kkSay("걱정", "무당 할멈이 '올해 점괘는 이미 봤잖아. 같은 걸 두 번 물으면 신령님이 노하셔.' 하며 문을 닫았사옵니다. (사주 풀이는 한 해에 한 번)");
   if (S.money < 5) return kkSay("걱정", "복채가 <b>5냥</b> 드는데 돈이 모자라옵니다…");
-  if (!canVisit("무당집")) return; useVisit("무당집"); passTime(); S.money -= 5; S.mudang = yr; save(); renderStats();
+  if (!canVisit("무당집")) return; useVisit("무당집"); kkUp(1); passTime(); S.money -= 5; S.mudang = yr; save(); renderStats();
   const top = STAT_KEYS.filter(k => MU_PATH[k]).sort((a, b) => S[b] - S[a]), k1 = top[0], k2 = top[1], low = top[top.length - 1];
   const luck = MU_LUCK[[0,1,1,2,2,2,3][Math.floor(Math.random() * 7)]], bal = Math.min(...STAT_KEYS.map(k => S[k] || 0));
   const M = "무당 할멈", st = (w, tx) => vStep(w, tx, IMG["t_무당"] || IMG["t_곱단할멈"] || null), mood = S.ul >= 60;
@@ -1778,6 +1779,7 @@ async function openMudang(){
   if (S.age >= 18) steps.push(st(M, `그리고… 흐흐, 인연 줄이 보이는구나. <b>${MU_LEAD[k1]}</b>에서 붉은 실이 반짝여.`));
   else steps.push(st(M, `인연은 아직 일러. 지금은 재주를 닦을 때야. 꽃은 때가 되면 피는 법이지.`));
   if (sj.g === "상극") steps.push(st(M, "아버지랑은 기운이 부딪혀. 말 한마디도 부드럽게 해야 탈이 없어."));
+  if ((S.kkAff || 0) >= 15) steps.push(st(M, "…가만. 네 곁에 늘 붙어 다니는 작은 기운이 있구나. 그 녀석, 보통 도깨비가 아니야. 방망이 조각 두 개랑 동지 팥죽… 그게 열쇠라더라. 흐흐."));
   if (mood) steps.push(st(M, "얼굴에 그늘이 졌구나. 마음이 무거우면 운도 막혀. 좀 쉬어 가."));
   steps.push(Object.assign(st(M, `올해 운세는… <b>${luck[0]}</b>! ${luck[1]}`), {sound: luck[0] === "흉" ? "fail" : "great"}));
   steps.push(Object.assign(st(M, "부적 하나 써 줄까? 10냥이면 액운을 막아 주지."), {opts: [["부적을 산다 (10냥)", 1], ["괜찮아요, 그냥 갈게요", 0]], pick: ([, b]) => {
@@ -1821,7 +1823,8 @@ function monthEvents(bday){
   { const fd = foodDue(); if (fd) { if (festDue()) S.festArm = true; setTimeout(() => foodEvent(fd, bday), 300); return true; } }
   { const again = () => setTimeout(() => { if (!monthEvents(bday)) report(); }, 600);
     const sf = sfestDue(); if (sf) { setTimeout(() => sfestEvent(sf, again), 300); return true; }
-    if (summerDue()) { setTimeout(() => summerEvent(again), 300); return true; } }
+    if (summerDue()) { setTimeout(() => summerEvent(again), 300); return true; }
+    if (dkbDue()) { setTimeout(() => dkbEvent(again), 300); return true; } }
   if (!bday && festDue()) { setTimeout(openFest, 300); return true; }
   if (bday && festDue()) S.festArm = true;
   const nm = S.name, J = JO(nm, "이", "가");
@@ -2081,7 +2084,7 @@ const foodDue = () => { const f = FOODS.find(x => x.m === S.month); return f && 
 function foodEvent(f, bday){
   S.foodYm = ym(); save(); S.food = S.food || {};
   const nm = S.name, first = !S.food[f.id], cont = () => setTimeout(() => { if (!monthEvents(bday)) report(); }, 700);
-  const eat = extra => { S.food[f.id] = (S.food[f.id] || 0) + 1; bump(f.fx); if (f.id === "부럼") S.burum = S.year; if (f.id === "팥죽") S.patjuk = true;
+  const eat = extra => { S.food[f.id] = (S.food[f.id] || 0) + 1; bump(f.fx); kkUp(f.id === "팥죽" ? 3 : 1); if (f.id === "부럼") S.burum = S.year; if (f.id === "팥죽") S.patjuk = true;
     const done = FOODS.every(x => S.food[x.id]), msg = (extra || f.say) + (first ? ` <b>음식 도감에 '${f.id}'${JO(f.id,"이","가")} 새로 올랐사옵니다!</b> (${FOODS.filter(x => S.food[x.id]).length}/${FOODS.length})` : "");
     kkSay("웃음", (IMG["food_" + f.id] ? `<img src="${IMG["food_" + f.id]}" alt="" style="height:2.6em;vertical-align:middle;margin-right:.3em">` : "") + msg); sfx(first ? "great" : "success");
     if (done && !S.foodAll) { S.foodAll = true; save(); setTimeout(() => kkSay("우쭐", `아씨, 이제 조선의 사계를 다 맛보셨사옵니다! <b>음식 도감 완성!</b> (매력 +5 · 명성 +5)`), 2600); bump({mae: 5, fame: 5}); setTimeout(cont, 2600); return; }
@@ -2370,7 +2373,7 @@ function openTalk(){
   box.querySelectorAll(".tquick button").forEach(b => b.onclick = () => { $("tText").value = b.dataset.s; $("tText").focus(); sfx("click"); });
   const done = () => { box.style.display = "none"; renderStats(); report(); };
   const finish = (intent, said) => {
-    const e = talkEffect(intent, op.mood); bump(e); mlog("talk", intent); if (intent === "칭찬") cnt("praise");
+    const e = talkEffect(intent, op.mood); bump(e); mlog("talk", intent); kkUp(2); if (intent === "칭찬") cnt("praise");
     const re = TALK_RE[intent][talkBand()], line = intent === "꾸중" && S.scold >= 3 ? {어린: "…아버지 미워요! (울면서 뛰쳐나간다)", 사춘: "…저 이 집 나가고 싶어요.", 어른: "…저도 이제 어른이에요. 그만 좀 하세요."}[talkBand()] : re[Math.floor(Math.random() * re.length)];
     const fx = Object.entries(e).filter(([, v]) => v).map(([k, v]) => `${TALK_NAME[k] || k} ${v > 0 ? "+" : ""}${v}`).join(" · ");
     const hint = S.scold >= 2 ? `<br><small class="twarn">꾸중이 이어지면 아씨 마음이 엇나가옵니다. (인성이 떨어짐)</small>` : talkBand() === "사춘" && (intent === "칭찬" || intent === "격려") ? `<br><small>사춘기라 칭찬이 반만 먹히는 듯하옵니다…</small>` : "";
@@ -2444,6 +2447,7 @@ function practiceMenu(){ choose("재주 연습", "어떤 재주를 연습하시�
 
 // ───── 엔딩 ─────
 const ENDINGS = [
+  {id:"도깨비신부", bg:"bg_연화집", t:"도깨비 신부", ok:() => S.dkb === true, p:n => `보름달 밤, ${n}${JO(n,"은","는")} 달빛 다리를 건너 도깨비 나라로 갔다. 그 뒤로 한양에는 이상한 소문이 돌았다. 보름마다 장독대 위에 금방망이 조각 하나가 놓여 있다고. 아버지 곳간은 다시는 비지 않았다.`},
   {id:"혼인_정승", bg:"bg_연화집", t:"정승 댁 며느리", ok:() => S.wed === 2, p:n => `매파가 맺어 준 정승 댁으로 ${n}${JO(n,"이","가")} 시집갔다. 가마가 떠나던 날, 한양 사람들이 길을 메웠다. 아버지는 대문 앞에서 끝내 눈물을 보이셨다.`},
   {id:"혼인_양반", bg:"bg_연화집", t:"부잣집 맏며느리", ok:() => S.wed === 1, p:n => `${n}${JO(n,"은","는")} 진사 댁 맏며느리가 되었다. 넉넉한 살림에 곳간 열쇠를 쥐었지만, 가끔은 장터를 뛰어다니던 시절이 그립다고 했다.`},
   {id:"혼인_선비", bg:"bg_연화집", t:"선비의 아내", ok:() => S.wed === 0, p:n => `${n}${JO(n,"은","는")} 이웃 고을 착실한 선비에게 시집갔다. 가난하지만 다정한 집, 밤마다 함께 책을 읽는 소리가 담장을 넘었다.`},
@@ -2462,8 +2466,52 @@ const ENDINGS = [
   {k:"sang", bg:"bg_장터", t:"한양의 거상", p:n => `장터에서 셈을 익힌 ${n}, 스스로 객주를 차려 한양에서 손꼽히는 거상이 되었다. 아버지 곳간은 이제 늘 가득하다.`},
   {k:"ye", bg:"bg_규방대청", t:"명문가의 안주인", p:n => `단정한 몸가짐으로 이름난 ${n}, 명문가의 며느리로 들어가 집안을 훌륭히 이끌었다.`},
   {k:"mae", bg:"bg_연못정자", t:"한양 제일 미인", p:n => `${n}${JO(n,"이","가")} 지나가면 장터가 조용해졌다. 혼처가 끊이지 않았지만, 그녀는 마음에 드는 이를 스스로 골랐다.`}];
+// ───── 깨비의 숨은 정 · 도깨비 신부 (시크릿) ─────
+const kkUp = n => { S.kkAff = (S.kkAff || 0) + n; save(); };
+const relicHas = n => (S.relic || []).includes(n);
+const dkbItems = () => [["방망이 조각", relicHas("방망이파편")], ["금방망이 조각", relicHas("금방망이 조각")], ["팥죽 한 그릇", !!(S.food && S.food.팥죽)]];
+const dkbDue = () => S.age >= 20 && [2, 9].includes(S.month) && !S.dkbSeen && (S.kkAff || 0) >= 25 && dkbItems().every(x => x[1]) && !Object.keys(LEADS).some(id => S.rm && S.rm[id] && S.rm[id].done) && S.wed == null;
+async function dkbEvent(cont){
+  S.dkbSeen = S.year; save(); const nm = S.name, moon = S.month === 2 ? "대보름" : "한가위", DD = IMG.t_깨비도령 || null, KK = IMG.kk_full;
+  const st = (w, t, img) => vStep(w, t, img === undefined ? KK : img);
+  const steps = [
+    {t: `<b>${moon} 보름달 밤</b>`},
+    st("", `${moon} 밤. 마당에 둥근 달이 떴다. 깨비가 장독대 위에 걸터앉아 달만 보고 있다.`),
+    st("깨비", "…아씨. 소인, 오늘은 드릴 말씀이 있사옵니다."),
+    st("깨비", "아씨가 모아 오신 방망이 조각, 금방망이 조각, 그리고 동지 팥죽… 그게 다 소인을 묶은 주문을 푸는 열쇠였사옵니다."),
+    st("me", "주문? 깨비, 너 무슨 소리야?"),
+    Object.assign(st("", "달빛이 깨비를 감싸더니—작던 몸이 스르르 커지며 한 사내의 모습이 되었다.", DD), {burst: true, sound: "great"}),
+    st("도깨비 도령", `소인은 도깨비 나라의 왕자였소. 사람을 놀린 벌로 작은 몸에 갇혀… ${nm} 아씨 곁에서 열두 해를 보냈소.`, DD),
+    st("도깨비 도령", "아씨가 웃을 때마다, 아씨가 울 때마다 곁에 있었소. 이제 주문이 풀렸으니 돌아가야 하오. 다만…", DD)];
+  steps.push(Object.assign(st("도깨비 도령", "…함께 가 주겠소? 달 너머 도깨비 나라로. 아니면, 이대로 작별이오.", DD), {opts: [["함께 가겠어요. 이번엔 내가 네 곁에 있을게.", 1], ["…아버지를 두고 갈 순 없어.", 0]], pick: ([, y]) => {
+    if (y) { S.dkb = true; save(); return [Object.assign(st("", "도깨비 도령이 손을 내밀었다. 달빛 다리가 하늘로 이어졌다.", DD), {sound: "great"})]; }
+    S.dkb = false; kkUp(-100); save(); return [st("도깨비 도령", "…역시 아씨답구려. 그 마음까지 좋아했소. 달이 뜨는 밤마다 지켜보겠소.", DD), st("", "아침이 되자 깨비는 다시 작은 몸으로 장독대 위에서 졸고 있었다. 꿈이었을까?")]; }}));
+  await vnPlay(BG("bg_연화집") || IMG.bg_연화방, steps);
+  if (S.dkb) return showEnding(); cont();
+}
+// ───── 조합 엔딩 ─────
+const COMBO_END = [
+  {id:"조선제일규수", bg:"bg_규방대청", t:"조선 제일 규수", ok:() => STAT_KEYS.every(k => S[k] >= 250), p:n => `글, 예절, 재주, 무예, 의술, 셈, 맵시까지— ${n}에게 모자란 것이 없었다. 팔도의 규수들이 '${n}처럼'이라는 말을 들으며 자랐다.`},
+  {id:"여류문장가", bg:"bg_서책방", t:"규방의 대문장가", ok:() => S.hak >= 350 && S.ye >= 250, p:n => `${n}의 문집이 목판으로 새겨져 팔도에 퍼졌다. 선비들이 앞다투어 그 시를 베껴 썼고, 사람들은 그녀를 '난설헌의 뒤를 잇는 이'라 불렀다.`},
+  {id:"궁중화원", bg:"bg_화실", t:"도화서 최초의 여화원", ok:() => S.gi >= 350 && S.hak >= 200, p:n => `여인은 화원이 될 수 없다던 도화서가 ${n}의 그림 앞에서 문을 열었다. 임금의 어진 곁에 그녀의 매화도가 걸렸다.`},
+  {id:"의녀무관", bg:"bg_활터", t:"칼을 든 의녀", ok:() => S.ui >= 280 && S.mu >= 280, p:n => `${n}${JO(n,"은","는")} 전장으로 나가는 군사들을 따라가 다친 이를 살리고, 위험이 닥치면 직접 활을 들었다. 군사들은 그녀를 '살리는 장수'라 불렀다.`},
+  {id:"여대행수", bg:"bg_객주", t:"조선 팔도 여대행수", ok:() => S.sang >= 350 && S.hak >= 200, p:n => `${n}의 상단 깃발이 의주에서 동래까지 펄럭였다. 흉년이 들면 그녀의 곳간 문이 가장 먼저 열렸다.`},
+  {id:"명창", bg:"bg_악공마당", t:"장안 제일 명창", ok:() => S.gi >= 300 && S.mae >= 280, p:n => `${n}${JO(n,"이","가")} 소리를 시작하면 장터의 소란이 멎었다. 그 소리는 궁궐 담장을 넘어 대비마마까지 울렸다고 한다.`},
+  {id:"여의적", bg:"bg_뒷산오솔길", t:"밤의 의적", ok:() => S.mu >= 300 && (S.ins ?? 50) >= 70 && S.sang >= 150, p:n => `낮에는 얌전한 아씨, 밤에는 탐관오리 곳간을 터는 의적. 아무도 그 정체를 몰랐다. 다만 굶는 집 문 앞에 매화 한 가지가 놓여 있을 뿐.`},
+  {id:"여스승", bg:"bg_서당", t:"아이들의 훈장님", ok:() => S.hak >= 250 && (S.ins ?? 50) >= 80, p:n => `${n}${JO(n,"은","는")} 글을 배우지 못한 아이들을 모아 작은 서당을 열었다. 그 아이들 가운데 장원급제한 이가 셋이나 나왔다.`}];
+// ───── 맞수 아씨 후일담 ─────
+const RIVAL_EPI = {
+  서희:["백일장의 맞수 윤서희는 끝내 연화를 이기지 못한 걸 분해하다가, 훗날 함께 시회를 여는 벗이 되었다.", "윤서희는 장원을 휩쓸며 규방 문단의 으뜸이 되었다. 가끔 연화에게 서찰을 보내 '다음엔 붙어 보자' 했다."],
+  소윤:["한소윤은 연화의 그림을 보고 붓을 꺾을 뻔했지만, 다시 일어나 도화서 화원의 딸다운 산수화를 남겼다.", "한소윤은 도화서 화원의 딸답게 이름난 화가가 되었다. 그녀의 그림 한구석엔 늘 연화를 닮은 아이가 있었다."],
+  매향:["매향은 연화와의 겨루기 뒤 기방을 나와 떠돌이 악사가 되어 팔도를 돌았다.", "매향은 장악원에 이름을 올린 첫 기방 출신 악공이 되었다."],
+  다온:["최다온은 '다음엔 내가 이긴다'는 말을 평생 했다. 그리고 정말 여인 최초로 무과에 응시했다.", "최다온은 훈련대장 집안을 이어 활터를 지켰다. 연화와는 평생의 겨룸 상대이자 벗이었다."],
+  가윤:["정가윤은 맵시 겨루기에서 진 뒤 '몸가짐이 먼저'라는 말을 되새기며 겸손한 안주인이 되었다.", "정가윤은 좌의정 댁 아씨답게 높은 집안으로 시집갔다. 연회에서 연화를 만나면 늘 먼저 인사했다."],
+  홍련:["남사당패의 꽃 홍련은 연화와의 춤판을 잊지 못해, 훗날 자기 패의 춤사위 하나에 '연화춤'이라 이름 붙였다.", "홍련은 팔도를 떠도는 춤꾼으로 이름을 날렸다. 한양에 올 때마다 연화네 대문을 두드렸다."]};
+function rivalEpilogue(){ const B = S.rvBeat || {}, ks = Object.keys(RIVAL_EPI).filter(k => (S.rvMet || {})[k]); if (!ks.length) return "";
+  return `<div class="erv"><b>맞수 아씨들의 그 뒤</b>${ks.map(k => `<p>${RIVAL_EPI[k][(B[k] || 0) > 0 ? 0 : 1].replace(/연화(를|와|의|에게|네)?/g, (m, j) => S.name + (j ? JO(S.name, {를:"을",와:"과"}[j] || j, j) : ""))}</p>`).join("")}</div>`; }
 function pickEnding(){
-  for (const e of ENDINGS) if (e.ok && e.ok()) return e;
+  for (const e of ENDINGS) if (e.ok && e.ok() && !e.k) { if (/^(세자빈|예인)$/.test(e.id)) { const c = COMBO_END.find(x => x.ok()); if (c) return c; } return e; }
+  { const c = COMBO_END.find(x => x.ok()); if (c) return c; }
   const best = ENDINGS.filter(e => e.k).sort((a, b) => S[b.k] - S[a.k])[0];
   if (S[best.k] >= 120) return best;
   return {bg:"bg_연화집", t:"아버지 곁의 딸", p:n => `특별히 이름을 떨치진 않았지만, ${n}${JO(n,"은","는")} 늘 웃음이 많은 딸로 자랐다. 아버지에게는 그게 가장 큰 복이었다.`};
@@ -2471,7 +2519,7 @@ function pickEnding(){
 function showEnding(){
   const e = pickEnding(), n = S.name;
   const ecg = IMG["end_" + e.id]; $("eBg").src = ecg || BG(e.bg) || IMG[e.bg] || IMG["bg_연화방"]; $("eGirl").src = ecg ? "" : ageImg(); $("eGirl").style.display = ecg ? "none" : "";
-  $("eT").textContent = e.t; $("eP").textContent = e.p(n);
+  $("eT").textContent = e.t; $("eP").innerHTML = e.p(n) + rivalEpilogue();
   $("eS").innerHTML = STATS.map(([nm, k]) => `<span><i>${nm}</i><b>${S[k]}</b></span>`).join("");
   S.ended = e.t; save(); $("ending").classList.add("show");
 }
@@ -3113,7 +3161,7 @@ async function runFest(c){
   await wait(700);
   const rank = [...all].sort((a, b) => b.s - a.s); { const box = $("fBody").querySelector(".frows"); rank.forEach(x => box.appendChild(box.querySelector(`.frow[data-i="${all.indexOf(x)}"]`))); }
   rank.forEach((x, k) => { if (k < 3) { const r = $("fBody").querySelector(`.frow[data-i="${all.indexOf(x)}"]`); r.classList.add("p" + k); r.querySelector(".frk").textContent = PRIZE[k].n; } });
-  const pos = rank.indexOf(me), beat = me.s > rv.s; mlog("fest", {c: c.n, pos}); if (pos === 0) { cnt("festWin"); cnt("festWin_" + c.id); const LD = {si:"seon", gr:"songyun", ga:"hwang", mu:"kang", ch:"baram", mi:"all"}[c.id]; bondUp(LD, 2); addAlbum(`한가위 ${c.n} 장원`, `한가위 재주 겨루기 ${c.n}에서 장원을 했다.`, MG_CG[c.id] ? "fcg_" + MG_CG[c.id] : "bg_장터"); } S.yfest = S.yfest || {}; S.yfest[S.year] = `${c.n} ${pos < 3 ? PRIZE[pos].n : "입상 못함"}`; sfx(pos === 0 ? "great" : pos < 3 ? "success" : "fail", .7);
+  const pos = rank.indexOf(me), beat = me.s > rv.s; S.rvMet = S.rvMet || {}; S.rvMet[c.rv] = 1; if (beat) { S.rvBeat = S.rvBeat || {}; S.rvBeat[c.rv] = (S.rvBeat[c.rv] || 0) + 1; } mlog("fest", {c: c.n, pos}); if (pos === 0) { cnt("festWin"); cnt("festWin_" + c.id); const LD = {si:"seon", gr:"songyun", ga:"hwang", mu:"kang", ch:"baram", mi:"all"}[c.id]; bondUp(LD, 2); addAlbum(`한가위 ${c.n} 장원`, `한가위 재주 겨루기 ${c.n}에서 장원을 했다.`, MG_CG[c.id] ? "fcg_" + MG_CG[c.id] : "bg_장터"); } S.yfest = S.yfest || {}; S.yfest[S.year] = `${c.n} ${pos < 3 ? PRIZE[pos].n : "입상 못함"}`; sfx(pos === 0 ? "great" : pos < 3 ? "success" : "fail", .7);
   let msg;
   if (pos < 3) { const P = Object.assign({}, PRIZE[pos], {m: Math.round(PRIZE[pos].m * (1 + yr * .35))}); S.money += P.m; for (const k in P.x) S[k] = clamp(S[k] + P.x[k], 0, MAX); S.ul = clamp(S.ul - 10, 0, 100);
     S.fame = (S.fame || 0) + (3 - pos); msg = `<b>${P.n}</b>이옵니다! 상금 <b>${P.m}냥</b>${Object.entries(P.x).map(([k, v]) => ` · ${STAT_KO[k]} +${v}`).join("")} · 스트레스 −10`; }
@@ -4066,7 +4114,7 @@ function fight(act){
     f.hp -= d; T.guard = false; log = crit ? `<b>회심의 일격!</b> ${d}만큼 때렸다! ` : `${d}만큼 때렸다. `;
     $("tripFoe").classList.remove("hit"); void $("tripFoe").offsetWidth; $("tripFoe").classList.add("hit"); }
   if (act === "def") { T.guard = true; log = "자세를 낮추고 막을 준비를 했다. "; }
-  if (f.hp <= 0) { S.money += f.gold; S.mu = clamp(S.mu + 3, 0, MAX); T.got.push(f.item); tripHud();
+  if (f.hp <= 0) { S.money += f.gold; S.mu = clamp(S.mu + 3, 0, MAX); T.got.push(f.item); if (f.item === "방망이파편") { S.relic = S.relic || []; if (!S.relic.includes("방망이파편")) S.relic.push("방망이파편"); kkUp(3); } tripHud();
     return tSay(log + `<b>${f.name}</b>을(를) 물리쳤다! (${f.gold}냥, ${f.item} 획득, 무예 +3)`, [["▶ 계속 간다", nextStep]]); }
   let hurt = Math.max(1, f.atk + rnd(0, 2) - defPow()); if (act === "def") hurt = Math.max(0, Math.round(hurt / 2));
   S.hp = clamp(S.hp - hurt, 0, 100); tripHud();
