@@ -159,7 +159,13 @@ html,body{margin:0;height:100%;background:#1a120c;color:var(--ink);font-family:"
 
 
 .map{position:absolute;inset:0;display:none}.map.show{display:block}
-.map img.m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#mapArt{position:absolute;left:0;top:0;width:100%;height:100%}
+.map img.m{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+#mcuts .mc{position:absolute;cursor:pointer;transform-origin:50% 85%;opacity:0;transition:transform .28s cubic-bezier(.3,1.6,.5,1),opacity .2s,filter .25s;
+  filter:drop-shadow(0 0 0 transparent)}
+#mcuts .mc img{width:100%;height:100%;display:block}
+#mcuts .mc.hot{opacity:1;transform:scale(1.09);z-index:2;
+  filter:drop-shadow(2.5px 0 0 #a23fd6) drop-shadow(-2.5px 0 0 #a23fd6) drop-shadow(0 2.5px 0 #a23fd6) drop-shadow(0 -2.5px 0 #a23fd6) drop-shadow(0 0 10px rgba(170,70,220,.75)) drop-shadow(0 8px 10px rgba(40,10,40,.45))}
 .pin{position:absolute;transform:translate(-50%,-100%);font:inherit;font-size:.9em;padding:.35em .9em;border-radius:99px;border:1px solid rgba(255,255,255,.7);background:rgba(155,44,44,.92);color:#fff;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);white-space:nowrap;backdrop-filter:blur(6px)}
 .pin.lock{background:rgba(70,60,52,.85)}
 .pin:hover{transform:translate(-50%,-112%)}
@@ -167,7 +173,7 @@ html,body{margin:0;height:100%;background:#1a120c;color:var(--ink);font-family:"
 .stage.playing .plan,.stage.playing .drawer{opacity:0;pointer-events:none}
 .stage.playing .side{pointer-events:none;opacity:.45}
 .stage.onmap .kk{left:7.5%;top:73%;height:22%}.stage.onmap .bubble{left:15%;top:auto;bottom:4%;max-width:32%}
-#pins{position:absolute;inset:0;z-index:7}
+#pins{position:absolute;inset:0;z-index:7;pointer-events:none}#pins .pin{pointer-events:auto}
 .stage.onmap .side button{font-size:.82em}.stage.onmap .side button>:not(.ring){}
 .stage.onmap .side button{text-shadow:none}.stage.onmap .side .lbl{background:rgba(30,16,10,.82);padding:.05em .55em;border-radius:99px}
 .play{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(20,10,4,.35)}
@@ -1098,12 +1104,13 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .vopts button:hover{background:rgba(255,216,140,.16);border-color:#f0c879;transform:translateX(.3em)}
 .vn.asking .vnext{display:none}.vn.asking{cursor:default}
 .vn .vch.L:not(.R){max-width:40%}
+.st.ins b{color:#f0c879}.st.ins i{background:linear-gradient(90deg,#9fd3a0,#e8f0b0)!important}.card .pos{color:#a8e6a0}
 </style>
 </head>
 <body>
 <div class="wrap"><div class="stage">
   <img class="bg" id="bg" alt="">
-  <div class="map" id="map"><img class="m" id="mapImg" alt=""><div id="pins"></div></div>
+  <div class="map" id="map"><div id="mapArt"><img class="m" id="mapImg" alt=""><div id="mcuts"></div></div><div id="pins"></div></div>
   <img class="girl" id="girl" alt="연화">
   <div class="vig"></div>
 
@@ -1274,15 +1281,15 @@ const ACTS = [
   {id:"gung", anim:"예법", age:16, tch:"김상궁", tline:"궁에서는 걸음 하나, 눈길 하나도 법도가 있느니라.", name:"궁중 예법", kind:"class", cost:10, bg:"bg_상궁처소", gain:{ye:16, mae:2}, side:{ul:16, hp:-3}},
   {id:"chim", anim:"침술", age:16, tch:"허의원", tline:"혈자리를 한 치만 틀려도 사람이 상한다. 정신 바짝 차려라.", name:"침술", kind:"class", cost:10, bg:"bg_약재상", gain:{ui:18}, side:{ul:16, hp:-4}},
   {id:"byeong", anim:"병법", age:16, tch:"강교관", tline:"싸움은 칼보다 머리로 이기는 것이오.", name:"병법", kind:"class", cost:8, bg:"bg_연습마당", gain:{mu:10, hak:8}, side:{ul:15, hp:-5}},
-  {id:"errand", anim:"심부름", tch:"허의원", tline:"이 약첩을 윗마을 김 진사 댁에 전해 다오.", name:"약방 심부름", kind:"job", pay:2, bg:"bg_약방", gain:{ui:5}, side:{ul:3, hp:-6}},
+  {id:"errand", anim:"심부름", tch:"허의원", tline:"이 약첩을 윗마을 김 진사 댁에 전해 다오.", name:"약방 심부름", kind:"job", pay:2, bg:"bg_약방", gain:{ui:5}, side:{ins:1, ul:3, hp:-6}},
   {id:"market", anim:"장사", tch:"방물장수", tline:"아가씨, 목청 좋게 손님 좀 불러 주시오!", name:"장터 장사", kind:"job", pay:5, bg:"bg_장터", gain:{sang:8}, side:{ul:5, hp:-4, ye:-1}},
-  {id:"tavern", age:12, anim:"주막", tch:"주모", tline:"어서 오시게! 국밥 두 그릇 날라 주게.", name:"주막 일", kind:"job", pay:8, bg:"bg_주막", gain:{sang:4, mae:2}, side:{ye:-4, mae:-1, ul:6, hp:-5}},
-  {id:"laundry", anim:"빨래", age:10, tch:"빨래터아낙들", tline:"얘, 방망이는 이렇게 두드리는 거란다!", name:"빨래터 일", kind:"job", pay:3, bg:"bg_빨래터", gain:{mae:1}, side:{ul:3, hp:-8, mae:-2}},
+  {id:"tavern", age:12, anim:"주막", tch:"주모", tline:"어서 오시게! 국밥 두 그릇 날라 주게.", name:"주막 일", kind:"job", pay:8, bg:"bg_주막", gain:{sang:4, mae:2}, side:{ins:-1, ye:-4, mae:-1, ul:6, hp:-5}},
+  {id:"laundry", anim:"빨래", age:10, tch:"빨래터아낙들", tline:"얘, 방망이는 이렇게 두드리는 거란다!", name:"빨래터 일", kind:"job", pay:3, bg:"bg_빨래터", gain:{mae:1}, side:{ins:1, ul:3, hp:-8, mae:-2}},
   {id:"copy", anim:"필사", age:12, tch:"서책방주인", tline:"한 글자라도 틀리면 품삯은 없소.", name:"서책 필사", kind:"job", pay:6, bg:"bg_서책방", gain:{hak:4}, side:{ul:6, hp:-2, mu:-1}},
   {id:"cloth", anim:"포목", age:14, tch:"포목점주인", tline:"비단은 손끝으로 살살 만지시오.", name:"포목점 점원", kind:"job", pay:9, bg:"bg_포목점", gain:{sang:6, ye:2}, side:{ul:5, hp:-3}},
   {id:"smith", anim:"대장간", age:14, tch:"대장장이", tline:"풀무질 멈추면 쇠가 식는다!", name:"대장간 일", kind:"job", pay:10, bg:"bg_대장간", gain:{mu:6}, side:{ul:5, hp:-12, mae:-4, ye:-2}},
   {id:"ledger", anim:"장부", age:16, tch:"황객주", tline:"이 장부, 셈이 하나도 안 맞는구먼. 맞춰 보게.", name:"객주 장부 정리", kind:"job", pay:14, bg:"bg_장부방", gain:{sang:10, hak:3}, side:{ul:8, hp:-3, mae:-1}},
-  {id:"gibang", age:16, risk:true, tch:"기방예인", tline:"오늘 연회는 큰 손님들이니, 가야금 소리 한 점 흐트러지면 안 된다.", name:"기방 연회 연주", kind:"job", pay:22, bg:"bg_잔칫집마당", anim:"가야금", gain:{gi:8, mae:4}, side:{ye:-8, ul:4, hp:-4}},
+  {id:"gibang", age:16, risk:true, tch:"기방예인", tline:"오늘 연회는 큰 손님들이니, 가야금 소리 한 점 흐트러지면 안 된다.", name:"기방 연회 연주", kind:"job", pay:22, bg:"bg_잔칫집마당", anim:"가야금", gain:{gi:8, mae:4}, side:{ins:-3, ye:-8, ul:4, hp:-4}},
   {id:"rest", name:"집에서 쉬기", kind:"rest", bg:"bg_연화방", anim:"집휴식", gain:{}, side:{hp:20, ul:-25}, kkl:"아씨가 이불 속에서 꼼짝도 안 하셨사옵니다. 푹 쉬셨사옵니다."},
   {id:"walk", name:"연못 정자 산책", kind:"rest", bg:"bg_연못정자", anim:"산책", gain:{mae:1}, side:{hp:8, ul:-20}, kkl:"연꽃 구경에 아씨 얼굴이 활짝 피셨사옵니다."},
   {id:"street", name:"저잣거리 구경", kind:"rest", cost:3, bg:"bg_저잣거리", anim:"구경", gain:{sang:1}, side:{ul:-30}, kkl:"엿 하나에 노리개 구경까지! 아씨 기분이 하늘을 찌르옵니다."},
@@ -1301,9 +1308,10 @@ ACTS.forEach(a => { if (a.kind !== "class") return; for (const k in a.gain) a.ga
 
 const SLOT_NAMES = ["첫째 주","둘째 주","셋째 주","넷째 주"];
 const GLYPH = {sanhak:"算", seoye:"筆", jasu:"繡", geom:"劍", chum:"舞", si:"詩", gung:"宮", chim:"鍼", byeong:"兵", laundry:"濯", copy:"書", cloth:"緞", smith:"鐵", ledger:"帳", gibang:"妓", errand:"藥", market:"市", tavern:"酒", rest:"休", walk:"蓮", street:"街", boat:"舟", valley:"溪", sea:"海"};
-const STAT_KO = {hak:"학문", ye:"예절", gi:"기예", ui:"의술", mu:"무예", sang:"상재", mae:"매력", hp:"체력", ul:"스트레스"};
+const STAT_KO = {hak:"학문", ye:"예절", gi:"기예", ui:"의술", mu:"무예", sang:"상재", mae:"매력", hp:"체력", ul:"스트레스", ins:"인성"};
+const CAP100 = k => k === "hp" || k === "ul" || k === "ins";
 const gainText = a => { const g = Object.entries(a.gain).map(([k, v]) => `${STAT_KO[k]} +${v}`);
-  if (a.side.ul) g.push(`스트레스 ${a.side.ul > 0 ? "+" : "−"}${Math.abs(a.side.ul)}`); if (a.kind === "rest" && a.side.hp) g.push(`체력 +${a.side.hp}`); for (const k of ["mae","ye","mu","hak","gi"]) if (a.side[k] < 0) g.push(`<span class="neg">${STAT_KO[k]} ${a.side[k]}</span>`); if (a.kind !== "rest" && a.side.hp <= -8) g.push(`<span class="neg">체력 ${a.side.hp}</span>`); if (a.pay) g.push(`+${a.pay}냥`); if (a.kind !== "rest" && typeof S !== "undefined" && S) g.push(`<span class="neg">실패 ${Math.round(odds(a).failP * 100)}%</span>`); return g.join(" · "); };
+  if (a.side.ul) g.push(`스트레스 ${a.side.ul > 0 ? "+" : "−"}${Math.abs(a.side.ul)}`); if (a.kind === "rest" && a.side.hp) g.push(`체력 +${a.side.hp}`); if (a.side.ins) g.push(`<span class="${a.side.ins < 0 ? "neg" : "pos"}">인성 ${a.side.ins > 0 ? "+" : ""}${a.side.ins}</span>`); for (const k of ["mae","ye","mu","hak","gi"]) if (a.side[k] < 0) g.push(`<span class="neg">${STAT_KO[k]} ${a.side[k]}</span>`); if (a.kind !== "rest" && a.side.hp <= -8) g.push(`<span class="neg">체력 ${a.side.hp}</span>`); if (a.pay) g.push(`+${a.pay}냥`); if (a.kind !== "rest" && typeof S !== "undefined" && S) g.push(`<span class="neg">실패 ${Math.round(odds(a).failP * 100)}%</span>`); return g.join(" · "); };
 
 let S;
 window.__ev = c => eval(c);
@@ -1371,7 +1379,8 @@ function wearWarn(){ invFix(); const se = SEASON(S.month), wc = wearC(); if (wc.
 function renderStats(){
   const rows = STATS.map(([n,k]) => `<div class="st"><b>${n}</b><span><i style="width:${S[k]/MAX*100}%"></i></span><em>${S[k]}</em></div>`).join("")
   ;
-  $("statList").innerHTML = rows; $("money").textContent = S.money + "냥";
+  if (S.ins == null) S.ins = 50;
+  $("statList").innerHTML = rows + `<div class="st ins"><b>인성</b><span><i style="width:${S.ins}%"></i></span><em>${S.ins}</em></div>`; $("money").textContent = S.money + "냥";
   $("hpBar").style.width = S.hp + "%"; $("hpNum").textContent = S.hp; $("ulBar").style.width = S.ul + "%"; $("ulNum").textContent = S.ul;
   $("date").textContent = `${S.year}년차 · ${S.month}월 · ${SEASON(S.month)} · ${TIMES[S.time || 0]}`; applyTime(); $("ageNum").textContent = S.age;
   $("girl").src = ageImg();
@@ -1406,12 +1415,25 @@ function applyTime(){ const s = document.querySelector(".stage"); s.dataset.time
   s.classList.toggle("realtime", !!ts && k.endsWith(ts)); $("kkBody").src = (S.time === 3 && IMG.kk_sleepy) || IMG.kk_full; }
 function outing(){ if ((S.time || 0) >= 3) { kkSay("걱정", "아씨, 벌써 <b>밤</b>이옵니다. 밤길은 위험하오니 오늘은 집에 계시지요. <b>이번 달 시작</b>을 누르시면 새 아침이 밝사옵니다."); if (view !== "home") setView("home"); return false; } return true; }
 function passTime(){ S.time = Math.min(3, (S.time || 0) + 1); save(); renderStats(); if (S.time === 3) setTimeout(() => kkSay("걱정", "해가 졌사옵니다. 이제 <b>밤</b>이라 바깥 나들이는 어렵사옵니다."), 400); }
+const MAPCUT = {"궁궐": [37.68, 6.38, 24.16, 20.09, "궁궐"], "서당": [19.98, 34.75, 15.97, 15.2, "서당"], "규방": [6.22, 45.59, 12.68, 11.37, "규방"], "장터": [39.95, 45.91, 18.0, 21.89, "장터"], "약방": [61.96, 48.99, 14.0, 14.98, "약방"], "활터": [68.54, 31.77, 18.18, 17.43, "활터"], "주막": [18.96, 63.97, 16.03, 17.96, "주막"], "빨래터": [73.98, 70.35, 11.12, 13.6, "빨래터"], "저잣거리 상점": [57.95, 32.09, 8.13, 10.84, "저잣거리"], "성문 · 팔도로": [44.26, 77.05, 12.98, 20.94, "성문"]};
+// 지도 그림을 object-fit:cover 와 똑같이 맞춰서 건물 조각이 제자리에 오게
+function fitArt(){ const box = $("map"), im = $("mapImg"), a = $("mapArt"); const iw = im.naturalWidth || 1672, ih = im.naturalHeight || 941;
+  const W = box.clientWidth, H = box.clientHeight, s = Math.max(W / iw, H / ih), w = iw * s, h = ih * s;
+  Object.assign(a.style, {width: w + "px", height: h + "px", left: (W - w) / 2 + "px", top: (H - h) / 2 + "px"}); }
+window.addEventListener("resize", fitArt); document.addEventListener("load", e => { if (e.target.id === "mapImg") fitArt(); }, true);
+const hotCut = (i, on) => { const c = document.querySelector(`#mcuts .mc[data-i="${i}"]`); if (c) c.classList.toggle("hot", on); };
+document.addEventListener("pointerover", e => { const p = e.target.closest("#pins .pin, #mcuts .mc"); document.querySelectorAll("#mcuts .mc.hot").forEach(x => { if (!p || x.dataset.i !== p.dataset.i) x.classList.remove("hot"); }); if (p) hotCut(p.dataset.i, true); });
+document.addEventListener("click", e => { const c = e.target.closest("#mcuts .mc"); if (c) { const pin = document.querySelector(`#pins .pin[data-i="${c.dataset.i}"]`); if (pin) pin.click(); } });
 function setView(v){
   view = v; const stage = document.querySelector(".stage");
   stage.classList.toggle("onmap", v !== "home"); $("map").classList.toggle("show", v !== "home"); $("bg").style.opacity = v === "home" ? 1 : 0;
   document.querySelectorAll("#menu button").forEach(b => b.setAttribute("aria-current", b.dataset.v === v));
   if (v === "home") { report(); return; }
   const m = MAPS[v]; $("mapImg").src = (S.time === 2 && IMG[m.img + "_저녁"]) || IMG[m.img];
+  const ev = S.time === 2 ? "_저녁" : "";
+  $("mcuts").innerHTML = v !== "hanyang" ? "" : m.pins.map((p, i) => { const c = MAPCUT[p.n]; if (!c || !IMG["mc_" + c[4]]) return "";
+    return `<div class="mc" data-i="${i}" style="left:${c[0]}%;top:${c[1]}%;width:${c[2]}%;height:${c[3]}%"><img src="${IMG["mc_" + c[4] + ev] || IMG["mc_" + c[4]]}" alt=""></div>`; }).join("");
+  fitArt();
   $("pins").innerHTML = m.pins.map((p, i) => {
     const locked = p.ok && !p.ok();
     return `<button class="pin ${locked ? "lock" : ""}" data-i="${i}" style="left:${p.x}%;top:${p.y}%">${p.n}</button>`;
@@ -1492,7 +1514,7 @@ function choose(title, html, opts){ $("cT").textContent = title; $("cSub").textC
   $("cO").innerHTML = opts.map((o, i) => `<button data-i="${i}" ${o.ok === false ? "disabled" : ""}><b>${o.t}</b>${o.s ? `<small>${o.s}</small>` : ""}</button>`).join("");
   $("cO").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; $("choice").classList.remove("show"); opts[+b.dataset.i].f(); if (S.festArm && festDue()) setTimeout(openFest, 900); };
   $("choice").classList.add("show"); }
-const bump = (o) => { for (const k in o) { if (k === "money") S.money += o[k]; else if (k === "hp" || k === "ul") S[k] = clamp(S[k] + o[k], 0, 100); else S[k] = clamp(S[k] + o[k], 0, MAX); } save(); renderStats(); renderPlan(); };
+const bump = (o) => { for (const k in o) { if (k === "money") S.money += o[k]; else if (CAP100(k)) S[k] = clamp((S[k] ?? 50) + o[k], 0, 100); else S[k] = clamp(S[k] + o[k], 0, MAX); } save(); renderStats(); renderPlan(); };
 function monthEvents(bday){
   if (!S.setup) return false;
   if (!bday && festDue()) { setTimeout(openFest, 300); return true; }
@@ -1894,7 +1916,7 @@ $("opts").addEventListener("click", e => {
 });
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const LABEL = {hak:"학문", ye:"예절", gi:"기예", ui:"의술", mu:"무예", sang:"상재", mae:"매력", hp:"체력", ul:"스트레스"};
+const LABEL = {hak:"학문", ye:"예절", gi:"기예", ui:"의술", mu:"무예", sang:"상재", mae:"매력", hp:"체력", ul:"스트레스", ins:"인성"};
 
 function teacherSay(n, t){ const e = $("tsay"); e.innerHTML = `<b>${n}</b>${t}`; e.className = "tsay"; void e.offsetWidth; e.className = "tsay show"; }
 async function sickScene(i){
@@ -1963,7 +1985,7 @@ async function runSlot(i){
   const mul = result === "great" ? 1.5 : result === "fail" ? 0.5 : 1;
   const lines = [];
   for (const [k, v] of Object.entries(a.gain)) { const d = Math.round(v * mul); S[k] = clamp(S[k] + d, 0, MAX); lines.push([k, d]); }
-  for (const [k, v] of Object.entries(a.side)) { S[k] = clamp(S[k] + v, k === "hp" || k === "ul" ? 0 : 0, k === "hp" || k === "ul" ? 100 : MAX); lines.push([k, v]); }
+  for (const [k, v] of Object.entries(a.side)) { S[k] = clamp((S[k] ?? 50) + v, 0, CAP100(k) ? 100 : MAX); lines.push([k, v]); }
   if (a.cost) { S.money -= a.cost; lines.push(["money", -a.cost]); }
   if (a.pay) { const p = Math.round(a.pay * (result === "great" ? 1.5 : result === "fail" ? 0.5 : 1)); S.money += p; lines.push(["money", p]); }
   if (a.risk) S.gibang = (S.gibang || 0) + 1;
@@ -1974,11 +1996,11 @@ async function runSlot(i){
   showImpact(cls);
   if (result === "fail") { const scn = document.querySelector(".scene"); scn.classList.remove("shake"); void scn.offsetWidth; scn.classList.add("shake"); }
   const U3 = {money:"coin", hp:"health", ul:"anger"};
-  const GL = {hak:"學", ye:"禮", gi:"藝", ui:"醫", mu:"武", sang:"商", mae:"魅", hp:"力", ul:"火", money:"錢"};
+  const GL = {ins:"仁", hak:"學", ye:"禮", gi:"藝", ui:"醫", mu:"武", sang:"商", mae:"魅", hp:"力", ul:"火", money:"錢"};
   const head = {great:"대성공", ok:"결과", fail:"실패", rest:"휴식"}[cls];
   $("res").innerHTML = `<div class="rh"><span>${head}</span>${a.name} 결과</div>` + lines.map(([k, d], j) => {
     const good = k === "ul" ? d < 0 : d > 0;
-    const mx = k === "hp" || k === "ul" ? 100 : MAX, after = k === "money" ? 0 : S[k], before = clamp(after - d, 0, mx);
+    const mx = CAP100(k) ? 100 : MAX, after = k === "money" ? 0 : S[k], before = clamp(after - d, 0, mx);
     const lo = Math.min(before, after) / mx * 100, w = Math.max(Math.abs(after - before) / mx * 100, 1.2);
     const bar = k === "money" ? `<span class="rb money">${S.money}냥 남음</span>`
       : `<span class="rb"><i style="width:${lo}%"></i><i class="g ${good ? "" : "bad"}" style="left:${lo}%;width:${w}%"></i></span>`;
@@ -2020,6 +2042,7 @@ function endMonth(msg, sick){
   if (wc.season !== se && wc.season !== "사철") { const opp = OPP[se] === wc.season, dh = opp ? 15 : 6, du = opp ? 12 : 5;
     S.hp = clamp(S.hp - dh, 0, 100); S.ul = clamp(S.ul + du, 0, 100);
     pen += ` 그런데 철에 안 맞는 옷 때문에 ${opp ? (se === "겨울" ? "고뿔이 드셨사옵니다" : "더위를 드셨사옵니다") : "몸이 찌뿌둥하시옵니다"} (체력 −${dh}, 스트레스 +${du}).`; }
+  if (S.ul >= 80) { S.ins = clamp((S.ins ?? 50) - 2, 0, 100); pen += " 스트레스 때문에 짜증이 늘어 <b>인성 −2</b>."; }
   S.money += 5; S.month++;
   if (S.month > 12) { S.month = 1; S.year++; }
   const bday = S.month === (S.bm || 3);
@@ -2040,9 +2063,9 @@ const LEADS = {
     ev:[
       {need:{gi:120}, lines:["장터 한켠, 젊은 화원이 그림 몇 폭을 펼쳐 놓았다.", "송윤: 지나가는 길이오? …이 그림, 그대 눈엔 무엇으로 보이오?"],
        ch:[["학이 구름 위를 나는데… 어딘가 쓸쓸해 보여요.",4,"…쓸쓸함을 보는 눈이라. 그런 말은 처음 들어 보오."],["먹의 농담이 참 고와요.",2,"허, 그림을 좀 아는구려."],["얼마예요? 제일 비싼 걸로 살게요.",0,"…그림을 값으로만 보는구려."],["학이 왜 이렇게 작아요?",-1,"작게 그려야 하늘이 넓어 보이는 법이오."],["제가 그려도 이것보단 잘 그리겠어요.",-3,"그럼 그대가 그리시오. (붓을 거둔다)"]]},
-      {need:{gi:300, mae:100}, aff:8, lines:["갑자기 장대비가 쏟아진다. 송윤이 그림을 끌어안고 허둥댄다.", "송윤: 이런, 그림이 다 젖겠소!"],
+      {need:{gi:300, mae:100, ins:50}, aff:8, lines:["갑자기 장대비가 쏟아진다. 송윤이 그림을 끌어안고 허둥댄다.", "송윤: 이런, 그림이 다 젖겠소!"],
        ch:[["(치마폭을 펼쳐 그림 위를 가려 준다)",4,"…그대 옷이 다 젖잖소. 이 은혜를 어찌 갚나."],["저쪽 처마 밑으로 옮겨요!",2,"고맙소, 서두릅시다!"],["젖으면 다시 그리면 되잖아요.",0,"…어떤 그림은 다시는 못 그리오."],["(제 우산만 챙겨 쓴다)",-1,"……."],["이래서 떠돌이는 안 돼요.",-3,"그렇소. 떠돌이라 이리 사오."]]},
-      {need:{gi:450, mae:160}, aff:16, age:19, lines:["해 질 녘, 송윤이 말없이 그림 한 폭을 내민다. 그림 속에는 {N}의 얼굴이 있다.", "송윤: 이 그림만은 팔 수가 없소. 이제 떠돌지 않으려 하오. 내 곁에… 있어 주겠소?"],
+      {need:{gi:450, mae:160, ins:65}, aff:16, age:19, lines:["해 질 녘, 송윤이 말없이 그림 한 폭을 내민다. 그림 속에는 {N}의 얼굴이 있다.", "송윤: 이 그림만은 팔 수가 없소. 이제 떠돌지 않으려 하오. 내 곁에… 있어 주겠소?"],
        ch:[["평생 그대 그림 옆에 있을게요.",4,"…그 말, 붓끝에 새겨 두겠소."],["저도 그대 곁이 좋아요. 다만 천천히요.",2,"기다리겠소. 그림 말리듯 천천히."],["그 그림, 저 주시면 생각해 볼게요.",0,"…그림만 가져가면 어쩌오."],["떠도는 사람은 또 떠나잖아요.",-1,"…그렇게 보였구려."],["화원과는 혼인 못 해요.",-3,"(그림을 다시 말아 쥔다)"]]}
     ]},
   hwang:{name:"황도현", tag:"상단 행수의 아들", img:"t_상단행수아들", bg:"bg_주막", place:"주막", times:[1,2], k:"sang",
@@ -2051,9 +2074,9 @@ const LEADS = {
     ev:[
       {need:{sang:120}, lines:["주막 툇마루, 비단옷 도령이 장부를 들고 끙끙대고 있다.", "황도현: 거기 아가씨, 이 장부 셈이 맞는지 봐 주겠소? 다들 못 맞추더군."],
        ch:[["탁주 값에서 세 냥이 비네요. 외상 장부랑 겹쳐 적혔어요.",4,"…! 정말이군. 그대, 셈이 보통이 아니구려."],["제가 한 줄씩 다시 셈해 볼게요.",2,"고맙소. 천천히 보시오."],["주모님께 여쭤보면 되잖아요.",0,"…그게 제일 쉬운 길이긴 하오."],["셈은 머리 아파요.",-1,"허허, 그렇소?"],["남의 장부를 왜 보세요? 수상해요.",-3,"…내 집 장부요."]]},
-      {need:{sang:300, hak:100}, aff:8, lines:["황도현: 아버지 상단이 청나라 비단을 들이려는데 값이 너무 비싸오. 그대라면 어찌하겠소?"],
+      {need:{sang:300, hak:100, ins:40}, aff:8, lines:["황도현: 아버지 상단이 청나라 비단을 들이려는데 값이 너무 비싸오. 그대라면 어찌하겠소?"],
        ch:[["다른 상단들과 함께 사서 값을 깎아요.",4,"함께 사면 흥정이 세지지…! 아버지께 아뢰겠소."],["한꺼번에 말고 조금씩 들여와 보셔요.",2,"흠, 위험은 줄겠구려."],["비단 대신 무명을 팔면 어때요?",0,"…그건 다른 장사지."],["그냥 비싸게 팔면 되죠.",-1,"그럼 아무도 안 사오."],["도련님은 아버지 돈으로 장사하시잖아요.",-3,"…아픈 데를 찌르는구려."]]},
-      {need:{sang:450, hak:160}, aff:16, age:19, lines:["달 밝은 밤, 황도현이 장부 대신 작은 노리개를 내민다.", "황도현: 내 상단, 같이 꾸려 가 주겠소? 장부 말고… 평생을."],
+      {need:{sang:450, hak:160, ins:55}, aff:16, age:19, lines:["달 밝은 밤, 황도현이 장부 대신 작은 노리개를 내민다.", "황도현: 내 상단, 같이 꾸려 가 주겠소? 장부 말고… 평생을."],
        ch:[["셈 틀리면 혼날 줄 아세요. …좋아요.",4,"하하! 평생 그대에게 셈을 배우겠소."],["생각할 시간을 조금만 주셔요.",2,"얼마든지 기다리겠소."],["장사보다 사람이 먼저라면요.",0,"…물론이오. 그런데 대답은?"],["지참금은 얼마나 주실 건데요?",-1,"……장사꾼 딸 같구려."],["상인 집안은 싫어요.",-3,"(노리개를 거둔다)"]]}
     ]},
   kang:{name:"강휘", tag:"내금위 무관", img:"t_내금위무관", bg:"bg_활터", place:"활터", times:[0], k:"mu",
@@ -2062,9 +2085,9 @@ const LEADS = {
     ev:[
       {need:{mu:120}, lines:["새벽 활터. 젊은 무관의 화살이 과녁을 살짝 빗나간다.", "강휘: …보았소? 못 본 걸로 해 주시오."],
        ch:[["바람이 갑자기 꺾였잖아요. 다음 살은 맞을 거예요.",4,"…바람을 읽을 줄 아는구려. 보통 눈이 아니오."],["아무한테도 말 안 할게요.",2,"고맙소."],["저도 한번 쏴 봐도 돼요?",0,"…활은 장난감이 아니오."],["(웃음을 참지 못한다)",-1,"……."],["내금위가 그것도 못 맞혀요?",-3,"(말없이 활을 거둔다)"]]},
-      {need:{mu:300, ye:100}, aff:8, lines:["강휘: 검을 좀 쓴다 들었소. 한 수 겨뤄 보겠소?"],
+      {need:{mu:300, ye:100, ins:50}, aff:8, lines:["강휘: 검을 좀 쓴다 들었소. 한 수 겨뤄 보겠소?"],
        ch:[["봐주지 마셔요. 저도 안 봐드려요.",4,"(대련 끝) …졌소. 이리 즐거운 패배는 처음이오."],["가르쳐 주시는 거라면 좋아요.",2,"좋소. 발부터 다시 봅시다."],["다치면 책임지셔야 해요.",0,"…목검이오."],["여자가 무슨 검이에요, 그쵸?",-1,"그대가 그리 말하면 안 되지."],["내금위가 별거예요?",-3,"…그럼 겨룰 것도 없겠구려."]]},
-      {need:{mu:450, ye:160}, aff:16, age:19, lines:["강휘가 처음으로 갑옷을 벗고 활터에 섰다.", "강휘: 전하를 지키는 것이 내 일이었소. 이제는… 그대를 지키고 싶소."],
+      {need:{mu:450, ye:160, ins:65}, aff:16, age:19, lines:["강휘가 처음으로 갑옷을 벗고 활터에 섰다.", "강휘: 전하를 지키는 것이 내 일이었소. 이제는… 그대를 지키고 싶소."],
        ch:[["그럼 저는 그대 등을 지킬게요.",4,"…하하. 든든하구려. 평생 맡기겠소."],["지켜 주는 건 싫어요. 나란히 서 줘요.",2,"…그대답구려. 그리하겠소."],["…제가 더 강한데요?",0,"그건 다음 대련에서 가립시다."],["녹봉은 넉넉하세요?",-1,"……."],["무관은 언제 다칠지 몰라 싫어요.",-3,"…그렇소. 그대 말이 옳소."]]}
     ]},
   seon:{name:"이선", tag:"서당가의 선비", img:"t_세자_잠행", bg:"bg_서당", place:"서당", times:[1], k:"hak",
@@ -2073,9 +2096,9 @@ const LEADS = {
     ev:[
       {need:{bal:60}, lines:["서당 담장 밖, 부채를 든 선비가 책을 읽다 고개를 든다.", "이선: 그대는 이 구절을 어찌 읽소? '백성은 물이요, 임금은 배다.'"],
        ch:[["물은 배를 띄우기도, 뒤집기도 한다는 뜻이지요.",4,"…! 그대, 어디서 공부했소?"],["임금도 백성을 두려워해야 한다는 말 같아요.",2,"옳소. 그 마음이 중하지."],["배가 물에 뜨니 당연한 말이네요.",0,"허허… 그렇게 읽을 수도 있겠구려."],["임금 이야기를 함부로 하시면 잡혀가요!",-1,"…그건 그렇소. 하하."],["어려운 건 모르겠어요. 재미없어요.",-3,"(책장을 덮는다)"]]},
-      {need:{bal:150}, aff:8, lines:["이선: 만일 그대가 고을 원님이라면, 흉년에 무엇부터 하겠소?"],
+      {need:{bal:150, ins:60}, aff:8, lines:["이선: 만일 그대가 고을 원님이라면, 흉년에 무엇부터 하겠소?"],
        ch:[["창고를 열어 굶는 이부터 먹이고, 내년 씨앗은 따로 지키겠어요.",4,"…씨앗까지라. 조정 대신들보다 낫구려."],["세금부터 깎아 주겠어요.",2,"좋은 생각이오. 그다음은?"],["임금님께 상소부터 올리겠어요.",0,"…상소가 닿기 전에 백성은 굶소."],["부잣집 곳간을 열게 하겠어요.",-1,"흠, 다툼이 날 텐데."],["저는 원님 될 일 없는데요?",-3,"…그렇구려."]]},
-      {need:{bal:220}, aff:16, age:19, lines:["이선이 부채를 접고 정색한다.", "이선: 실은… 나는 이 나라의 세자요. 그래도 내 곁에 서 주겠소?"],
+      {need:{bal:220, ins:80}, aff:16, age:19, lines:["이선이 부채를 접고 정색한다.", "이선: 실은… 나는 이 나라의 세자요. 그래도 내 곁에 서 주겠소?"],
        ch:[["세자시든 선비시든, 제가 아는 그 분이면 돼요.",4,"…고맙소. 궁에서도 그 말을 잊지 않겠소."],["궁은 무섭지만… 함께라면요.",2,"내가 곁에 있겠소."],["그럼 저 세자빈 되는 거예요?!",0,"…하하, 그게 먼저요?"],["속이셨군요.",-1,"미안하오. 그럴 수밖에 없었소."],["궁은 싫어요.",-3,"……알겠소."]]}
     ]},
   baram:{name:"바람", tag:"정체 모를 사내", img:"t_의적두령", bg:"bg_빨래터", place:"빨래터", times:[2], k:"mae",
@@ -2084,9 +2107,9 @@ const LEADS = {
     ev:[
       {need:{mae:120}, lines:["해 질 녘 빨래터, 팔에 피가 밴 사내가 바위 뒤에 숨어 있다.", "바람: 쉿… 날 못 본 걸로 해 주시오."],
        ch:[["(말없이 천을 찢어 상처를 묶어 준다)",4,"…겁도 없구려. 고맙소. 이 은혜는 잊지 않겠소."],["포졸들이 오기 전에 저쪽 길로 가세요.",2,"…눈치가 빠르구려."],["무슨 죄를 지으셨는데요?",0,"그건 모르는 게 좋소."],["돈 주시면 모른 척할게요.",-1,"허, 맹랑하구려."],["(소리를 지른다)",-3,"(사내가 바람처럼 사라졌다)"]]},
-      {need:{mae:300, mu:100}, aff:8, lines:["바람: 탐관오리 곳간을 털어 굶는 마을에 나눴소. 그대도 나를 도둑이라 부르겠소?"],
+      {need:{mae:300, mu:100, ins:65}, aff:8, lines:["바람: 탐관오리 곳간을 털어 굶는 마을에 나눴소. 그대도 나를 도둑이라 부르겠소?"],
        ch:[["법은 어겼어도, 마음까지 도둑은 아니에요.",4,"…그 말 한마디면 되었소."],["다음엔 다치지 마셔요.",2,"…약속은 못 하오. 그래도 고맙소."],["저도 같이 할래요!",0,"…그대까지 위험해질 순 없소."],["도둑은 도둑이에요.",-1,"그렇소. 틀린 말은 아니지."],["관아에 알리겠어요.",-3,"(차가운 눈빛만 남기고 사라진다)"]]},
-      {need:{mae:450, mu:160}, aff:16, age:19, lines:["바람이 칼을 바위 위에 내려놓는다.", "바람: 이제 칼을 놓으려 하오. 저 산 너머 작은 마을에서… 그대와 살고 싶소."],
+      {need:{mae:450, mu:160, ins:85}, aff:16, age:19, lines:["바람이 칼을 바위 위에 내려놓는다.", "바람: 이제 칼을 놓으려 하오. 저 산 너머 작은 마을에서… 그대와 살고 싶소."],
        ch:[["그 마을에서 같이 밭 갈아요.",4,"…하하. 내 평생 제일 큰 도둑질은 그대 마음이구려."],["약속해요. 다시는 칼 들지 않기로.",2,"약속하오."],["산골은 심심할 것 같은데…",0,"…심심하지 않게 해 주겠소."],["곳간에서 턴 돈은 남았어요?",-1,"……하나도 없소."],["죄인과는 혼인 못 해요.",-3,"(칼을 다시 집어 든다)"]]}
     ]},
   seojin:{name:"서진", tag:"허름한 차림의 선비", img:"t_암행어사", bg:"bg_약방", place:"약방", times:[0,1], k:"ye",
@@ -2095,9 +2118,9 @@ const LEADS = {
     ev:[
       {need:{ye:120}, lines:["약방 앞, 해진 도포의 선비가 약값을 깎으려 한다.", "서진: 약값이 조금 모자라오. 이 부채라도 맡기면 안 되겠소?"],
        ch:[["(제 돈을 조금 보태 드리고 공손히 인사한다)",4,"…이리 고운 마음은 오랜만이오. 꼭 갚겠소."],["의원 어른께 사정을 여쭤 볼게요.",2,"고맙소, 아가씨."],["그 부채, 비싸 보이는데 팔면 되잖아요.",0,"…이건 팔 수 없는 물건이오."],["(못 본 척 지나간다)",-1,"……."],["돈도 없으면서 약방엔 왜 오셨어요?",-3,"…그러게 말이오."]]},
-      {need:{ye:300, hak:100}, aff:8, lines:["서진: 그대 고을 사또는 백성들 평이 어떻소?"],
+      {need:{ye:300, hak:100, ins:65}, aff:8, lines:["서진: 그대 고을 사또는 백성들 평이 어떻소?"],
        ch:[["제가 본 것만 말씀드릴게요. 소문은 소문일 뿐이니까요.",4,"…신중하구려. 그런 말이 제일 믿을 만하오."],["세금이 무겁다는 말이 많아요.",2,"흠, 그렇군."],["그런 걸 왜 물으세요? 혹시 염탐꾼이세요?",0,"하하… 날카롭구려."],["사또 욕하면 큰일 나요.",-1,"그대가 무서워하는 걸 보니 알겠소."],["몰라요, 관심 없어요.",-3,"…그렇소."]]},
-      {need:{ye:450, hak:160}, aff:16, age:19, lines:["서진이 품에서 마패를 꺼내 보인다.", "서진: 임무가 끝났소. 이제 한양에 머물려 하오… 그대 곁에."],
+      {need:{ye:450, hak:160, ins:85}, aff:16, age:19, lines:["서진이 품에서 마패를 꺼내 보인다.", "서진: 임무가 끝났소. 이제 한양에 머물려 하오… 그대 곁에."],
        ch:[["어사님의 다음 길도 곁에서 지켜볼게요.",4,"…그 말을 듣고 싶어 한양에 돌아왔소."],["저도 함께 고을을 돌아보고 싶어요.",2,"그것도 좋겠구려."],["역시 그 부채가 수상했어요!",0,"하하, 들켰구려. 그래서 대답은?"],["출세하셨네요? 그럼 좋아요.",-1,"……."],["신분을 속이셨다니 실망이에요.",-3,"…미안하오."]]}
     ]}
 };
@@ -2161,14 +2184,14 @@ const TOWNV = {
   장터:[
     {npc:"보부상", L:[["보부상","아씨! 저 멀리 동래에서 온 참빗이오. 구경만 해도 돈 안 받소!"],["me","우와, 빗살이 정말 고와요."],["보부상","눈썰미가 있구먼. 장사꾼 흥정 하나 알려 드리리다. 먼저 값을 부르는 쪽이 지는 거요."],["","흥정 요령을 하나 배웠다."]], e:{sang:1}},
     {npc:"방물장수", L:[["방물장수","아씨, 오늘 새로 들어온 댕기 좀 보시오. 금박이 번쩍번쩍하지요?"],["me","에구… 오늘은 돈이 없어서요."],["방물장수","구경은 공짜요! 대신 다음엔 꼭 들르시오."],["","고운 물건 구경에 마음이 들떴다."]], e:{ul:-3}},
-    {npc:"", L:[["","장터 사람들 발밑에서 뭔가가 반짝인다."],["me","어? 엽전이다!"],["","주인을 찾아봤지만 아무도 없다. 엽전 한 닢을 주웠다."]], e:{money:1}}],
+    {npc:"", L:[["","장터 사람들 발밑에서 뭔가가 반짝인다."],["me","어? 엽전이다!"],["","주인을 찾아 한참을 돌아다녔다. 엿장수 할아버지 것이었다!"],["","할아버지가 고맙다며 엿 한 가락을 쥐여 주셨다."]], e:{ins:2, ul:-2}}],
   주막:[
     {npc:"주모", L:[["주모","아이고, 아씨가 이런 데는 웬일이오? 국밥 한 숟갈 맛보고 가시오."],["me","후… 뜨끈하고 맛있어요!"],["주모","그렇지? 고단한 날엔 국밥이 보약이오."]], e:{hp:3}},
     {npc:"황객주", L:[["황객주","팔도를 돌아 보니 말이오, 평양 냉면이 그리 시원하더이다."],["me","평양은 얼마나 멀어요?"],["황객주","걸어서 보름이오. 언제 아씨도 팔도 유람 한번 해 보시오."],["","나그네의 팔도 이야기를 들었다."]], e:{hak:1}},
     {npc:"주모", L:[["","술 취한 손님이 비틀거리며 시비를 건다."],["me","(못 들은 척 얼른 자리를 뜨자…)"],["주모","이놈! 어디 아씨한테 술주정이야!"],["","놀란 가슴이 한참 쿵쾅거렸다."]], e:{ul:3}}],
   활터:[
     {npc:"최사범", L:[["최사범","활은 팔이 아니라 등으로 당기는 것이다."],["me","등으로요?"],["최사범","그래. 어깨를 펴고, 숨을 고르고… 놓아라."],["","시위 당기는 법을 배웠다."]], e:{mu:1}},
-    {npc:"강교관", L:[["강교관","구경 왔느냐? 마침 잘 왔다. 화살 줍는 것 좀 거들어 주겠느냐."],["me","네! 맡겨 주셔요!"],["","화살을 줍느라 온몸에 땀이 났다."]], e:{hp:-2, mu:1}},
+    {npc:"강교관", L:[["강교관","구경 왔느냐? 마침 잘 왔다. 화살 줍는 것 좀 거들어 주겠느냐."],["me","네! 맡겨 주셔요!"],["","화살을 줍느라 온몸에 땀이 났다."]], e:{hp:-2, mu:1, ins:1}},
     {npc:"", L:[["","팽— 탁! 화살이 과녁에 꽂히는 소리가 시원하다."],["me","속이 다 후련해요!"]], e:{ul:-3}}],
   서당:[
     {npc:"김훈장", L:[["김훈장","담장 밖에서 엿듣는 게 누구냐? …허허, 아씨로구나."],["me","죄송해요, 글 읽는 소리가 좋아서요."],["김훈장","배우고 싶은 마음은 죄가 아니지. 오늘 구절은 '학이시습지'니라. 배우고 때때로 익히면…"],["me","…또한 기쁘지 아니한가!"],["김훈장","허허, 제법이구나!"]], e:{hak:1}},
@@ -2176,16 +2199,16 @@ const TOWNV = {
     {npc:"", L:[["","담장 너머 글 읽는 소리가 자장가처럼 들린다…"],["me","(꾸벅… 꾸벅…)"],["","깜빡 졸고 말았다."]], e:{}}],
   빨래터:[
     {npc:"빨래터아낙들", L:[["아낙들","얘, 들었어? 윗마을 김진사 댁 며느리가 글쎄…"],["me","(귀를 쫑긋 세운다)"],["아낙들","어머, 아씨! 이건 비밀이야~ 호호호!"],["","동네 소문을 실컷 들었다."]], e:{ul:-3}},
-    {npc:"빨래터아낙들", L:[["아낙들","아씨, 방망이질 한번 해 볼라우?"],["me","탕! 탕! …어때요?"],["아낙들","어머나, 야무지기도 하지!"]], e:{hp:-2, mae:1}},
+    {npc:"빨래터아낙들", L:[["아낙들","아씨, 방망이질 한번 해 볼라우?"],["me","탕! 탕! …어때요?"],["아낙들","어머나, 야무지기도 하지!"]], e:{hp:-2, mae:1, ins:1}},
     {npc:"", L:[["","맑은 냇물에 납작한 돌을 던졌다."],["me","하나, 둘, 셋, 넷! 네 번이에요!"]], e:{ul:-3}}],
   약방:[
     {npc:"허의원", L:[["허의원","이건 감초다. 온갖 약에 다 들어가서 '약방의 감초'라 하지."],["me","아, 그래서 그런 말이 생겼군요!"],["허의원","허허, 하나 배웠구나."]], e:{ui:1}},
-    {npc:"약재상주인", L:[["약재상주인","아씨, 이 당귀 좀 썰어 주겠소? 품삯 대신 대추차 한 잔 드리리다."],["me","얇게, 고르게… 이렇게요?"],["약재상주인","손끝이 곱구려!"]], e:{ui:1, hp:-2}},
+    {npc:"약재상주인", L:[["약재상주인","아씨, 이 당귀 좀 썰어 주겠소? 품삯 대신 대추차 한 잔 드리리다."],["me","얇게, 고르게… 이렇게요?"],["약재상주인","손끝이 곱구려!"]], e:{ui:1, hp:-2, ins:1}},
     {npc:"", L:[["","은은한 약초 향이 약방 가득하다."],["me","마음이 차분해져요…"]], e:{ul:-2}}],
   규방:[
     {npc:"윤마님", L:[["윤마님","어서 오너라. 마침 아씨들끼리 이야기꽃을 피우던 참이란다."],["me","저도 끼워 주셔요!"],["","깔깔 웃다 보니 해 가는 줄도 몰랐다."]], e:{ul:-3}},
     {npc:"윤마님", L:[["윤마님","바늘은 이렇게, 실은 이만큼만 당기거라."],["me","어머, 꽃잎이 살아 있는 것 같아요."],["윤마님","보는 눈이 있구나. 너도 한 땀 놓아 보거라."]], e:{gi:1}},
-    {npc:"곱단할멈", L:[["곱단할멈","에구, 고운 아씨로구먼. 어른께 인사는 했누?"],["me","(공손히 절을 올린다) 안녕하셔요, 할머니."],["곱단할멈","아이고, 예뻐라!"]], e:{ye:1}}]
+    {npc:"곱단할멈", L:[["곱단할멈","에구, 고운 아씨로구먼. 어른께 인사는 했누?"],["me","(공손히 절을 올린다) 안녕하셔요, 할머니."],["곱단할멈","아이고, 예뻐라!"]], e:{ye:1, ins:1}}]
 };
 const NPC_IMG = {보부상:"t_보부상", 방물장수:"t_방물장수", 주모:"t_주모", 황객주:"t_황객주", 최사범:"t_최사범", 강교관:"t_강교관", 김훈장:"t_김훈장", 빨래터아낙들:"t_빨래터아낙들", 아낙들:"t_빨래터아낙들", 허의원:"t_허의원", 약재상주인:"t_약재상주인", 윤마님:"t_윤마님", 곱단할멈:"t_곱단할멈"};
 const PLACE_BG = {장터:"bg_장터", 주막:"bg_주막", 활터:"bg_활터", 서당:"bg_서당", 빨래터:"bg_빨래터", 약방:"bg_약방", 규방:"bg_규방"};
@@ -2259,12 +2282,12 @@ async function meetLead(id){
   const steps = [...lines, ...(PRE[id] && PRE[id][R.st] || [])].map(([w, t]) => st(w, t));
   const last = R.st === L.ev.length - 1;
   steps.push(Object.assign(st(q[0], q[1]), {opts: shuffle(ev.ch), pick: ([txt, d, reply]) => {
-    R.aff = clamp(R.aff + d, 0, 20); let res = d >= 4 ? "마음이 크게 움직였다." : d > 0 ? "분위기가 한결 따뜻해졌다." : d < 0 ? "어색한 바람이 지나간다…" : "그저 그런 대답이었던 모양이다.";
+    R.aff = clamp(R.aff + d, 0, 20); const di = d >= 4 ? 2 : d > 0 ? 1 : d <= -3 ? -3 : d < 0 ? -1 : 0; S.ins = clamp((S.ins ?? 50) + di, 0, 100); let res = d >= 4 ? "마음이 크게 움직였다." : d > 0 ? "분위기가 한결 따뜻해졌다." : d < 0 ? "어색한 바람이 지나간다…" : "그저 그런 대답이었던 모양이다.";
     if (last ? d >= 4 : d >= 2) { R.st++; if (last) { R.done = true; res = `<b>${L.name}${JO(L.name,"과","와")} 평생을 약조했다!</b>`; } else res += " <b>인연이 한 걸음 깊어졌다.</b>"; }
     else if (d <= 0) res += " <small>(다음에 다시 기회가 올지도…)</small>";
     save();
     const said = txt.startsWith("(") ? st("", `${S.name}${JO(S.name,"은","는")} ${txt.replace(/^\(|\)$/g, "")}`) : st("me", txt);
-    return [said, st(L.name, reply), Object.assign(st("", `${res} <b>인연 ${d > 0 ? "+" + d : d}</b><br>${hearts()}`), {sound: d >= 4 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click"})];
+    return [said, st(L.name, reply), Object.assign(st("", `${res} <b>인연 ${d > 0 ? "+" + d : d}</b>${di ? ` · <b>인성 ${di > 0 ? "+" + di : di}</b>` : ""}<br>${hearts()}`), {sound: d >= 4 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click"})];
   }}));
   await vnPlay(bg, steps);
 }
@@ -2319,7 +2342,7 @@ function openPalace(){
 function answer(d, reply, sk, sv){
   const P = palState(), st = PAL[P.stage];
   if (sk && S[sk] < sv) { d = 0; reply = `(${({hak:"학문",gi:"기예",ye:"예절"})[sk]}이 모자라 말끝이 흐려졌다…) 흠, 그렇소?`; }
-  P.fr[P.stage] = clamp(P.fr[P.stage] + d, 0, 6); P.visits[P.stage]++; P.last = ym(); save(); drawHearts(d); sfx(d >= 2 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click", .7);
+  P.fr[P.stage] = clamp(P.fr[P.stage] + d, 0, 6); S.ins = clamp((S.ins ?? 50) + (d >= 2 ? 1 : d <= -2 ? -2 : 0), 0, 100); P.visits[P.stage]++; P.last = ym(); save(); drawHearts(d); sfx(d >= 2 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click", .7);
   palSay(reply, [["계속", () => afterTalk()]]);
 }
 function afterTalk(){

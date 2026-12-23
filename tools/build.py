@@ -4,9 +4,9 @@ from PIL import Image
 T = '/home/claude/out/Yeonhwa_투명'
 H = '/home/claude/hd/Yeonhwa'
 
-def uri(path, maxw, alpha=True, q=80, lossless=False):
+def uri(path, maxw, alpha=True, q=80, lossless=False, trim=True):
     im = Image.open(path).convert('RGBA' if alpha else 'RGB')
-    if alpha:
+    if alpha and trim:
         bb = im.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox()
         if bb: im = im.crop(bb)
     if im.width > maxw:
@@ -23,6 +23,7 @@ imgs['kk_full'] = uri('/home/claude/proto2/kk_full.png', 2000, lossless=True)
 import glob as _gr
 for f in _gr.glob('/home/claude/proto2/sick/*.png'): imgs[os.path.basename(f)[:-4]] = uri(f, 900, q=86, alpha=not os.path.basename(f).startswith('bg_'))
 for f in _gr.glob('/home/claude/proto2/fest/*.png'): imgs['fs_' + os.path.basename(f)[:-4]] = uri(f, 820, q=86)
+for f in _gr.glob('/home/claude/proto2/mapcut/*.png'): imgs['mc_' + os.path.basename(f)[:-4]] = uri(f, 900, q=86, trim=False)
 for f in _gr.glob('/home/claude/proto2/acc/*.png'): imgs['it_' + os.path.basename(f)[:-4]] = uri(f, 260, q=88)
 for f in _gr.glob('/home/claude/proto2/events/*.png'): imgs['ev_' + os.path.basename(f)[:-4]] = uri(f, 1400, alpha=False, q=80)
 for f in _gr.glob('/home/claude/proto2/rivals/*.png'): imgs['rv_' + os.path.basename(f)[:-4]] = uri(f, 520, q=88)
