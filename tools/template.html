@@ -2064,9 +2064,35 @@ function openAch(){ const got = achGot(), n = ACH.filter(a => got[a.id]).length,
     <div class="achbar"><i style="width:${n / ACH.length * 100}%"></i></div>
     <div class="achlist">${ACH.map(a => `<div class="ach ${got[a.id] ? "on" : ""}"><span class="ae">${got[a.id] ? a.e : "🔒"}</span><span><b>${a.n}</b><small>${a.d}</small></span></div>`).join("")}</div></div>`;
   box.style.display = "flex"; $("dClose").onclick = () => box.style.display = "none"; }
+// 지금 보이는 대화 장면을 그대로 찍어 카드로 (배경 · 인물 · 클로즈업 + 대사 상자)
+function snapScene(me, who, reply){
+  const vn = $("vn"), R0 = vn.getBoundingClientRect(), W = 1280, H = Math.round(W * R0.height / R0.width), k = W / R0.width;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d");
+  const drawEl = (el, mode) => { if (!el || !el.src || !el.complete || !el.naturalWidth) return; const cs = getComputedStyle(el); if (cs.display === "none" || cs.visibility === "hidden" || +cs.opacity === 0) return;
+    const r = el.getBoundingClientRect(), x = (r.left - R0.left) * k, y = (r.top - R0.top) * k, w = r.width * k, h = r.height * k, iw = el.naturalWidth, ih = el.naturalHeight;
+    g.save(); g.globalAlpha = +cs.opacity; if (cs.filter && cs.filter !== "none") g.filter = cs.filter;
+    if (mode === "cover") { const s = Math.max(w / iw, h / ih), dw = iw * s, dh = ih * s; g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(el, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); }
+    else { const fit = cs.objectFit; if (fit === "contain" || fit === "scale-down") { const s = Math.min(w / iw, h / ih), dw = iw * s, dh = ih * s; g.drawImage(el, x + (w - dw) / 2, y + (h - dh), dw, dh); } else if (fit === "cover") { const s = Math.max(w / iw, h / ih), dw = iw * s, dh = ih * s; g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(el, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); } else g.drawImage(el, x, y, w, h); }
+    g.restore(); };
+  drawEl($("vnBg"), "cover");
+  const sh = getComputedStyle(vn.querySelector(".vshade")); if (sh.backgroundColor && sh.backgroundColor !== "rgba(0, 0, 0, 0)") { g.fillStyle = sh.backgroundColor; g.fillRect(0, 0, W, H); }
+  ["vnL", "vnR", "vnC"].forEach(id => drawEl($(id)));
+  const cl = $("vnClose"); if (cl && getComputedStyle(cl).display !== "none" && +getComputedStyle(cl).opacity > 0) drawEl(cl.querySelector("img"));
+  // 대사 상자
+  const F = "'Busan Dandi', serif", bx = W * .08, bw = W * .84, bh = H * .25, by = H - bh - H * .035;
+  g.fillStyle = "rgba(58,20,36,.92)"; g.strokeStyle = "rgba(240,200,121,.85)"; g.lineWidth = 2;
+  g.beginPath(); g.roundRect ? g.roundRect(bx, by, bw, bh, 14) : g.rect(bx, by, bw, bh); g.fill(); g.stroke();
+  const wrap = (txt, x, y, mw, lh, font, col) => { g.font = font; g.fillStyle = col; let line = "", yy = y; for (const ch of txt) { if (g.measureText(line + ch).width > mw) { g.fillText(line, x, yy); line = ch; yy += lh; } else line += ch; } g.fillText(line, x, yy); return yy; };
+  g.font = `700 ${Math.round(H * .03)}px ${F}`; g.fillStyle = "#f0c879"; g.fillText(S.name, bx + 28, by + H * .05);
+  let y = wrap(`“${me}”`, bx + 28, by + H * .095, bw - 56, H * .045, `400 ${Math.round(H * .036)}px ${F}`, "#fff3e0");
+  g.font = `700 ${Math.round(H * .03)}px ${F}`; g.fillStyle = "#f0c879"; g.fillText(who, bx + 28, y + H * .06);
+  wrap(reply, bx + 28, y + H * .105, bw - 56, H * .04, `400 ${Math.round(H * .032)}px ${F}`, "#f6dfe6");
+  g.font = `400 ${Math.round(H * .024)}px ${F}`; g.fillStyle = "rgba(255,243,224,.85)"; g.textAlign = "right"; g.fillText(`아씨일기 · ${S.year}년차 ${S.month}월 · ${S.age}살`, W - 28, H * .05); g.textAlign = "left";
+  try { return cv.toDataURL("image/jpeg", .86); } catch(e) { return null; }
+}
 // ───── 명대사 카드 ─────
-function makeCard(o){ S.cards = S.cards || []; o.when = `${S.year}년차 ${S.month}월 · ${S.age}살`; o.girl = S.name; S.cards.push(o); save(); achCheck(); }
-function drawCard(o){ return new Promise(res => {
+function makeCard(o){ S.cards = S.cards || []; try { const shot = snapScene(o.me, o.lead, o.reply); if (shot) { o.key = "yh_card_" + Date.now(); localStorage.setItem(o.key, shot); } } catch(e) { o.key = null; } o.when = `${S.year}년차 ${S.month}월 · ${S.age}살`; o.girl = S.name; S.cards.push(o); save(); achCheck(); }
+function drawCard(o){ if (o.key) { try { const u = localStorage.getItem(o.key); if (u) return Promise.resolve(u); } catch(e) {} } return new Promise(res => {
   const W = 1200, H = 675, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d");
   const load = src => new Promise(r => { if (!src) return r(null); const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
   Promise.all([load(IMG[o.bg] || IMG.bg_장터), load(o.him ? IMG[o.him] : null)]).then(([bg, him]) => {
@@ -2088,7 +2114,7 @@ async function openCards(i = 0){ const box = $("diary"), cs = S.cards || [];
   box.style.display = "flex"; $("dClose").onclick = () => box.style.display = "none";
   if (!cs.length) return; const url = await drawCard(cs[i]); $("cardImg").src = url;
   $("cPrev").onclick = () => openCards(i - 1); $("cNext").onclick = () => openCards(i + 1);
-  $("cSave").onclick = () => { const a = document.createElement("a"); a.href = url; a.download = `아씨일기_명대사_${cs[i].lead}_${i + 1}.png`; a.click(); }; }
+  $("cSave").onclick = () => { const a = document.createElement("a"); a.href = url; a.download = `아씨일기_명대사_${cs[i].lead}_${i + 1}.${url.startsWith("data:image/jpeg") ? "jpg" : "png"}`; a.click(); }; }
 
 // ───── 연화의 일기장 ─────
 const ML = () => { const k = ym(); if (!S.ml || S.ml.k !== k) S.ml = {k, acts: [], vis: []}; return S.ml; };
@@ -3544,7 +3570,7 @@ async function meetLead(id){
     save();
     const said = txt.startsWith("(") ? st("", `${S.name}${JO(S.name,"은","는")} ${txt.replace(/^\(|\)$/g, "")}`) : st("me", txt);
     const rp = parseLine(reply), rw = rp[0] && rp[0].length <= 4 ? rp : [L.name, reply];
-    const card = d >= 4 ? [Object.assign(st("", "<b>🎴 명대사의 순간!</b> 이 장면을 카드로 남길까요?"), {opts: [["📜 명대사 카드로 남긴다", 1], ["그냥 마음속에 간직한다", 0]], pick: ([, y]) => { if (y) { makeCard({lead: L.name, me: txt.replace(/^\(|\)$/g, ""), reply: rw[1].replace(/<[^>]+>/g, ""), bg: cg ? `ev_${id}_${ev.cg}` : L.bg, him: L.img, cg: !!cg}); return [st("", "<small>명대사 카드에 담았사옵니다. (메뉴 → 명대사 카드)</small>")]; } return []; }})] : [];
+    const card = d >= 4 ? [Object.assign(st("", "<b>🎴 명대사의 순간!</b> 이 장면을 카드로 남길까요?"), {close: rw[0] === L.name ? closeImg : null, opts: [["📜 명대사 카드로 남긴다", 1], ["그냥 마음속에 간직한다", 0]], pick: ([, y]) => { if (y) { makeCard({lead: L.name, me: txt.replace(/^\(|\)$/g, ""), reply: rw[1].replace(/<[^>]+>/g, ""), bg: cg ? `ev_${id}_${ev.cg}` : L.bg, him: L.img, cg: !!cg}); return [st("", "<small>명대사 카드에 담았사옵니다. (메뉴 → 명대사 카드)</small>")]; } return []; }})] : [];
     return [said, Object.assign(st(rw[0], rw[1]), {close: rw[0] === L.name ? closeImg : null}), ...card, Object.assign(st("", `${res}${di ? ` · <b>인성 ${di > 0 ? "+" + di : di}</b>` : ""}<br>${hearts(d)}`), {sound: d >= 4 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click"})];
   }}));
   await vnPlay(bg, steps);
