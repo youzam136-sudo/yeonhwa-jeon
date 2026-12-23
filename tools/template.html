@@ -2496,11 +2496,11 @@ function planAct(a){
 function visitPlace(p){
   if (!canVisit()) return; const t0 = S.time || 0; useVisit(); passTime();
   const id = PLACE_LEAD[p.n], L = id && LEADS[id];
-  if (L && S.age >= 18 && L.times.includes(t0) && Math.random() < .6) return meetLead(id);
+  if (L && S.age >= 18 && L.times.includes(t0) && (!rmState(id).met || Math.random() < .6)) return meetLead(id);
   if (L) { const R = rmState(id), n = R.lore || 0, ep = LORE[id] && LORE[id][n];
     if (ep && S.age >= ep.age) return loreEvent(p, id, ep);
-    if (S.age >= 18) return townEvent(p, L.absent);
-    const nx = LORE[id] && LORE[id][n]; return townEvent(p, nx ? `<small>(${p.n}에는 또 다른 이야기가 숨어 있는 듯하다… ${nx.age}살이 되면 다시 와 보자)</small>` : ""); }
+    if (S.age >= 18) return townEvent(p, L.absent + (rmState(id).met ? "" : ` <small>(${L.tag} ${L.name}${JO(L.name,"을","를")} 아직 만나지 못했사옵니다)</small>`));
+    const nx = LORE[id] && LORE[id][n]; return townEvent(p, nx ? `<small>(${p.n}에는 ${L.name}의 이야기가 더 숨어 있는 듯하다… ${nx.age}살이 되면 다시 와 보자)</small>` : `<small>(${L.tag} ${L.name}${JO(L.name,"은","는")} 아씨가 <b>열여덟 살</b>이 되면 직접 만날 수 있사옵니다)</small>`); }
   townEvent(p);
 }
 async function loreEvent(p, id, ep){
