@@ -1164,6 +1164,18 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .achlist{display:grid;grid-template-columns:repeat(2,1fr);gap:.45em;max-height:60vh;overflow:auto}.ach{display:flex;gap:.6em;align-items:center;padding:.45em .6em;border-radius:.45em;background:#f3e9d6;opacity:.55}.ach.on{opacity:1;background:#fff8ea;border:1px solid #e3c98f}
 .ach .ae{font-size:1.6em;width:1.5em;text-align:center}.ach b{display:block;color:#6e1620;font-size:.95em}.ach small{color:#7a5a3a;font-size:.8em}
 .cardbook{width:min(860px,95vw)}.cardview img{width:100%;border-radius:.4em;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.maphome,.mapleft{display:none}
+#pins{position:absolute;inset:0}
+@media (max-aspect-ratio:1/1){
+  .stage .map{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;inset:0!important}
+  .stage .map .m{object-fit:fill!important}
+  .stage .map .pin{font-size:1.05em;padding:.45em 1em}
+  .maphome{display:block;position:fixed;left:.7em;top:calc(.7em + env(safe-area-inset-top));z-index:33;padding:.55em 1em;border-radius:99px;border:1.5px solid #f0c879;background:rgba(58,20,36,.92);color:#fff3e0;font:inherit;font-size:1em}
+  .mapleft{display:block;position:fixed;right:.7em;top:calc(.7em + env(safe-area-inset-top));z-index:33;padding:.55em 1em;border-radius:99px;background:rgba(58,20,36,.92);color:#f0c879;font-size:.95em;border:1px solid rgba(240,200,121,.5)}
+  .stage.onmap .bubble{position:fixed!important;left:.6em!important;right:.6em!important;top:auto!important;bottom:calc(.8em + env(safe-area-inset-bottom))!important;max-width:none!important;margin:0!important;z-index:32!important}
+  .stage.onmap .kk{display:none!important}
+  .stage.onmap .side,.stage.onmap .rsc,.stage.onmap .prof{visibility:hidden}
+}
 .dbook{width:min(560px,94vw);background:linear-gradient(90deg,#efe0c2,#fbf3e2 8%,#fbf3e2)!important}.dbook h3{margin:0 0 .6em;font-family:"Busan Dandi",serif;font-weight:400;color:#6e1620;font-size:1.5em;text-align:center}
 .dpage{min-height:15em;padding:1em 1.3em;background:repeating-linear-gradient(#fffaf0 0 1.85em,#e6d3b0 1.85em calc(1.85em + 1px));border-radius:.3em;line-height:1.85em;color:#3a2414}
 .dpage p{margin:0}.ddate{font-weight:700;color:#8c2a36;display:flex;justify-content:space-between}.dempty{text-align:center;padding-top:4em;line-height:1.6}
@@ -1205,7 +1217,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 <body>
 <div class="wrap"><div class="stage">
   <img class="bg" id="bg" alt="">
-  <div class="map" id="map"><div id="mapArt"><img class="m" id="mapImg" alt=""><div id="mcuts"></div></div><div id="pins"></div></div>
+  <div class="map" id="map"><div id="mapArt"><img class="m" id="mapImg" alt=""><div id="mcuts"></div><div id="pins"></div></div><button class="maphome" id="mapHome">🏠 집으로</button><div class="mapleft" id="mapLeft"></div></div>
   <img class="girl" id="girl" alt="연화">
   <div class="vig"></div>
 
@@ -1496,7 +1508,7 @@ function wearWarn(){ invFix(); const se = SEASON(S.month), wc = wearC(); if (wc.
   kkSay("걱정", opp ? `아씨! 지금은 <b>${se}</b>인데 <b>${wc.name}</b>을 입고 계시옵니다. 이대로면 ${se === "겨울" ? "고뿔에 걸리시옵니다" : "더위를 먹으시옵니다"}! <b>상점</b>에서 ${se}옷을 마련하시지요.` : `철이 바뀌었사옵니다. 지금은 <b>${se}</b>이오니 ${se}옷으로 갈아입으시면 좋겠사옵니다.`);
   return true; }
 
-function renderStats(){ setTimeout(() => { try { achCheck(); } catch(e) {} }, 0);
+function renderStats(){ setTimeout(() => { try { achCheck(); } catch(e) {} }, 0); try { $("mapLeft").textContent = `나들이 ${3 - hvState().n}/3 · ${TIMES[S.time || 0]}`; } catch(e) {}
   const rows = STATS.map(([n,k]) => `<div class="st"><b>${n}</b><span><i style="width:${S[k]/MAX*100}%"></i></span><em>${S[k]}</em></div>`).join("")
   ;
   if (S.ins == null) S.ins = 50;
@@ -1538,13 +1550,19 @@ function outing(){ if ((S.time || 0) >= 3) { kkSay("걱정", "아씨, 벌써 <b>
 function passTime(){ S.tick = (S.tick ?? (S.time || 0) * 2) + 1; S.time = Math.min(3, Math.floor(S.tick / 2)); save(); renderStats(); if (S.time === 3) setTimeout(() => kkSay("걱정", "해가 졌사옵니다. 이제 <b>밤</b>이라 바깥 나들이는 어렵사옵니다."), 400); }
 const MAPCUT = {"궁궐": [37.68, 6.38, 24.16, 20.09, "궁궐"], "서당": [19.98, 34.75, 15.97, 15.2, "서당"], "규방": [6.22, 45.59, 12.68, 11.37, "규방"], "장터": [39.95, 45.91, 18.0, 21.89, "장터"], "약방": [61.96, 48.99, 14.0, 14.98, "약방"], "활터": [68.54, 31.77, 18.18, 17.43, "활터"], "주막": [18.96, 63.97, 16.03, 17.96, "주막"], "빨래터": [73.98, 70.35, 11.12, 13.6, "빨래터"], "저잣거리 상점": [57.95, 32.09, 8.13, 10.84, "저잣거리"], "성문 · 팔도로": [44.26, 77.05, 12.98, 20.94, "성문"]};
 // 지도 그림을 object-fit:cover 와 똑같이 맞춰서 건물 조각이 제자리에 오게
+const isPortrait = () => window.matchMedia("(max-aspect-ratio:1/1)").matches;
 function fitArt(){ const box = $("map"), im = $("mapImg"), a = $("mapArt"); const iw = im.naturalWidth || 1672, ih = im.naturalHeight || 941;
-  const W = box.clientWidth, H = box.clientHeight, s = Math.max(W / iw, H / ih), w = iw * s, h = ih * s;
+  const W = box.clientWidth, H = box.clientHeight;
+  if (isPortrait()) { // 모바일 세로: 지도를 화면 높이에 맞추고 좌우로 밀어서 보기
+    const h = H, w = iw * h / ih; Object.assign(a.style, {width: w + "px", height: h + "px", left: "0px", top: "0px"});
+    if (!box.dataset.centered && im.naturalWidth) { requestAnimationFrame(() => { box.scrollLeft = (w - W) / 2; }); box.dataset.centered = 1; } return; }
+  const s = Math.max(W / iw, H / ih), w = iw * s, h = ih * s;
   Object.assign(a.style, {width: w + "px", height: h + "px", left: (W - w) / 2 + "px", top: (H - h) / 2 + "px"}); }
 window.addEventListener("resize", fitArt); document.addEventListener("load", e => { if (e.target.id === "mapImg") fitArt(); }, true);
 const hotCut = (i, on) => { const c = document.querySelector(`#mcuts .mc[data-i="${i}"]`); if (c) c.classList.toggle("hot", on); };
 document.addEventListener("pointerover", e => { const p = e.target.closest("#pins .pin, #mcuts .mc"); document.querySelectorAll("#mcuts .mc.hot").forEach(x => { if (!p || x.dataset.i !== p.dataset.i) x.classList.remove("hot"); }); if (p) hotCut(p.dataset.i, true); });
 document.addEventListener("click", e => { const c = e.target.closest("#mcuts .mc"); if (c) { const pin = document.querySelector(`#pins .pin[data-i="${c.dataset.i}"]`); if (pin) pin.click(); } });
+document.addEventListener("click", e => { if (e.target.id === "mapHome") { $("map").dataset.centered = ""; setView("home"); } });
 function setView(v){
   view = v; const stage = document.querySelector(".stage");
   stage.classList.toggle("onmap", v !== "home"); $("map").classList.toggle("show", v !== "home"); $("bg").style.opacity = v === "home" ? 1 : 0;
