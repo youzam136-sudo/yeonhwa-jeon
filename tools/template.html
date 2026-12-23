@@ -1152,6 +1152,13 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .poem small{color:#d9c2a0}
 @media (max-width:700px){.mgwrap{aspect-ratio:auto;height:92vh}.popts{grid-template-columns:1fr}.poem h3{font-size:1.4em}}
 
+.tpaper{width:min(640px,94vw)}.thead{display:flex;gap:1em;align-items:center;border-bottom:1px dashed #b89a6e;padding-bottom:.8em;margin-bottom:.8em}
+.thead img{width:84px;height:110px;object-fit:cover;object-position:top;border-radius:.4em;background:#f3e3c8}.thead b{display:block;font-size:1.25em;color:#6e1620}.thead small{color:#8a6a4a}
+.dsay,.tme{margin:.6em 0;padding:.7em 1em;border-radius:.5em;background:#fff7ea;line-height:1.6}.tme{background:#efe2cc;text-align:right}.dsay em,.tme em{display:block;font-style:normal;font-weight:700;color:#8c2a36;font-size:.85em}
+#tText{width:100%;min-height:4.2em;padding:.6em;border:1px solid #c7a978;border-radius:.4em;font:inherit;background:#fffdf7;box-sizing:border-box}
+.tquick{display:flex;gap:.4em;flex-wrap:wrap;margin:.5em 0}.tquick button{padding:.3em .9em;border-radius:99px;border:1px solid #b0204e;background:#fff;color:#8c2a36;cursor:pointer;font:inherit;font-size:.9em}.tquick button:hover{background:#b0204e;color:#fff}
+.tbtn{display:flex;gap:.5em;justify-content:flex-end;margin-top:.6em}.tbtn button{padding:.55em 1.2em;border-radius:.4em;border:1px solid #8c6a44;background:#f6ead4;cursor:pointer;font:inherit}.tbtn button.on{background:linear-gradient(180deg,#a8323a,#6e1620);color:#fff3e0;border-color:#6e1620}
+.tfx{font-size:.95em;color:#5a3b22;margin:.4em 0}.twarn{color:#b0204e}
 .letter{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(20,8,14,.78)}
 .letter.show{display:flex}
 .lpaper{position:relative;width:min(760px,94vw);max-height:90vh;overflow:auto;padding:1.6em 2em 2em;border-radius:.4em;color:#3a2414;
@@ -1284,6 +1291,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 
   <div class="mg" id="mg"></div>
   <div class="letter" id="letter"></div>
+  <div class="letter" id="talk"></div>
   <div class="vn" id="vn"><img class="vbg" id="vnBg" alt=""><div class="vshade"></div><div class="vclose" id="vnClose"><img alt=""></div>
     <img class="vch L" id="vnL" alt=""><img class="vch R" id="vnR" alt=""><img class="vch C" id="vnC" alt=""><img class="vbig" id="vnBig" alt="">
     <div class="vbox"><em id="vnWho"></em><p id="vnTxt"></p><div class="vopts" id="vnOpts"></div><span class="vnext">▼</span></div><button class="pskip" id="vnSkip">건너뛰기 ▸</button></div>
@@ -1626,7 +1634,79 @@ function monthEvents(bday){
   // 4) 이름 기운이 왕성해지는 달 (오행 = 그 달의 오행)
   if (S.saju && OH_M(S.month) === S.saju.n && Math.random() < .5) { const ns = OH_STAT[S.saju.n];
     bump({[ns[1]]:2}); kkSay("기본", `이번 달은 <b>${S.saju.n}</b>의 기운이 도는 달이옵니다. 이름에 <b>${S.saju.n}</b> 기운을 지니신 아씨는 ${ns[0]} 공부가 술술 되시옵니다. (${ns[0]} +2)`); return true; }
+  if (S.talkYm !== ym()) { setTimeout(openTalk, 600); return true; }
   return false;
+}
+
+// ───── 월말 딸과의 대화 ─────
+const TALK_KW = {
+  꾸중: /왜 이|게으|게을|놀기만|공부 ?안|혼나|혼날|그만해|안 ?돼|실망|정신 ?차|똑바로|하지 ?마|한심|못났|버릇|말 ?안 ?들|창피|부끄럽지|어째서|또 ?그|잔소리/,
+  걱정: /아프|아파|힘들|피곤|쉬어|쉬렴|무리|걱정|괜찮니|괜찮으냐|밥은|먹었|잠은|잤니|몸|다치|춥지|덥지|감기|고뿔/,
+  격려: /힘내|할 ?수 ?있|응원|믿는|믿어|파이팅|화이팅|다음엔|다음에|천천히|포기하지|괜찮아|괜찮다|잘 ?될|해낼|두려워|기죽/,
+  칭찬: /잘했|잘하|최고|대단|훌륭|자랑|예쁘|이쁘|고와|곱|착하|착한|멋지|멋있|장하|기특|칭찬|똑똑|영리|역시/,
+  농담: /ㅋ|ㅎㅎ|하하|허허|농담|장난|메롱|까꿍|돼지|방귀|뱃살|살쪘|못생|깨비가|웃어|웃자|간지|퀴즈|수수께끼/
+};
+const TALK_QUICK = [["칭찬", "우리 딸, 이번 달 참 잘했구나."], ["격려", "힘내거라. 너라면 해낼 수 있다."], ["걱정", "요즘 힘들지는 않니? 무리하지 말거라."], ["농담", "깨비가 그러던데, 네가 엿을 몰래 세 개 먹었다며? 허허."], ["꾸중", "요즘 너무 게으른 것 아니냐. 정신 차리거라."]];
+function talkIntent(s){ s = (s || "").trim(); if (!s) return null; for (const k of ["꾸중", "걱정", "격려", "칭찬", "농담"]) if (TALK_KW[k].test(s)) return k; return "그냥"; }
+const talkBand = () => S.age <= 13 ? "어린" : S.age <= 16 ? "사춘" : "어른";
+function dTalkOpen(){ // 이번 달 연화의 상태에 따라 첫마디가 달라짐
+  const b = talkBand(), nm = S.name, sea = SEASON(S.month);
+  if (S.ul >= 70) return {mood: "bad", t: {어린: "…(입을 삐죽 내밀고 방구석에 앉아 있다) …아무것도 아니에요.", 사춘: "…왜요. 또 무슨 말 하시려고요.", 어른: "…죄송해요, 아버지. 요즘 마음이 좀 무거워요."}[b]};
+  if (S.hp < 35) return {mood: "tired", t: {어린: "아버지… 저 졸려요. (눈을 비빈다)", 사춘: "…피곤해요. 짧게 말씀하세요.", 어른: "조금 지쳤나 봐요. 그래도 아버지 얼굴 보니 좋네요."}[b]};
+  if (S.money < 5) return {mood: "poor", t: {어린: "아버지, 우리 집 쌀독이 비었대요… 저 일 더 할까요?", 사춘: "…돈 없는 거 다 알아요. 제가 알아서 할게요.", 어른: "살림이 빠듯하죠? 제가 더 보탤게요."}[b]};
+  const happy = {
+    어린: [`아버지! 오늘 ${sea} 하늘이 엄청 예뻤어요!`, "아버지, 저 오늘 깨비랑 숨바꼭질했는데 제가 이겼어요!", "아버지아버지, 제 얘기 들어 보실래요?"],
+    사춘: ["…아버지. 할 말 있으세요?", "(문틈으로 고개만 내민다) …뭐요.", `…${sea}이라 그런가, 괜히 싱숭생숭해요.`],
+    어른: [`아버지, 차 한잔 하실래요? ${sea} 밤이 길어요.`, "아버지, 오늘은 제가 먼저 말 걸려고 했어요.", "이번 달도 무사히 지나갔네요, 아버지."]}[b];
+  return {mood: "ok", t: happy[Math.floor(Math.random() * happy.length)]};
+}
+const TALK_RE = {
+  칭찬: {어린: ["헤헤… 정말요? 다음 달엔 더 잘할게요! (폴짝폴짝 뛴다)", "아버지가 칭찬해 주시니까 하늘을 날 것 같아요!"], 사춘: ["…뭐, 당연하죠. (그런데 귀가 빨갛다)", "…갑자기 왜 그러세요. …고마워요."], 어른: ["아버지 칭찬은 아직도 제일 좋아요.", "그 말 들으려고 열심히 했나 봐요. 고마워요, 아버지."]},
+  격려: {어린: ["네! 저 할 수 있어요! 주먹 꼭!", "아버지가 믿어 주시면 하나도 안 무서워요."], 사춘: ["…알아요. 그래도… 고마워요.", "…말은 쉽죠. (작게) …그래도 힘은 나네요."], 어른: ["네. 아버지 딸이니까요.", "그 말 한마디면 또 한 달 버틸 수 있어요."]},
+  걱정: {어린: ["괜찮아요! 근데… 조금만 안아 주세요.", "아버지가 걱정해 주니까 안 아파요."], 사춘: ["…애 취급하지 마세요. (그래도 이불을 끌어당긴다)", "…괜찮다니까요. …밥은 먹었어요."], 어른: ["제 걱정은 마세요. 아버지 건강이나 챙기세요.", "…들켰네요. 사실 좀 힘들었어요. 들어 주셔서 고마워요."]},
+  농담: {어린: ["푸하하! 아니거든요! 두 개였거든요!", "아버지 웃겨요! 한 번 더 해 주세요!"], 사춘: ["…아버지 농담 진짜 재미없어요. (입꼬리가 씰룩인다)", "…하. 깨비 이 녀석."], 어른: ["아버지는 하나도 안 변하셨네요. 하하.", "그 농담, 제가 열 살 때도 하셨어요."]},
+  꾸중: {어린: ["…(눈물을 글썽인다) …잘못했어요.", "…네. (고개를 푹 숙인다)"], 사춘: ["…아버지가 저에 대해 뭘 아시는데요! (방문을 쾅 닫는다)", "…또 잔소리. 알았다고요."], 어른: ["…아버지 말씀이 맞아요. 반성할게요.", "…서운하지만, 틀린 말씀은 아니네요."]},
+  그냥: {어린: ["응? 그게 무슨 말이에요? 헤헤.", "(고개를 갸웃한다) 아버지 오늘 이상해요~"], 사춘: ["…네.", "…그래서요?"], 어른: ["네, 아버지. 그런 생각도 드시는구나.", "(빙그레 웃으며 고개를 끄덕인다)"]}
+};
+function talkEffect(intent, mood){
+  const half = talkBand() === "사춘" && (intent === "칭찬" || intent === "격려") ? .5 : 1, e = {};
+  if (intent === "칭찬") { e.ul = -Math.round(10 * half); e.mae = 1; }
+  if (intent === "격려") { e.ul = -Math.round(8 * half); e.hp = Math.round(4 * half); }
+  if (intent === "걱정") { e.ul = mood === "bad" || mood === "tired" ? -10 : -3; e.hp = mood === "tired" ? 10 : 3; }
+  if (intent === "농담") { e.ul = mood === "bad" ? (Math.random() < .5 ? -6 : 3) : -6; }
+  if (intent === "꾸중") { e.ul = 10; e.hak = 2; e.ye = 2; }
+  S.scold = intent === "꾸중" ? (S.scold || 0) + 1 : 0;
+  if (S.scold >= 2) e.ins = -(S.scold >= 3 ? 4 : 2);
+  else if (intent === "칭찬" || intent === "격려" || intent === "걱정") e.ins = 1;
+  return e;
+}
+const TALK_NAME = {ul: "스트레스", hp: "체력", mae: "매력", hak: "학문", ye: "예절", ins: "인성"};
+function openTalk(){
+  S.talkYm = ym(); save();
+  const box = $("talk"), op = dTalkOpen(), nm = S.name;
+  box.innerHTML = `<div class="lpaper tpaper"><div class="thead"><img src="${ageImg()}" alt=""><div><b>월말, ${nm}${JO(nm,"과","와")} 마주 앉아</b><small>${S.year}년차 ${S.month}월 · ${S.age}살${talkBand() === "사춘" ? " · 사춘기" : ""}</small></div></div>
+    <p class="dsay"><em>${nm}</em>${op.t}</p>
+    <div id="tIn"><textarea id="tText" maxlength="80" placeholder="딸에게 하고 싶은 말을 적어 보시옵소서… (80자)"></textarea>
+    <div class="tquick">${TALK_QUICK.map(([k, s]) => `<button data-s="${s}">${k}</button>`).join("")}</div>
+    <div class="tbtn"><button id="tSkip">말없이 머리만 쓰다듬는다</button><button id="tGo" class="on">말을 건넨다</button></div></div>
+    <div id="tOut"></div></div>`;
+  box.style.display = "flex";
+  box.querySelectorAll(".tquick button").forEach(b => b.onclick = () => { $("tText").value = b.dataset.s; $("tText").focus(); sfx("click"); });
+  const done = () => { box.style.display = "none"; renderStats(); report(); };
+  const finish = (intent, said) => {
+    const e = talkEffect(intent, op.mood); bump(e);
+    const re = TALK_RE[intent][talkBand()], line = intent === "꾸중" && S.scold >= 3 ? {어린: "…아버지 미워요! (울면서 뛰쳐나간다)", 사춘: "…저 이 집 나가고 싶어요.", 어른: "…저도 이제 어른이에요. 그만 좀 하세요."}[talkBand()] : re[Math.floor(Math.random() * re.length)];
+    const fx = Object.entries(e).filter(([, v]) => v).map(([k, v]) => `${TALK_NAME[k] || k} ${v > 0 ? "+" : ""}${v}`).join(" · ");
+    const hint = S.scold >= 2 ? `<br><small class="twarn">꾸중이 이어지면 아씨 마음이 엇나가옵니다. (인성이 떨어짐)</small>` : talkBand() === "사춘" && (intent === "칭찬" || intent === "격려") ? `<br><small>사춘기라 칭찬이 반만 먹히는 듯하옵니다…</small>` : "";
+    $("tIn").remove();
+    $("tOut").innerHTML = `${said ? `<p class="tme"><em>아버지</em>${said.replace(/</g, "&lt;")}</p>` : ""}<p class="dsay"><em>${nm}</em>${line}</p><p class="tfx"><b>${intent === "그냥" ? "평범한 대화" : intent}</b> · ${fx || "변화 없음"}${hint}</p><div class="tbtn"><button id="tEnd" class="on">다음 달로</button></div>`;
+    sfx(intent === "꾸중" ? "fail" : "success"); $("tEnd").onclick = done;
+  };
+  $("tGo").onclick = () => { const s = $("tText").value.trim(); if (!s) { $("tText").focus(); return; } finish(talkIntent(s), s); };
+  $("tText").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("tGo").click(); } };
+  $("tSkip").onclick = () => { const e = {ul: -3}; bump(e); S.scold = 0;
+    $("tIn").remove(); $("tOut").innerHTML = `<p class="dsay"><em>${nm}</em>${{어린: "헤헤… (아버지 손에 머리를 비빈다)", 사춘: "…(피하지는 않는다)", 어른: "(조용히 웃는다) 아버지 손은 여전히 따뜻하네요."}[talkBand()]}</p><p class="tfx">스트레스 −3</p><div class="tbtn"><button id="tEnd" class="on">다음 달로</button></div>`; $("tEnd").onclick = done; };
+  setTimeout(() => $("tText") && $("tText").focus(), 50);
 }
 
 // ───── 타이틀 · 프롤로그 · 저장 슬롯 ─────
