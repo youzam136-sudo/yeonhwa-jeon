@@ -1155,6 +1155,9 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .fbook{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em}.fcard{background:#fffaf0;border:1px solid #d9c29a;border-radius:.5em;padding:.6em;text-align:center;font-size:.9em}
 .fcard .fimg{height:86px;display:grid;place-items:center;font-size:2.8em}.fcard .fimg img{max-height:86px;max-width:100%;object-fit:contain}.fcard b{display:block;color:#6e1620;font-size:1.1em}
 .fcard small{color:#8a6a4a}.fcard p{margin:.35em 0;font-size:.85em;line-height:1.45;color:#4a3020}.fcard em{font-style:normal;color:#b0204e;font-size:.82em}.fcard.lock{opacity:.55;filter:grayscale(1)}.fdone{text-align:center;color:#b0204e;font-weight:700}
+.gauge{display:inline-flex;align-items:center;gap:.45em;font-size:.95em}.gauge b{color:#f0c879}.gauge em{font-style:normal;font-size:.8em;padding:.05em .5em;border-radius:99px;border:1px solid rgba(240,200,121,.5);color:#f6e7c8}
+.gbar{display:inline-block;width:9em;height:.6em;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;vertical-align:middle}.gbar i{display:block;height:100%;border-radius:99px;transition:width .6s}
+.gauge strong{color:#fff3e0}.gauge .up{color:#7ee0a0}.gauge .dn{color:#ff8a8a}
 .dbook{width:min(560px,94vw);background:linear-gradient(90deg,#efe0c2,#fbf3e2 8%,#fbf3e2)!important}.dbook h3{margin:0 0 .6em;font-family:"Busan Dandi",serif;font-weight:400;color:#6e1620;font-size:1.5em;text-align:center}
 .dpage{min-height:15em;padding:1em 1.3em;background:repeating-linear-gradient(#fffaf0 0 1.85em,#e6d3b0 1.85em calc(1.85em + 1px));border-radius:.3em;line-height:1.85em;color:#3a2414}
 .dpage p{margin:0}.ddate{font-weight:700;color:#8c2a36;display:flex;justify-content:space-between}.dempty{text-align:center;padding-top:4em;line-height:1.6}
@@ -3319,6 +3322,11 @@ const YOUTH = {
      ch:[["아니. 넌 굶는 집 앞에 쌀 놓고 가는 애잖아.",3,"…(웃음기가 사라진다) …그 말은 너만 해 줘."],["농은 그만하고 몸 조심해.",2,"…응."],["반쯤은.",0,"하하, 정직하네."],["그런 소리 듣기 싫으면 조신하게 살아.",-1,"…너도 법도 타령이구나."],["응, 완전 난봉꾼.",-3,"…(쓴웃음을 짓고 돌아선다)"]]}]
 };
 const yImg = id => IMG[`y_${id}_${S.age >= 14 ? 14 : 10}`] || IMG[`y_${id}_10`] || IMG["y_" + id] || null;
+// 우정·호감 게이지 (스트레스 막대처럼)
+const frPct = R => Math.max(0, Math.min(100, Math.round((R.fr || 0) / 40 * 100)));
+const affPct = R => Math.max(0, Math.min(100, Math.round((R.aff || 0) / 20 * 100)));
+function gaugeHTML(name, kind, pct, d){ const col = kind === "우정" ? "#7ec8a0" : "#e0507a";
+  return `<span class="gauge"><b>${name}</b> <em>${kind}</em><span class="gbar"><i style="width:${pct}%;background:${col}"></i></span><strong>${pct}%</strong>${d ? `<small class="${d > 0 ? "up" : "dn"}">${d > 0 ? "▲" : "▼"}</small>` : ""}</span>`; }
 // ───── 어린 시절 자주 노는 장면 (10~17살, 우정) ─────
 const YPLAY = {
   songyun:[
@@ -3373,7 +3381,7 @@ async function playEvent(p, id){
   steps.push(Object.assign(st(ep.q[0], ep.q[1]), {opts: shuffle(ep.ch), pick: ([txt, d, reply]) => {
     R.fr = (R.fr || 0) + d; R.yp.push(i); S.ins = clamp((S.ins ?? 50) + (d >= 3 ? 1 : d < 0 ? -1 : 0), 0, 100); save();
     const said = txt.startsWith("(") ? st("", `${S.name}${JO(S.name,"은","는")} ${txt.replace(/^\(|\)$/g, "")}`) : st("me", txt);
-    return [said, st(txt.startsWith("(") && ep.q[0] === "" ? "" : L.name, reply), Object.assign(st("", `<small style="color:#f0c879">${L.name}${JO(L.name,"과","와")}의 우정 ${Math.max(0, R.fr)}</small>`), {sound: d >= 2 ? "great" : d < 0 ? "fail" : "success"})];
+    return [said, st(txt.startsWith("(") && ep.q[0] === "" ? "" : L.name, reply), Object.assign(st("", gaugeHTML(L.name, "우정", frPct(R), d)), {sound: d >= 2 ? "great" : d < 0 ? "fail" : "success"})];
   }}));
   await vnPlay(BG(PLACE_BG[p.n] || "bg_장터"), steps); renderStats();
 }
@@ -3385,7 +3393,7 @@ async function youthEvent(p, id, ep){
     R.fr = (R.fr || 0) + d; R.yo = n; S.ins = clamp((S.ins ?? 50) + (d >= 3 ? 1 : d <= -3 ? -2 : 0), 0, 100); save();
     const said = txt.startsWith("(") ? st("", `${S.name}${JO(S.name,"은","는")} ${txt.replace(/^\(|\)$/g, "")}`) : st("me", txt);
     const res = d >= 3 ? "둘 사이에 단단한 우정이 생겼다." : d > 0 ? "조금 가까워진 것 같다." : d < 0 ? "서먹한 공기가 남았다…" : "그렇게 하루가 지나갔다.";
-    return [said, st(L.name, reply), Object.assign(st("", `${res}<br><small>${n < YOUTH[id].length ? `${YOUTH[id][n].age}살 무렵, 둘에게 잊지 못할 일이 또 생길 것 같다.` : "다시 만나는 건… 어른이 된 뒤일 것 같다."}</small>`), {sound: d >= 3 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click"})];
+    return [said, st(L.name, reply), Object.assign(st("", `${res}<br>${gaugeHTML(L.name, "우정", frPct(R), d)}<br><small>${n < YOUTH[id].length ? `${YOUTH[id][n].age}살 무렵, 둘에게 잊지 못할 일이 또 생길 것 같다.` : "다시 만나는 건… 어른이 된 뒤일 것 같다."}</small>`), {sound: d >= 3 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click"})];
   }}));
   await vnPlay(cg || BG(PLACE_BG[p.n] || "bg_장터"), steps); renderStats();
 }
@@ -3393,18 +3401,18 @@ const MEET_HI = ["어? 또 만났구려.", "마침 그대 생각을 하던 참�
 const ME_HI = ["네, 저도 반가워요!", "우연이네요. 정말이에요!", "(살짝 고개를 숙여 인사한다)"];
 function parseLine(s){ const m = s.match(/^([^:：]{1,6})[:：]\s*(.*)$/); return m ? [m[1].trim(), m[2]] : ["", s]; }
 async function meetLead(id){
-  const L = LEADS[id], R = rmState(id), first = !R.met; if (first) R.aff += (R.lore || 0) + Math.max(0, Math.round((R.fr || 0) / 3)); R.met = true; save();
+  const L = LEADS[id], R = rmState(id), first = !R.met; let fb = 0; if (first) { fb = Math.round(frPct(R) / 100 * 7); R.aff += (R.lore || 0) + fb; } R.met = true; save();
   const ev = L.done ? null : L.ev[R.st], ok = ev && !R.done && R.aff >= (ev.aff || 0) && S.age >= (ev.age || 18) && needOk(ev);
   const cg = ok && ev.cg && IMG[`ev_${id}_${ev.cg}`], him = cg ? null : IMG[L.img], rvK = ok && ev.rival, RV = rvK && RIVALS[rvK];
   const rvImg = RV ? (IMG["rvf_" + rvK] || IMG["rv_" + rvK + "_18"] || IMG["rv_" + rvK]) : null;
   const st = (w, t) => { const s = vStep(w, t, him); if (cg) { s.L = null; s.R = null; } if (rvImg && !cg) { s.C = rvImg; if (w && RV && (w === RV.full || w === rvK)) s.focus = "C"; } return s; };
-  const bg = cg || BG(L.bg), hearts = () => `<small style="color:#f0c879">${L.name}${JO(L.name,"과","와")}의 인연 ${R.aff} ${"♥".repeat(Math.min(5, Math.floor(R.aff / 4)))}${"♡".repeat(5 - Math.min(5, Math.floor(R.aff / 4)))}</small>`;
+  const bg = cg || BG(L.bg), hearts = (d) => gaugeHTML(L.name, "호감", affPct(R), d) + (first && fb ? `<br><small style="color:#9be3c0">어린 시절 우정 덕분에 호감이 <b>${Math.round(fb / 20 * 100)}%</b> 높게 시작했다!</small>` : "");
   if (R.done) return vnPlay(bg, [st(L.name, "왔소? 오늘도 그대 얼굴을 보니 좋구려."), st("me", "저도요. 매일 봐도 좋아요."), st("", hearts())]);
   if (!ok) {
     const miss = ev ? [...needMiss(ev), ...(R.aff < (ev.aff || 0) ? [`인연 ${ev.aff}`] : []), ...(S.age < (ev.age || 18) ? [`${ev.age}살`] : [])] : [];
     R.aff = clamp(R.aff + 1, 0, 20); save();
     return vnPlay(bg, [st(L.name, MEET_HI[rnd(0, MEET_HI.length - 1)]), st("me", ME_HI[rnd(0, ME_HI.length - 1)]), st(L.name, L.talk[rnd(0, L.talk.length - 1)]),
-      Object.assign(st("", `가볍게 이야기를 나눴다. <b>인연 +1</b><br>${hearts()}` + (miss.length ? `<br><small>더 가까워지려면 <b>${miss.join(" · ")}</b></small>` : "")), {sound: "success"})]);
+      Object.assign(st("", `가볍게 이야기를 나눴다.<br>${hearts(1)}` + (miss.length ? `<br><small>더 가까워지려면 <b>${miss.join(" · ")}</b></small>` : "")), {sound: "success"})]);
   }
   const lines = ev.lines.map(s => Array.isArray(s) ? [s[0], s[1].replace("{N}", S.name)] : parseLine(s.replace("{N}", S.name)));
   const q = ev.q ? ev.q : lines.pop();
@@ -3420,7 +3428,7 @@ async function meetLead(id){
     save();
     const said = txt.startsWith("(") ? st("", `${S.name}${JO(S.name,"은","는")} ${txt.replace(/^\(|\)$/g, "")}`) : st("me", txt);
     const rp = parseLine(reply), rw = rp[0] && rp[0].length <= 4 ? rp : [L.name, reply];
-    return [said, Object.assign(st(rw[0], rw[1]), {close: rw[0] === L.name ? closeImg : null}), Object.assign(st("", `${res} <b>인연 ${d > 0 ? "+" + d : d}</b>${di ? ` · <b>인성 ${di > 0 ? "+" + di : di}</b>` : ""}<br>${hearts()}`), {sound: d >= 4 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click"})];
+    return [said, Object.assign(st(rw[0], rw[1]), {close: rw[0] === L.name ? closeImg : null}), Object.assign(st("", `${res}${di ? ` · <b>인성 ${di > 0 ? "+" + di : di}</b>` : ""}<br>${hearts(d)}`), {sound: d >= 4 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click"})];
   }}));
   await vnPlay(bg, steps);
 }
