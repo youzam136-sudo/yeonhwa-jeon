@@ -2947,7 +2947,8 @@ function vnPlay(bg, steps){
     const setClose = c => { if (!c) return cl.classList.remove("on", "zoom");
       if (ci.getAttribute("src") !== c.src) ci.src = c.src; cl.classList.toggle("zoom", !!c.zoom); cl.classList.add("on"); };
     const KID = new Set(Object.keys(IMG).filter(x => /^y_/.test(x)).map(x => IMG[x]));
-    const set = (id, src) => { const el = $(id); if (src) { if (el.getAttribute("src") !== src) el.src = src; el.classList.add("on"); const kid = KID.has(src); el.classList.toggle("kid", kid); el.style.height = ""; if (kid) requestAnimationFrame(() => { const L = $("vnL"); if (L.classList.contains("on") && L.offsetHeight) el.style.height = Math.round(L.offsetHeight * .92) + "px"; }); } else el.classList.remove("on"); };
+    const set = (id, src) => { const el = $(id); if (src) { if (el.getAttribute("src") !== src) el.src = src; el.classList.add("on"); const kid = KID.has(src); el.classList.toggle("kid", kid); el.style.height = ""; if (kid) { const fit = () => { const L = $("vnL"); if (!L.classList.contains("on") || !L.naturalWidth || !L.offsetHeight) return; const lh = Math.min(L.clientHeight, L.clientWidth * L.naturalHeight / L.naturalWidth); el.style.height = Math.round(lh * 1.02) + "px"; };
+        requestAnimationFrame(fit); $("vnL").addEventListener("load", fit, {once: true}); el.addEventListener("load", fit, {once: true}); } } else el.classList.remove("on"); };
     const next = () => { clearInterval(timer); k++; if (k >= steps.length) { v.classList.remove("show"); v.onclick = null; return done(); }
       const s = steps[k]; set("vnL", s.L); set("vnR", s.R); set("vnC", s.C);
       if (s.bg) $("vnBg").src = s.bg; setClose(s.close); v.classList.toggle("fL", s.focus === "L"); v.classList.toggle("fR", s.focus === "R"); v.classList.toggle("fC", s.focus === "C"); v.classList.toggle("dark", !!s.dark); v.classList.toggle("vburst", !!s.burst); v.classList.toggle("ghostC", !!s.ghost);
