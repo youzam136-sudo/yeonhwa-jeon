@@ -33,6 +33,7 @@ for f in _gr.glob('/home/claude/proto2/acc/*.png'): imgs['it_' + os.path.basenam
 for f in _gr.glob('/home/claude/proto2/magic/*.png'):
     n = os.path.basename(f)[:-4]; pre = {'item': 'mg_', 'char': 'ms_', 'bg': 'msb_'}.get(n.split('_')[0])
     if pre: imgs[pre + n.split('_', 1)[1]] = uri(f, 1400 if pre == 'msb_' else 820, alpha=pre != 'msb_', q=82)
+for f in _gr.glob('/home/claude/proto2/bobu/*.png'): imgs['bb_' + os.path.basename(f)[:-4]] = uri(f, 400, q=86)
 for f in _gr.glob('/home/claude/proto2/food/*.png'): imgs['food_' + os.path.basename(f)[:-4]] = uri(f, 400, q=86)
 for f in _gr.glob('/home/claude/proto2/events/*.png'): imgs['ev_' + os.path.basename(f)[:-4]] = uri(f, 1400, alpha=False, q=80)
 for f in _gr.glob('/home/claude/proto2/rivals/*.png'): imgs['rv_' + os.path.basename(f)[:-4]] = uri(f, 520, q=88)
