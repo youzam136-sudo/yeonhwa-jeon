@@ -1158,6 +1158,12 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .gauge{display:inline-flex;align-items:center;gap:.45em;font-size:.95em}.gauge b{color:#f0c879}.gauge em{font-style:normal;font-size:.8em;padding:.05em .5em;border-radius:99px;border:1px solid rgba(240,200,121,.5);color:#f6e7c8}
 .gbar{display:inline-block;width:9em;height:.6em;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;vertical-align:middle}.gbar i{display:block;height:100%;border-radius:99px;transition:width .6s}
 .gauge strong{color:#fff3e0}.gauge .up{color:#7ee0a0}.gauge .dn{color:#ff8a8a}
+.achtoast{position:fixed;left:50%;top:1.2em;transform:translate(-50%,-160%);z-index:200;display:flex;gap:.8em;align-items:center;padding:.7em 1.3em .7em .9em;border-radius:.7em;background:linear-gradient(180deg,#3a1420,#22090f);border:1.5px solid #f0c879;color:#fff3e0;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.achtoast.show{transform:translate(-50%,0)}.achtoast .ae{font-size:2.2em}.achtoast small{display:block;color:#f0c879;font-size:.75em;letter-spacing:.1em}.achtoast b{display:block;font-size:1.1em}.achtoast em{font-style:normal;font-size:.8em;color:#e8d6cc}
+.achbook{width:min(820px,95vw)}.achbook h3 small{font-size:.6em;color:#8a6a4a}.achbar{height:.55em;border-radius:99px;background:#e9dcc3;overflow:hidden;margin:-.2em 0 .8em}.achbar i{display:block;height:100%;background:linear-gradient(90deg,#b0204e,#f0c879)}
+.achlist{display:grid;grid-template-columns:repeat(2,1fr);gap:.45em;max-height:60vh;overflow:auto}.ach{display:flex;gap:.6em;align-items:center;padding:.45em .6em;border-radius:.45em;background:#f3e9d6;opacity:.55}.ach.on{opacity:1;background:#fff8ea;border:1px solid #e3c98f}
+.ach .ae{font-size:1.6em;width:1.5em;text-align:center}.ach b{display:block;color:#6e1620;font-size:.95em}.ach small{color:#7a5a3a;font-size:.8em}
+.cardbook{width:min(860px,95vw)}.cardview img{width:100%;border-radius:.4em;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .dbook{width:min(560px,94vw);background:linear-gradient(90deg,#efe0c2,#fbf3e2 8%,#fbf3e2)!important}.dbook h3{margin:0 0 .6em;font-family:"Busan Dandi",serif;font-weight:400;color:#6e1620;font-size:1.5em;text-align:center}
 .dpage{min-height:15em;padding:1em 1.3em;background:repeating-linear-gradient(#fffaf0 0 1.85em,#e6d3b0 1.85em calc(1.85em + 1px));border-radius:.3em;line-height:1.85em;color:#3a2414}
 .dpage p{margin:0}.ddate{font-weight:700;color:#8c2a36;display:flex;justify-content:space-between}.dempty{text-align:center;padding-top:4em;line-height:1.6}
@@ -1316,6 +1322,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
   <div class="letter" id="letter"></div>
   <div class="letter" id="talk"></div>
   <div class="letter" id="diary"></div>
+  <div class="achtoast" id="achToast"></div>
   <div class="vn" id="vn"><img class="vbg" id="vnBg" alt=""><div class="vshade"></div><div class="vclose" id="vnClose"><img alt=""></div>
     <img class="vch L" id="vnL" alt=""><img class="vch R" id="vnR" alt=""><img class="vch C" id="vnC" alt=""><img class="vbig" id="vnBig" alt="">
     <div class="vbox"><em id="vnWho"></em><p id="vnTxt"></p><div class="vopts" id="vnOpts"></div><span class="vnext">▼</span></div><button class="pskip" id="vnSkip">건너뛰기 ▸</button></div>
@@ -1489,7 +1496,7 @@ function wearWarn(){ invFix(); const se = SEASON(S.month), wc = wearC(); if (wc.
   kkSay("걱정", opp ? `아씨! 지금은 <b>${se}</b>인데 <b>${wc.name}</b>을 입고 계시옵니다. 이대로면 ${se === "겨울" ? "고뿔에 걸리시옵니다" : "더위를 먹으시옵니다"}! <b>상점</b>에서 ${se}옷을 마련하시지요.` : `철이 바뀌었사옵니다. 지금은 <b>${se}</b>이오니 ${se}옷으로 갈아입으시면 좋겠사옵니다.`);
   return true; }
 
-function renderStats(){
+function renderStats(){ setTimeout(() => { try { achCheck(); } catch(e) {} }, 0);
   const rows = STATS.map(([n,k]) => `<div class="st"><b>${n}</b><span><i style="width:${S[k]/MAX*100}%"></i></span><em>${S[k]}</em></div>`).join("")
   ;
   if (S.ins == null) S.ins = 50;
@@ -1653,7 +1660,7 @@ async function openMudang(){
     if (b && S.money >= 10) { bump({money: -10, ul: -8, hp: 5}); return [st(M, "옜다. 베개 밑에 두고 자. (스트레스 −8 · 체력 +5)")]; }
     if (b) return [st(M, "돈이 모자라잖아! 다음에 와.")];
     return [st(M, "그래, 운은 결국 제 손으로 여는 거야.")]; }}));
-  bump(luck[2]);
+  bump(luck[2]); if (luck[0] === "대길") cnt("daegil");
   await vnPlay(IMG["ev_mudang"] || BG("bg_장터"), steps); renderStats();
   kkSay("기본", `올해 운세는 <b>${luck[0]}</b>이옵니다.${Object.keys(luck[2]).length ? " (" + Object.entries(luck[2]).map(([k, v]) => `${STAT_KO[k] || (k === "fame" ? "명성" : k === "ul" ? "스트레스" : k === "hp" ? "체력" : k)} ${v > 0 ? "+" : ""}${v}`).join(", ") + ")" : ""} 사주 풀이는 한 해에 한 번 볼 수 있사옵니다.`);
 }
@@ -1749,11 +1756,11 @@ function mapaEvent(){
   choose("매파의 혼담", head + `<br><br><small>혼담을 받아들이면 그대로 <b>혼인</b>하여 이야기가 끝나옵니다.</small>`, [
     {t:"혼담을 받아들인다", s:`${T.n} 혼인 엔딩 · 이야기가 끝남`, f:() => ask("혼담 수락", `정말 <b>${T.n}</b>과 혼인을 정하시겠사옵니까?<br><small style="color:#8a7355">수락하면 바로 엔딩으로 넘어가옵니다.</small>`, () => { S.wed = T.k; save(); showEnding(); }, "혼인을 정한다")},
     {t:`${nm}에게 먼저 물어본다`, s: heart ? "아씨의 속마음을 듣는다" : "아씨 뜻에 맡긴다", f:() => {
-      if (heart) { bump({fame: -5, ul: -8, ins: 2}); kkSay("걱정", `아씨가 고개를 푹 숙이고 "…아버지, 저 마음에 둔 분이 있어요." 하셨사옵니다. 나리께서 한숨을 쉬고 혼담을 물리셨사옵니다. 매파가 "어머, ${T.n}을 차다니!" 하며 온 동네에 소문을 냈사옵니다. (명성 −5 · 스트레스 −8 · 인성 +2)`); }
+      if (heart) { bump({fame: -5, ul: -8, ins: 2}); cnt("mapaNo"); kkSay("걱정", `아씨가 고개를 푹 숙이고 "…아버지, 저 마음에 둔 분이 있어요." 하셨사옵니다. 나리께서 한숨을 쉬고 혼담을 물리셨사옵니다. 매파가 "어머, ${T.n}을 차다니!" 하며 온 동네에 소문을 냈사옵니다. (명성 −5 · 스트레스 −8 · 인성 +2)`); }
       else { bump({ul: 5}); choose("아씨의 대답", `${nm}${JO(nm,"이","가")} 한참 망설이다 말했다. "…아버지 뜻에 따를게요. 그래도 조금만 더 생각해 보면 안 될까요?"`, [
         {t:"딸의 뜻대로 미룬다", s:"명성 −5", f:() => { bump({fame: -5}); kkSay("기본", "나리께서 매파에게 내년에 다시 오라 하셨사옵니다. 매파 표정이 영 떨떠름하옵니다."); }},
         {t:"혼담을 받아들인다", s:`${T.n} 혼인 엔딩`, f:() => { S.wed = T.k; save(); showEnding(); }}]); } }},
-    {t:"정중히 거절한다", s:"명성 −5 · 나리 체면이 구겨짐", f:() => { bump({fame: -5});
+    {t:"정중히 거절한다", s:"명성 −5 · 나리 체면이 구겨짐", f:() => { bump({fame: -5}); cnt("mapaNo");
       const g = Math.floor(Math.random() * 3); if (g === 2) bump({money: -3}); kkSay("웃음", ([`나리께서 "우리 딸은 아직…" 하시다 매파 말솜씨에 밀려 큰절까지 하셨사옵니다. 결국 거절은 했는데 갓이 비뚤어지셨사옵니다.`, `거절당한 매파가 대문 밖에서 "${pa} 나리 댁은 눈이 하늘에 붙었다네!" 하고 소리쳤사옵니다. 나리께서 사흘 동안 장터에 못 나가셨사옵니다.`, `나리께서 거절하다 그만 매파가 가져온 떡을 다 드셔 버렸사옵니다… 떡값을 물어 주셨사옵니다. (돈 −3)`])[g]); }}]);
 }
 
@@ -1795,7 +1802,7 @@ async function eosaEvent(p){
   await vnPlay(BG(PLACE_BG[p.n] || "bg_장터"), [st("서진", "…아씨. 아니, 연화야. 네가 그 자리에 있었지?", E), st("서진", "아전이 끝까지 발뺌하고 있어. 증인이 필요해. 네가 본 걸 말해 줄 수 있겠어?", E)]);
   const said = await askWitness(), good = said && EOSA_KW.good.test(said) && !EOSA_KW.bad.test(said) && said.length >= 8, bad = !said || EOSA_KW.bad.test(said);
   const d = good ? {aff: 3, fame: 12} : bad ? {aff: 0, fame: 0} : {aff: 1, fame: 5};
-  R.aff = clamp((R.aff || 0) + d.aff, 0, 20); bump({fame: d.fame}); save();
+  R.aff = clamp((R.aff || 0) + d.aff, 0, 20); bump({fame: d.fame}); if (good) cnt("witness"); save();
   const out = good ? [st("me", said.replace(/</g, "&lt;"), E), st("", "동헌 마당이 술렁인다. 아전의 얼굴이 하얗게 질렸다.", E), st("서진", "…고맙다. 네 한마디가 이 고을을 살렸어. (아주 잠깐, 어릴 때처럼 웃는다)", E)]
     : bad ? [st("me", said ? said.replace(/</g, "&lt;") : "…(입술이 떨려 말이 나오지 않는다)", E), st("서진", "…괜찮아. 무서운 게 당연해. 다른 증인을 찾아볼게.", E)]
     : [st("me", said.replace(/</g, "&lt;"), E), st("서진", "…그래, 알겠어. 조금만 더 자세히 알았으면 좋았을 텐데. 그래도 고마워.", E)];
@@ -1897,7 +1904,7 @@ async function openBobu(why){
   $("bobuGrid").onclick = e => { const btn = e.target.closest("button.buy"); if (!btn) return;
     if (btn.dataset.m) { const mg = MAGIC.find(m => m.id === btn.dataset.m); if (S.money < mg.p) return; bump({money: -mg.p}); S.magic = S.magic || {}; S.magic[mg.id] = "have"; save(); sfx("great");
       return draw(`"좋은 눈을 가졌구려. <b>${mg.id}</b>${JO(mg.id,"은","는")} 유람 길에서 그 쓰임을 알게 될 게요." <small>(팔도 유람 → 뒷산 오솔길에서 미션)</small>`); }
-    const b = BOBU.find(x => x.id === btn.dataset.b); if (!b || S.money < b.p) return; bump(Object.assign({money: -b.p}, b.fx)); S.bobuGot = S.bobuGot || []; S.bobuGot.push(b.id + ym()); save(); sfx("great");
+    const b = BOBU.find(x => x.id === btn.dataset.b); if (!b || S.money < b.p) return; bump(Object.assign({money: -b.p}, b.fx)); cnt("bobu"); S.bobuGot = S.bobuGot || []; S.bobuGot.push(b.id + ym()); save(); sfx("great");
     draw(`"<b>${b.id}</b>${JO(b.id,"이","가")} 임자를 만났구려!" <small>(${fxStr(b.fx)})</small>`); };
   $("bobuClose").onclick = () => { ov.classList.remove("show"); renderStats(); kkSay("기본", special ? "낯선 보부상이 안개 속으로 사라졌사옵니다… 다시 만날 수 있을까요?" : `보부상이 "다음 ${why === "아씨 생일" ? "생일" : "생신"}에 또 옵죠!" 하고 떠났사옵니다.`); };
   draw(); ov.classList.add("show");
@@ -1975,6 +1982,113 @@ function openFoodBook(){
   $("dClose").onclick = () => box.style.display = "none";
   box.querySelector('[data-t="d"]').onclick = () => { sfx("click"); openDiary(); };
 }
+
+// ───── 도전과제 (스팀 연동 대비: id = 스팀 API 이름) ─────
+const cnt = (k, n = 1) => { S.cnt = S.cnt || {}; S.cnt[k] = (S.cnt[k] || 0) + n; save(); achCheck(); return S.cnt[k]; };
+const C = k => (S.cnt && S.cnt[k]) || 0;
+const leadDone = id => !!(S.rm && S.rm[id] && S.rm[id].done);
+const magicDone = k => { const m = MAGIC.find(x => x.key === k); return !!(m && S.magic && S.magic[m.id] === "done"); };
+const ACH = [
+  // 능력
+  {id:"STAT_HAK", e:"📖", n:"글 읽는 아씨", d:"학문 300 달성", ok:() => S.hak >= 300},
+  {id:"STAT_YE", e:"🙇", n:"규방의 귀감", d:"예절 300 달성", ok:() => S.ye >= 300},
+  {id:"STAT_GI", e:"🎨", n:"손끝에 신명", d:"기예 300 달성", ok:() => S.gi >= 300},
+  {id:"STAT_MU", e:"🏹", n:"여장부", d:"무예 300 달성", ok:() => S.mu >= 300},
+  {id:"STAT_UI", e:"🌿", n:"약방의 감초", d:"의술 300 달성", ok:() => S.ui >= 300},
+  {id:"STAT_SANG", e:"🧮", n:"셈 빠른 아씨", d:"상재 300 달성", ok:() => S.sang >= 300},
+  {id:"STAT_MAE", e:"🌸", n:"한양 제일 미색", d:"매력 300 달성", ok:() => S.mae >= 300},
+  {id:"STAT_ALL", e:"⭐", n:"팔방미인", d:"모든 능력 150 이상", ok:() => STAT_KEYS.every(k => S[k] >= 150)},
+  {id:"RICH", e:"💰", n:"부잣집 아씨", d:"돈 500냥 모으기", ok:() => S.money >= 500},
+  {id:"FAME", e:"📣", n:"장안의 화제", d:"명성 100 달성", ok:() => (S.fame || 0) >= 100},
+  {id:"ANGEL", e:"😇", n:"천사 같은 아이", d:"인성 90 이상", ok:() => (S.ins ?? 50) >= 90},
+  {id:"REBEL", e:"😤", n:"반항기", d:"인성 10 이하로 떨어지기", ok:() => (S.ins ?? 50) <= 10},
+  // 일상
+  {id:"FIRST_SICK", e:"🤒", n:"몸살 난 아씨", d:"처음으로 앓아눕기", ok:() => C("sick") >= 1},
+  {id:"BURUM", e:"🥜", n:"딱! 부럼의 힘", d:"부럼 덕에 병치레 막기", ok:() => C("burum") >= 1},
+  {id:"JOB_MASTER", e:"🛠️", n:"일솜씨 고급", d:"알바 하나를 고급까지 숙련", ok:() => S.jobN && Object.values(S.jobN).some(n => n >= 20)},
+  {id:"CLASS_MASTER", e:"🎓", n:"고급반 학생", d:"수업 하나를 고급 단계로", ok:() => STAT_KEYS.some(k => S[k] >= 300)},
+  {id:"DIARY_24", e:"📔", n:"두 해의 일기", d:"일기 24장 쓰기", ok:() => (S.diary || []).length >= 24},
+  {id:"PRAISE_5", e:"🤗", n:"칭찬은 아씨도 춤추게", d:"한 해 마무리 대화에서 칭찬 5번", ok:() => C("praise") >= 5},
+  {id:"SCOLD_3", e:"🚪", n:"쾅! 닫힌 방문", d:"꾸중 3년 연속", ok:() => (S.scold || 0) >= 3},
+  {id:"TOWN_50", e:"🏮", n:"한양 토박이", d:"한양 둘러보기 장면 50개 보기", ok:() => S.tseen && Object.values(S.tseen).reduce((a, b) => a + b.length, 0) >= 50},
+  {id:"FOOD_ALL", e:"🍲", n:"조선의 사계를 맛보다", d:"세시 음식 도감 완성", ok:() => !!S.foodAll},
+  {id:"LETTER_10", e:"✉️", n:"서찰 백 리", d:"서찰 10통 주고받기", ok:() => S.let && S.let.box && S.let.box.length >= 10},
+  // 축제
+  {id:"FEST_WIN", e:"🏆", n:"첫 장원", d:"재주 겨루기에서 처음 장원", ok:() => C("festWin") >= 1},
+  {id:"FEST_3", e:"🥇", n:"장원 단골", d:"재주 겨루기 장원 3번", ok:() => C("festWin") >= 3},
+  {id:"FEST_MI", e:"💐", n:"꽃맵시 아씨", d:"꽃맵시 겨루기 장원", ok:() => C("festWin_mi") >= 1},
+  // 한양 · 인연
+  {id:"MEET_ALL", e:"🤝", n:"한양의 인연들", d:"남주 여섯 명 모두 만나기", ok:() => Object.keys(LEADS).every(id => S.rm && S.rm[id] && S.rm[id].met)},
+  {id:"SEON_UNKNOWN", e:"👑", n:"설마 그분이…?", d:"세자를 저잣거리에서 만났는데 알아보지 못하기", ok:() => S.rm && S.rm.seon && S.rm.seon.met},
+  {id:"CHILD_FRIEND", e:"🪁", n:"소꿉친구", d:"어린 시절 우정 100% 달성", ok:() => S.rm && Object.values(S.rm).some(R => (R.fr || 0) >= 40)},
+  {id:"END_SONGYUN", e:"🖌️", n:"화원의 아내", d:"송윤 엔딩", ok:() => leadDone("songyun")},
+  {id:"END_HWANG", e:"🪙", n:"상단의 안주인", d:"황도현 엔딩", ok:() => leadDone("hwang")},
+  {id:"END_KANG", e:"🛡️", n:"돌부처의 봄", d:"강휘 엔딩", ok:() => leadDone("kang")},
+  {id:"END_SEON", e:"🏯", n:"새장 밖에서 만난 사람", d:"세자 엔딩", ok:() => leadDone("seon")},
+  {id:"END_BARAM", e:"🌬️", n:"난봉꾼의 진심", d:"바람 엔딩", ok:() => leadDone("baram")},
+  {id:"END_SEOJIN", e:"💊", n:"소꿉친구의 약조", d:"서진 엔딩", ok:() => leadDone("seojin")},
+  {id:"MAPA_5", e:"🙅", n:"눈이 하늘에 붙은 집", d:"매파의 혼담을 다섯 번 거절하기", ok:() => C("mapaNo") >= 5},
+  {id:"WED", e:"🎎", n:"매파가 맺은 인연", d:"혼담을 받아들여 혼인 엔딩 보기", ok:() => S.wed != null},
+  {id:"COMING_OF_AGE", e:"🌕", n:"계례", d:"스물두 살 성년식 맞이하기", ok:() => S.age >= 22},
+  // 사건 · 무당 · 어사
+  {id:"MUDANG", e:"🔔", n:"점괘 한 번 볼까", d:"무당집에서 사주 풀이 보기", ok:() => !!S.mudang},
+  {id:"DAEGIL", e:"🍀", n:"대길!", d:"무당집에서 대길 운세 받기", ok:() => C("daegil") >= 1},
+  {id:"EOSA", e:"📜", n:"암행어사 출두요!", d:"암행어사 출두 구경하기", ok:() => (S.eosaN || 0) >= 1},
+  {id:"WITNESS", e:"🗣️", n:"똑똑한 증인", d:"어사 앞에서 증언해 탐관오리 잡기", ok:() => C("witness") >= 1},
+  // 보부상 · 전래동화
+  {id:"BOBU_5", e:"🎒", n:"보부상 단골", d:"보부상에게 물건 5개 사기", ok:() => C("bobu") >= 5},
+  {id:"MAGIC_1", e:"✨", n:"신비한 물건", d:"특별 보부상에게 신비 물건 사기", ok:() => S.magic && Object.keys(S.magic).length >= 1},
+  {id:"TALE_SEONNYEO", e:"🌈", n:"선녀의 수수께끼", d:"선녀의 수수께끼 셋 다 맞히기", ok:() => magicDone("seonnyeo")},
+  {id:"TALE_SANSIN", e:"🪓", n:"산신령에게 정직하게", d:"산신령의 세 물음에 다 답하기", ok:() => magicDone("sansin")},
+  {id:"TALE_DOKKAEBI", e:"👹", n:"도깨비와 씨름해서 이기기", d:"도깨비 시장에서 금방망이 얻기", ok:() => magicDone("dokkaebi")},
+  {id:"TALE_ROPE", e:"🌞", n:"해와 달", d:"오누이를 하늘로 올려 보내기", ok:() => magicDone("rope")},
+  {id:"TALE_YONGGUNG", e:"🐢", n:"용궁 다녀온 아씨", d:"용왕의 병 고치기", ok:() => magicDone("yonggung")},
+  {id:"TALE_SWALLOW", e:"🐦", n:"흥부네 박", d:"제비 다리 고쳐 주고 금은보화 얻기", ok:() => magicDone("swallow")},
+  {id:"TALE_GUMIHO", e:"🦊", n:"구미호의 시험", d:"구미호의 세 시험 통과하기", ok:() => magicDone("gumiho")},
+  {id:"TALE_OJAKGYO", e:"🌌", n:"오작교", d:"견우와 직녀 만나게 하기", ok:() => magicDone("ojakgyo")},
+  {id:"TALE_ALL", e:"📚", n:"전래동화 도감 완성", d:"전래동화 미션 8개 모두 완료", ok:() => MAGIC.every(m => S.magic && S.magic[m.id] === "done")},
+  {id:"CARD_1", e:"🎴", n:"명대사 한 장", d:"명대사 카드 처음 만들기", ok:() => (S.cards || []).length >= 1},
+  {id:"CARD_10", e:"🗂️", n:"명대사 수집가", d:"명대사 카드 10장 모으기", ok:() => (S.cards || []).length >= 10}];
+const achGot = () => { try { return JSON.parse(localStorage.getItem("yh_ach") || "{}"); } catch(e) { return {}; } };
+let achQ = [], achBusy = false;
+function achCheck(){ if (!S || !S.setup) return; const got = achGot(); let ch = false;
+  for (const a of ACH) if (!got[a.id]) { let ok = false; try { ok = a.ok(); } catch(e) {} if (ok) { got[a.id] = Date.now(); achQ.push(a); ch = true; } }
+  if (ch) { try { localStorage.setItem("yh_ach", JSON.stringify(got)); } catch(e) {} achToast(); } }
+function achToast(){ if (achBusy || !achQ.length) return; achBusy = true; const a = achQ.shift(), el = $("achToast");
+  el.innerHTML = `<span class="ae">${a.e}</span><span><small>도전과제 달성!</small><b>${a.n}</b><em>${a.d}</em></span>`; el.classList.add("show"); sfx("great");
+  // 스팀 빌드에서는 여기서 SteamUserStats.SetAchievement(a.id) 호출
+  try { if (window.steam && window.steam.unlock) window.steam.unlock(a.id); } catch(e) {}
+  setTimeout(() => { el.classList.remove("show"); setTimeout(() => { achBusy = false; achToast(); }, 500); }, 3200); }
+function openAch(){ const got = achGot(), n = ACH.filter(a => got[a.id]).length, box = $("diary");
+  box.innerHTML = `<div class="lpaper dbook achbook"><button class="lx" id="dClose">×</button><h3>도전과제 <small>${n} / ${ACH.length}</small></h3>
+    <div class="achbar"><i style="width:${n / ACH.length * 100}%"></i></div>
+    <div class="achlist">${ACH.map(a => `<div class="ach ${got[a.id] ? "on" : ""}"><span class="ae">${got[a.id] ? a.e : "🔒"}</span><span><b>${a.n}</b><small>${a.d}</small></span></div>`).join("")}</div></div>`;
+  box.style.display = "flex"; $("dClose").onclick = () => box.style.display = "none"; }
+// ───── 명대사 카드 ─────
+function makeCard(o){ S.cards = S.cards || []; o.when = `${S.year}년차 ${S.month}월 · ${S.age}살`; o.girl = S.name; S.cards.push(o); save(); achCheck(); }
+function drawCard(o){ return new Promise(res => {
+  const W = 1200, H = 675, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d");
+  const load = src => new Promise(r => { if (!src) return r(null); const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
+  Promise.all([load(IMG[o.bg] || IMG.bg_장터), load(o.him ? IMG[o.him] : null)]).then(([bg, him]) => {
+    if (bg) { const s = Math.max(W / bg.width, H / bg.height); g.drawImage(bg, (W - bg.width * s) / 2, (H - bg.height * s) / 2, bg.width * s, bg.height * s); }
+    if (him && !o.cg) { const h = H * 1.05, w = him.width * h / him.height; g.drawImage(him, W - w - 20, H - h + 40, w, h); }
+    const gr = g.createLinearGradient(0, H * .45, 0, H); gr.addColorStop(0, "rgba(30,10,18,0)"); gr.addColorStop(1, "rgba(30,10,18,.92)"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.strokeStyle = "rgba(240,200,121,.9)"; g.lineWidth = 6; g.strokeRect(14, 14, W - 28, H - 28);
+    const wrap = (txt, x, y, mw, lh, font, col) => { g.font = font; g.fillStyle = col; let line = "", yy = y; for (const ch of txt) { if (g.measureText(line + ch).width > mw) { g.fillText(line, x, yy); line = ch; yy += lh; } else line += ch; } g.fillText(line, x, yy); return yy; };
+    const F = "'Busan Dandi', 'Noto Serif KR', serif";
+    let y = wrap(`“${o.me}”`, 60, H - 200, W * .72, 46, `700 38px ${F}`, "#fff3e0");
+    g.font = `400 22px ${F}`; g.fillStyle = "#f0c879"; g.fillText(`— ${o.girl}`, 64, y + 38);
+    y = wrap(`${o.lead} : ${o.reply}`, 60, y + 86, W * .72, 34, `400 26px ${F}`, "#f6dfe6");
+    g.font = `400 18px ${F}`; g.fillStyle = "rgba(255,243,224,.75)"; g.fillText(`아씨일기 · 명대사 카드 · ${o.when}`, 60, 52);
+    res(cv.toDataURL("image/png")); }); }); }
+async function openCards(i = 0){ const box = $("diary"), cs = S.cards || [];
+  box.innerHTML = `<div class="lpaper dbook cardbook"><button class="lx" id="dClose">×</button><h3>명대사 카드 <small>${cs.length}장</small></h3>` + (cs.length ?
+    `<div class="cardview"><img id="cardImg" alt=""></div><div class="dnav"><button id="cPrev" ${i <= 0 ? "disabled" : ""}>◀</button><span>${i + 1} / ${cs.length} · ${cs[i].lead}</span><button id="cNext" ${i >= cs.length - 1 ? "disabled" : ""}>▶</button></div><div class="tbtn"><button id="cSave" class="on">그림으로 저장 (SNS 공유)</button></div>`
+    : `<div class="dpage dempty">아직 카드가 없사옵니다.<br><small>남주와의 대화에서 <b>마음이 크게 움직인</b> 순간, 명대사 카드로 남길 수 있사옵니다.</small></div>`) + `</div>`;
+  box.style.display = "flex"; $("dClose").onclick = () => box.style.display = "none";
+  if (!cs.length) return; const url = await drawCard(cs[i]); $("cardImg").src = url;
+  $("cPrev").onclick = () => openCards(i - 1); $("cNext").onclick = () => openCards(i + 1);
+  $("cSave").onclick = () => { const a = document.createElement("a"); a.href = url; a.download = `아씨일기_명대사_${cs[i].lead}_${i + 1}.png`; a.click(); }; }
 
 // ───── 연화의 일기장 ─────
 const ML = () => { const k = ym(); if (!S.ml || S.ml.k !== k) S.ml = {k, acts: [], vis: []}; return S.ml; };
@@ -2103,7 +2217,7 @@ function openTalk(){
   box.querySelectorAll(".tquick button").forEach(b => b.onclick = () => { $("tText").value = b.dataset.s; $("tText").focus(); sfx("click"); });
   const done = () => { box.style.display = "none"; renderStats(); report(); };
   const finish = (intent, said) => {
-    const e = talkEffect(intent, op.mood); bump(e); mlog("talk", intent);
+    const e = talkEffect(intent, op.mood); bump(e); mlog("talk", intent); if (intent === "칭찬") cnt("praise");
     const re = TALK_RE[intent][talkBand()], line = intent === "꾸중" && S.scold >= 3 ? {어린: "…아버지 미워요! (울면서 뛰쳐나간다)", 사춘: "…저 이 집 나가고 싶어요.", 어른: "…저도 이제 어른이에요. 그만 좀 하세요."}[talkBand()] : re[Math.floor(Math.random() * re.length)];
     const fx = Object.entries(e).filter(([, v]) => v).map(([k, v]) => `${TALK_NAME[k] || k} ${v > 0 ? "+" : ""}${v}`).join(" · ");
     const hint = S.scold >= 2 ? `<br><small class="twarn">꾸중이 이어지면 아씨 마음이 엇나가옵니다. (인성이 떨어짐)</small>` : talkBand() === "사춘" && (intent === "칭찬" || intent === "격려") ? `<br><small>사춘기라 칭찬이 반만 먹히는 듯하옵니다…</small>` : "";
@@ -2169,6 +2283,8 @@ function gameMenu(){ choose("메뉴", `${S.name} · ${S.age}살 · ${S.year}년�
   {t: SND.on ? "소리 끄기" : "소리 켜기", s:"배경음악·효과음", f: toggleSound},
   {t:"타이틀로", s:"자동 저장됨", f:() => { save(); location.reload(); }},
   {t:"새로 시작", s:"처음부터", f:() => ask("새로 시작", "처음부터 다시 키우시겠습니까?<br><small style=\"color:#8a7355\">저장하지 않은 기록은 사라집니다.</small>", () => { startNew(); }, "새로 시작")},
+  {t:"도전과제", s:`${ACH.filter(a => achGot()[a.id]).length} / ${ACH.length}`, f: openAch},
+  {t:"명대사 카드", s:`${(S.cards || []).length}장 모음`, f:() => openCards()},
   {t:"재주 연습", s:"축제 미니게임 연습 (점수에 안 들어감)", f: practiceMenu},
   {t:"닫기", s:"", f:() => {}}]); }
 function practiceMenu(){ choose("재주 연습", "어떤 재주를 연습하시겠사옵니까? 연습은 축제 점수에 들어가지 않사옵니다.", [...CONTESTS.map(c => ({t:c.n, s:MG_INFO[c.id].t.split(" — ")[1], f:() => playMinigame(c, true)})), {t:"닫기", s:"", f:() => {}}]); }
@@ -2661,7 +2777,7 @@ async function runFest(c){
   await wait(700);
   const rank = [...all].sort((a, b) => b.s - a.s); { const box = $("fBody").querySelector(".frows"); rank.forEach(x => box.appendChild(box.querySelector(`.frow[data-i="${all.indexOf(x)}"]`))); }
   rank.forEach((x, k) => { if (k < 3) { const r = $("fBody").querySelector(`.frow[data-i="${all.indexOf(x)}"]`); r.classList.add("p" + k); r.querySelector(".frk").textContent = PRIZE[k].n; } });
-  const pos = rank.indexOf(me), beat = me.s > rv.s; mlog("fest", {c: c.n, pos}); S.yfest = S.yfest || {}; S.yfest[S.year] = `${c.n} ${pos < 3 ? PRIZE[pos].n : "입상 못함"}`; sfx(pos === 0 ? "great" : pos < 3 ? "success" : "fail", .7);
+  const pos = rank.indexOf(me), beat = me.s > rv.s; mlog("fest", {c: c.n, pos}); if (pos === 0) { cnt("festWin"); cnt("festWin_" + c.id); } S.yfest = S.yfest || {}; S.yfest[S.year] = `${c.n} ${pos < 3 ? PRIZE[pos].n : "입상 못함"}`; sfx(pos === 0 ? "great" : pos < 3 ? "success" : "fail", .7);
   let msg;
   if (pos < 3) { const P = Object.assign({}, PRIZE[pos], {m: Math.round(PRIZE[pos].m * (1 + yr * .35))}); S.money += P.m; for (const k in P.x) S[k] = clamp(S[k] + P.x[k], 0, MAX); S.ul = clamp(S.ul - 10, 0, 100);
     S.fame = (S.fame || 0) + (3 - pos); msg = `<b>${P.n}</b>이옵니다! 상금 <b>${P.m}냥</b>${Object.entries(P.x).map(([k, v]) => ` · ${STAT_KO[k]} +${v}`).join("")} · 스트레스 −10`; }
@@ -2892,8 +3008,8 @@ async function startMonth(){
   $("goBtn").disabled = true; $("play").classList.add("show"); document.querySelector(".stage").classList.add("playing");
   kkSay("우쭐", `자, ${S.month}월 일정을 시작하옵니다! 아씨, 힘내시옵소서!`);
   let sick = false;
-  for (let i = 0; i < 4; i++) { await runSlot(i); if ((S.ul > 70 || S.hp <= 0) && S.burum === S.year && S.burumUsed !== S.year) { S.burumUsed = S.year; S.hp = Math.max(S.hp, 20); S.ul = Math.min(S.ul, 65); save(); renderStats(); kkSay("우쭐", "쓰러지실 뻔했는데… 정월에 깨문 <b>부럼</b> 덕에 버티셨사옵니다! (올해 한 번)"); continue; }
-    if (S.ul > 70 || S.hp <= 0) { if (i < 2 || true) { await sickScene(i); sick = true; } break; } }
+  for (let i = 0; i < 4; i++) { await runSlot(i); if ((S.ul > 70 || S.hp <= 0) && S.burum === S.year && S.burumUsed !== S.year) { S.burumUsed = S.year; cnt("burum"); S.hp = Math.max(S.hp, 20); S.ul = Math.min(S.ul, 65); save(); renderStats(); kkSay("우쭐", "쓰러지실 뻔했는데… 정월에 깨문 <b>부럼</b> 덕에 버티셨사옵니다! (올해 한 번)"); continue; }
+    if (S.ul > 70 || S.hp <= 0) { if (i < 2 || true) { cnt("sick"); await sickScene(i); sick = true; } break; } }
   $("play").classList.remove("show"); document.querySelector(".stage").classList.remove("playing");
   endMonth(sick ? "한 달이 지났사옵니다. 이번 달엔 꼭 <b>휴식</b>을 섞어 주시옵소서. 공부만 하면 또 병이 나옵니다." : "", sick);
 }
@@ -3428,7 +3544,8 @@ async function meetLead(id){
     save();
     const said = txt.startsWith("(") ? st("", `${S.name}${JO(S.name,"은","는")} ${txt.replace(/^\(|\)$/g, "")}`) : st("me", txt);
     const rp = parseLine(reply), rw = rp[0] && rp[0].length <= 4 ? rp : [L.name, reply];
-    return [said, Object.assign(st(rw[0], rw[1]), {close: rw[0] === L.name ? closeImg : null}), Object.assign(st("", `${res}${di ? ` · <b>인성 ${di > 0 ? "+" + di : di}</b>` : ""}<br>${hearts(d)}`), {sound: d >= 4 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click"})];
+    const card = d >= 4 ? [Object.assign(st("", "<b>🎴 명대사의 순간!</b> 이 장면을 카드로 남길까요?"), {opts: [["📜 명대사 카드로 남긴다", 1], ["그냥 마음속에 간직한다", 0]], pick: ([, y]) => { if (y) { makeCard({lead: L.name, me: txt.replace(/^\(|\)$/g, ""), reply: rw[1].replace(/<[^>]+>/g, ""), bg: cg ? `ev_${id}_${ev.cg}` : L.bg, him: L.img, cg: !!cg}); return [st("", "<small>명대사 카드에 담았사옵니다. (메뉴 → 명대사 카드)</small>")]; } return []; }})] : [];
+    return [said, Object.assign(st(rw[0], rw[1]), {close: rw[0] === L.name ? closeImg : null}), ...card, Object.assign(st("", `${res}${di ? ` · <b>인성 ${di > 0 ? "+" + di : di}</b>` : ""}<br>${hearts(d)}`), {sound: d >= 4 ? "great" : d > 0 ? "success" : d < 0 ? "fail" : "click"})];
   }}));
   await vnPlay(bg, steps);
 }
