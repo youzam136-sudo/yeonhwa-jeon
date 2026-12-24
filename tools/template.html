@@ -367,7 +367,7 @@ html,body{margin:0;height:100%;background:#1a120c;color:var(--ink);font-family:"
 @keyframes bloom2{0%{transform:scale(.5);opacity:0;filter:brightness(2.2) blur(4px)}35%{transform:scale(1.06);opacity:1;filter:brightness(1.6) blur(0)}100%{transform:scale(1);opacity:1;filter:brightness(1.1)}}
 .fx.rest,.fx.sick{background:linear-gradient(160deg,rgba(84,58,92,.96),rgba(48,30,58,.97) 45%,rgba(26,16,32,.98))!important}
 /* 결과 도장: 한지 그림 */
-.badge{width:6.2em!important;height:6.2em!important;border:0!important;box-shadow:none!important;border-radius:50%!important;background:center/contain no-repeat!important;color:#2a1a12!important;font-size:1.05em!important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4));text-shadow:0 0 6px #f6efdf,0 0 3px #f6efdf}
+.badge{width:6.2em!important;height:6.2em!important;border:0!important;box-shadow:none!important;border-radius:50%!important;background-color:transparent!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;color:#2a1a12!important;font-size:1.05em!important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4));text-shadow:0 0 6px #f6efdf,0 0 3px #f6efdf}
 .badge::before,.badge::after{display:none!important}
 .badge.great{background-image:var(--res_great)!important}.badge.ok{background-image:var(--res_ok)!important}.badge.fail{background-image:var(--res_fail)!important}.badge.rest{background-image:var(--res_rest)!important}.badge.sick{background-image:var(--res_sick)!important}
 /* 진행 구슬 */
@@ -1267,7 +1267,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .dgo{margin:.4em auto 0;padding:.7em 2em;border-radius:.6em;border:0;background:linear-gradient(180deg,#a8323a,#6e1620);color:#fff3e0;font:inherit;font-size:1.05em;cursor:pointer}.dgo:disabled{opacity:.4}
 @media (max-aspect-ratio:1/1){.dance,.dress{font-size:1em}.dbtns{grid-template-columns:repeat(2,1fr)}.dshow{font-size:4em}}
 .mgstamp{width:7em;height:7em;object-fit:contain;margin:0 auto -.4em;display:block;animation:pop .5s ease}
-.mgn.img{background:center/contain no-repeat!important;color:transparent!important;box-shadow:none!important;border-radius:0!important}
+.mgn.img{background-color:transparent!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;color:transparent!important;box-shadow:none!important;border-radius:0!important}
 .dbtns button span img{height:2.6em;width:auto}.dshow img{height:3.6em;width:auto}.dshow{height:3.8em!important}
 .mgtap{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);padding:.9em 2.6em;border-radius:99px;border:2px solid #f0c879;background:linear-gradient(180deg,#a8323a,#6e1620);color:#fff3e0;font:inherit;font-size:1.25em;cursor:pointer;z-index:3;touch-action:manipulation}
 .kite,.swing,.fish{position:relative;width:100%;height:100%;overflow:hidden;color:#f6ead2}
@@ -1281,7 +1281,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .album{display:flex;flex-direction:column;gap:.6em}.aimg{height:16em;border-radius:.5em;background:center/cover;box-shadow:inset 0 0 0 4px #fff8ea,0 4px 14px rgba(0,0,0,.25)}.acap b{display:block;color:#6e1620;font-size:1.15em}.acap small{color:#8a6a4a}.acap p{margin:.3em 0 0}
 .hasbg .fwater,.hasbg .ksky{background:linear-gradient(rgba(20,40,60,.15),rgba(20,30,50,.35))!important}
 .hasbg .poem{background:rgba(30,10,20,.55);border-radius:1em}
-.mgrh.img .mgl{background:transparent!important}
+.mgrh.img .mgl{background:transparent!important}.mgrh.img .mgl.pr{background:linear-gradient(180deg,transparent 40%,rgba(255,236,190,.45))!important}.mgrh.img .mgl{border-color:rgba(255,236,190,.35)}.mgrh .mgn.img{height:3.4em;margin-top:-1.7em;filter:drop-shadow(0 0 6px rgba(255,240,200,.95))}
 .erv{margin-top:.9em;padding-top:.7em;border-top:1px dashed rgba(240,200,121,.5);font-size:.85em;text-align:left;max-height:12em;overflow:auto}.erv b{color:#f0c879;display:block;margin-bottom:.3em}.erv p{margin:.25em 0;opacity:.9}
 .dbook{width:min(560px,94vw);background:linear-gradient(90deg,#efe0c2,#fbf3e2 8%,#fbf3e2)!important}.dbook h3{margin:0 0 .6em;font-family:"Busan Dandi",serif;font-weight:400;color:#6e1620;font-size:1.5em;text-align:center}
 .dpage{min-height:15em;padding:1em 1.3em;background:repeating-linear-gradient(#fffaf0 0 1.85em,#e6d3b0 1.85em calc(1.85em + 1px));border-radius:.3em;line-height:1.85em;color:#3a2414}
@@ -2436,7 +2436,8 @@ function slotMenu(mode){
 function gameMenu(){ choose("메뉴", `${S.name} · ${S.age}살 · ${S.year}년차 ${S.month}월`, [
   {t:"저장하기", s:"슬롯 3칸", f:() => slotMenu("save")},
   {t:"불러오기", s:"", f:() => slotMenu("load")},
-  {t: SND.on ? "소리 끄기" : "소리 켜기", s:"배경음악·효과음", f: toggleSound},
+  {t: SND.on ? "소리 끄기" : "소리 켜기", s: SND.on ? "배경음악·효과음 끄기" : "배경음악·효과음 다시 켜기", f:() => { toggleSound(); gameMenu(); }},
+  {t: `소리 크기: ${VOL_N[SND.lv]}`, s:"누를 때마다 작게 → 보통 → 크게", f:() => { cycleVolume(); gameMenu(); }},
   {t:"타이틀로", s:"자동 저장됨", f:() => { save(); location.reload(); }},
   {t:"새로 시작", s:"처음부터", f:() => ask("새로 시작", "처음부터 다시 키우시겠습니까?<br><small style=\"color:#8a7355\">저장하지 않은 기록은 사라집니다.</small>", () => { startNew(); }, "새로 시작")},
   {t:"도전과제", s:`${ACH.filter(a => achGot()[a.id]).length} / ${ACH.length}`, f: openAch},
@@ -2527,7 +2528,11 @@ $("eTitle").addEventListener("click", () => { try { localStorage.removeItem("yeo
 
 // ───── 소리: 장면별 배경음악 + 효과음 ─────
 const SND = { hold: true, on: true, cur: "", a: [new Audio(), new Audio()], i: 0, miss: {}, started: false };
-try { SND.on = localStorage.getItem("yh_mute") !== "1"; } catch(e) {}
+// 소리 크기: 1 작게(기본) · 2 보통 · 3 크게 / 끄기는 따로
+const VOLS = {1: .35, 2: .65, 3: 1}, VOL_N = {1: "작게", 2: "보통", 3: "크게"};
+SND.lv = 1;
+try { SND.on = localStorage.getItem("yh_mute") !== "1"; const v = +localStorage.getItem("yh_vol"); if (VOLS[v]) SND.lv = v; } catch(e) {}
+const gainOf = () => SND.on ? VOLS[SND.lv] : 0;
 SND.a.forEach(x => { x.loop = true; x.volume = 0; x.preload = "auto"; });
 function sceneKey(){
   const sh = id => $(id) && $(id).classList.contains("show");
@@ -2556,7 +2561,7 @@ function bgmTick(){
   if (!k || SND.miss[k]) return;
   nx.src = "audio/bgm_" + k + ".mp3"; nx.currentTime = 0;
   nx.onerror = () => { SND.miss[k] = true; SND.cur = ""; };
-  nx.play().then(() => fade(nx, k === "title" ? .75 : .45, 900)).catch(() => {});
+  SND.base = k === "title" ? .75 : .45; nx.play().then(() => fade(nx, SND.base * gainOf(), 900)).catch(() => {});
 }
 function fade(el, to, ms, done){ const from = el.volume, t0 = performance.now();
   const step = now => { const p = Math.min(1, (now - t0) / ms); el.volume = Math.max(0, Math.min(1, from + (to - from) * p)); if (p < 1) requestAnimationFrame(step); else if (done) done(); }; requestAnimationFrame(step); }
@@ -2576,11 +2581,11 @@ function synth(n, vol){ const L = SYN[n]; if (!L) return;
   try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch(e) { return; }
   const t = AC.currentTime + .01;
   for (const [f, at, dur, type, v, f2] of L) { const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f, t + at); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + at + dur);
-    const pk = v * vol * 1.6; g.gain.setValueAtTime(0, t + at); g.gain.linearRampToValueAtTime(pk, t + at + .008); g.gain.exponentialRampToValueAtTime(.0001, t + at + dur);
+    const pk = v * vol * 1.6 * gainOf(); g.gain.setValueAtTime(0, t + at); g.gain.linearRampToValueAtTime(pk, t + at + .008); g.gain.exponentialRampToValueAtTime(.0001, t + at + dur);
     o.connect(g).connect(AC.destination); o.start(t + at); o.stop(t + at + dur + .02); } }
 function sfx(n, vol = .6){ if (!SND.on) return;
   if (!SND.has[n] || SND.miss["sfx_" + n]) return synth(n, vol);
-  const a = new Audio("audio/sfx_" + n + ".mp3"); a.volume = vol; a.onerror = () => { SND.miss["sfx_" + n] = true; synth(n, vol); }; a.play().catch(() => {}); }
+  const a = new Audio("audio/sfx_" + n + ".mp3"); a.volume = Math.min(1, vol * gainOf()); a.onerror = () => { SND.miss["sfx_" + n] = true; synth(n, vol); }; a.play().catch(() => {}); }
 let hovEl = null;
 document.addEventListener("pointerover", e => { if (e.pointerType !== "mouse") return;
   const el = e.target.closest("button:not([disabled]),.card,.pin,.week,.fcard,.slot"); if (el === hovEl) return; hovEl = el; if (el) sfx("hover", .5); }, true);
@@ -2589,6 +2594,9 @@ document.addEventListener("pointerdown", e => { if (!SND.started) { SND.started 
   if (e.target.closest("button")) sfx("click", .35); }, true);
 setInterval(bgmTick, 400);
 function toggleSound(){ SND.on = !SND.on; try { localStorage.setItem("yh_mute", SND.on ? "0" : "1"); } catch(e) {} SND.cur = "?"; bgmTick(); }
+function cycleVolume(){ SND.lv = SND.lv % 3 + 1; if (!SND.on) { SND.on = true; try { localStorage.setItem("yh_mute", "0"); } catch(e) {} SND.cur = "?"; }
+  try { localStorage.setItem("yh_vol", String(SND.lv)); } catch(e) {}
+  const cur = SND.a[SND.i]; if (cur && !cur.paused && SND.base) cur.volume = Math.min(1, SND.base * gainOf()); bgmTick(); sfx("click", .6); }
 
 // ───── 한가위 재주 겨루기 (매년 9월) ─────
 const RIVALS = {
@@ -2748,7 +2756,7 @@ const MG_INFO = {
 let AC2 = null;
 function tone(f, dur = .35, type = "triangle", vol = .12){ try { AC2 = AC2 || (typeof AC !== "undefined" && AC) || new (window.AudioContext || window.webkitAudioContext)(); if (!SND.on) return;
   const t = AC2.currentTime, o = AC2.createOscillator(), g = AC2.createGain(); o.type = type; o.frequency.value = f;
-  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(AC2.destination); o.start(t); o.stop(t + dur + .02); } catch(e) {} }
+  g.gain.setValueAtTime(Math.max(.0002, vol * gainOf()), t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(AC2.destination); o.start(t); o.stop(t + dur + .02); } catch(e) {} }
 function playMinigame(c, practice){
   return new Promise(done => {
     const box = $("mg"), I = MG_INFO[c.id], help = mgHelp(c.id);
