@@ -2062,7 +2062,7 @@ async function openBobu(why){
     if (btn.dataset.m) { const mg = MAGIC.find(m => m.id === btn.dataset.m); if (S.money < mg.p) return; bump({money: -mg.p}); S.magic = S.magic || {}; S.magic[mg.id] = "have"; save(); sfx("great");
       return draw(`"좋은 눈을 가졌구려. <b>${mg.id}</b>${JO(mg.id,"은","는")} 유람 길에서 그 쓰임을 알게 될 게요." <small>(팔도 유람 → 뒷산 오솔길에서 미션)</small>`); }
     const b = BOBU.find(x => x.id === btn.dataset.b); if (!b || S.money < b.p) return;
-    if (b.id === fake) { bump({money: -b.p, ul: 5}); S.bobuGot = S.bobuGot || []; S.bobuGot.push(b.id + ym()); cnt("fooled"); save(); sfx("fail");
+    if (b.id === fake) { bump({money: -b.p, ul: 5}); S.bobuGot = S.bobuGot || []; S.bobuGot.push(b.id + ym()); cnt("fooled"); save(); sfx("fail"); if (IMG.t_사기꾼보부상) $("bobuKeep").src = IMG.t_사기꾼보부상;
       return draw(`보따리를 풀어 보니… <b>${b.id}</b>${JO(b.id,"이","가")} 아니라 <b>흙덩이</b>였사옵니다! 사기꾼 보부상이었사옵니다. <small>(${b.p}냥 손해 · 스트레스 +5 · 학문이나 상재가 높으면 깨비가 미리 알아챕니다)</small>`); }
     bump(Object.assign({money: -b.p}, b.fx)); cnt("bobu"); S.bobuGot = S.bobuGot || []; S.bobuGot.push(b.id + ym()); save(); sfx("great");
     draw(`"<b>${b.id}</b>${JO(b.id,"이","가")} 임자를 만났구려!" <small>(${fxStr(b.fx)})</small>`); };
@@ -4025,7 +4025,7 @@ const PAL = [
     ["공주가 네 이야기를 많이 하더구나. 어느 집 딸이냐.", [["(공손히 절을 올리고) 한양 사는 " + SURNAME() + "가의 딸 " + S.name + "이옵니다.",2,"단정하구나."],["(절을 올린 뒤 아버지 함자를 아뢴다)",1,"…그래, 들어 본 이름이구나."],["(긴장해서 말을 잇지 못한다)",0,"편히 하거라."],[S.name + JO(S.name, "이에요!", "예요!"),-1,"…예법은 더 배워야겠구나."],["공주마마 친구예요!",-2,"…친구라 했느냐?"]]],
     ["세자가 요즘 글공부를 게을리한다는구나. 어찌하면 좋겠느냐.", [["저하께서 좋아하시는 것과 엮어 공부하시게 하면 어떨지요.",2,"…슬기롭구나.","hak",300],["때가 되면 스스로 하실 것이옵니다.",1,"…그 느긋함도 일리는 있구나."],["스승을 바꾸어 보심이 어떠하온지요.",0,"…스승을 함부로 바꿀 수 있겠느냐."],["엄하게 꾸짖으셔야지요.",-1,"꾸짖어서 될 일이었으면 벌써 되었지."],["저도 공부 싫어요.",-2,"……."]]]
   ]},
-  {who:"대비마마", img:"t_대비마마", bg:"bg_대비전", bg2:"bg_중궁전", need:{ye:360, fame:50}, needTxt:"예절 360 · 명성 50",
+  {who:"대비마마", img:"t_대비", bg:"bg_대비전", bg2:"bg_중궁전", need:{ye:360, fame:50}, needTxt:"예절 360 · 명성 50",
    promo:"주상께서 바른 말 하는 아이를 찾으신다. 내가 한번 천거해 보마.",
    topics:[
     ["중전이 아끼는 아이라지. 늙은이 말벗이나 되어 주겠느냐.", [["(곁에 앉아 대비마마의 손을 주물러 드린다) 오래오래 들려주셔요.",2,"…허허, 손이 따뜻하구나."],["옛날 이야기를 듣고 싶습니다.",1,"그래, 내 어릴 적 이야기를 해 주마."],["무슨 말씀을 드려야 할지 모르겠습니다.",0,"…그럼 그냥 앉아 있거라."],["궁 밖 재미난 소문을 아뢰겠습니다!",-1,"…궁에서 소문을 입에 올리는 게 아니다."]]],

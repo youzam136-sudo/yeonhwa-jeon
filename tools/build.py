@@ -95,7 +95,7 @@ for se in ['꽃구름한복']:   # 버드내 선물 옷: 그림이 들어오면 
         if os.path.exists(f'{T}/07_의상/{se}_{ag}세.png'): imgs[f'o_{se}_{ag}'] = uri(f'{T}/07_의상/{se}_{ag}세.png', 760, q=80)
 for n in ['목검','각궁','환도','가죽조끼','두정갑','보따리']: imgs['it_' + n] = uri(f'{T}/10_아이콘/{n}.png' if n != '각궁' else '/home/claude/proto2/ui/각궁_fix.png', 260, q=88)
 for n in ['도깨비불','장난꾸러기도깨비','두꺼비','샘물선녀']: imgs['m_' + n] = uri(f'{T}/04_설화/{n}.png', 800, q=88)
-for n in ['포목점','대장간','뒷산오솔길','옹달샘','연화집','추석대회장','백일장']: imgs['bg_' + n] = uri(f'{H}/05_배경/{n}.png', 1280, alpha=False, q=72)
+for n in ['포목점','대장간','뒷산오솔길','옹달샘','연화집','추석대회장','백일장','대비전','편전','무당집']: imgs['bg_' + n] = uri(f'{H}/05_배경/{n}.png', 1280, alpha=False, q=72)
 tpl = open('/home/claude/proto2/template.html', encoding='utf-8').read()
 # 글꼴: 화면에 쓰인 글자만 골라 작게 만들어 넣기
 import base64, io, string
@@ -109,7 +109,7 @@ def font_uri(path):
 F = '/home/claude/fonts/'
 fontcss = ''.join(f"@font-face{{font-family:'{fam}';src:url({font_uri(F + fn)}) format('woff2');font-weight:{w};font-display:block}}"
     for fam, fn, w in [('Busan Dandi', 'BusanDandi-L.ttf', 300), ('Busan Dandi', 'BusanDandi-M.ttf', 400), ('Busan Dandi', 'BusanDandi-B.ttf', 700), ('Busan Dandi', 'BusanDandi-B.ttf', 800)])
-for n in ['김훈장','윤마님','박악사','송화원','허의원','강교관','방물장수','주모','빨래터아낙들','서책방주인','포목점주인','대장장이','황객주','기방예인','운정선생','최사범','김상궁','수문장','내관','공주','중전','떠돌이화원','상단행수아들','내금위무관','세자_잠행','의적두령','암행어사','보부상','약재상주인','곱단할멈','무당','아전','깨비도령']:
+for n in ['대비','임금','사기꾼보부상','김훈장','윤마님','박악사','송화원','허의원','강교관','방물장수','주모','빨래터아낙들','서책방주인','포목점주인','대장장이','황객주','기방예인','운정선생','최사범','김상궁','수문장','내관','공주','중전','떠돌이화원','상단행수아들','내금위무관','세자_잠행','의적두령','암행어사','보부상','약재상주인','곱단할멈','무당','아전','깨비도령']:
     if os.path.exists(f'{T}/02_등장인물/{n}.png'): imgs['t_' + n] = uri(f'{T}/02_등장인물/{n}.png', 900, q=92)
 import hashlib, shutil
 D = '/home/claude/yeonhwa-jeon'; shutil.rmtree(D + '/img', ignore_errors=True); os.makedirs(D + '/img', exist_ok=True)
