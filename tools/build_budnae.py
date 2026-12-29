@@ -65,6 +65,15 @@ rep("panelBox(265,yy,270,23);sprite(4,282,yy+21,23);txt(hint,407,yy+16,11,'#fff3
 rep("if(escort){panelBox(265,59,270,24);txt(escort.phase==='join'?'콩쥐가 합류하는 중':'콩쥐와 함께 버들 농가로',400,76,12)}", "if(escort){const s71=escort.phase==='join'?'콩쥐가 합류하는 중':'콩쥐와 함께 버들 농가로';wBox(400,59,270,24,s71,12);txt(s71,400,76,12)}")
 rep("if(fairyTrip){panelBox(265,59,270,24);txt(fairyTrip.mode==='join'?'선녀와 나무꾼이 합류하는 중':'선녀와 나무꾼과 함께 걷는 중',400,76,12)}", "if(fairyTrip){const s72=fairyTrip.mode==='join'?'선녀와 나무꾼이 합류하는 중':'선녀와 나무꾼과 함께 걷는 중';wBox(400,59,270,24,s72,12);txt(s72,400,76,12)}")
 s = re.sub(r"panelBox\(195,398,410,30\)(\s*)txt\(line,400,418,13,'#fff9df'\)", r"wBox(400,398,410,30,line,13)\1txt(line,400,418,13,'#fff9df')", s)
+# 6-3) 새 인트로(버드내의 사계절): 기존 로딩 글자 대신, 지도·HUD 준비가 끝나면 0.4초 페이드
+import os as _os
+_T = _os.path.dirname(_os.path.abspath(__file__))
+intro_style = open(_T + '/intro_style.html', encoding='utf-8').read()
+intro_body = open(_T + '/intro_body.html', encoding='utf-8').read()
+i_ = s.index('</style>') + 8; s = s[:i_] + '\n' + intro_style + '\n<style>#loading{display:none!important}section#assi-intro{width:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;font:inherit!important;line-height:normal!important;background:#171822!important;color:#fff1d5!important;display:grid!important;place-items:center!important;flex-direction:initial!important;position:fixed!important}section#assi-intro[hidden]{display:none!important}</style>\n' + s[i_:]
+i_ = s.index('<main'); s = s[:i_] + intro_body + '\n' + s[i_:]
+rep("$('loading').style.display='none'", "$('loading').style.display='none';window.AssiDiaryIntro&&AssiDiaryIntro.ready()")
+rep("$('loading').textContent='불러오지 못했어요. '+e", "$('loading').textContent='불러오지 못했어요. '+e;window.AssiDiaryIntro&&AssiDiaryIntro.fail()")
 # 7) 큰 그림 묶음(DATA)을 파일로 떼어 내기: 여행 화면이 필요할 때만 받아 오게
 import hashlib, os
 odir = os.path.join(os.path.dirname(out), 'img'); os.makedirs(odir, exist_ok=True)
