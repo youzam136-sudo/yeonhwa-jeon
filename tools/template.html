@@ -1729,7 +1729,7 @@ $("pins").addEventListener("click", e => {
   if (p.mudang) return openMudang();
   if (p.palace) { if (!canVisit("궁궐")) return; if (palState().last === ym()) return kkSay("걱정", "궁궐은 한 달에 한 번만 들를 수 있사옵니다."); useVisit("궁궐"); passTime(); return openPalace(); }
   if (p.act || p.say) return visitPlace(p);
-  if (p.shop) { passTime(); return openShop(); }
+  if (p.shop) { passTime(); if (pickDue()) return pickEvent(() => openShop()); return openShop(); }
   if (p.budnae) return openBudnae();
   if (p.trip) return ask("유람", "뒷산 오솔길로 떠나시겠습니까?<br><small style=\"color:#8a7355\">이번 달 일정 대신 유람을 다녀옵니다.</small>", startTrip, "떠나기");
   if (p.say) return kkSay(...p.say);
@@ -1984,9 +1984,15 @@ const MAGIC = [
   {id:"용궁 진주", key:"yonggung", e:"🦪", p:75, mis:"story", tale:"별주부전", d:"바다 냄새가 나는 푸른 진주. 지니면 자라가 용궁으로 모시러 온다고 한다."},
   {id:"제비 박씨", key:"swallow", e:"🌱", p:40, mis:"story", tale:"흥부와 놀부", d:"제비가 물어다 준 박씨 한 알. 다친 제비를 만나는 날 쓰임이 있다고 한다."},
   {id:"여우 구슬", key:"gumiho", e:"🔮", p:80, mis:"story", tale:"구미호와 여우구슬", d:"뽀얗게 빛나는 구슬. 구미호가 이 구슬을 되찾으러 시험을 걸어온다고 한다."},
+  {id:"혹부리 영감의 장구채", key:"hokburi", e:"🥁", p:45, mis:"story", tale:"혹부리 영감", d:"도깨비들이 노래 값으로 주었다는 장구채. 밤 산길에서 도깨비 잔치가 열린다고 한다."},
   {id:"오작교 깃털", key:"ojakgyo", e:"🪶", p:45, mis:"story", tale:"견우와 직녀", d:"까치가 떨군 검푸른 깃털. 칠석날 은하수에 다리를 놓을 수 있다고 한다."}];
 // 이야기형 미션: 장면 3개, 각 장면 선택지 [글, 정답여부, 반응]
 const MSTORY = {
+  hokburi: {who:"도깨비들", intro:"장구채가 저절로 둥둥 울리더니, 밤 산길 빈집에서 <b>도깨비 잔치</b> 소리가 새어 나왔다. 문틈으로 보니 혹부리 영감이 오들오들 떨고 있다.", steps:[
+    ["도깨비들이 '노래 한 가락 뽑아 봐라!' 하며 영감을 둘러쌌다. 영감은 목이 메어 소리가 안 나온다. 어떻게 할까?", [["영감 곁에 앉아 장구채로 장단을 쳐 준다", true, "덩기덕 쿵더러러! 영감이 장단에 맞춰 노래를 뽑기 시작했다."], ["문을 박차고 들어가 도깨비를 쫓는다", false, "도깨비들이 \"웬 녀석이냐!\" 하고 더 시끄러워졌다…"], ["몰래 영감만 데리고 나온다", false, "도깨비들이 \"노래꾼 어디 갔냐!\" 하고 온 산을 뒤진다."]]],
+    ["노래를 들은 도깨비 대장이 '그 고운 소리는 어디서 나오느냐?' 묻는다. 영감이 머뭇거린다.", [["\"마음에서 나오지요. 흥이 나면 저절로요\"", true, "\"허허, 마음이라!\" 대장이 껄껄 웃는다. 그래도 혹이 노래 주머니라 믿는 눈치다."], ["\"이 혹에서 나와요!\"", false, "\"그럼 그 혹 내놔라!\" 도깨비들이 달려든다— 그래도 영감 얼굴엔 웃음이 번졌다."], ["\"아무 데서도 안 나와요\"", false, "\"거짓말!\" 도깨비들이 씩씩거린다."]]],
+    ["이웃 욕심쟁이 영감이 '나도 혹 떼고 금은보화 받겠다'며 따라왔다. 도깨비들이 노려본다. 어떻게 할까?", [["\"노래는 욕심이 아니라 흥으로 부르는 거예요\" 하고 함께 신명 나게 부른다", true, "도깨비들이 덩실덩실! 욕심쟁이 영감도 얼떨결에 춤을 추다 웃음보가 터졌다."], ["욕심쟁이 영감을 앞으로 떠민다", false, "도깨비들이 \"가짜다!\" 하고 혹을 하나 더 붙여 버렸다…"], ["모른 척 집으로 간다", false, "등 뒤에서 욕심쟁이 영감의 비명이 들린다…"]]]],
+    win:"도깨비 대장이 <b>도깨비 장구</b>를 내주었다. 두드리면 사람이고 도깨비고 흥이 난다. (기예 +12 · 인성 +8 · 스트레스 −25)", fx:{gi:12, ins:8, ul:-25}, item:"도깨비 장구"},
   dokkaebi: {who:"도깨비", intro:"감투를 쓰자 몸이 스르르 사라졌다! 수풀 너머 시끌벅적한 <b>도깨비 시장</b>이 보인다.", steps:[
     ["도깨비들이 '메밀묵 한 그릇에 금 한 덩이!' 하고 흥정 중이다. 어떻게 할까?", [["몰래 메밀묵을 집어 먹는다", false, "\"킁킁, 사람 냄새!\" 도깨비들이 두리번거린다… 겨우 피했다."], ["도깨비들 이야기를 엿듣는다", true, "\"금방망이는 씨름에서 이긴 자만 가질 수 있지.\" 비밀을 알아냈다!"], ["감투를 벗고 인사한다", false, "\"사, 사람이다!\" 도깨비들이 방망이를 휘두른다! 도망쳤다."]]],
     ["대장 도깨비가 '나랑 씨름해서 이기면 금방망이를 주마!' 하고 외친다. 도깨비 약점은?", [["왼쪽 다리를 건다", true, "도깨비는 왼다리가 약하다더니! 대장이 벌러덩 넘어졌다!"], ["힘으로 밀어붙인다", false, "꿈쩍도 안 한다. 바위 같다…"], ["간지럼을 태운다", false, "\"크하하!\" 웃기는 하는데 넘어가지는 않는다."]]],
@@ -2020,7 +2026,7 @@ const MSTORY = {
 function runStoryMission(mg, after){
   const M = MSTORY[mg.key]; let ok = 0, k = 0;
   if (IMG["msb_" + mg.key]) $("tripBg").src = IMG["msb_" + mg.key];
-  $("tripFoe").src = IMG["ms_" + mg.key] || IMG.m_샘물선녀; $("tripFoe").className = "tfoe show";
+  $("tripFoe").src = IMG["ms_" + mg.key] || (mg.key === "hokburi" && (IMG.ms_dokkaebi || IMG.m_장난꾸러기도깨비)) || IMG.m_샘물선녀; $("tripFoe").className = "tfoe show";
   const ask = () => { if (k >= M.steps.length) return finish(); const [q, ch] = M.steps[k];
     tSay(`<b>${mg.tale}</b> (${k + 1}/3) ${q}`, shuffle([...ch]).map(([a, right, rep]) => [a, () => { if (right) ok++; k++; sfx(right ? "success" : "fail");
       tSay(`${right ? "⭕" : "❌"} ${rep}`, [["▶ 다음", ask]]); }])); };
@@ -2034,7 +2040,7 @@ const fxStr = fx => Object.entries(fx).map(([k, v]) => `${STAT_KO[k] || k} ${v >
 async function openBobu(why){
   S.bobuArm = false; save();
   const special = Math.random() < .3 && MAGIC.some(m => !(S.magic || {})[m.id]), nm = S.name;
-  const pick = shuffle([...BOBU]).slice(0, special ? 3 : 5), mgs = special ? shuffle(MAGIC.filter(m => !(S.magic || {})[m.id])).slice(0, 2) : [];
+  const pick = shuffle([...BOBU]).slice(0, special ? 3 : 5), fake = !special && Math.random() < .3 ? pick[0].id : null, sharp = S.hak >= 150 || S.sang >= 150, mgs = special ? shuffle(MAGIC.filter(m => !(S.magic || {})[m.id])).slice(0, 2) : [];
   const keep = special ? (IMG.ms_bobu || IMG.t_보부상) : IMG.t_보부상, B = special ? "낯선 보부상" : "보부상", bg = BG("bg_연화집") || IMG.bg_연화방;
   const st = (w, t) => vStep(w, t, keep);
   await vnPlay(bg, special ? [
@@ -2048,14 +2054,17 @@ async function openBobu(why){
   const ov = $("bobuOv"); $("bobuBg").src = bg; $("bobuKeep").src = keep || ""; $("bobuTitle").textContent = special ? "✦ 특별 보부상 ✦" : "생일 보부상";
   const draw = msg => {
     $("bobuMoney").textContent = `가진 돈 ${S.money}냥`;
-    $("bobuSay").innerHTML = msg || (special ? `"이 물건들은 <b>팔도 유람</b> 길에서 쓰일 날이 올 게요…"` : `"인삼, 녹용, 청나라 분첩… 하나같이 귀한 거요. 오늘만 이 값이오!"`);
+    $("bobuSay").innerHTML = msg || (fake && sharp ? `<b>깨비</b> (소곤소곤) 아씨, <b>${fake}</b>${JO(fake,"은","는")} 수상하옵니다… 포장이 너무 허술하옵니다.` : special ? `"이 물건들은 <b>팔도 유람</b> 길에서 쓰일 날이 올 게요…"` : `"인삼, 녹용, 청나라 분첩… 하나같이 귀한 거요. 오늘만 이 값이오!"`);
     const card = (src, e, name, tag, fx, desc, price, owned, data) => `<div class="oitem ${owned ? "on" : ""}"><div class="opic">${src ? `<img class="og" src="${src}" alt="">` : `<span class="ogly">${e}</span>`}${tag ? `<em class="now">${tag}</em>` : ""}</div><b>${name}</b><div class="fxs">${fx.map(t => `<i class="fxc">${t}</i>`).join("")}</div><small>${desc}</small>${owned ? `<button disabled>샀음</button>` : `<button class="buy" ${data} ${S.money < price ? "disabled" : ""}>${price}냥 사기</button>`}</div>`;
     $("bobuGrid").innerHTML = mgs.map(m => card(IMG["mg_" + m.key], m.e, m.id, "신비", [`『${m.tale}』`, "유람 미션"], m.d, m.p, !!(S.magic || {})[m.id], `data-m="${m.id}"`)).join("")
-      + pick.map(b => card(IMG["bb_" + b.id], b.e, b.id, "", fxStr(b.fx).split(" · "), b.d, b.p, (S.bobuGot || []).includes(b.id + ym()), `data-b="${b.id}"`)).join(""); };
+      + pick.map(b => card(IMG["bb_" + b.id], b.e, b.id, b.id === fake && sharp ? "수상" : "", fxStr(b.fx).split(" · "), b.d, b.p, (S.bobuGot || []).includes(b.id + ym()), `data-b="${b.id}"`)).join(""); };
   $("bobuGrid").onclick = e => { const btn = e.target.closest("button.buy"); if (!btn) return;
     if (btn.dataset.m) { const mg = MAGIC.find(m => m.id === btn.dataset.m); if (S.money < mg.p) return; bump({money: -mg.p}); S.magic = S.magic || {}; S.magic[mg.id] = "have"; save(); sfx("great");
       return draw(`"좋은 눈을 가졌구려. <b>${mg.id}</b>${JO(mg.id,"은","는")} 유람 길에서 그 쓰임을 알게 될 게요." <small>(팔도 유람 → 뒷산 오솔길에서 미션)</small>`); }
-    const b = BOBU.find(x => x.id === btn.dataset.b); if (!b || S.money < b.p) return; bump(Object.assign({money: -b.p}, b.fx)); cnt("bobu"); S.bobuGot = S.bobuGot || []; S.bobuGot.push(b.id + ym()); save(); sfx("great");
+    const b = BOBU.find(x => x.id === btn.dataset.b); if (!b || S.money < b.p) return;
+    if (b.id === fake) { bump({money: -b.p, ul: 5}); S.bobuGot = S.bobuGot || []; S.bobuGot.push(b.id + ym()); cnt("fooled"); save(); sfx("fail");
+      return draw(`보따리를 풀어 보니… <b>${b.id}</b>${JO(b.id,"이","가")} 아니라 <b>흙덩이</b>였사옵니다! 사기꾼 보부상이었사옵니다. <small>(${b.p}냥 손해 · 스트레스 +5 · 학문이나 상재가 높으면 깨비가 미리 알아챕니다)</small>`); }
+    bump(Object.assign({money: -b.p}, b.fx)); cnt("bobu"); S.bobuGot = S.bobuGot || []; S.bobuGot.push(b.id + ym()); save(); sfx("great");
     draw(`"<b>${b.id}</b>${JO(b.id,"이","가")} 임자를 만났구려!" <small>(${fxStr(b.fx)})</small>`); };
   $("bobuClose").onclick = () => { ov.classList.remove("show"); renderStats(); kkSay("기본", special ? "낯선 보부상이 안개 속으로 사라졌사옵니다… 다시 만날 수 있을까요?" : `보부상이 "다음 ${why === "아씨 생일" ? "생일" : "생신"}에 또 옵죠!" 하고 떠났사옵니다.`); };
   draw(); ov.classList.add("show");
@@ -2197,7 +2206,7 @@ const ACH = [
   {id:"TALE_SWALLOW", e:"🐦", n:"흥부네 박", d:"제비 다리 고쳐 주고 금은보화 얻기", ok:() => magicDone("swallow")},
   {id:"TALE_GUMIHO", e:"🦊", n:"구미호의 시험", d:"구미호의 세 시험 통과하기", ok:() => magicDone("gumiho")},
   {id:"TALE_OJAKGYO", e:"🌌", n:"오작교", d:"견우와 직녀 만나게 하기", ok:() => magicDone("ojakgyo")},
-  {id:"TALE_ALL", e:"📚", n:"전래동화 도감 완성", d:"전래동화 미션 8개 모두 완료", ok:() => MAGIC.every(m => S.magic && S.magic[m.id] === "done")},
+  {id:"TALE_ALL", e:"📚", n:"전래동화 도감 완성", d:"전래동화 미션 9개 모두 완료", ok:() => MAGIC.every(m => S.magic && S.magic[m.id] === "done")},
   {id:"CARD_1", e:"🎴", n:"명대사 한 장", d:"명대사 카드 처음 만들기", ok:() => (S.cards || []).length >= 1},
   {id:"CARD_10", e:"🗂️", n:"명대사 수집가", d:"명대사 카드 10장 모으기", ok:() => (S.cards || []).length >= 10}];
 const achGot = () => { try { return JSON.parse(localStorage.getItem("yh_ach") || "{}"); } catch(e) { return {}; } };
@@ -2481,8 +2490,13 @@ const ENDINGS = [
   {id:"이선", bg:"bg_중궁전", t:"세자빈 — 새장 밖에서 만난 사람", ok:() => S.rm && S.rm.seon && S.rm.seon.done, p:n => `궁 밖에서 처음 팽이를 돌리던 선비는 세자였다. ${n}${JO(n,"이","가")} 세자빈이 된 뒤, 궁에는 가끔 웃음소리가 담장을 넘었다고 한다.`},
   {id:"바람", bg:"bg_빨래터", t:"난봉꾼의 진심", ok:() => S.rm && S.rm.baram && S.rm.baram.done, p:n => `온 마을에 실없는 농을 던지던 난봉꾼은 칼과 농을 함께 내려놓았다. 산 너머 작은 마을, ${n}${JO(n,"이","가")} 빨래를 하면 그 곁에서 말없이 방망이를 대신 드는 사내가 있었다.`},
   {id:"서진", bg:"bg_약방", t:"소꿉친구의 약조", ok:() => S.rm && S.rm.seojin && S.rm.seojin.done, p:n => `약방 마당에서 감초를 나눠 씹던 두 아이는 끝내 한집에 살았다. 어사의 일을 마친 서진은 약방을 물려받았고, ${n}${JO(n,"은","는")} 그 곁에서 약첩을 쌌다.`},
+  {id:"가출", bg:"bg_연화집", t:"봇짐을 멘 아침", ok:() => (S.runaway || 0) >= 3, p:n => `세 번째로 집을 나간 날, ${n}${JO(n,"은","는")} 돌아오지 않았다. 부엌 아궁이 옆에 짧은 편지 한 장이 놓여 있었다. "아버지, 저는 제 길을 찾아볼게요. 미워서 가는 게 아니에요." 깨비는 밤마다 대문 앞에 등불을 걸어 두었다. 몇 해 뒤, 남쪽 고을에서 글 가르치는 아씨 이야기가 바람결에 들려왔다.`},
+  {id:"무녀", bg:"bg_무당집", t:"방울을 든 무녀", ok:() => (S.ulHigh || 0) >= 18 && (S.ins ?? 50) <= 30, p:n => `오래 묵은 울화는 끝내 ${n}${JO(n,"을","를")} 무당집 만신 할머니에게 이끌었다. 방울과 부채를 받아 든 ${n}${JO(n,"은","는")} 남의 한을 풀어 주는 굿판에서 비로소 자기 마음을 내려놓았다. 사람들은 그녀를 "말 없는 큰무당"이라 불렀다.`},
   {id:"여의주", bg:"bg_연화집", t:"여의주를 품은 아씨", ok:() => S.pd && S.pd.imugi === "fight", p:n => `백두산 천지에서 이무기를 물리친 ${n}, 품에 여의주를 안고 돌아왔다. 그 뒤로 한양에는 가뭄이 들지 않았고, 사람들은 그녀를 '비를 부르는 아씨'라 불렀다. 깨비는 여의주를 닦는 일을 제 몫이라 우겼다.`},
   {id:"승천", bg:"bg_연화집", t:"용을 하늘로 보낸 아씨", ok:() => S.pd && S.pd.imugi === "heart", p:n => `${n}${JO(n,"은","는")} 칼 대신 말로 이무기의 마음을 열었다. 천 년 만에 하늘로 오른 청룡은 해마다 첫눈 내리는 밤이면 ${n}네 지붕 위를 한 바퀴 돌고 갔다.`},
+  {id:"과거급제", bg:"bg_서당", t:"남장 아씨의 장원 급제", ok:() => { invFix(); return S.hak >= 320 && S.mu >= 150 && S.inv.own.includes("남장도포") && (S.ins ?? 50) <= 45; }, p:n => `남장 도포를 입고 과거장에 들어선 ${n}, 붓 한 자루로 장원에 올랐다. 어사화를 꽂고 나서야 정체가 드러나 조정이 발칵 뒤집혔지만, 임금은 답안지를 다시 읽고 웃었다. "글에 남녀가 어디 있느냐." 깨비는 그날 어사화를 몰래 한 송이 훔쳐 왔다.`},
+  {id:"여무사", bg:"bg_활터", t:"조선의 여무사", ok:() => S.mu >= 320 && ((S.cwin || {}).mu || 0) >= 1, p:n => `추석 활쏘기 장원 ${n}의 이름은 훈련원까지 닿았다. 여인의 몸으로 궁을 지키는 첫 무사가 된 ${n}, 새벽마다 활터에서 시위를 당겼다. 깨비는 화살통을 메고 졸졸 따라다녔다.`},
+  {id:"궁녀", bg:"bg_상궁처소", t:"궁에 든 나인", ok:() => S.ye >= 220 && (S.pal && S.pal.stage >= 2), p:n => `김 상궁의 눈에 든 ${n}${JO(n,"은","는")} 궁에 나인으로 들었다. 손끝 야무진 바느질과 바른 몸가짐으로 몇 해 만에 침방의 으뜸이 되었고, 공주는 "언니"라 부르며 따랐다. 깨비는 궁 담장 기와 위에서 낮잠을 잤다.`},
   {id:"세자빈", bg:"bg_중궁전", t:"세자빈 간택", ok:() => (S.pal && S.pal.stage >= 4) && S.ye >= 300, p:n => `궁궐 사람들의 눈에 든 ${n}, 마침내 세자빈으로 간택되었다. 깨비는 대궐 담장 위에서 눈물을 훔쳤다는 소문이…`},
   {id:"예인", bg:"bg_잔칫집마당", t:"장안 제일의 예인", ok:() => (S.gibang || 0) >= 6 && S.gi >= 120, p:n => `${n}의 가야금 소리를 들으려 한양 양반들이 줄을 섰다. 사람들은 그녀를 '장안 제일의 예인'이라 불렀다.`},
   {k:"ui", bg:"bg_약방", t:"내의원 의녀", p:n => `${n}${JO(n,"은","는")} 내의원에 들어가 궁궐의 병자들을 돌보는 의녀가 되었다. 허의원은 "내 제자 중 으뜸"이라 자랑하고 다녔다.`},
@@ -2536,7 +2550,7 @@ const RIVAL_EPI = {
 function rivalEpilogue(){ const B = S.rvBeat || {}, ks = Object.keys(RIVAL_EPI).filter(k => (S.rvMet || {})[k]); if (!ks.length) return "";
   return `<div class="erv"><b>맞수 아씨들의 그 뒤</b>${ks.map(k => `<p>${RIVAL_EPI[k][(B[k] || 0) > 0 ? 0 : 1].replace(/연화(를|와|의|에게|네)?/g, (m, j) => S.name + (j ? JO(S.name, {를:"을",와:"과"}[j] || j, j) : ""))}</p>`).join("")}</div>`; }
 function pickEnding(){
-  for (const e of ENDINGS) if (e.ok && e.ok() && !e.k) { if (/^(세자빈|예인)$/.test(e.id)) { const c = COMBO_END.find(x => x.ok()); if (c) return c; } return e; }
+  for (const e of ENDINGS) if (e.ok && e.ok() && !e.k) { if (/^(세자빈|예인|과거급제|여무사|궁녀)$/.test(e.id)) { const c = COMBO_END.find(x => x.ok()); if (c) return c; } return e; }
   { const c = COMBO_END.find(x => x.ok()); if (c) return c; }
   const best = ENDINGS.filter(e => e.k).sort((a, b) => S[b.k] - S[a.k])[0];
   if (S[best.k] >= 120) return best;
@@ -3196,7 +3210,7 @@ async function runFest(c){
   await wait(700);
   const rank = [...all].sort((a, b) => b.s - a.s); { const box = $("fBody").querySelector(".frows"); rank.forEach(x => box.appendChild(box.querySelector(`.frow[data-i="${all.indexOf(x)}"]`))); }
   rank.forEach((x, k) => { if (k < 3) { const r = $("fBody").querySelector(`.frow[data-i="${all.indexOf(x)}"]`); r.classList.add("p" + k); r.querySelector(".frk").textContent = PRIZE[k].n; } });
-  const pos = rank.indexOf(me), beat = me.s > rv.s; S.rvMet = S.rvMet || {}; S.rvMet[c.rv] = 1; if (beat) { S.rvBeat = S.rvBeat || {}; S.rvBeat[c.rv] = (S.rvBeat[c.rv] || 0) + 1; } mlog("fest", {c: c.n, pos}); if (pos === 0) { cnt("festWin"); cnt("festWin_" + c.id); const LD = {si:"seon", gr:"songyun", ga:"hwang", mu:"kang", ch:"baram", mi:"all"}[c.id]; bondUp(LD, 2); addAlbum(`한가위 ${c.n} 장원`, `한가위 재주 겨루기 ${c.n}에서 장원을 했다.`, MG_CG[c.id] ? "fcg_" + MG_CG[c.id] : "bg_장터"); } S.yfest = S.yfest || {}; S.yfest[S.year] = `${c.n} ${pos < 3 ? PRIZE[pos].n : "입상 못함"}`; sfx(pos === 0 ? "great" : pos < 3 ? "success" : "fail", .7);
+  const pos = rank.indexOf(me), beat = me.s > rv.s; S.rvMet = S.rvMet || {}; S.rvMet[c.rv] = 1; if (beat) { S.rvBeat = S.rvBeat || {}; S.rvBeat[c.rv] = (S.rvBeat[c.rv] || 0) + 1; } mlog("fest", {c: c.n, pos}); if (pos === 0) { S.cwin = S.cwin || {}; S.cwin[c.id] = (S.cwin[c.id] || 0) + 1; cnt("festWin"); cnt("festWin_" + c.id); const LD = {si:"seon", gr:"songyun", ga:"hwang", mu:"kang", ch:"baram", mi:"all"}[c.id]; bondUp(LD, 2); addAlbum(`한가위 ${c.n} 장원`, `한가위 재주 겨루기 ${c.n}에서 장원을 했다.`, MG_CG[c.id] ? "fcg_" + MG_CG[c.id] : "bg_장터"); } S.yfest = S.yfest || {}; S.yfest[S.year] = `${c.n} ${pos < 3 ? PRIZE[pos].n : "입상 못함"}`; sfx(pos === 0 ? "great" : pos < 3 ? "success" : "fail", .7);
   let msg;
   if (pos < 3) { const P = Object.assign({}, PRIZE[pos], {m: Math.round(PRIZE[pos].m * (1 + yr * .35))}); S.money += P.m; for (const k in P.x) S[k] = clamp(S[k] + P.x[k], 0, MAX); S.ul = clamp(S.ul - 10, 0, 100);
     S.fame = (S.fame || 0) + (3 - pos); msg = `<b>${P.n}</b>이옵니다! 상금 <b>${P.m}냥</b>${Object.entries(P.x).map(([k, v]) => ` · ${STAT_KO[k]} +${v}`).join("")} · 스트레스 −10`; }
@@ -3435,7 +3449,7 @@ async function startMonth(){
   endMonth(sick ? "한 달이 지났사옵니다. 이번 달엔 꼭 <b>휴식</b>을 섞어 주시옵소서. 공부만 하면 또 병이 나옵니다." : "", sick);
 }
 function endMonth(msg, sick){
-  invFix(); const se = SEASON(S.month), wc = wearC(); let pen = "";
+  invFix(); const se = SEASON(S.month), wc = wearC(), ul0 = S.ul; let pen = "";
   const fxs = [];
   if (wc.season === se && wc.fx.cozy) { S.ul = clamp(S.ul - wc.fx.cozy, 0, 100); fxs.push(`${COZY[se]} 덕에 스트레스 −${wc.fx.cozy}`); }
   for (const k in FXN) if (wc.fx[k]) { S[k] = clamp(S[k] + wc.fx[k], 0, MAX); fxs.push(`${FXN[k]} +${wc.fx[k]}`); }
@@ -3444,6 +3458,10 @@ function endMonth(msg, sick){
     S.hp = clamp(S.hp - dh, 0, 100); S.ul = clamp(S.ul + du, 0, 100);
     pen += ` 그런데 철에 안 맞는 옷 때문에 ${opp ? (se === "겨울" ? "고뿔이 드셨사옵니다" : "더위를 드셨사옵니다") : "몸이 찌뿌둥하시옵니다"} (체력 −${dh}, 스트레스 +${du}).`; }
   if (S.ul >= 60) { S.ins = clamp((S.ins ?? 50) - 2, 0, 100); pen += " 스트레스 때문에 짜증이 늘어 <b>인성 −2</b>."; }
+  if (Math.max(ul0, S.ul) >= 80) S.ulHigh = (S.ulHigh || 0) + 1;
+  if (Math.max(ul0, S.ul) >= 100) { S.runaway = (S.runaway || 0) + 1; S.ul = 70; S.ins = clamp((S.ins ?? 50) - 5, 0, 100); mlog("runaway", S.runaway);
+    pen += ` <b>${S.name}${JO(S.name,"이","가")} 봇짐을 싸서 집을 나갔다가 밤늦게 돌아왔사옵니다…</b> (가출 ${S.runaway}번째 · 인성 −5 · 스트레스 70)` + (S.runaway >= 2 ? " <b>한 번만 더 이러면 영영 떠나실지도 모르옵니다!</b>" : " 쉬게 해 드리시옵소서."); }
+  else if (Math.max(ul0, S.ul) >= 85) pen += " 아씨가 몰래 봇짐을 꾸리는 걸 보았사옵니다… <b>스트레스가 100이 되면 집을 나가실 수 있사옵니다.</b>";
   if (S.tti === "말") S.hp = clamp(S.hp + 2, 0, 100);
   try { writeDiary(sick); } catch(e) { console.warn(e); }
   S.money += 5; S.month++;
@@ -4006,14 +4024,27 @@ const PAL = [
    topics:[
     ["공주가 네 이야기를 많이 하더구나. 어느 집 딸이냐.", [["(공손히 절을 올리고) 한양 사는 " + SURNAME() + "가의 딸 " + S.name + "이옵니다.",2,"단정하구나."],["(절을 올린 뒤 아버지 함자를 아뢴다)",1,"…그래, 들어 본 이름이구나."],["(긴장해서 말을 잇지 못한다)",0,"편히 하거라."],[S.name + JO(S.name, "이에요!", "예요!"),-1,"…예법은 더 배워야겠구나."],["공주마마 친구예요!",-2,"…친구라 했느냐?"]]],
     ["세자가 요즘 글공부를 게을리한다는구나. 어찌하면 좋겠느냐.", [["저하께서 좋아하시는 것과 엮어 공부하시게 하면 어떨지요.",2,"…슬기롭구나.","hak",300],["때가 되면 스스로 하실 것이옵니다.",1,"…그 느긋함도 일리는 있구나."],["스승을 바꾸어 보심이 어떠하온지요.",0,"…스승을 함부로 바꿀 수 있겠느냐."],["엄하게 꾸짖으셔야지요.",-1,"꾸짖어서 될 일이었으면 벌써 되었지."],["저도 공부 싫어요.",-2,"……."]]]
+  ]},
+  {who:"대비마마", img:"t_대비마마", bg:"bg_대비전", bg2:"bg_중궁전", need:{ye:360, fame:50}, needTxt:"예절 360 · 명성 50",
+   promo:"주상께서 바른 말 하는 아이를 찾으신다. 내가 한번 천거해 보마.",
+   topics:[
+    ["중전이 아끼는 아이라지. 늙은이 말벗이나 되어 주겠느냐.", [["(곁에 앉아 대비마마의 손을 주물러 드린다) 오래오래 들려주셔요.",2,"…허허, 손이 따뜻하구나."],["옛날 이야기를 듣고 싶습니다.",1,"그래, 내 어릴 적 이야기를 해 주마."],["무슨 말씀을 드려야 할지 모르겠습니다.",0,"…그럼 그냥 앉아 있거라."],["궁 밖 재미난 소문을 아뢰겠습니다!",-1,"…궁에서 소문을 입에 올리는 게 아니다."]]],
+    ["요즘 나라에 가뭄이 들어 백성들이 걱정이구나. 너라면 어찌하겠느냐.", [["곳간을 열어 죽을 쑤어 나누고, 우물을 함께 파면 어떨지요.",2,"…백성 먼저 생각하는구나.","hak",260],["기우제를 지내면 좋겠습니다.",1,"그것도 마음을 모으는 일이지."],["비가 곧 오지 않을까요.",0,"…하늘만 바라볼 순 없느니."],["저희 집은 괜찮습니다.",-1,"…쯧, 남의 집 걱정은 안 하는구나."]]],
+    ["(대비마마가 찻잔을 내려놓으며) 네 아비는 무엇을 하는 사람이냐.", [["벼슬에서 물러나셨지만, 저를 바르게 키워 주신 분이옵니다.",2,"…부끄러워하지 않는구나. 좋은 딸이다."],["선비이옵니다.",1,"그래, 선비 집안이구나."],["(말끝을 흐린다)",0,"…괜찮다. 집안이 사람을 만드는 게 아니니."]]]
+  ]},
+  {who:"임금", img:"t_임금", bg:"bg_편전", bg2:"bg_궁궐안뜰", need:{ye:420, hak:280, fame:90}, needTxt:"예절 420 · 학문 280 · 명성 90",
+   promo:"과인이 너를 기억해 두겠다. 언제든 바른말이 필요하면 부르마.",
+   topics:[
+    ["대비마마께서 네 칭찬이 자자하시더구나. 고개를 들라. 과인에게 하고 싶은 말이 있느냐.", [["저잣거리 백성들은 쌀값이 올라 걱정이 많사옵니다. 굽어살펴 주시옵소서.",2,"…궁 안에선 들을 수 없는 말이로구나. 고맙다."],["성은이 망극하옵니다.",1,"…그래, 예법이 바르구나."],["(너무 떨려 아무 말도 못 한다)",0,"허허, 그리 떨 것 없다."],["저에게 벼슬을 내려 주시옵소서!",-1,"…허, 당돌하구나."]]],
+    ["과인이 묻겠다. 임금이 가장 두려워해야 할 것이 무엇이냐.", [["백성의 마음이 떠나는 것이옵니다.",2,"…옳다. 그 답을 잊지 않으마.","hak",320],["하늘의 뜻이옵니다.",1,"그것도 맞는 말이지."],["오랑캐의 침략이옵니다.",0,"…그도 두렵지만, 그보다 더한 것이 있느니."],["두려운 것이 없으셔야 하옵니다.",-1,"…두려움을 모르는 임금이 가장 위험하다."]]]
   ]}
 ];
 const ym = () => `${S.year}-${S.month}`;
-function palState(){ if (!S.pal) S.pal = {stage:0, fr:[0,0,0,0,0], visits:[0,0,0,0,0], last:""}; return S.pal; }
+function palState(){ if (!S.pal) S.pal = {stage:0, fr:[0,0,0,0,0], visits:[0,0,0,0,0], last:""}; while (S.pal.fr.length < PAL.length) S.pal.fr.push(0); while (S.pal.visits.length < PAL.length) S.pal.visits.push(0); return S.pal; }
 function openPalace(){
   const P = palState(), st = PAL[P.stage];
   $("palace").classList.add("show"); $("ladder").style.display = ""; $("pgirl").src = ageImg();
-  $("pbg").src = BG(st.bg); $("pnpc").src = IMG[st.img]; $("pname").textContent = st.who; drawLadder(); drawHearts();
+  $("pbg").src = BG(st.bg) || BG(st.bg2 || "bg_궁궐안뜰"); $("pnpc").src = IMG[st.img] || ""; $("pnpc").style.visibility = IMG[st.img] ? "" : "hidden"; $("pname").textContent = st.who; drawLadder(); drawHearts();
   if (P.last === ym()) return palSay(`오늘은 이미 다녀가지 않았소. 다음 달에 다시 오시오.`, [["궁을 나선다", closePalace]]);
   const tp = st.topics[P.visits[P.stage] % st.topics.length];
   palSay(tp[0], shuffle(tp[1]).map(([txt, d, reply, sk, sv]) => [txt, () => answer(d, reply, sk, sv)]));
@@ -4031,7 +4062,8 @@ function afterTalk(){
     if (ok) return palSay(st.promo, [[`${nx.who}을(를) 만나러 간다`, () => { P.stage++; save(); kkSay("우쭐", `아씨! <b>${nx.who}</b>께 소개를 받으셨사옵니다! 궁 안으로 한 걸음 더 들어가셨사옵니다!`); openPalaceNext(); }]]);
     return palSay(`자네라면 소개해 주고 싶은데… 아직은 이르오. (필요: <b>${nx.needTxt}</b>)`, [["궁을 나선다", closePalace]]);
   }
-  palSay(P.fr[P.stage] >= 6 && !nx ? "세자 저하와의 만남은 다음 이야기에서 이어지옵니다." : "그럼 다음에 또 보시오.", [["궁을 나선다", closePalace]]);
+  if (P.fr[P.stage] >= 6 && !nx && !P.king) { P.king = true; bump({fame: 25, ye: 10}); save(); kkSay("우쭐", "아씨! <b>임금님</b>께서 아씨를 기억하시겠다 하셨사옵니다! (명성 +25 · 예절 +10)"); return palSay(st.promo, [["물러나 궁을 나선다", closePalace]]); }
+  palSay(P.fr[P.stage] >= 6 && !nx ? "주상 전하께서 부르시면 언제든 다시 드시오." : "그럼 다음에 또 보시오.", [["궁을 나선다", closePalace]]);
 }
 function openPalaceNext(){ const P = palState(); P.last = ""; openPalace(); P.last = ym(); save(); }
 function palSay(text, choices){
@@ -4042,12 +4074,23 @@ function palSay(text, choices){
 function drawHearts(d){ const f = palState().fr[palState().stage];
   $("hearts").innerHTML = `<span>친밀</span>` + Array.from({length: 6}, (_, i) => `<i class="${i < f ? "on" : ""}"></i>`).join("") + (d ? `<em class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" + d : d}</em>` : ""); }
 function drawLadder(){ const P = palState();
-  $("ladder").innerHTML = PAL.map((p, i) => `<div class="rung ${i < P.stage ? "done" : i === P.stage ? "cur" : "lock"}"><i>${i <= P.stage ? p.who[0] : "?"}</i><span>${i <= P.stage ? p.who : (p.needTxt || "")}</span></div>`).join('<b class="ln"></b>') + '<b class="ln"></b><div class="rung lock"><i>?</i><span>세자 · 임금</span></div>'; }
+  $("ladder").innerHTML = PAL.map((p, i) => `<div class="rung ${i < P.stage ? "done" : i === P.stage ? "cur" : "lock"}"><i>${i <= P.stage ? p.who[0] : "?"}</i><span>${i <= P.stage ? p.who : (p.needTxt || "")}</span></div>`).join('<b class="ln"></b>') + '<b class="ln"></b><div class="rung lock"><i>?</i><span>세자</span></div>'; }
 function closePalace(){ $("palace").classList.remove("show"); }
 
 
 // ───── 상점: 옷가게 · 대장간 ─────
 let shopTab = "clothes", tryOn = null;
+// ───── 저잣거리 소매치기 ─────
+const pickDue = () => S.money >= 20 && S.pickYm !== ym() && Math.random() < .12;
+function pickEvent(cont){
+  S.pickYm = ym(); save(); const nm = S.name, lose = Math.min(25, Math.floor(S.money / 4));
+  choose("저잣거리 소매치기!", `북적이는 저잣거리. 누가 ${nm}의 허리춤을 스치고 지나갔다— <b>돈주머니가 없다!</b><br>꼬마 하나가 골목으로 달아난다.`, [
+    {t:"쫓아가 붙잡는다", s:"무예로 판정", f:() => { if (S.mu >= 120 || Math.random() < S.mu / 160) { bump({fame: 3, mu: 2}); cnt("pickCatch"); kkSay("우쭐", `아씨가 골목 끝에서 꼬마의 덜미를 잡으셨사옵니다! 돈주머니를 되찾았사옵니다. (명성 +3 · 무예 +2)`); }
+      else { bump({money: -lose, ul: 6}); kkSay("걱정", `너무 빨라 놓쳤사옵니다… <b>${lose}냥</b>을 잃었사옵니다. (스트레스 +6)`); } cont(); }},
+    {t:"\"도둑이야!\" 장꾼들에게 알린다", s:"상재·명성으로 판정", f:() => { if (S.sang >= 100 || (S.fame || 0) >= 30 || Math.random() < .4) { bump({sang: 2}); kkSay("웃음", "아씨를 알아본 엿장수가 꼬마를 막아 주었사옵니다! 돈주머니가 돌아왔사옵니다. (상재 +2)"); }
+      else { bump({money: -lose}); kkSay("걱정", `다들 제 장사에 바빠 아무도 못 봤다 하옵니다… <b>${lose}냥</b>을 잃었사옵니다.`); } cont(); }},
+    {t:"꼬마가 굶주려 보인다. 그냥 둔다", s:`${lose}냥을 잃고 인성 +4`, f:() => { bump({money: -lose, ins: 4}); kkSay("기본", `"배고팠나 보옵니다…" 아씨가 한숨만 쉬셨사옵니다. (${lose}냥 · 인성 +4)`); cont(); }}]);
+}
 function openShop(t){ invFix(); shopTab = t || shopTab; tryOn = null; $("shop").classList.add("show"); drawShop(); }
 function drawShop(){
   invFix(); const I = S.inv, cl = shopTab !== "gear";
@@ -4348,6 +4391,7 @@ function pdOpen(rid){
                   : ["떠나기", `이번 달 일정 대신 ${R.n}${R.to} ${R.days}일 유람을 떠나요`, () => pdGo(rid, null), "u_m_menu_travel"],
                 ["유람 보따리", "약초와 전리품을 쓰거나 팔아요", () => b38Bag(), "it_보따리"],
                 ["귀환 기록 불러오기", "독립 실행판에서 저장한 기록 파일을 반영해요", () => $("b38file").click(), "u_m_menu_settings"]];
+  { const mg = rid === "dwitsan" && missionDue(); if (mg) rows.splice(1, 0, [`『${mg.tale}』 이야기 찾아가기`, `${mg.id}${JO(mg.id,"을","를")} 들고 하루 산책 · 이번 달 일정 대신`, () => startTrip(), "u_m_menu_travel"]); }
   const done = Object.keys(PD_ROUTES).filter(k => t.cleared[k]).length, tales = Object.keys(t.tales).length, enc = Object.keys(t.enc).filter(k => !k.startsWith("bond_") && k !== "imugi_end").length;
   const intro = {dwitsan:"도깨비불과 어둑시니, 호랑이에게 막힌 오누이가 있는 집 뒷산이옵니다.", goeul:"장터가 북적이는 고을 길이옵니다. 원님의 도장이 사라졌다지요.", jiri:"안개 낀 지리산이옵니다. 약초꾼이 길을 잃었다 하옵니다.",
     geumgang:"기암과 연못, 봉우리가 그림 같은 금강산이옵니다.", pogu:"등불이 꺼져 배들이 길을 잃은 바닷가 포구이옵니다.", baekdu:"천 년을 기다린 이무기가 사는 백두산 천지이옵니다. 몹시 춥사옵니다."}[rid];
