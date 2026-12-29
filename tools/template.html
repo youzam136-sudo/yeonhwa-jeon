@@ -1319,6 +1319,9 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 .lmsg p{font-family:"Busan Dandi",serif;font-size:1.08em;line-height:1.8;margin:.4em 0 0;white-space:pre-wrap}.lmsg small{color:#8a6a4a}
 .lreply{display:flex;gap:1em;align-items:flex-start;text-align:left}.lreply img{width:5em;height:5em;object-fit:cover;object-position:top;border-radius:50%;background:#3a1626;flex:none}
 .lreply p{font-family:"Busan Dandi",serif;font-size:1.1em;line-height:1.8;margin:0}
+
+/* 가로 화면: 16:9 틀 없이 창 전체를 채움 */
+@media (min-aspect-ratio:1001/1000){ html,body{height:100%;margin:0} .wrap{padding:0!important;min-height:100%} .stage{width:100vw!important;height:100vh;height:100dvh;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important} }
 </style>
 </head>
 <body>
