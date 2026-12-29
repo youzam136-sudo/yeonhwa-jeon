@@ -90,6 +90,9 @@ for k, n in [('wait','대기'),('cur','진행중'),('done','완료')]: imgs['bea
 for se in ['봄','여름','가을','겨울','무명','산호한복','남장도포','철릭','춤옷','비단당의','원삼','색동2','삼베','도롱이','추석빔','털배자','설빔','단오빔']:
     for ag in [10, 14, 18]: imgs[f'o_{se}_{ag}'] = uri(f'{T}/07_의상/{se}_{ag}세.png', 760, q=80)
     if os.path.exists(f'{T}/07_의상/{se}_8세.png'): imgs[f'o_{se}_8'] = uri(f'{T}/07_의상/{se}_8세.png', 760, q=80)
+for se in ['꽃구름한복']:   # 버드내 선물 옷: 그림이 들어오면 자동으로 씀
+    for ag in [10, 14, 18]:
+        if os.path.exists(f'{T}/07_의상/{se}_{ag}세.png'): imgs[f'o_{se}_{ag}'] = uri(f'{T}/07_의상/{se}_{ag}세.png', 760, q=80)
 for n in ['목검','각궁','환도','가죽조끼','두정갑','보따리']: imgs['it_' + n] = uri(f'{T}/10_아이콘/{n}.png' if n != '각궁' else '/home/claude/proto2/ui/각궁_fix.png', 260, q=88)
 for n in ['도깨비불','장난꾸러기도깨비','두꺼비','샘물선녀']: imgs['m_' + n] = uri(f'{T}/04_설화/{n}.png', 800, q=88)
 for n in ['포목점','대장간','뒷산오솔길','옹달샘','연화집','추석대회장','백일장']: imgs['bg_' + n] = uri(f'{H}/05_배경/{n}.png', 1280, alpha=False, q=72)

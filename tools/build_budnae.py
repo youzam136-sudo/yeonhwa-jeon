@@ -58,5 +58,27 @@ tail = '''
 })();
 </script>'''
 i = s.rindex('</html>'); s = s[:i] + tail + s[i:]
+# 6-2) 부산단디체가 조금 넓어서 글자가 상자를 넘치지 않게: 글자 길이에 맞춰 상자 넓히기
+rep("function panelBox(x,y,w,h){", "function wBox(cx,y,minW,h,text,size,extra=0){g.font='bold '+size+'px \"Busan Dandi\"';const w=Math.max(minW,Math.ceil(g.measureText(text).width)+24+extra);panelBox(cx-w/2,y,w,h);return cx-w/2}\nfunction panelBox(x,y,w,h){")
+rep("panelBox(270,yy,260,21);txt(toast,400,yy+14,10)", "wBox(400,yy,260,21,toast,10);txt(toast,400,yy+14,10)")
+rep("panelBox(265,yy,270,23);sprite(4,282,yy+21,23);txt(hint,407,yy+16,11,'#fff3ba')", "{const bx=wBox(400,yy,270,23,hint,11,30);sprite(4,bx+17,yy+21,23)};txt(hint,407,yy+16,11,'#fff3ba')")
+rep("if(escort){panelBox(265,59,270,24);txt(escort.phase==='join'?'콩쥐가 합류하는 중':'콩쥐와 함께 버들 농가로',400,76,12)}", "if(escort){const s71=escort.phase==='join'?'콩쥐가 합류하는 중':'콩쥐와 함께 버들 농가로';wBox(400,59,270,24,s71,12);txt(s71,400,76,12)}")
+rep("if(fairyTrip){panelBox(265,59,270,24);txt(fairyTrip.mode==='join'?'선녀와 나무꾼이 합류하는 중':'선녀와 나무꾼과 함께 걷는 중',400,76,12)}", "if(fairyTrip){const s72=fairyTrip.mode==='join'?'선녀와 나무꾼이 합류하는 중':'선녀와 나무꾼과 함께 걷는 중';wBox(400,59,270,24,s72,12);txt(s72,400,76,12)}")
+s = re.sub(r"panelBox\(195,398,410,30\)(\s*)txt\(line,400,418,13,'#fff9df'\)", r"wBox(400,398,410,30,line,13)\1txt(line,400,418,13,'#fff9df')", s)
+# 7) 큰 그림 묶음(DATA)을 파일로 떼어 내기: 여행 화면이 필요할 때만 받아 오게
+import hashlib, os
+odir = os.path.join(os.path.dirname(out), 'img'); os.makedirs(odir, exist_ok=True)
+i0 = s.index('const DATA=['); j0 = s.index(']', s.index('"', i0 + 12) )
+# DATA 배열 끝 찾기: 문자열 안에는 ] 가 없으므로 첫 ] 가 끝
+seg = s[i0:j0 + 1]; n = 0
+def cut(m):
+    global n
+    head, b64 = m.group(1), m.group(2); ext = head.split('/')[1]
+    data = base64.b64decode(b64); fn = hashlib.md5(data).hexdigest()[:12] + '.' + ext
+    open(os.path.join(odir, fn), 'wb').write(data); n += 1
+    return '"img/' + fn + '"'
+seg2 = re.sub(r'"data:(image/[a-z0-9.+-]+);base64,([A-Za-z0-9+/=]+)"', cut, seg)
+s = s[:i0] + seg2 + s[j0 + 1:]
+print('DATA 그림', n, '개를 파일로')
 open(out, 'w', encoding='utf-8').write(s)
 print(out, len(s) // 2**20, 'MB')

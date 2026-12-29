@@ -1598,6 +1598,7 @@ function fxText(c){ const t = [];
   if (c.season === "사철") t.push("사철"); return t; }
 const ACC = [
   {id:"달빛목걸이", name:"달빛 목걸이", price:0, gift:true, fx:{mae:3}, tag:"버드내 여행의 보물", desc:"초승달에 푸른 보석이 박힌 신비한 목걸이", ico:"달"},
+  {id:"나비뒤꽂이", name:"보랏빛 나비 뒤꽂이", price:0, gift:true, fx:{mae:2}, tag:"버드내 날개로 맞춘 장신구", desc:"보랏빛 날개 세 장을 이어 만든 머리 장식", ico:"나"},
   {id:"필묵", name:"붓과 벼루", price:15, fx:{hak:2}, tag:"백일장 준비물", desc:"족제비털 붓과 단단한 남포 벼루", ico:"붓"},
   {id:"화구", name:"채색 화구", price:25, fx:{gi:2}, tag:"그림 겨루기 준비물", desc:"석채 물감 다섯 빛과 세필 화필", ico:"그"},
   {id:"가야금", name:"가야금", price:60, fx:{gi:3}, tag:"가야금 경연 준비물", desc:"오동나무 울림통에 명주실 열두 줄", ico:"가"},
@@ -4099,7 +4100,7 @@ function b38Save(){ try { const j = JSON.stringify(S); if (window.__b38fail) thr
 .b38b{display:block;width:100%;min-height:50px;margin:8px 0 0;padding:10px 14px;text-align:left;background:#fffaf0;border:1.5px solid #b08a5a;border-radius:10px;font:inherit;color:#3a2a20;cursor:pointer}
 .b38b b{display:block;font-size:16px}.b38b small{display:block;font-size:12.5px;color:#7a6048;margin-top:2px;line-height:1.4}.b38b:hover{background:#fff3dc}
 .b38c{display:block;margin:12px auto 0;min-height:42px;min-width:120px;background:transparent;border:0;color:#7a6048;font:inherit;font-size:15px;cursor:pointer}
-.b38gift{display:flex;gap:12px;align-items:center;margin:6px 0 4px}.b38gift img{width:88px;height:88px;object-fit:contain;flex:none}`;
+.b38it{margin:10px 0 0;padding:10px;border:1px solid #d8c4a0;border-radius:12px;background:#fbf5ea}.b38ih{display:flex;gap:10px;align-items:center}.b38ih img{width:52px;height:52px;object-fit:contain;flex:none}.b38ih b{font-size:16px}.b38ih em{font-style:normal;color:#8a5a2a;font-size:13px;margin-left:4px}.b38ih small{display:block;font-size:12.5px;color:#7a6048;line-height:1.45;margin-top:2px}.b38a{min-height:46px;margin-top:6px}.b38a[aria-disabled]{opacity:.55;background:#f2ebdd}.b38say{background:#fff3dc;border-left:3px solid #c08a4a;padding:8px 10px;border-radius:6px}.b38tip{margin-top:12px!important;font-size:12.5px!important;color:#7a6048;line-height:1.6!important}.b38gift{display:flex;gap:12px;align-items:center;margin:6px 0 4px}.b38gift img{width:88px;height:88px;object-fit:contain;flex:none}`;
   document.head.append(st);
   const d = document.createElement("div"); d.id = "b38";
   d.innerHTML = `<iframe id="b38f" title="버드내 30일 여행" allow="fullscreen"></iframe><div id="b38msg" role="alert"></div><button id="b38x" aria-label="여행 화면 닫기" title="여행 화면 닫기">✕</button>`;
@@ -4121,6 +4122,7 @@ function openBudnae(){
   invFix(); const t = b38(), a = t.active && t.trips[t.active];
   const rows = [a ? ["이어서 떠나기", `${a.lastDay ? a.lastDay + "일째까지 다녀온 여행을 이어 가요" : "떠났던 여행으로 다시 가요"} · 이번 달 일정 대신 다녀와요`, () => b38Go(t.active)]
                   : ["떠나기", "이번 달 일정 대신 버드내로 30일 여행을 떠나요", () => b38Go(null)],
+                ["버드내 보따리 열기", "약초와 전리품을 쓰거나 팔아요", () => b38Bag()],
                 ["귀환 기록 불러오기", "독립 실행판에서 저장한 귀환 기록 파일(JSON)을 반영해요", () => $("b38file").click()]];
   const bag = Object.entries(t.bag).filter(([, n]) => n > 0).map(([k, n]) => `${k} ${n}`).join(" · ");
   const tales = B38_TALES.filter(x => t.tales[x]);
@@ -4202,6 +4204,58 @@ function b38After(r){
   return box;
 }
 
+// ───── 버드내 보따리: 약초·전리품 쓰임 ─────
+function b38Use(){ const t = b38(); if (!t.use || t.use.ym !== ym()) t.use = {ym:ym(), brew:0, tonic:0}; return t.use; }
+const b38Has = (k, n = 1) => (b38().bag[k] || 0) >= n;
+const b38Take = (k, n = 1) => { const t = b38(); t.bag[k] = Math.max(0, (t.bag[k] || 0) - n); };
+const b38Sell = (k, price) => ({n:"팔기", sub:`깨비가 장에 내다 팔아요 · ${price}냥`, run:() => { b38Take(k); S.money += price; return `<b>${k}</b>${JO(k,"을","를")} ${price}냥에 팔았사옵니다.`; }});
+const B38_ITEMS = [
+  {k:"약초", d:"버드내 약초원에서 벤 약초. 달여 먹으면 기운이 나요.", acts:[
+    {n:"달여 먹기", sub:"체력 +10 · 스트레스 −3 · 한 달 3번", can:() => b38Use().brew < 3 || "이번 달엔 세 번 다 달여 드셨사옵니다. 다음 달에 또 드시지요.",
+     run:() => { b38Take("약초"); b38Use().brew++; S.hp = clamp(S.hp + 10, 0, 100); S.ul = clamp(S.ul - 3, 0, 100); return "쌉싸름한 약초 달인 물을 드셨사옵니다. 몸이 훈훈해지옵니다. (체력 +10, 스트레스 −3)"; }},
+    {n:"보약 달이기", sub:"약초 3 + 붉은 버섯 1 · 체력 +25 · 스트레스 −12 · 한 달 1번", need:{"약초":3, "붉은 버섯":1}, can:() => b38Use().tonic < 1 || "보약은 한 달에 한 첩이면 족하옵니다.",
+     run:() => { b38Take("약초", 3); b38Take("붉은 버섯"); b38Use().tonic++; S.hp = clamp(S.hp + 25, 0, 100); S.ul = clamp(S.ul - 12, 0, 100); return "약초 세 뿌리에 붉은 버섯 한 송이를 넣고 밤새 보약을 달였사옵니다. (체력 +25, 스트레스 −12)"; }},
+    b38Sell("약초", 3)]},
+  {k:"붉은 버섯", d:"버드내 숲 그늘에서 자라는 붉은 버섯. 약방 선생이 귀히 여기는 약재예요.", acts:[
+    {n:"약재 공부", sub:"약방 선생과 버섯의 약성을 공부해요 · 의술 +4 · 스트레스 +1",
+     run:() => { b38Take("붉은 버섯"); S.ui = clamp(S.ui + 4, 0, MAX); S.ul = clamp(S.ul + 1, 0, 100); return "\"독이 되느냐 약이 되느냐는 쓰는 이에게 달렸지요.\" 약방 선생과 버섯을 갈라 보며 공부했사옵니다. (의술 +4)"; }},
+    b38Sell("붉은 버섯", 6)]},
+  {k:"도깨비불 조각", d:"푸르스름하게 일렁이는 도깨비불 부스러기. 깨비가 눈을 반짝이며 쳐다봐요.", acts:[
+    {n:"깨비에게 주기", sub:"깨비가 무척 좋아해요",
+     run:() => { b38Take("도깨비불 조각"); kkUp(2); return "<b>깨비</b> 이, 이건 고향의 불빛이옵니다…! 아씨, 고맙사옵니다. (깨비가 무척 기뻐한다)"; }},
+    b38Sell("도깨비불 조각", 4)]},
+  {k:"보랏빛 날개", d:"얇고 반짝이는 보랏빛 날개. 방물장수에게 가져가면 장신구를 맞출 수 있어요.", acts:[
+    {n:"나비 뒤꽂이 맞추기", sub:"보랏빛 날개 3개 · 방물장수에게 · 장신구 (매달 매력 +2)", need:{"보랏빛 날개":3}, can:() => !S.inv.own.includes("나비뒤꽂이") || "나비 뒤꽂이는 이미 가지고 계시옵니다.",
+     run:() => { b38Take("보랏빛 날개", 3); S.inv.own.push("나비뒤꽂이"); return "방물장수가 날개 세 장을 이어 <b>보랏빛 나비 뒤꽂이</b>를 만들어 주었사옵니다! (장신구 · 매달 매력 +2)"; }},
+    b38Sell("보랏빛 날개", 8)]},
+  {k:"돌귀신의 심장", d:"돌귀신이 품고 있던 붉은 보석. 대장간에서 쇠를 벼릴 때 넣으면 칼이 단단해져요.", acts:[
+    {n:"무기 벼리기", sub:"대장간에서 지금 든 무기를 벼려요 · 공격 +2 (최대 두 번)", can:() => { invFix(); return !S.inv.weapon ? "먼저 무기를 들어야 하옵니다. 대장간에서 목검이라도 사시지요." : (b38().forge || 0) >= 2 ? "이미 두 번 벼려서 더는 단단해지지 않사옵니다." : true; },
+     run:() => { b38Take("돌귀신의 심장"); const t = b38(); t.forge = (t.forge || 0) + 1; return `대장장이가 돌귀신의 심장을 녹여 <b>${S.inv.weapon}</b>${JO(S.inv.weapon,"을","를")} 벼렸사옵니다. (공격 +2 · ${t.forge}/2)`; }},
+    b38Sell("돌귀신의 심장", 25)]},
+  {k:B38_HB, img:"it_꽃구름한복", d:"포장하지 않고 가져온 꽃구름 한복.", acts:[
+    {n:`${"연화"}에게 주기`, sub:"옷장(상점 → 연회복)에 넣어요 · 매달 매력 +2",
+     run:() => { b38Take(B38_HB); if (!S.inv.own.includes("꽃구름한복")) S.inv.own.push("꽃구름한복"); return `<b>${S.name}</b> 와… 분홍 저고리에 꽃구름 치마! 고마워요! (옷장에 넣었사옵니다)`; }}]},
+  {k:"달빛 목걸이", img:"it_달빛목걸이", d:"하나 더 얻은 달빛 목걸이.", acts:[b38Sell("달빛 목걸이", 50)]}
+];
+function b38Bag(msg){
+  invFix(); const t = b38();
+  const box = document.querySelector("#b38menu .b38box"), items = B38_ITEMS.filter(it => (t.bag[it.k] || 0) > 0);
+  const card = it => { const n = t.bag[it.k];
+    const acts = it.acts.map((a, j) => { const need = a.need || {[it.k]:1}; const lack = Object.entries(need).find(([k, c]) => !b38Has(k, c)); const can = a.can ? a.can() : true;
+      const off = !!lack || can !== true; const why = lack ? `${lack[0]} ${lack[1]}개가 필요해요` : can !== true ? can : "";
+      return `<button class="b38b b38a" data-k="${it.k}" data-j="${j}" ${off ? `aria-disabled="true"` : ""}><b>${a.n}</b><small>${off ? why : a.sub}</small></button>`; }).join("");
+    return `<div class="b38it"><div class="b38ih"><img src="${IMG[it.img || "it_" + it.k] || ""}" alt=""><div><b>${it.k}</b> <em>${n}개</em><small>${it.d}</small></div></div>${acts}</div>`; };
+  box.innerHTML = `<h3>버드내 보따리</h3>` + (msg ? `<p class="b38say">${msg}</p>` : `<p>버드내에서 가져온 약초와 전리품이에요. 쓰거나 팔 수 있어요.</p>`)
+    + (items.length ? items.map(card).join("") : `<div class="b38info">아직 비어 있어요. 버드내에서 약초를 베고 괴물을 물리치면 생겨요.</div>`)
+    + `<p class="b38tip"><b>쓰임 정리</b> 약초는 달여 먹거나 보약으로 · 붉은 버섯은 의술 공부 · 도깨비불 조각은 깨비 선물 · 보랏빛 날개 3개는 나비 뒤꽂이 · 돌귀신의 심장은 무기 벼리기${(t.forge || 0) ? ` <b>(지금 공격 +${t.forge * 2})</b>` : ""}</p><button class="b38c">닫기</button>`;
+  box.onclick = e => { const b = e.target.closest("button"); if (!b) return;
+    if (b.classList.contains("b38c")) { $("b38menu").classList.remove("show"); return; }
+    const it = B38_ITEMS.find(x => x.k === b.dataset.k), a = it && it.acts[+b.dataset.j]; if (!a) return;
+    const need = a.need || {[it.k]:1}; const lack = Object.entries(need).find(([k, c]) => !b38Has(k, c)); if (lack) return b38Bag(`${lack[0]} ${lack[1]}개가 필요하옵니다.`);
+    const can = a.can ? a.can() : true; if (can !== true) return b38Bag(can);
+    const m = a.run(); save(); renderStats(); $("girl").src = ageImg(); sfx("success", .6); b38Bag(m); };
+  $("b38menu").classList.add("show"); box.scrollTop = 0;
+}
 // ───── 팔도 유람 1단계: 뒷산 오솔길 ─────
 const FOES = {
   도깨비불: {img:"m_도깨비불", hp:14, atk:3, gold:3, item:"반딧불가루", line:"푸르스름한 불덩이가 둥실 떠올랐다!"},
@@ -4211,7 +4265,7 @@ const FOES = {
 const TREASURE = [["인삼", "인삼 한 뿌리를 캤다! 체력 +15", () => S.hp = clamp(S.hp + 15, 0, 100)], ["노리개", "고운 노리개를 주웠다! 매력 +3", () => S.mae = clamp(S.mae + 3, 0, MAX)], ["은비녀", "은비녀가 들어 있다! 팔아서 8냥", () => S.money += 8], ["행운부적", "행운 부적이다! 스트레스 −10", () => S.ul = clamp(S.ul - 10, 0, 100)]];
 let T = null;
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-function atkPow(){ const w = GEAR.find(g => g.id === S.inv.weapon); return (w ? w.atk : 0) + Math.floor(S.mu / 20); }
+function atkPow(){ const w = GEAR.find(g => g.id === S.inv.weapon); return (w ? w.atk + ((S.t38 && S.t38.forge) || 0) * 2 : 0) + Math.floor(S.mu / 20); }
 function defPow(){ const a = GEAR.find(g => g.id === S.inv.armor); return (a ? a.def : 0) + (wearC().fx.def || 0); }
 function startTrip(){ passTime();
   invFix();
