@@ -1554,10 +1554,11 @@ const gainText = a => { const g = Object.entries(a.gain).map(([k, v]) => `${STAT
 
 let S;
 window.__ev = c => eval(c);
-function fresh(){ return {year:1, month:3, age:10, money:30, hp:70, ul:10, hak:5, ye:5, gi:5, ui:5, mu:5, sang:5, mae:10, plan:[null,null,null,null], cur:0, inv:{own:["봄"], wear:"봄", weapon:null, armor:null, bag:[]}}; }
+function fresh(){ return {uid:Date.now().toString(36)+Math.random().toString(36).slice(2,7), year:1, month:3, age:10, money:30, hp:70, ul:10, hak:5, ye:5, gi:5, ui:5, mu:5, sang:5, mae:10, plan:[null,null,null,null], cur:0, inv:{own:["봄"], wear:"봄", weapon:null, armor:null, bag:[]}}; }
 try { S = JSON.parse(localStorage.getItem("yeonhwa_month")) || fresh(); } catch(e) { S = fresh(); }
 while (S.plan && S.plan.length < 4) S.plan.push(null);
 S.name = S.name || "연화";
+if (!S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function invFix(){ if (!S.inv) S.inv = {own:["봄"], wear:"봄", weapon:null, armor:null, bag:[]}; }
 function save(){ try { localStorage.setItem("yeonhwa_month", JSON.stringify(S)); } catch(e) {} }
 
@@ -1570,6 +1571,7 @@ const BG = k => IMG[k + SSUF()] || IMG[k];
 const SEASON = m => m >= 3 && m <= 5 ? "봄" : m <= 8 && m >= 6 ? "여름" : m >= 9 && m <= 11 ? "가을" : "겨울";
 const OPP = {봄:"가을", 가을:"봄", 여름:"겨울", 겨울:"여름"};
 const CLOTHES = [
+  {id:"꽃구름한복", name:"꽃구름 한복", cat:"연회복", season:"사철", price:0, gift:true, fx:{mae:2}, desc:"버드내 여행에서 얻은 선녀의 선물. 분홍 저고리에 꽃구름 치마"},
   {id:"봄", name:"봄옷", cat:"평상복", season:"봄", price:10, fx:{cozy:2}, desc:"연분홍 진달래빛 저고리"},
   {id:"여름", name:"여름옷 (모시)", cat:"평상복", season:"여름", price:15, fx:{cozy:3}, desc:"바람 잘 통하는 모시 한복"},
   {id:"가을", name:"가을옷", cat:"평상복", season:"가을", price:15, fx:{cozy:2}, desc:"단풍빛 겹저고리"},
@@ -1595,6 +1597,7 @@ function fxText(c){ const t = [];
   if (c.fx.cozy) t.push(`${COZY[c.season]} +${c.fx.cozy}`); for (const k in FXN) if (c.fx[k]) t.push(`${FXN[k]} +${c.fx[k]}/월`); if (c.fx.def) t.push(`방어 +${c.fx.def}`);
   if (c.season === "사철") t.push("사철"); return t; }
 const ACC = [
+  {id:"달빛목걸이", name:"달빛 목걸이", price:0, gift:true, fx:{mae:3}, tag:"버드내 여행의 보물", desc:"초승달에 푸른 보석이 박힌 신비한 목걸이", ico:"달"},
   {id:"필묵", name:"붓과 벼루", price:15, fx:{hak:2}, tag:"백일장 준비물", desc:"족제비털 붓과 단단한 남포 벼루", ico:"붓"},
   {id:"화구", name:"채색 화구", price:25, fx:{gi:2}, tag:"그림 겨루기 준비물", desc:"석채 물감 다섯 빛과 세필 화필", ico:"그"},
   {id:"가야금", name:"가야금", price:60, fx:{gi:3}, tag:"가야금 경연 준비물", desc:"오동나무 울림통에 명주실 열두 줄", ico:"가"},
@@ -1639,6 +1642,7 @@ const MAPS = {
     {n:"성문 · 팔도로", x:51, y:88, go:"paldo"}
   ]},
   paldo: { img: "map_팔도", pins: [
+    {n:"버드내 · 30일 여행", x:41, y:48, budnae:true},
     {n:"뒷산 오솔길", x:37, y:30, need:"무기", ok:()=>{ invFix(); return !!S.inv.weapon; }, trip:true},
     {n:"지방 고을 길", x:52, y:50, need:"무예 100", ok:()=>S.mu>=100},
     {n:"지리산", x:52, y:68, need:"무예 200", ok:()=>S.mu>=200},
@@ -1712,6 +1716,7 @@ $("pins").addEventListener("click", e => {
   if (p.palace) { if (!canVisit("궁궐")) return; if (palState().last === ym()) return kkSay("걱정", "궁궐은 한 달에 한 번만 들를 수 있사옵니다."); useVisit("궁궐"); passTime(); return openPalace(); }
   if (p.act || p.say) return visitPlace(p);
   if (p.shop) { passTime(); return openShop(); }
+  if (p.budnae) return openBudnae();
   if (p.trip) return ask("유람", "뒷산 오솔길로 떠나시겠습니까?<br><small style=\"color:#8a7355\">이번 달 일정 대신 유람을 다녀옵니다.</small>", startTrip, "떠나기");
   if (p.say) return kkSay(...p.say);
   if (p.need) return p.ok() ? kkSay("우쭐", `${p.n}(으)로 떠날 수 있사옵니다! 유람 화면은 다음에 만들 예정이옵니다.`)
@@ -2536,6 +2541,7 @@ const gainOf = () => SND.on ? VOLS[SND.lv] : 0;
 SND.a.forEach(x => { x.loop = true; x.volume = 0; x.preload = "auto"; });
 function sceneKey(){
   const sh = id => $(id) && $(id).classList.contains("show");
+  if (sh("b38")) return "";
   if (sh("title") || sh("prolog") || sh("setup") || SND.hold) return "title";
   if (sh("ending")) return "ending";
   if (sh("bedrest")) return "sick";
@@ -4034,10 +4040,10 @@ function drawShop(){
   $("shopTryTag").innerHTML = cl ? (tryOn && tryOn !== I.wear ? `<b>입어 보는 중</b> ${CLOTHES.find(c => c.id === tryOn).name}` : `<b>입는 중</b> ${wearC().name}`) + `<br><small>${fxText(CLOTHES.find(c => c.id === (tryOn || I.wear))).join(" · ")}</small>`
     : `<b>무기</b> ${w ? w.name : "없음"} · <b>갑옷</b> ${a ? a.name : "없음"}<br><small>공격 ${atkPow()} · 방어 ${defPow()}</small>`;
   if (shopTab === "party") $("shopSay").innerHTML = `"설날, 단오 같은 명절이나 궁중 연회에는 격에 맞는 옷이 있어야지요."`; else $("shopSay").innerHTML = cl ? `"지금은 <b>${SEASON(S.month)}</b>이니, 철에 맞는 옷을 입으셔야지요."` : `"칼은 장난감이 아니오. 쓸 만한 놈으로 골라 보시오."`;
-  const list = cl ? CLOTHES.filter(c => c.cat === (shopTab === "party" ? "연회복" : "평상복")) : GEAR;
+  const list = cl ? CLOTHES.filter(c => c.cat === (shopTab === "party" ? "연회복" : "평상복") && (!c.gift || I.own.includes(c.id))) : GEAR;
   $("shopGrid").innerHTML = list.map(it => {
     const own = I.own.includes(it.id), on = cl ? I.wear === it.id : I[it.slot] === it.id, young = it.age && S.age < it.age;
-    const pic = cl ? `<img class="oc" src="${IMG[`o_${it.id}_${ageKey()}`]}" alt="">` : `<img class="og" src="${IMG["it_" + it.id]}" alt="">`;
+    const pic = cl ? `<img class="oc" src="${IMG[`o_${it.id}_${ageKey()}`] || IMG["it_" + it.id] || ""}" alt="">` : `<img class="og" src="${IMG["it_" + it.id]}" alt="">`;
     const tryBtn = cl && !own ? `<button data-act="try" data-id="${it.id}">입어 보기</button>` : "";
     const btn = tryBtn + (on ? `<button disabled>${cl ? "입는 중" : "착용 중"}</button>` : own ? `<button data-act="use" data-id="${it.id}">${cl ? "갈아입기" : "착용"}</button>`
       : young ? `<button disabled>🔒 ${it.age}세</button>` : `<button class="buy" data-act="buy" data-id="${it.id}" ${S.money < it.price ? "disabled" : ""}>${it.price}냥 사기</button>`);
@@ -4052,7 +4058,7 @@ function drawAcc(){ const I = S.inv;
   $("shopTryTag").innerHTML = `<b>가진 방물</b> ${ACC.filter(a => I.own.includes(a.id)).map(a => a.name).join(", ") || "아직 없음"}`;
   $("shopSay").innerHTML = `"아씨, 한가위 재주 겨루기에 나가시려면 <b>준비물</b>부터 갖추셔야지요. 고운 장신구도 있사옵니다!"`;
   const fx = o => Object.entries(o.fx).map(([k, v]) => `${STAT_KO[k]} ${v > 0 ? "+" + v : v}`);
-  $("shopGrid").innerHTML = ACC.map(it => { const own = I.own.includes(it.id), young = it.age && S.age < it.age, src = IMG["it_" + it.id];
+  $("shopGrid").innerHTML = ACC.filter(it => !it.gift || I.own.includes(it.id)).map(it => { const own = I.own.includes(it.id), young = it.age && S.age < it.age, src = IMG["it_" + it.id];
     const pic = src ? `<img class="og" src="${src}" alt="">` : `<span class="ogly">${it.ico}</span>`;
     const btn = own ? `<button disabled>가지고 있음</button>` : young ? `<button disabled>🔒 ${it.age}세</button>` : `<button class="buy" data-act="buyacc" data-id="${it.id}" ${S.money < it.price ? "disabled" : ""}>${it.price}냥 사기</button>`;
     return `<div class="oitem ${own ? "on" : ""}"><div class="opic">${pic}${it.tag ? `<em class="now">${it.tag}</em>` : ""}</div><b>${it.name}</b><div class="fxs">${fx(it).map(t => `<i class="fxc">${t}</i>`).join("")}</div><small>${it.desc}</small>${btn}</div>`; }).join(""); }
@@ -4070,6 +4076,131 @@ $("shopGrid").addEventListener("click", e => {
   const tr = document.querySelector(".otry"); tr.classList.remove("flash"); void tr.offsetWidth; tr.classList.add("flash");
   save(); renderStats(); drawShop();
 });
+
+// ───── 버드내 30일 여행 (동행판 연결) ─────
+// 여행 화면은 trip/budnae.html 을 iframe 으로 열고, 돌아올 때 window.returnToYeonhwa(payload) 로 기록을 받는다.
+const B38_URL = "trip/budnae.html";
+const B38_LOOT = ["도깨비불 조각", "붉은 버섯", "보랏빛 날개", "돌귀신의 심장"];
+const B38_TALES = ["콩쥐와 꽃신", "선녀와 나무꾼", "은혜 갚은 까치", "우물 속 두꺼비"];
+const B38_HB = "꽃구름 한복 (포장 안 함)";
+function b38(){ S.t38 = S.t38 || {active:null, trips:{}, bag:{}, gear:{sword:false, shield:false, sickle:false}, tales:{}}; return S.t38; }
+const b38Claims = () => { try { return JSON.parse(localStorage.getItem("yh_t38_claim")) || {}; } catch(e) { return {}; } };
+function b38Save(){ try { const j = JSON.stringify(S); if (window.__b38fail) throw new Error("저장 실패 시험"); localStorage.setItem("yeonhwa_month", j); return localStorage.getItem("yeonhwa_month") === j; } catch(e) { return false; } }
+(function(){
+  const st = document.createElement("style");
+  st.textContent = `#b38{position:fixed;inset:0;z-index:2000;display:none;background:#171525}#b38.show{display:block}
+#b38f{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#b38x{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));width:38px;height:38px;border-radius:50%;border:1px solid #ffd59577;background:#2a1b2cb8;color:#ffefc9;font:16px/1 sans-serif;cursor:pointer;opacity:.55;z-index:3}#b38x:hover{opacity:1}
+#b38msg{position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);width:max-content;max-width:min(92vw,560px);background:#5a2030f2;color:#fff3e0;padding:12px 16px;border-radius:10px;font:15px/1.55 "Busan Dandi",serif;display:none;z-index:4;text-align:center;box-shadow:0 6px 24px #0007}#b38msg.on{display:block}
+#b38menu{position:fixed;inset:0;z-index:2100;display:none;place-items:center;background:#000a;padding:12px}#b38menu.show{display:grid}
+.b38box{width:min(100%,440px);max-height:88vh;overflow:auto;background:#f7efdf;color:#3a2a20;border:2px solid #8a6a4a;border-radius:14px;padding:20px 18px 14px;box-shadow:0 12px 40px #0008;font-family:"Busan Dandi",serif}
+.b38box h3{margin:0 0 8px;font-size:20px;color:#5a3424;font-weight:700}.b38box p{margin:0 0 6px;font-size:15px;line-height:1.65}
+.b38info{margin:10px 0 2px;padding:10px 12px;background:#efe3cc;border-radius:8px;font-size:14px;line-height:1.75}
+.b38b{display:block;width:100%;min-height:50px;margin:8px 0 0;padding:10px 14px;text-align:left;background:#fffaf0;border:1.5px solid #b08a5a;border-radius:10px;font:inherit;color:#3a2a20;cursor:pointer}
+.b38b b{display:block;font-size:16px}.b38b small{display:block;font-size:12.5px;color:#7a6048;margin-top:2px;line-height:1.4}.b38b:hover{background:#fff3dc}
+.b38c{display:block;margin:12px auto 0;min-height:42px;min-width:120px;background:transparent;border:0;color:#7a6048;font:inherit;font-size:15px;cursor:pointer}
+.b38gift{display:flex;gap:12px;align-items:center;margin:6px 0 4px}.b38gift img{width:88px;height:88px;object-fit:contain;flex:none}`;
+  document.head.append(st);
+  const d = document.createElement("div"); d.id = "b38";
+  d.innerHTML = `<iframe id="b38f" title="버드내 30일 여행" allow="fullscreen"></iframe><div id="b38msg" role="alert"></div><button id="b38x" aria-label="여행 화면 닫기" title="여행 화면 닫기">✕</button>`;
+  document.body.append(d);
+  const m = document.createElement("div"); m.id = "b38menu"; m.innerHTML = `<div class="b38box" role="dialog" aria-modal="true"></div>`; document.body.append(m);
+  const fi = document.createElement("input"); fi.type = "file"; fi.accept = ".json,application/json"; fi.id = "b38file"; fi.hidden = true; document.body.append(fi);
+  fi.addEventListener("change", () => { const f = fi.files[0]; fi.value = ""; if (!f) return; f.text().then(t => { let p; try { p = JSON.parse(t); } catch(e) { return b38Menu("귀환 기록", "기록 파일을 읽지 못했어요. 여행에서 저장한 <b>Yeonhwa_Return…json</b> 파일인지 확인해 주세요.", [], "확인"); } b38Return(p, false); }); });
+  $("b38x").addEventListener("click", () => b38Menu("여행 화면 닫기", "여행에서 얻은 것을 반영하지 않고 닫을까요?<br><small>여행은 그대로 저장되어 다음에 <b>이어서 떠나기</b>로 돌아갈 수 있어요. 얻은 것을 가져오려면 여행 메뉴의 <b>집으로 돌아가기 → 집으로 이동</b>을 눌러 주세요.</small>", [["닫기", "반영하지 않고 집으로", () => b38Close()]], "계속 여행하기"));
+})();
+function b38Menu(title, html, rows, closeText = "닫기"){
+  const box = document.querySelector("#b38menu .b38box");
+  box.innerHTML = `<h3>${title}</h3><p>${html}</p>` + rows.map((r, i) => `<button class="b38b" data-i="${i}"><b>${r[0]}</b>${r[1] ? `<small>${r[1]}</small>` : ""}</button>`).join("") + (closeText ? `<button class="b38c">${closeText}</button>` : "");
+  box.onclick = e => { const b = e.target.closest("button"); if (!b) return; $("b38menu").classList.remove("show"); if (b.dataset.i != null) rows[+b.dataset.i][2](); else if (box._close) box._close(); };
+  box._close = null; $("b38menu").classList.add("show"); return box;
+}
+function b38Msg(t){ const m = $("b38msg"); m.innerHTML = t || ""; m.classList.toggle("on", !!t); }
+function b38Close(){ $("b38").classList.remove("show"); $("b38f").src = "about:blank"; b38Msg(""); bgmTick(); }
+function openBudnae(){
+  invFix(); const t = b38(), a = t.active && t.trips[t.active];
+  const rows = [a ? ["이어서 떠나기", `${a.lastDay ? a.lastDay + "일째까지 다녀온 여행을 이어 가요" : "떠났던 여행으로 다시 가요"} · 이번 달 일정 대신 다녀와요`, () => b38Go(t.active)]
+                  : ["떠나기", "이번 달 일정 대신 버드내로 30일 여행을 떠나요", () => b38Go(null)],
+                ["귀환 기록 불러오기", "독립 실행판에서 저장한 귀환 기록 파일(JSON)을 반영해요", () => $("b38file").click()]];
+  const bag = Object.entries(t.bag).filter(([, n]) => n > 0).map(([k, n]) => `${k} ${n}`).join(" · ");
+  const tales = B38_TALES.filter(x => t.tales[x]);
+  b38Menu("버드내 · 30일 여행", `콩쥐, 선녀와 나무꾼, 까치, 두꺼비 이야기가 기다리는 버드내 마을이옵니다.<div class="b38info"><b>버드내 보따리</b> ${bag || "아직 비었음"}<br><b>마친 설화</b> ${tales.length ? tales.join(", ") : "아직 없음"}</div>`, rows);
+}
+function b38Go(id){
+  const t = b38(); invFix();
+  if (!id) { id = S.uid + "-" + Date.now().toString(36);
+    t.trips[id] = {id, start:{money:S.money, weapon:S.inv.weapon, armor:S.inv.armor, wear:S.inv.wear, year:S.year, month:S.month, age:S.age, at:Date.now()}, sync:{gold:S.money, herbs:0, loot:[0, 0, 0, 0]}, lastDay:0, done:false, necklace:false, hanbok:false, gift:false};
+    t.active = id; }
+  const tr = t.trips[id]; tr.sync.gold = S.money; tr.go = (tr.go || 0) + 1;   // 이어 가면 지금 가진 돈을 다시 들고 간다
+  if (!b38Save()) return b38Menu("떠나지 못했어요", "저장 공간이 가득 차서 여행 기록을 만들지 못했어요. 브라우저 저장 공간을 정리한 뒤 다시 시도해 주세요.", []);
+  const q = new URLSearchParams({uid:S.uid, trip:id, gold:S.money, sword:t.gear.sword ? 1 : 0, shield:t.gear.shield ? 1 : 0, sickle:t.gear.sickle ? 1 : 0});
+  const f = $("b38f");
+  clearInterval(window.__b38hook); let warned = false;
+  window.__b38hook = setInterval(() => { if (!$("b38").classList.contains("show")) return clearInterval(window.__b38hook);   // 여행 화면이 뜰 때마다 연결 함수를 걸어 둔다
+    try { const w = f.contentWindow; if (w && String(w.location.href).includes(B38_URL) && (!w.__b38fn || w.returnToYeonhwa !== w.__b38fn)) { w.__b38fn = w.returnToYeonhwa = p => b38Return(p, true); } }
+    catch(e) { if (!warned) { warned = true; b38Msg("본편과 연결하지 못했어요. 여행에서 <b>귀환 기록 저장</b>으로 파일을 받은 뒤, 닫고 <b>귀환 기록 불러오기</b>를 눌러 주세요."); } } }, 250);
+  f.src = B38_URL + "?" + q; b38Msg(""); $("b38").classList.add("show"); bgmTick(); try { f.focus(); } catch(e) {}
+}
+function b38Apply(p){
+  if (!p || p.version !== 1 || typeof p.tripId !== "string" || !p.tripId || !Number.isFinite(+p.day)) return {ok:false, err:"버드내 귀환 기록이 아니에요."};
+  const t = b38(), claims = b38Claims();
+  if (claims[p.tripId] && claims[p.tripId] !== S.uid) return {ok:false, err:"다른 딸의 여행 기록이에요. 그 딸의 저장을 불러온 뒤 반영해 주세요."};
+  const snap = JSON.stringify(S);
+  let tr = t.trips[p.tripId];
+  if (!tr) tr = t.trips[p.tripId] = {id:p.tripId, start:null, ext:true, sync:{gold:30, herbs:0, loot:[0, 0, 0, 0]}, lastDay:0, done:false, necklace:false, hanbok:false, gift:false};   // 독립판: 30냥으로 시작
+  const day = Math.max(1, Math.min(30, Math.floor(+p.day)));
+  if (day < tr.lastDay || (tr.done && !p.completed)) { S = JSON.parse(snap); return {ok:false, err:`이 여행은 이미 <b>${tr.lastDay}일째</b>까지 반영됐어요. 그보다 앞선 기록은 반영하지 않아요.`}; }
+  const n = v => Math.max(0, Math.floor(+v || 0)), L = Array.isArray(p.loot) ? p.loot : [];
+  const res = {day, gold:n(p.gold) - tr.sync.gold, herbs:n(p.herbs) - tr.sync.herbs, loot:B38_LOOT.map((_, i) => n(L[i]) - (tr.sync.loot[i] || 0)), month:false, done:false, necklace:false, hanbok:null, tales:[], completed:!!p.completed};
+  S.money = Math.max(0, S.money + res.gold);
+  t.bag["약초"] = Math.max(0, (t.bag["약초"] || 0) + res.herbs);
+  B38_LOOT.forEach((k, i) => { t.bag[k] = Math.max(0, (t.bag[k] || 0) + res.loot[i]); });
+  if (day > tr.lastDay || (p.completed && !tr.done)) res.month = true;   // 한 번 다녀오면 한 달 (같은 기록·재시도는 다시 세지 않음)
+  if (p.completed && !tr.done) { tr.done = true; res.done = true; }
+  if (tr.done && t.active === p.tripId) t.active = null;
+  t.gear.sword = t.gear.sword || !!p.sword; t.gear.shield = t.gear.shield || !!p.shield; t.gear.sickle = t.gear.sickle || !!p.sickle;
+  const sto = Array.isArray(p.stories) ? p.stories : [];
+  B38_TALES.forEach((k, i) => { if (sto[i] && !t.tales[k]) { t.tales[k] = true; res.tales.push(k); } });
+  if (p.moonStoryComplete) t.moonFeast = true;
+  invFix();
+  if (p.moonNecklace && !tr.necklace) { tr.necklace = true; res.necklace = true; if (!S.inv.own.includes("달빛목걸이")) S.inv.own.push("달빛목걸이"); else t.bag["달빛 목걸이"] = (t.bag["달빛 목걸이"] || 0) + 1; }
+  if (p.cloudHanbok && !tr.hanbok) { tr.hanbok = true; res.hanbok = "kept"; t.bag[B38_HB] = (t.bag[B38_HB] || 0) + 1; }
+  if (p.cloudHanbok && p.daughterGift === "cloudHanbok" && !tr.gift) { tr.gift = true; res.hanbok = "gift";
+    if ((t.bag[B38_HB] || 0) > 0) t.bag[B38_HB]--;
+    if (!S.inv.own.includes("꽃구름한복")) S.inv.own.push("꽃구름한복"); }
+  tr.sync = {gold:n(p.gold), herbs:n(p.herbs), loot:B38_LOOT.map((_, i) => n(L[i]))}; tr.lastDay = Math.max(tr.lastDay, day); tr.hp = n(p.hp); tr.at = Date.now();
+  if (!b38Save()) { S = JSON.parse(snap); return {ok:false, save:true, err:"본편 저장에 실패했어요. 저장 공간이 가득 찼을 수 있어요.<br>여행은 그대로 남아 있으니, 잠시 뒤 메뉴의 <b>집으로 돌아가기 → 집으로 이동</b>을 다시 눌러 주세요."}; }
+  claims[p.tripId] = S.uid; try { localStorage.setItem("yh_t38_claim", JSON.stringify(claims)); } catch(e) {}
+  res.ok = true; res.dup = !res.month && !res.gold && !res.herbs && res.loot.every(x => !x) && !res.necklace && !res.hanbok && !res.tales.length;
+  return res;
+}
+function b38Return(p, live){
+  const r = b38Apply(p);
+  if (!r.ok) { if (live) { b38Msg(r.err); return Promise.reject(new Error("버드내 귀환 실패")); } b38Menu("귀환 기록", r.err, []); return Promise.resolve(false); }
+  if (live) b38Close();
+  b38After(r);
+  return Promise.resolve(true);
+}
+function b38After(r){
+  renderStats();
+  if (r.dup) return b38Menu("귀환 기록", "이미 반영된 기록이에요. 금화와 물건은 다시 받지 않았어요.", []);
+  const got = [];
+  if (r.gold) got.push(`금화 ${r.gold > 0 ? "+" : ""}${r.gold}냥`);
+  if (r.herbs > 0) got.push(`약초 ${r.herbs}`);
+  r.loot.forEach((v, i) => { if (v > 0) got.push(`${B38_LOOT[i]} ${v}`); });
+  if (r.necklace) got.push("<b>달빛 목걸이</b>");
+  if (r.hanbok === "kept") got.push(`<b>꽃구름 한복</b> (보따리에 보관)`);
+  const msg = `버드내에서 돌아왔사옵니다! <b>${r.day}일째</b>${r.done ? " · 30일 여행을 마치셨사옵니다" : ""}.` + (got.length ? ` 가져온 것: ${got.join(", ")}.` : "") + (r.tales.length ? ` 마친 설화: <b>${r.tales.join(", ")}</b>.` : "");
+  const finish = () => {
+    if (r.month) { if (r.done) S.ul = clamp(S.ul - 15, 0, 100); setView("home"); S.plan = [null, null, null, null]; endMonth(msg, false); renderStats(); renderPlan(); }
+    else { save(); kkSay("웃음", msg + " <small>(여행에서 하루도 지나지 않아 이번 달 일정은 그대로예요)</small>"); renderStats(); }
+  };
+  if (r.hanbok !== "gift") return finish();
+  const box = b38Menu("꽃구름 한복", `<span class="b38gift"><img src="${IMG.it_꽃구름한복 || ""}" alt=""><span><b>깨비</b> 아씨께 드릴 선물을 곱게 싸 오셨사옵니다!<br><b>${S.name}</b> 와… 분홍 저고리에 꽃구름 치마! 정말 제 거예요?</span></span><small>옷장(상점 → 연회복)에 <b>꽃구름 한복</b>이 들어갔어요. 매월 매력 +2.</small>`,
+    [["지금 갈아입기", "꽃구름 한복으로 갈아입어요", () => { S.inv.wear = "꽃구름한복"; $("girl").src = ageImg(); save(); finish(); }],
+     ["옷장에 넣어 두기", "나중에 상점의 연회복 칸에서 입을 수 있어요", finish]], "");
+  return box;
+}
 
 // ───── 팔도 유람 1단계: 뒷산 오솔길 ─────
 const FOES = {
