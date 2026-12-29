@@ -1493,6 +1493,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 
 <script src="judge/data.js"></script>
 <script src="judge/assi-judge.js"></script>
+<script src="trip/encounters.js"></script>
 <script>
 {
 const IMG = __IMAGES__;
@@ -1654,7 +1655,7 @@ const MAPS = {
   ]},
   paldo: { img: "map_팔도", pins: [
     {n:"버드내 · 30일 여행", x:41, y:48, budnae:true},
-    {n:"뒷산 오솔길", x:37, y:30, need:"무기", ok:()=>{ invFix(); return !!S.inv.weapon; }, trip:true},
+    {n:"뒷산 오솔길", x:37, y:30, need:"무기", ok:()=>{ invFix(); return !!S.inv.weapon; }},
     {n:"지방 고을 길", x:52, y:50, need:"무예 100", ok:()=>S.mu>=100},
     {n:"지리산", x:52, y:68, need:"무예 200", ok:()=>S.mu>=200},
     {n:"금강산", x:65, y:37, need:"무예 300 · 학문 200", ok:()=>S.mu>=300&&S.hak>=200},
@@ -1722,7 +1723,9 @@ $("setBtn").addEventListener("click", gameMenu);
 $("pins").addEventListener("click", e => {
   const b = e.target.closest(".pin"); if (!b) return; const p = MAPS[view].pins[+b.dataset.i];
   if (p.go) return setView(p.go);
-  if ((p.palace || p.shop || p.trip || p.mudang) && !outing()) return;
+  const route = pdRouteOf(p.n);
+  if ((route || p.palace || p.shop || p.trip || p.mudang) && !outing()) return;
+  if (route && (!p.ok || p.ok())) return pdOpen(route);
   if (p.mudang) return openMudang();
   if (p.palace) { if (!canVisit("궁궐")) return; if (palState().last === ym()) return kkSay("걱정", "궁궐은 한 달에 한 번만 들를 수 있사옵니다."); useVisit("궁궐"); passTime(); return openPalace(); }
   if (p.act || p.say) return visitPlace(p);
@@ -1730,7 +1733,7 @@ $("pins").addEventListener("click", e => {
   if (p.budnae) return openBudnae();
   if (p.trip) return ask("유람", "뒷산 오솔길로 떠나시겠습니까?<br><small style=\"color:#8a7355\">이번 달 일정 대신 유람을 다녀옵니다.</small>", startTrip, "떠나기");
   if (p.say) return kkSay(...p.say);
-  if (p.need && p.ok() && pdRouteOf(p.n)) return pdOpen(pdRouteOf(p.n));
+
   if (p.need) return p.ok() ? kkSay("우쭐", `${p.n}(으)로 떠날 수 있사옵니다! 유람 화면은 다음에 만들 예정이옵니다.`)
     : kkSay("걱정", `${p.n}은(는) 아직 위험하옵니다. <b>${p.need}</b>이(가) 필요하옵니다.` + (p.need === "무기" ? " 대장간에서 목검이라도 사 오시지요." : ""));
   if (p.act) {
@@ -2300,6 +2303,7 @@ function writeDiary(sick){
   if (m.eosa) L.push(S.age >= 18 ? "장터에서 암행어사 출두를 봤다! 삿갓 아래 그 얼굴… 서진이였다." : "장터에서 암행어사 출두를 봤다! 나쁜 아전이 벌벌 떠는 게 속이 다 시원했다.");
   if (sick) L.push("몸이 아파서 며칠을 누워 있었다. 깨비가 죽을 쑤어 왔는데 반은 깨비가 먹었다.");
   if (m.talk) L.push((b === 1 && DI_TALK_TEEN[m.talk]) || DI_TALK[m.talk]);
+  if (m.pdBond) L.push(m.pdBond);
   // 인연 한 줄
   if (S.age >= 18) { const met = Object.keys(LEADS).filter(id => S.rm && S.rm[id] && S.rm[id].met);
     if (met.length) { const id = met.sort((x, y) => (S.rm[y].aff || 0) - (S.rm[x].aff || 0))[0], a = S.rm[id].aff || 0, tier = S.rm[id].done ? 3 : a >= 15 ? 3 : a >= 10 ? 2 : a >= 5 ? 1 : 0;
@@ -4125,6 +4129,7 @@ function b38Save(){ try { const j = JSON.stringify(S); if (window.__b38fail) thr
 .b38b{display:flex;align-items:center;gap:.8em;width:100%;min-height:3.4em;margin:.6em 0 0;padding:.65em 1em;text-align:left;font:inherit;color:#ffe9c2;cursor:pointer;border-radius:.45em;
   background:linear-gradient(180deg,rgba(120,30,48,.92),rgba(70,14,28,.95));border:1px solid #d8b27c;box-shadow:inset 0 0 0 3px rgba(40,8,18,.82),inset 0 0 0 4px rgba(216,178,124,.38),0 .4em 1em rgba(0,0,0,.3);transition:transform .15s,filter .15s}
 .b38b:hover{filter:brightness(1.15);transform:translateY(-1px)}.b38b:active{transform:translateY(1px)}
+.pdbond{display:block;margin-top:.7em}
 .b38b .b38ic{width:2.3em;height:2.3em;flex:none;object-fit:contain;filter:drop-shadow(0 1px 2px #0008)}
 .b38b span{flex:1;min-width:0}.b38b b{display:block;font-size:1.06em;letter-spacing:.06em}.b38b small{display:block;font-size:.8em;color:#e3c99c;margin-top:.15em;line-height:1.45}
 .b38c{display:block;margin:1em auto 0;min-height:2.6em;min-width:8em;padding:0 1.6em;font:inherit;font-size:.92em;color:#d9bf92;background:transparent;border:1px solid rgba(225,188,132,.4);border-radius:99px;cursor:pointer}.b38c:hover{color:#ffe9c2;border-color:#d8b27c}
@@ -4302,7 +4307,7 @@ const PD_ROUTES = {dwitsan:{n:"뒷산 오솔길", to:"로", days:10, pin:"뒷산
   geumgang:{n:"금강산", to:"으로", days:10, pin:"금강산"}, pogu:{n:"바닷가 포구", to:"로", days:10, pin:"바닷가 포구"}, baekdu:{n:"백두산", to:"으로", days:15, pin:"백두산"}};
 const PD_FIVE = ["dwitsan", "goeul", "jiri", "geumgang", "pogu"];
 function pdRouteOf(pinName){ for (const k in PD_ROUTES) if (PD_ROUTES[k].pin === pinName) return k; return null; }
-function pd(){ S.pd = S.pd || {active:{}, trips:{}, cleared:{}, tales:{}, enc:{}, keep:{}}; for (const k of ["active", "trips", "cleared", "tales", "enc", "keep"]) S.pd[k] = S.pd[k] || {}; return S.pd; }
+function pd(){ S.pd = S.pd || {active:{}, trips:{}, cleared:{}, tales:{}, enc:{}, keep:{}}; for (const k of ["active", "trips", "cleared", "tales", "enc", "keep", "bonds"]) S.pd[k] = S.pd[k] || {}; return S.pd; }
 // 유람에서 얻은 장신구·방어구는 원래 목록에 없으니, 모든 딸이 함께 쓰는 목록에 적어 두고 게임을 열 때마다 등록한다.
 function pdExtra(){ try { return JSON.parse(localStorage.getItem("yh_pd_extra")) || {acc:{}, gear:{}}; } catch(e) { return {acc:{}, gear:{}}; } }
 function pdRegister(){ const x = pdExtra();
@@ -4316,6 +4321,23 @@ const pdFx = st => { const o = {}; for (const k in st || {}) if (PD_STATK.includ
 const pdFxText = o => Object.entries(o).map(([k, v]) => `${STAT_KO[k] || LABEL[k] || k} ${v > 0 ? "+" : ""}${v}`).join(", ");
 function pdGearNow(){ invFix(); const w = GEAR.find(g => g.id === S.inv.weapon), a = GEAR.find(g => g.id === S.inv.armor);
   return {weapon:w ? w.name : "", atk:(w ? w.atk : 0) + ((S.t38 && S.t38.forge) || 0) * 2, def:(a ? a.def : 0) + ((wearC().fx || {}).def || 0)}; }
+function pdBondProfile(rid){ return window.PaldoBonds?.[rid]; }
+function pdAffinity(lid){ return clamp(Math.round((rmState(lid).aff || 0) * 5), 0, 100); }
+function pdBondNote(rid, ending){
+  const p = pdBondProfile(rid), place = PD_ROUTES[rid].n, who = p.name + JO(p.name, "과", "와");
+  if (ending === "heart") return `${place}에서 ${who} 처음으로 서로의 속마음을 이야기했다. ${p.endings[1][2]}에 오늘을 담아 두었다.`;
+  if (ending === "promise") return `${place}에서 ${who} 둘만 아는 약속을 했다. 돌아오는 길에도 ${p.endings[0][2]} 생각이 났다.`;
+  return `${place}에서 ${p.name}${JO(p.name, "을", "를")} 우연히 마주쳤다. 다시 만나기로 한 곳이 자꾸 생각난다.`;
+}
+function pdBondInfo(rid, id){
+  const p = pdBondProfile(rid);
+  if (!p || S.age < 18) return "";
+  const affinity = pdAffinity(p.id), note = pd().bonds[rid];
+  const text = note?.ending ? pdBondNote(rid, note.ending) : note?.met && id ? "지난 유람에서 다시 만나기로 한 약속이 있사옵니다." :
+    affinity >= 70 ? `유람 중 ${p.name}${JO(p.name, "을", "를")} 우연히 만날 수도 있사옵니다.` :
+    `한양 나들이나 서찰로 ${p.name}${JO(p.name, "과", "와")} 가까워지면 유람길에서 만날 수도 있사옵니다.`;
+  return `<span class="b38say pdbond"><b>${p.name} · ${p.title}</b><br><small>${text}</small></span>`;
+}
 function pdOpen(rid){
   const R = PD_ROUTES[rid], t = pd(); invFix();
   if (rid === "baekdu") { const left = PD_FIVE.filter(k => !t.cleared[k]).map(k => PD_ROUTES[k].n);
@@ -4329,7 +4351,7 @@ function pdOpen(rid){
   const done = Object.keys(PD_ROUTES).filter(k => t.cleared[k]).length, tales = Object.keys(t.tales).length, enc = Object.keys(t.enc).filter(k => !k.startsWith("bond_") && k !== "imugi_end").length;
   const intro = {dwitsan:"도깨비불과 어둑시니, 호랑이에게 막힌 오누이가 있는 집 뒷산이옵니다.", goeul:"장터가 북적이는 고을 길이옵니다. 원님의 도장이 사라졌다지요.", jiri:"안개 낀 지리산이옵니다. 약초꾼이 길을 잃었다 하옵니다.",
     geumgang:"기암과 연못, 봉우리가 그림 같은 금강산이옵니다.", pogu:"등불이 꺼져 배들이 길을 잃은 바닷가 포구이옵니다.", baekdu:"천 년을 기다린 이무기가 사는 백두산 천지이옵니다. 몹시 춥사옵니다."}[rid];
-  b38Menu(`${R.n} · ${R.days}일 유람`, `${intro}${t.cleared[rid] ? "<br><small>이미 한 번 완주한 길이에요. 또 가면 보따리와 괴물을 다시 만나요.</small>" : ""}<span class="b38info"><span><b>완주한 길</b>${done}/6</span><span><b>마친 설화</b>${tales}</span><span><b>신비한 만남</b>${enc}</span></span>`, rows);
+  b38Menu(`${R.n} · ${R.days}일 유람`, `${intro}${t.cleared[rid] ? "<br><small>이미 한 번 완주한 길이에요. 또 가면 보따리와 괴물을 다시 만나요.</small>" : ""}${pdBondInfo(rid, id)}<span class="b38info"><span><b>완주한 길</b>${done}/6</span><span><b>마친 설화</b>${tales}</span><span><b>신비한 만남</b>${enc}</span></span>`, rows);
 }
 function pdGo(rid, id){
   const R = PD_ROUTES[rid], t = pd(), b = b38(); invFix();
@@ -4339,14 +4361,66 @@ function pdGo(rid, id){
   const g = pdGearNow(), q = new URLSearchParams({trip:id, age:S.age, season:SEASON(S.month), gold:S.money, hp:S.hp, weapon:g.weapon, atk:g.atk, def:g.def,
     mu:S.mu, mae:S.mae, ins:S.ins ?? 50, ui:S.ui, hak:S.hak, gi:S.gi, talisman:b.bag["부적"] || 0, herbs:b.bag["약초"] || 0, cleared:Object.keys(t.cleared).join(",")});
   if (rid === "baekdu") q.set("unlocked", "1");
-  if (S.age >= 18) for (const lid of Object.keys(LEADS)) { const r = rmState(lid); const v = Math.round((r.aff || 0) * 5); q.set("aff_" + lid, v); if (tr.sync.rel[lid] == null) tr.sync.rel[lid] = v; }
+  const partner = pdBondProfile(rid)?.id;
+  if (S.age >= 18 && partner) {
+    const affinity = pdAffinity(partner);
+    tr.sync.rel[partner] ??= affinity;
+    q.set("aff_" + partner, affinity);
+    q.set("bond_launch", tr.go);
+    q.set("bond_last", tr.sync.rel[partner]);
+    if (Number.isFinite(tr.sync.bondEarned)) q.set("bond_earned", tr.sync.bondEarned);
+  }
   if (!b38Save()) return b38Menu("떠나지 못했어요", "저장 공간이 가득 차서 유람 기록을 만들지 못했어요. 브라우저 저장 공간을 정리한 뒤 다시 시도해 주세요.", []);
+  q.set("rev", "main-bonds-2");
   const url = `trip/${rid}.html`, f = $("b38f"); f.title = R.n + " 유람";
   clearInterval(window.__b38hook); let warned = false;
   window.__b38hook = setInterval(() => { if (!$("b38").classList.contains("show")) return clearInterval(window.__b38hook);
     try { const w = f.contentWindow; if (w && String(w.location.href).includes(url) && (!w.__b38fn || w.returnToYeonhwa !== w.__b38fn)) { w.__b38fn = w.returnToYeonhwa = p => pdReturn(p, true); } }
     catch(e) { if (!warned) { warned = true; b38Msg("본편과 연결하지 못했어요. 유람에서 <b>기록 내보내기</b>로 파일을 받은 뒤, 닫고 <b>귀환 기록 불러오기</b>를 눌러 주세요."); } } }, 250);
+  f.onload = () => {
+    try {
+      const w = f.contentWindow;
+      if (w.location.pathname.endsWith("/" + url)) w.__b38fn = w.returnToYeonhwa = p => pdReturn(p, true);
+    } catch(e) {}
+  };
   f.src = url + "?" + q; b38Msg(""); $("b38").classList.add("show"); bgmTick(); try { f.focus(); } catch(e) {}
+}
+function pdApplyBond(route, relationship, tr, t, res){
+  const p = pdBondProfile(route);
+  if (S.age < 18 || !p || !relationship) return;
+  const lid = p.id, r = relationship[lid];
+  if (!r || !Number.isFinite(r.affinity)) return;
+  const cur = clamp(Math.round(r.affinity), 0, 100);
+  const base = tr.sync.rel[lid] ?? pdAffinity(lid);
+  let delta = cur - base;
+  if (r.schema === 2 && Number.isInteger(r.change) && Number.isInteger(r.starting)) {
+    const change = clamp(r.change, -200, 200);
+    const applied = tr.sync.bondEarned ?? (tr.ext ? 0 : base - clamp(r.starting, 0, 100));
+    delta = change - applied;
+    tr.sync.bondEarned = change;
+  } else if (tr.ext && Number.isInteger(r.change)) {
+    const change = clamp(r.change, -100, 100);
+    delta = change - (tr.sync.bondEarned || 0);
+    tr.sync.bondEarned = change;
+  }
+  tr.sync.rel[lid] = cur;
+  const rel = rmState(lid), before = pdAffinity(lid);
+  if (r.met === true) rel.met = true;
+  if (delta) {
+    const after = clamp(before + delta, 0, 100);
+    rel.aff = after / 5;
+    if (after !== before) res.rel.push(`${p.name} 호감 ${after > before ? "+" : ""}${after - before}%`);
+  }
+  if (r.met !== true) return;
+  const bond = t.bonds[route] || {met:false, ending:""};
+  const ending = r.ending === "heart" || r.ending === "promise" ? r.ending : "";
+  if (!bond.met || ending && ending !== bond.ending && bond.ending !== "heart") {
+    bond.met = true;
+    bond.ending = ending || bond.ending;
+    t.bonds[route] = bond;
+    res.bond = pdBondNote(route, bond.ending);
+    mlog("pdBond", res.bond);
+  }
 }
 function pdApply(p){
   if (!p || p.version !== 2 || !PD_ROUTES[p.route] || typeof p.tripId !== "string" || !p.tripId || !Number.isFinite(+p.day)) return {ok:false, err:"팔도 유람 귀환 기록이 아니에요."};
@@ -4378,14 +4452,11 @@ function pdApply(p){
     res.rew.push(`<b>${id}</b>${Object.keys(fx).length ? ` (${pdFxText(fx)})` : ""}`); }
   for (const k in p.tales || {}) if (p.tales[k] && !t.tales[k]) { t.tales[k] = true; res.tales.push(k); }
   for (const k in p.encounters || {}) { const v = p.encounters[k]; if (!v || t.enc[k]) continue; t.enc[k] = v; res.enc.push(k); if (k === "imugi_end") { t.imugi = v; res.imugi = v; } }
-  if (S.age >= 18 && p.relationships && typeof p.relationships === "object") for (const lid in p.relationships) { if (!LEADS[lid]) continue;
-    const r = p.relationships[lid] || {}, cur = Math.max(0, Math.min(100, +r.affinity || 0)), base = tr.sync.rel[lid] ?? Math.round((rmState(lid).aff || 0) * 5), d = cur - base; tr.sync.rel[lid] = cur;
-    const RS = rmState(lid); if (r.met) RS.met = true;
-    if (d) { RS.aff = clamp((RS.aff || 0) + d / 5, 0, 20); res.rel.push(`${LEADS[lid].name} 호감 ${d > 0 ? "+" : ""}${d}%`); } }
+  pdApplyBond(p.route, p.relationships, tr, t, res);
   tr.sync.gold = n(p.gold); tr.sync.loot = Object.fromEntries(Object.entries(L).map(([k, v]) => [k, n(v)])); tr.lastDay = Math.max(tr.lastDay, day); tr.at = Date.now();
   if (!b38Save()) { S = JSON.parse(snap); return {ok:false, save:true, err:"본편 저장에 실패했어요. 저장 공간이 가득 찼을 수 있어요.<br>유람은 그대로 남아 있으니, 잠시 뒤 설정의 <b>집으로 돌아가기</b>를 다시 눌러 주세요."}; }
   claims[p.tripId] = S.uid; try { localStorage.setItem("yh_t38_claim", JSON.stringify(claims)); } catch(e) {}
-  res.ok = true; res.dup = !res.month && !res.gold && !Object.keys(res.loot).length && !res.rew.length && !res.tales.length && !res.enc.length && !res.rel.length;
+  res.ok = true; res.dup = !res.month && !res.gold && !Object.keys(res.loot).length && !res.rew.length && !res.tales.length && !res.enc.length && !res.rel.length && !res.bond;
   return res;
 }
 function pdReturn(p, live){
@@ -4402,7 +4473,7 @@ function pdAfter(r){
   for (const k in r.loot) if (r.loot[k] > 0) got.push(`${k} ${r.loot[k]}`);
   got.push(...r.rew);
   const head = r.lost ? `${R.n}에서 기운이 다해 깨비가 아씨를 업고 돌아왔사옵니다… <b>${r.day}일째</b>.` : `${R.n}에서 돌아왔사옵니다! <b>${r.day}일째</b>${r.done ? ` · ${R.days}일 유람을 마치셨사옵니다` : ""}.`;
-  const msg = head + (got.length ? ` 가져온 것: ${got.join(", ")}.` : "") + (r.tales.length ? ` 마친 설화 ${r.tales.length}개.` : "") + (r.rel.length ? ` ${r.rel.join(", ")}.` : "")
+  const msg = head + (got.length ? ` 가져온 것: ${got.join(", ")}.` : "") + (r.tales.length ? ` 마친 설화 ${r.tales.length}개.` : "") + (r.rel.length ? ` ${r.rel.join(", ")}.` : "") + (r.bond ? `<br><small>${r.bond}</small>` : "")
     + (r.imugi === "heart" ? " 이무기가 용이 되어 하늘로 올랐사옵니다!" : r.imugi === "fight" ? " 이무기를 물리치고 여의주를 얻으셨사옵니다!" : "");
   if (r.month) { if (r.done) S.ul = clamp(S.ul - 15, 0, 100); setView("home"); S.plan = [null, null, null, null]; endMonth(msg, false); renderStats(); renderPlan(); }
   else { save(); kkSay("웃음", msg + " <small>(유람에서 하루도 지나지 않아 이번 달 일정은 그대로예요)</small>"); renderStats(); }

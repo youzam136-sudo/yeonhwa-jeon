@@ -15,17 +15,30 @@
   return raw!==null&&raw.trim()&&Number.isFinite(Number(raw))?clamp(Math.round(Number(raw)),0,100):0;
  }
  function ensureState(){
-  if(record.relationship?.partner===profile.id&&Number.isFinite(record.relationship.affinity))return;
-  const starting=seed();
-  record.relationship={
-   partner:profile.id,starting,affinity:starting,stage:'waiting',
-   rollDay:0,letterDay:0,firstDay:0,followDay:0,choice:-1,ending:''
-  };
+  if(record.relationship?.partner!==profile.id||!Number.isFinite(record.relationship.affinity)){
+   const starting=seed();
+   record.relationship={
+    partner:profile.id,starting,affinity:starting,earned:0,stage:'waiting',
+    rollDay:0,letterDay:0,firstDay:0,followDay:0,choice:-1,ending:''
+   };
+  }
+  const s=record.relationship;
+  s.earned??=s.affinity-s.starting;
+  const launch=params.get('bond_launch');
+  if(launch&&s.launch!==launch){
+   const applied=params.has('bond_earned')?Number(params.get('bond_earned')):
+    Number(params.get('bond_last'))-s.starting;
+   s.affinity=clamp(seed()+s.earned-applied,0,100);
+   s.launch=launch;
+   save();
+  }
  }
  function setAffinity(delta){
   const s=record.relationship, before=s.affinity;
   s.affinity=clamp(s.affinity+delta,0,100);
-  return s.affinity-before;
+  const change=s.affinity-before;
+  s.earned+=change;
+  return change;
  }
  function visit(){
   if(!playable())return;
@@ -175,9 +188,9 @@
  }
  function result(){
   const s=record.relationship;
-  if(!enabled()||!s||s.stage==='waiting'&&s.affinity===s.starting)return {};
+  if(!enabled()||!s||s.stage==='waiting'&&!s.earned)return {};
   return {relationships:{[profile.id]:{
-   affinity:s.affinity,change:s.affinity-s.starting,met:s.firstDay>0,
+   schema:2,affinity:s.affinity,starting:s.starting,change:s.earned,met:s.firstDay>0,
    ending:s.ending||null
   }}};
  }
