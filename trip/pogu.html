@@ -1,0 +1,1772 @@
+<!doctype html>
+<html lang="ko" data-route="pogu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172728">
+<title>바닷가 포구 · 아씨일기</title>
+<style>@font-face{font-family:'Busan Dandi';src:url(fonts/busan-m.woff2) format('woff2');font-weight:100 500;font-display:block}@font-face{font-family:'Busan Dandi';src:url(fonts/busan-b.woff2) format('woff2');font-weight:600 900;font-display:block}</style>
+<style>:root{color-scheme:dark;--ink:#182a29;--cream:#fbefd8;--gold:#e6bc83;--border:#c8aa7880;--ui:clamp(13px,1.02vw,19px);font-family:"Busan Dandi","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#172728}
+button,input,textarea{font:inherit}
+button{min-height:44px;min-width:44px;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,textarea:focus-visible{outline:2px solid #ffd492;outline-offset:3px}
+button:disabled{cursor:default;opacity:.48}
+#game{position:relative;isolation:isolate;width:100%;height:100dvh;overflow:hidden;color:var(--cream);font-size:var(--ui)}
+#world{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#hud{position:absolute;inset:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) auto max(16px,env(safe-area-inset-left));display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:10px;pointer-events:none}
+.identity,.place,.tools button,#belt,#ways button,#nearby{border:1px solid var(--border);background:#172c2be8;box-shadow:0 4px 18px #07121750;color:var(--cream);border-radius:12px}
+.identity{pointer-events:auto;justify-self:start;display:flex;align-items:center;gap:10px;text-align:left;padding:6px 12px 6px 6px;min-width:165px}
+.portrait{width:48px;height:48px;border:1px solid #e4c18f;border-radius:50%;background:#ede0c0;overflow:hidden;display:block}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover}
+.identity-copy{display:grid;gap:4px;flex:1}
+.identity small,#hp-label,.place small{font-size:.76em;font-weight:normal;color:#ead8b3}
+.health{height:5px;border-radius:4px;background:#382524;overflow:hidden}
+.health i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#c85856,#f59d86)}
+.place{text-align:center;padding:9px 20px;display:grid;gap:3px}
+.place strong{font-size:1.1em;letter-spacing:.04em}
+.tools{pointer-events:auto;justify-self:end;display:flex;gap:7px}
+.tools button,#belt button,#belt .money{display:flex;align-items:center;gap:6px;padding:5px 9px}
+.tools img,#belt img{width:28px;height:28px;object-fit:contain}
+#belt{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;white-space:nowrap;padding:3px 6px;gap:4px;font-size:.85em}
+#belt button{color:#fff4d8;border:1px solid #c0a4773b;border-radius:8px;background:#36544a82}
+#toast{position:absolute;left:50%;top:15%;margin:0;transform:translateX(-50%);width:max-content;max-width:min(640px,92vw);padding:9px 16px;text-align:center;overflow-wrap:anywhere;border:1px solid #d6ba8980;border-radius:10px;background:#1b302fec;pointer-events:none;z-index:2}
+#ways{position:absolute;inset:auto 14px 20% 14px;display:flex;align-items:center;justify-content:space-between;gap:6px;pointer-events:none}
+#ways button{pointer-events:auto;padding:6px 13px;max-width:35vw;min-width:0}
+#ways .way-left{order:0;margin-right:auto}
+#ways .way-up,#ways .way-down{order:1;margin-inline:auto}
+#ways .way-right{order:2;margin-left:auto}
+#nearby{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);width:max-content;max-width:88vw;padding:9px 16px;background:#254337f5;border-color:#f2d297;z-index:2}
+#touch-controls{display:none}
+#shade{position:fixed;z-index:8;inset:0;background:#0b161bc0;backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+#panel{width:min(640px,100%);max-height:calc(100dvh - 36px);overflow:auto;scrollbar-gutter:stable both-edges;position:relative;isolation:isolate;border:1px solid #d9b47d;border-radius:18px;box-shadow:0 16px 65px #080b12a0;background:#f8edda;color:#253a32;padding:clamp(16px,3vw,28px);overscroll-behavior:contain}
+#panel.map-panel{width:min(710px,100%)}
+#panel.wide-panel{width:min(790px,100%)}
+#panel h1,#panel h2,#panel h3,#panel p{margin:0}
+.dialog-top{display:flex;align-items:center;gap:12px;padding-right:42px;padding-bottom:12px;border-bottom:1px solid #9d826538}
+.dialog-top img{width:44px;height:44px;object-fit:contain}
+.dialog-top h2{font-size:1.5em;line-height:1.25;overflow-wrap:anywhere}
+#panel .close{position:absolute;top:11px;right:11px;padding:0;color:#3a4b42;font-size:23px;background:transparent;border:0;border-radius:8px}
+#panel .close:hover{background:#efe2cc}
+.dialog-text{margin:15px 0;display:grid;gap:8px;line-height:1.62;overflow-wrap:anywhere;white-space:pre-line}
+.dialog-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.dialog-actions button,#panel form button,.map-list button,.inventory button{padding:8px 13px;border:1px solid #23493c;border-radius:8px;color:#fff6df;background:#2c5142;text-align:center}
+.dialog-actions button.alt,#panel form button.alt,.inventory button.alt{color:#345045;background:#fffaed;border-color:#9aab96}
+.dialog-actions button:hover,#panel form button:hover,.map-list button:hover{filter:brightness(1.12)}
+.map-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.map-list button{display:grid;gap:3px;align-content:center;min-height:59px}
+.map-list small{font-size:.8em;color:#edddbf;word-break:keep-all}
+.map-list .current{background:#7d5738;border-color:#815439}
+.inventory{display:grid;gap:7px}
+.inventory>div{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#eadfc9;border-radius:8px;padding:8px 11px}
+.inventory img{width:29px;height:29px;object-fit:contain}
+.inventory span{display:flex;align-items:center;gap:7px}
+#panel form{display:grid;gap:9px;margin-top:14px}
+#panel label{font-weight:bold}
+#panel textarea{width:100%;padding:10px 11px;min-height:88px;resize:vertical;color:#253a32;background:#fffbf3;border:1px solid #9ca992;border-radius:8px}
+#panel .error{color:#8d3431;margin-top:10px}
+.story-image{position:relative;aspect-ratio:2/1;border-radius:10px;overflow:hidden;display:grid;place-items:center;margin:14px 0 0;background:#142c3e center/cover}
+.story-image .celestial{position:absolute;top:18%;width:38px;aspect-ratio:1;border-radius:50%;background:#fff9bb;box-shadow:0 0 40px #fff5a5b3;animation:rise 1.8s both}
+.story-image .sun{left:23%;background:#ffbd68}
+.story-image .moon{right:23%;animation-delay:.25s;background:#f1faff}
+.story-image img{position:absolute;height:70%;width:auto;bottom:8%;animation:rise 1.35s both;filter:drop-shadow(0 0 15px #d3faff84)}
+@keyframes rise{from{transform:translateY(35px);opacity:0}to{transform:translateY(0);opacity:1}}
+#loading{position:absolute;z-index:9;inset:0;display:grid;place-items:center;text-align:center;background:#1a2e2de8}
+#loading strong{font-size:clamp(30px,5vw,65px);color:#ffe7be}
+#loading p{color:#d9ccae}
+@media(max-width:840px),(pointer:coarse){
+ #touch-controls{position:absolute;bottom:max(62px,calc(env(safe-area-inset-bottom) + 52px));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+ #stick{width:76px;height:76px;touch-action:none;pointer-events:auto;border-radius:50%;background:#182e32b8;border:1px solid #f8e3b76b;display:grid;place-items:center}
+ #stick b{width:28px;height:28px;border-radius:50%;background:#f3dcbac9;pointer-events:none}
+ .touch-actions{display:flex;gap:5px;pointer-events:auto}
+ .touch-actions button{border-radius:12px;background:#253d3ce6;border:1px solid #ffdc9a80;touch-action:none}
+ #ways{bottom:28%;left:9px;right:9px}
+ #nearby{bottom:22%}
+}
+@media(max-width:570px){
+ #hud{inset:max(8px,env(safe-area-inset-top)) 8px auto 8px;column-gap:5px;grid-template-columns:1fr auto}
+ .identity{min-width:132px;padding:4px 7px 4px 4px;gap:5px}
+ .portrait{width:36px;height:36px}
+ .place{grid-area:2 / 1 / 3 / 3;justify-self:center;padding:5px 12px}
+ .tools button span{display:none}
+ .tools button{padding:4px;justify-content:center}
+ #toast{top:17%}
+ .map-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .map-list button{min-height:51px}
+ #panel{border-radius:13px}
+}
+@media(max-height:450px){
+ #hud{top:5px}
+ #touch-controls{bottom:10px}
+ #stick{width:64px;height:64px}
+ #ways{bottom:26%}
+ #nearby{bottom:19%}
+ #toast{top:23%}
+ #shade{padding:7px}
+ #panel{max-height:calc(100dvh - 14px)}
+}
+@media(prefers-reduced-motion:reduce){.story-image .celestial,.story-image img{animation:none}}
+
+.wrestle{display:grid;justify-items:center;gap:8px;margin-top:12px}
+.wrestle img{height:130px;max-width:80%;object-fit:contain}
+.wrestle progress{width:90%;height:17px;accent-color:#476d55}
+.wrestle button{border-radius:10px;padding:8px 18px;background:#436347;border:0;color:white}
+.storm-shot{animation:storm-zoom 1.95s ease-out both}
+.storm-shot::after{content:'';position:absolute;inset:0;background:#d9eeff;animation:storm-flash 1.95s ease-out both}
+.rise-shot{animation:sky-rise 2s ease-out both}
+.pearl-shot{animation:pearl-light 1.6s ease-out both}
+@keyframes storm-zoom{from{background-size:118%;background-position:center 69%}to{background-size:100%;background-position:center}}
+@keyframes storm-flash{0%,35%,45%,63%,100%{opacity:0}39%{opacity:.26}53%{opacity:.14}}
+@keyframes sky-rise{from{background-position:center 80%;background-size:118%;filter:brightness(.75)}to{background-position:center;background-size:100%;filter:none}}
+@keyframes pearl-light{from{filter:brightness(.52)}to{filter:none}}
+@media(prefers-reduced-motion:reduce){.storm-shot,.storm-shot::after,.rise-shot,.pearl-shot{animation:none}.storm-shot::after{display:none}}
+
+#belt #talisman-button[hidden]{display:none}
+
+#bond-open{padding-inline:9px}.tools #bond-open .bond-mark{display:inline;font-size:1.5em;color:#f3d6ab;line-height:1}
+#settings-open span{white-space:nowrap}
+.bond-scenery{overflow:hidden}
+.bond-scenery img.bond-portrait{
+ inset:auto max(8%,22px) 6% auto;width:auto;height:87%;max-width:75%;object-fit:contain;
+ filter:drop-shadow(0 4px 10px #0c242cb8);
+ animation:bond-step .70s cubic-bezier(.21,.5,.4,1) both
+}
+@keyframes bond-step{from{transform:translateX(54px);opacity:.12}to{transform:translateX(0);opacity:1}}
+@media(max-width:570px){#bond-open{padding-inline:3px}.bond-scenery img.bond-portrait{right:12%}}
+@media(prefers-reduced-motion:reduce){.bond-scenery img.bond-portrait{animation:none}}
+</style>
+</head>
+<body>
+<main id="game" aria-label="바닷가 포구">
+  <canvas id="world" aria-label="오솔길 풍경. 방향키나 화면을 눌러 이동합니다."></canvas>
+  <header id="hud">
+    <button id="bag" class="identity" type="button" aria-label="연화의 보따리">
+      <span class="portrait"><img id="portrait" alt=""></span>
+      <span class="identity-copy"><strong>연화 <small id="age-label"></small></strong>
+      <span class="health"><i></i></span><span id="hp-label"></span></span>
+    </button>
+    <div class="place"><strong id="place-name">바닷가 포구</strong><small id="date-label"></small></div>
+    <nav class="tools" aria-label="유람 도구">
+      <button id="map-open" title="전체 지도" aria-label="전체 지도"><img src="img/frame-73.png" alt=""><span>지도</span></button>
+      <button id="bond-open" title="인연 기록" aria-label="인연 열기" hidden><span class="bond-mark" aria-hidden="true">♡</span><span>인연</span></button>
+      <button id="settings-open" title="설정" aria-label="설정"><img src="img/frame-75.png" alt=""><span>설정</span></button>
+    </nav>
+  </header>
+  <p id="toast" role="status" hidden></p>
+  <div id="ways" aria-label="이어지는 길"></div>
+  <button id="nearby" hidden></button>
+  <div id="belt" aria-label="빠른 도구">
+    <button id="weapon-button"><img src="img/frame-117.png" alt=""><span>무기</span></button>
+    <button id="herb-button"><img src="img/frame-119.png" alt=""><span id="herb-count">약초 0</span></button>
+    <button id="talisman-button" hidden><img src="img/frame-129.png" alt=""><span id="talisman-count"></span></button>
+    <div class="money"><img src="img/frame-76.png" alt=""><span id="gold-label"></span></div>
+  </div>
+  <div id="touch-controls" aria-label="화면 조작">
+    <div id="stick" aria-label="이동"><b></b></div>
+    <div class="touch-actions">
+      <button data-control="x">점프</button><button data-control="space">대시</button><button data-control="z">공격</button>
+    </div>
+  </div>
+  <div id="shade" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1"></section></div>
+  <div id="loading"><div><strong>바닷가 포구</strong><p>오솔길을 불러오는 중</p></div></div>
+  <audio id="bgm" src="../audio/bgm_title.mp3" loop preload="none"></audio>
+</main>
+<script src="../judge/data.js"></script>
+<script src="../judge/assi-judge.js"></script>
+<script src="encounters.js"></script>
+<script src="relationships.js"></script>
+<script>
+const ROUTE_ID=document.documentElement.dataset.route;
+const ROUTE_CATALOG={
+ goeul:{
+  title:'고을 길', goal:'잃어버린 원님의 도장', storyId:'goeul_seal',
+  intro:'장터가 문을 열었는데 관아의 도장이 사라졌사옵니다. 시장 사람에게 먼저 사정을 물어보시지요.',
+  ending:'저녁 종이 울리자 장터 사람들이 한자리에 나와 유람길을 배웅했어요.',
+  areas:[
+   ['gate','버들나루 어귀','고을로 들어가는 길','goeul-0'],
+   ['square','고을 장터','엿 장수와 씨름 도깨비','goeul-1'],
+   ['woods','참나무 샛길','장난꾸러기 도깨비와 산적','goeul-2'],
+   ['summit','관아 앞마당','잃어버린 도장을 돌려줄 곳','goeul-3']
+  ],
+  mobs:{woods:[['jangnan_dokkaebi',812,540],['sanjeok',1040,570]]},
+  packs:[
+   ['g1','square',464,582,'엿 한 봉지','food',20],
+   ['g2','woods',946,495,'은가락지','guard','jangnan_dokkaebi',{mae:5}],
+   ['g3','woods',1045,648,'고을 원님의 잃어버린 도장','quest'],
+   ['g4','gate',822,615,'짚신','empty']
+  ],
+  complete:['색동 꽃신','acc',{mae:10}]
+ },
+ jiri:{
+  title:'지리산', goal:'안개에 길을 잃은 약초꾼', storyId:'jiri_rescue',
+  intro:'산길에 안개가 내려앉았사옵니다. 계곡 아래서 약초 소쿠리에 매단 붉은 끈이 보였지요.',
+  ending:'산 너머 구름이 걷히고 계곡에서 돌아온 사람들이 밤불을 밝혔어요.',
+  areas:[
+   ['gate','지리산 어귀','약초꾼이 사라진 산길','jiri-0'],
+   ['spring','지리산 계곡','금비녀와 은비녀의 산신령','jiri-1'],
+   ['woods','안개 낀 솔고개','산적과 장산범의 목소리','jiri-2'],
+   ['summit','범바위 마루','강휘와 산중 호랑이','jiri-3']
+  ],
+  mobs:{woods:[['sanjeok',755,540],['jangsanbeom',1000,570]],summit:[['horangi',864,560,'hunt']]},
+  packs:[
+   ['j1','spring',417,581,'산삼 한 뿌리','item',null,{maxHp:5}],
+   ['j2','woods',570,630,'희귀 약초 묶음','supply',3],
+   ['j3','woods',939,507,'범 가죽 배자','guard','sanjeok',{def:6},'clothes'],
+   ['j4','gate',634,637,'솔방울','empty']
+  ],
+  complete:['지리산 산수 부채','acc',{gi:10}]
+ },
+ geumgang:{
+  title:'금강산',goal:'세 폭에 담는 금강산',storyId:'geumgang_scroll',
+  intro:'바위, 연못, 봉우리 세 곳의 풍경을 보고 나면 빈 족자에 금강산 한 자락을 담을 수 있사옵니다.',
+  ending:'흰 봉우리에 저녁빛이 드니 그림 속 금강산과 눈앞의 산이 꼭 닮아 있었어요.',
+  areas:[
+   ['gate','기암 오르는 길','첫 번째 풍경을 볼 곳','geumgang-0'],
+   ['spring','금강산 연못','날개옷을 잃은 선녀','geumgang-1'],
+   ['woods','안개 낀 돌사당','구미호와 두억시니','geumgang-2'],
+   ['summit','금강산 전망대','세 풍경을 족자에 담을 곳','geumgang-3']
+  ],
+  mobs:{woods:[['gumiho',785,520],['dueoksini',1055,566]]},
+  packs:[
+   ['k1','gate',520,635,'고서 한 권','item',null,{hakLessonPct:10}],
+   ['k2','woods',968,608,'옥가락지','guard','gumiho',{mae:6}],
+   ['k3','spring',457,626,'금강산 그림 족자','quest'],
+   ['k4','summit',946,630,'단풍잎 책갈피','empty']
+  ],
+  complete:['옥비녀','acc',{mae:15,ye:5}]
+ },
+ pogu:{
+  title:'바닷가 포구',goal:'돌아오는 배의 등불',storyId:'pogu_beacon',
+  intro:'포구의 등불이 꺼져 배들이 길을 잃었사옵니다. 부두에 묶인 등잔용 기름부터 찾아보시지요.',
+  ending:'등불이 살아난 해안에 작은 배들이 차례로 닿고, 포구에 불빛이 이어졌어요.',
+  areas:[
+   ['gate','포구 마을','등불을 돌보는 어부','pogu-0'],
+   ['spring','바닷가 바위','그물에 걸린 거북과 물귀신','pogu-1'],
+   ['woods','낡은 나무 부두','왜구 세 명과 등잔용 기름','pogu-2'],
+   ['summit','곶마루 망루','배를 부르는 등불','pogu-3']
+  ],
+  mobs:{spring:[['mulgwisin',858,575]],woods:[['waegu',724,505],['waegu',893,552],['waegu',1073,605]]},
+  packs:[
+   ['p1','spring',500,630,'진주','supply',3],
+   ['p2','woods',1020,620,'서역 유리구슬','guard','waegu',{},'item',3],
+   ['p3','gate',627,637,'말린 전복 꾸러미','sale',40],
+   ['p4','summit',940,631,'조개껍데기','empty']
+  ],
+  complete:['진주 노리개','acc',{mae:20}]
+ },
+ baekdu:{
+  title:'백두산',goal:'천지에서 만난 이무기',storyId:'baekdu_imugi',days:15,
+  intro:'밤바람이 몹시 매섭사옵니다. 얼음 동굴의 불가사리는 쇠를 먹으니 부적을 아껴 두시지요.',
+  ending:'눈보라가 잦아들고 천지에 첫 빛이 비쳤어요. 열닷새의 유람이 끝났어요.',
+  areas:[
+   ['gate','백두산 아래 마을','모닥불과 눈 덮인 출발 나루','baekdu-0'],
+   ['forest','자작나무 숲','백년 산삼이 숨은 눈길','baekdu-1'],
+   ['woods','얼음 동굴','쇠를 먹는 불가사리','baekdu-2'],
+   ['spring','산군의 바위','흰 호랑이의 허락','baekdu-1'],
+   ['summit','천지 호숫가','천 년을 기다린 이무기','baekdu-3']
+  ],
+  mobs:{woods:[['bulgasari',838,551]],summit:[['imugi',858,545,'imugiFight']]},
+  packs:[
+   ['b1','forest',518,633,'백년 산삼','item',null,{maxHp:20}],
+   ['b2','woods',953,515,'쇠 비늘 갑옷 조각','guard','bulgasari',{def:10},'item'],
+   ['b3','summit',1015,624,'천지 물','food',18]
+  ],
+  complete:['산군의 털 목도리','acc',{mu:10,winter:1}]
+ }
+};
+const ROUTE=ROUTE_CATALOG[ROUTE_ID];
+const placeData=(area)=>({name:area[1],note:area[2],file:area[3]+'.webp',point:[710,546],links:{}});
+const ROOMS=Object.fromEntries(ROUTE.areas.map(a=>[a[0],placeData(a)]));
+const pathOrder=Object.keys(ROOMS);
+for(let i=0;i<pathOrder.length;i++){
+ const adjacent=ROOMS[pathOrder[i]].links;
+ if(i)adjacent[pathOrder[i-1]]='left';
+ if(i<pathOrder.length-1)adjacent[pathOrder[i+1]]='right';
+}
+for(const [camp,room,name] of [['west',pathOrder[1],'서쪽 야영터'],['east',pathOrder.at(-2),'동쪽 야영터']]){
+  ROOMS[camp]={name,file:'camp.webp',note:'모닥불에서 쉬는 곳',point:[730,548],links:{[room]:'up'},mirror:camp==='west'};
+  ROOMS[room].links[camp]='down';
+}
+const mapOrder=[...pathOrder,'west','east'];
+const enemyArt={
+ jangnan_dokkaebi:['장난꾸러기 도깨비',22,4,70,'방망이 조각'],
+ sanjeok:['산적',30,6,77,'냥'],
+ jangsanbeom:['장산범',45,7,83,'흰 털'],
+ horangi:['호랑이',60,9,99,'범 발톱'],
+ gumiho:['구미호',55,8,82,'여우 구슬'],
+ dueoksini:['두억시니',70,10,99,'귀신 머리카락'],
+ mulgwisin:['물귀신',50,8,88,'젖은 비녀'],
+ waegu:['왜구',25,6,78,'외국 물건'],
+ bulgasari:['불가사리',90,11,102,'쇠 비늘'],
+ imugi:['이무기',160,14,139,'여의주']
+};
+const monsterData=Object.fromEntries([...new Set(Object.values(ROUTE.mobs).flat().map(m=>m[0]))].map(id=>{
+ const [name,hp,attack,height,loot]=enemyArt[id];
+ return [id,{name,hp,attack,height,loot,file:(id==='horangi'?'tiger':id)+'.webp'}];
+}));
+const guestNames={
+ goeul:['jangnan_dokkaebi.webp'],
+ jiri:['sansin.webp','kang.webp'],
+ geumgang:['pond-fairy.webp'],
+ pogu:['turtle.webp'],
+ baekdu:['sangun.webp','dragon.webp','imugi-intro.webp','dragon-rise.webp']
+};
+const extras=guestNames[ROUTE_ID];
+
+const TRIP_DAYS = ROUTE.days||10;
+const DAWN = 8 * 60;
+const DUSK = 18 * 60 + 30;
+const TRIP_VERSION = 2;
+const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+const seasons = ['봄', '여름', '가을', '겨울'];
+const params = new URLSearchParams(location.search);
+const tripId = (params.get('trip') || '').trim();
+const solo = !tripId;
+const storageKey = 'assi_'+ROUTE_ID+'_' + (solo ? 'solo' : tripId);
+const bounded = (name, fallback, low, high) => {
+  const value = params.get(name);
+  return value !== null && value.trim() && Number.isFinite(Number(value))
+    ? clamp(Number(value), low, high) : fallback;
+};
+const number = (name, fallback = 0) => Math.floor(bounded(name, fallback, 0, 9999999));
+const age = Math.round(bounded('age', 10, 10, 120));
+const season = ROUTE_ID==='baekdu'?'겨울':seasons.includes(params.get('season'))?params.get('season'):'봄';
+const weapon = (params.get('weapon') || '철검').trim().slice(0, 32) || '철검';
+const readyStats={goeul:16,jiri:24,geumgang:25,pogu:24,baekdu:30};
+const stats=Object.freeze({
+ atk:number('atk',solo?readyStats[ROUTE_ID]:10),def:number('def',solo?3:0),
+ mu:number('mu',solo?(ROUTE_ID==='baekdu'?620:35):0),
+ mae:number('mae',solo?210:0),ins:bounded('ins',solo?55:0,-100,100),
+ ui:number('ui',solo?155:0),hak:number('hak'),gi:number('gi',solo?305:0),
+ talisman:number('talisman',solo&&ROUTE_ID==='baekdu'?3:0)
+});
+function savedClears(){
+ try{return JSON.parse(localStorage.getItem('assi_paldo_clears')||'[]').filter(x=>typeof x==='string');}catch{return [];}
+}
+const lockMessage=(()=>{
+ if(ROUTE_ID!=='baekdu')return '';
+ if(age<18)return '백두산은 연화가 18세가 된 뒤에 갈 수 있어요.';
+ if(stats.mu<600)return '백두산을 오르려면 무예가 600 이상이어야 해요.';
+ const cleared=new Set([...savedClears(),...(params.get('cleared')||'').split(',')]);
+ if(!['dwitsan','goeul','jiri','geumgang','pogu'].every(id=>cleared.has(id))&&!(tripId&&params.get('unlocked')==='1'))
+  return '앞의 다섯 유람길을 각각 한 번 완주하면 백두산 길이 열려요.';
+ return '';
+})();
+const portrait = imgPath('yeonhwa-' + (age >= 18 ? 18 : age >= 14 ? 14 : 10) + '.webp');
+const MW = 1440, MH = 810, H = 450, T = Math.PI * 2;
+
+function imgPath(name) { return 'img/' + name; }
+
+const direction = { left:'왼쪽', right:'오른쪽', down:'아래', up:'위' };
+const portal = { left:[25,550], right:[1415,550], down:[716,699], up:[714,405] };
+const arrival = { left:[99,550], right:[1341,550], down:[716,624], up:[714,480] };
+const dayLabel = i => i===TRIP_DAYS?TRIP_DAYS+'일째':i+'일째';
+const isNight = () => record.minute >= DUSK || record.minute < 5 * 60;
+
+function newRecord() {
+  return {
+    version:TRIP_VERSION, tripId, day:1, minute:DAWN, room:'gate', x:575, y:565,
+    gold:number('gold', solo ? 30 : 0), hp:bounded('hp', 100, 0, 100),
+    loot:stats.talisman ? {'부적':stats.talisman} : {}, bundles:{}, encounters:{}, tales:{},
+    rewards:[], beaten:{}, defeated:{}, forage:{}, springChecks:{}, drops:[],
+    completed:false,lost:false,gateSeen:false,journey:{},rareVisits:{},travelSeason:season
+  };
+}
+function restore() {
+  const fresh = newRecord();
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved?.version !== TRIP_VERSION || saved.tripId !== tripId ||
+        !Object.hasOwn(ROOMS,saved.room) || !Number.isFinite(saved.hp) ||
+        !Number.isInteger(saved.day) || saved.day < 1 || saved.day > TRIP_DAYS ||
+        !Array.isArray(saved.rewards) || !Array.isArray(saved.drops)) return fresh;
+    const restored={...fresh,...saved,journey:saved.journey||{},rareVisits:saved.rareVisits||{}};
+    if(saved.travelSeason&&saved.travelSeason!==season){
+      for(const pack of ROUTE.packs)if(pack[4]==='food'||pack[3]==='희귀 약초 묶음')delete restored.bundles[pack[0]];
+      restored.travelSeason=season;
+    }
+    return restored;
+  } catch { return fresh; }
+}
+let record = restore();
+function save() {
+  record.x = p.x;
+  record.y = p.y;
+  try { localStorage.setItem(storageKey, JSON.stringify(record)); } catch {}
+}
+function payload() {
+  return {
+    version:TRIP_VERSION, route:ROUTE_ID, tripId, day:record.day, days:TRIP_DAYS,
+    completed:record.completed, gold:record.gold, hp:Math.round(record.hp*100)/100,
+    loot:{...record.loot}, bundles:{...record.bundles}, encounters:{...record.encounters},
+    tales:{...record.tales}, rewards:record.rewards.map(reward => ({
+      ...reward, ...(reward.stat ? {stat:{...reward.stat}} : {})
+    })), beaten:{...record.beaten}, lost:record.lost,...PaldoRelationships.result()
+  };
+}
+
+const $ = id => document.getElementById(id);
+const C = $('world'), g = C.getContext('2d');
+const p = {x:record.x,y:record.y,dir:1}, k = {x:record.x-45,y:record.y+14,dir:1};
+const D = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+const sprites = [], art = new Map(), terrainCache = new Map();
+const state = {sword:!weapon.includes('부적'),shield:stats.def > 0};
+const cam = {x:0,y:0};
+let W=800, zoom=5/9, scale=1, followView=false, initialized=false, raf=0;
+let keys={}, stick=[0,0], click=null, near=null, aim=[1,0], hand=1;
+let clock=0, last=0, dash=0, jump=0, cool=0, cd=0, swing=0, angle=0, hurt=0, gathering61=null;
+let enemies=[], shots=[], fx=[], bubbles=[], guide=null, nightBefore=false, nightDrain=0;
+let paused=false, panelClose=null, notifyTimer=0, lastHUD='', targetKey='', menuFocus=null;
+const zone=0;
+function valid(x,y){
+  if(x<=13||x>=MW-13)return false;
+  const centerSpan=Math.min(x,MW-x,370);
+  const front=record.room==='spring'?479:['west','east'].includes(record.room)?383:418;
+  const minY=Math.max(front,522-centerSpan*.30);
+  const maxY=Math.min(731,601+centerSpan*.36);
+  return y>minY&&y<maxY;
+}
+const isCuttingHerbs = () => !!gathering61;
+const showHeldSickle = () => false;
+function drawSickleOnFrame() {}
+
+function asset(file) {
+  if (art.has(file)) return art.get(file).ready;
+  const image = new Image();
+  image.src = imgPath(file);
+  const ready = image.decode().then(() => image);
+  art.set(file,{image,ready});
+  return ready;
+}
+function sprite(index,x,y,height) {
+  const image=sprites[index];
+  if (!image?.naturalWidth) return;
+  drawSprite(image,x,y,height);
+}
+function drawSprite(image,x,y,height) {
+  if(!image?.complete || !image.naturalWidth) return;
+  const width=height*image.naturalWidth/image.naturalHeight;
+  g.drawImage(image,x-width/2,y-height,width,height);
+}
+function rect(x,y,w,h,color) {
+  g.fillStyle=color;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));
+}
+function tell(text) {
+  const toast=$('toast');toast.textContent=text;toast.hidden=false;
+  clearTimeout(notifyTimer);notifyTimer=setTimeout(()=>{toast.hidden=true;},3200);
+}
+function pop(a,_kind,label) {
+  bubbles.push({x:a.x,y:a.y-26,age:0,label});
+}
+function node(tag,text,className) {
+  const el=document.createElement(tag);
+  if(text)el.textContent=text;
+  if(className)el.className=className;
+  return el;
+}
+function button(text,callback,{alt=false,disabled=false}={}) {
+  const b=node('button',text,alt?'alt':'');
+  b.type='button';b.disabled=disabled;
+  b.addEventListener('click',callback);
+  return b;
+}
+function picture(file) {
+  const image=document.createElement('img');
+  image.src=imgPath(file);image.alt='';image.draggable=false;
+  return image;
+}
+function showPanel(title,content,{voice='',actions=[],theme='',closable=true,onClose=null,media=null,form=null}={}) {
+  if (!paused) menuFocus=document.activeElement;
+  paused=true;keys={};stick=[0,0];click=null;guide=null;panelClose=closable?(onClose||closePanel):null;
+  for(const id of ['hud','ways','nearby','belt','touch-controls'])$(id).inert=true;
+  $('shade').hidden=false;
+  const panel=$('panel');
+  panel.className=theme;
+  const top=node('header','','dialog-top');
+  if(voice)top.append(picture(voice));
+  const heading=node('h2',title);heading.id='dialog-title';top.append(heading);
+  panel.replaceChildren(top);
+  if(closable){
+    const close=button('×',panelClose);close.className='close';close.setAttribute('aria-label','닫기');panel.append(close);
+  }
+  if(media)panel.append(media);
+  const text=node('div','','dialog-text');
+  for(const line of Array.isArray(content)?content:[content]) if(line) text.append(node('p',line));
+  if(text.childElementCount)panel.append(text);
+  if(form)panel.append(form);
+  if(actions.length){
+    const row=node('div','','dialog-actions');
+    for(const [label,fn,style] of actions)row.append(button(label,fn,style));
+    panel.append(row);
+  }
+  panel.focus({preventScroll:true});
+  panel.scrollTop=0;
+  paint();
+  return panel;
+}
+function closePanel() {
+  $('shade').hidden=true;paused=false;panelClose=null;
+  for(const id of ['hud','ways','nearby','belt','touch-controls'])$(id).inert=false;
+  const active=menuFocus;menuFocus=null;
+  if(active instanceof HTMLElement && !active.closest('#shade') && active.isConnected)active.focus({preventScroll:true});
+}
+const kebi = (lines,actions=[],closable=true) => showPanel('깨비',lines,{voice:'frame-4.png',actions,closable});
+const say = (title,lines,actions=[],voice) => showPanel(title,lines,{actions,voice});
+function showBag(){
+  const panel=showPanel('연화의 보따리',weapon+' · '+record.gold+'냥',{voice:portrait.slice(4),actions:[['돌아가기',closePanel]]});
+  const pack=node('div','','inventory');
+  const itemPics={'약초':119,'도토리':136,'진달래 화전':136,'반딧불 가루':129,'그림자 조각':128,'부적':129};
+  for(const [name,count] of Object.entries(record.loot).filter(([,count])=>count>0)){
+    const row=node('div'), labeling=node('span');
+    if(itemPics[name])labeling.append(picture('frame-'+itemPics[name]+'.png'));
+    labeling.append(node('strong',name+' '+count+'개'));
+    row.append(labeling);
+    if(['약초','엿 한 봉지','천지 물'].includes(name))row.append(button('먹기',()=>{useHeal(name);showBag();},{alt:true}));
+    if(name==='말린 전복 꾸러미')row.append(button('40냥에 팔기',()=>{takeLoot(name,1);record.gold+=40;save();syncHUD();showBag();},{alt:true}));
+    pack.append(row);
+  }
+  if(!pack.childElementCount)pack.append(node('p','여행에서 얻은 물건이 아직 없어요.'));
+  if(record.rewards.length)pack.append(node('p','특별 보상 · '+record.rewards.map(r=>r.id).join(', ')));
+  panel.querySelector('.dialog-actions').before(pack);
+}
+function equip(){
+  state.sword=!weapon.includes('부적');
+  tell(weapon+'을 들었어요.');
+}
+function useHeal(name='약초'){
+  if(record.completed||record.lost)return;
+  if(!record.loot[name]){tell(name+'을(를) 가지고 있지 않아요.');return;}
+  if(record.hp>=100){tell('체력이 가득 찼어요.');return;}
+  takeLoot(name,1);
+  const amount=({ '엿 한 봉지':20,'천지 물':18 })[name]||45;
+  record.hp=clamp(record.hp+amount,0,100);save();syncHUD();
+  tell(name+'을(를) 먹고 체력을 회복했어요.');
+}
+function addLoot(name,count=1) { record.loot[name]=(record.loot[name]||0)+count; }
+function takeLoot(name,count) {
+  record.loot[name]=Math.max(0,(record.loot[name]||0)-count);
+}
+function approach(target) {
+  click=null;
+  if(D(p,target)<target.r){target.fn?.();return;}
+  click=route40(target);
+  if(!click)tell('길을 따라 조금 가까이 가 보세요.');
+}
+function leaves(id=record.room) {
+  return Object.entries(ROOMS[id].links).map(([next,side])=>{
+    const [x,y]=portal[side];
+    return {next,side,x,y,r:35,name:ROOMS[next].name,kind:'exit',fn:()=>enterRoom(next,id)};
+  });
+}
+function enterRoom(next,previous) {
+  const old=record.room;
+  if(previous&&enemies.some(e=>e.type==='mulgwisin'&&e.life>0&&e.engaged>0)){
+   click=null;guide=null;tell('물귀신이 물가에서 발목을 붙잡아요. 물리친 뒤 떠날 수 있어요.');return;
+  }
+  record.room=next;
+  const [x,y]=previous ? arrival[ROOMS[next].links[previous]] : ROOMS[next].point;
+  Object.assign(p,{x,y,dir:x<720?1:3});
+  Object.assign(k,{x:x+(x<720?-28:28),y:y+10,dir:p.dir});
+  reset62();dash=jump=swing=cd=0;hurt=1;
+  shots=[];fx=[];bubbles=[];click=null;gathering61=null;near=null;
+  syncMonsters();syncWays();PaldoRelationships.visit();refreshNear();save();syncHUD(); 
+  if(next==='summit'&&record.day===TRIP_DAYS&&ROUTE_ID!=='baekdu'){finishTrip();return;}
+  if(next==='gate'&&!record.gateSeen&&old!=='gate')firstGuide();
+  if(guide===next){guide=null;return;}
+  if(guide)continueGuide();
+}
+function syncWays(){
+  $('ways').replaceChildren(...leaves().map(gate=>{
+    const b=button(direction[gate.side]+' · '+gate.name,()=>{guide=null;approach(gate);});
+    b.classList.add('way-'+gate.side);
+    return b;
+  }));
+}
+function guidingPath(start,end){
+  const queue=[[start]], found=new Set([start]);
+  for(const route of queue){
+    const tail=route.at(-1);
+    if(tail===end)return route;
+    for(const next of Object.keys(ROOMS[tail].links)) if(!found.has(next)){
+      found.add(next);queue.push([...route,next]);
+    }
+  }
+  return [];
+}
+function continueGuide(){
+  const route=guidingPath(record.room,guide);
+  const gate=leaves().find(exit=>exit.next===route[1]);
+  if(gate)approach(gate);
+  else guide=null;
+}
+function showMap(){
+  const panel=showPanel(ROUTE.title+' 지도','장소를 누르면 연화와 깨비가 길을 따라 걸어요.',{theme:'map-panel'});
+  const list=node('div','','map-list');
+  for(const id of mapOrder){
+    const spot=ROOMS[id], current=id===record.room;
+    const b=button(spot.name,()=>{
+      if(record.lost||record.completed)return;
+      closePanel();
+      if(current){tell(spot.name+'에 있어요.');return;}
+      guide=id;continueGuide();tell(spot.name+' 쪽으로 가고 있어요.');
+    });
+    b.append(node('small',current?'현재 위치':spot.note));
+    if(current)b.className='current';
+    list.append(b);
+  }
+  panel.append(list);
+}
+function syncHUD(){
+  const timeHours=String(Math.floor(record.minute/60)%24).padStart(2,'0');
+  const timeMinutes=String(Math.floor(record.minute)%60).padStart(2,'0');
+  const hp=Math.ceil(record.hp), herb=record.loot['약초']||0;
+  const data=[record.room,record.day,timeHours,timeMinutes,hp,herb,record.gold,record.loot['부적']||0].join('/');
+  if(data===lastHUD)return;
+  lastHUD=data;
+  $('place-name').textContent=ROOMS[record.room].name;
+  $('date-label').textContent=season+' · '+record.day+' / '+TRIP_DAYS+'일 · '+timeHours+':'+timeMinutes;
+  $('hp-label').textContent=hp+' / 100';
+  document.querySelector('.health i').style.width=record.hp+'%';
+  $('gold-label').textContent=record.gold+'냥';
+  $('herb-count').textContent='약초 '+herb;
+  const talisman=record.loot['부적']||0;
+  $('talisman-button').hidden=!(talisman||ROUTE_ID==='baekdu');
+  $('talisman-button').disabled=!talisman;
+  $('talisman-count').textContent='부적 '+talisman;
+}
+function refreshNear(){
+  near=worldObjects().filter(o=>D(p,o)<o.r).sort((a,b)=>D(p,a)-D(p,b))[0]||null;
+  const nearby=$('nearby');
+  const name=near?.name||'';
+  if(targetKey===name)return;
+  targetKey=name;nearby.hidden=!name;nearby.textContent=name;
+}
+function investigate(){
+  if(record.lost||record.completed)return;
+  refreshNear();
+  if(near)near.fn();else tell('조사할 곳에 조금 가까이 가 보세요.');
+}
+function activate(s){
+  if(paused||!initialized||record.lost||record.completed)return;
+  if(s==='e'||s==='enter'||s==='alt')investigate();
+  if(s==='m')showMap();
+  if(s==='i')showBag();
+  if(s==='escape')showSettings();
+  if(s==='1')equip();
+  if(s==='3'||s==='h')useHeal();
+  if(s==='z')shoot();
+  if(s==='4')useTalisman();
+  if((s==='x'||s==='control')&&!jump)jump=.52;
+  if(s==='space'&&!cool){click=null;guide=null;dash=.18;cool=.95;burst(p,7);}
+  if(s==='v')followView=!followView;
+}
+function bindInput(){
+  const normalize=e=>e.key===' '?'space':e.key.toLowerCase();
+  const moveKeys=new Set(['w','a','s','d','arrowleft','arrowup','arrowright','arrowdown']);
+  const commands=new Set(['space','control','enter','alt','e','z','x','m','i','v','h','1','3','4','escape']);
+  window.addEventListener('keydown',e=>{
+    if(e.metaKey||(e.ctrlKey&&e.key!=='Control'))return;
+    const s=normalize(e);
+    if(paused){
+      if(s==='escape'&&panelClose){e.preventDefault();panelClose();}
+      if(s==='tab')maintainFocus(e);
+      return;
+    }
+    if(e.target instanceof HTMLButtonElement&&(s==='space'||s==='enter'))return;
+    if(!moveKeys.has(s)&&!commands.has(s))return;
+    e.preventDefault();
+    if(moveKeys.has(s)||s==='z')keys[s]=true;
+    if(!e.repeat)activate(s);
+  });
+  window.addEventListener('keyup',e=>{delete keys[normalize(e)];});
+  window.addEventListener('blur',()=>{keys={};stick=[0,0];$('stick').firstChild.style.transform='';});
+  $('nearby').onclick=investigate;
+  $('bag').onclick=showBag;
+  $('map-open').onclick=showMap;
+  $('settings-open').onclick=showSettings;
+  $('weapon-button').onclick=equip;
+  $('herb-button').onclick=()=>useHeal();
+  $('talisman-button').onclick=useTalisman;
+  document.querySelectorAll('[data-control]').forEach(b=>{
+    const s=b.dataset.control;
+    b.onpointerdown=e=>{
+      if(paused)return;
+      e.preventDefault();b.setPointerCapture(e.pointerId);
+      if(s==='z')keys[s]=true;
+      activate(s);
+    };
+    b.onlostpointercapture=()=>{delete keys[s];};
+  });
+  const pad=$('stick');
+  function drag(e){
+    if(!pad.hasPointerCapture(e.pointerId))return;
+    const r=pad.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    const length=Math.max(Math.hypot(x,y),.28);
+    stick=[x/length,y/length];
+    pad.firstChild.style.transform='translate('+stick[0]*85+'%,'+stick[1]*85+'%)';
+  }
+  pad.onpointerdown=e=>{if(!paused){pad.setPointerCapture(e.pointerId);drag(e);}};
+  pad.onpointermove=drag;
+  pad.onlostpointercapture=()=>{stick=[0,0];pad.firstChild.style.transform='';};
+  C.onpointerdown=e=>{
+    if(!initialized||paused||gathering61||record.lost||record.completed)return;
+    const r=C.getBoundingClientRect(), pointer={x:(e.clientX-r.left)*W/r.width/zoom+cam.x,y:(e.clientY-r.top)*H/r.height/zoom+cam.y};
+    guide=null;
+    const object=worldObjects().find(o=>D({x:pointer.x,y:pointer.y+o.h*.45},o)<42);
+    if(object){approach(object);return;}
+    const enemy=enemies.find(o=>D({x:pointer.x,y:pointer.y+o.height*.45},o)<39);
+    if(enemy){
+      click=null;
+      if(state.sword&&D(p,enemy)>75)approach({...enemy,r:67,fn:shoot});else shoot();
+      return;
+    }
+    follow(pointer.x,clamp(pointer.y,362,725));
+  };
+}
+function maintainFocus(e){
+  const choices=Array.from($('panel').querySelectorAll('button:not([disabled]),textarea:not([disabled])'));
+  if(!choices.length){e.preventDefault();return;}
+  const first=choices[0], lastChoice=choices.at(-1), focused=document.activeElement;
+  if(e.shiftKey&&(focused===first||focused===$('panel'))){e.preventDefault();lastChoice.focus();}
+  if(!e.shiftKey&&focused===lastChoice){e.preventDefault();first.focus();}
+}
+
+function enemyKey(type,i){return record.day+':'+type+':'+i;}
+function syncMonsters(){
+ const slots=ROUTE.mobs[record.room]||[];
+ enemies=slots.map(([type,x,y,condition],i)=>({type,x,y,condition,i}))
+   .filter(({type,condition,i})=>(!condition||journey[condition])&&!record.defeated[enemyKey(type,i)])
+   .map(({type,x,y,i})=>{
+    const spec=monsterData[type];
+    return {...spec,type,x,y,start:x,base:y,i,life:type==='imugi'?(journey.imugiHp||spec.hp):spec.hp,max:spec.hp,hit:0,delay:1.6,wind:0,engaged:0,attacks:0,radius:83};
+   });
+ if(ROUTE_ID==='baekdu'&&record.room==='woods'&&!journey.bulgasariHint&&enemies.length){
+  journey.bulgasariHint=true;tell('아씨, 쇠붙이는 저놈 밥이옵니다! 숫자 4나 부적 버튼을 쓰시옵소서.');
+ }
+}
+let confused=false, charmedUntil=0;
+function useTalisman(){
+ if(paused||!record.loot['부적'])return;
+ const target=enemies.filter(e=>e.life>0&&D(p,e)<250).sort((a,b)=>D(p,a)-D(p,b))[0];
+ if(!target){tell('괴물 가까이에서 부적을 쓰세요.');return;}
+ takeLoot('부적',1);strike(target,3,true);save();syncHUD();
+}
+function shoot() {
+  if(gathering61||paused||cd>0||record.lost||record.completed)return;
+  const enemy=enemies.filter(e=>e.life>0&&D(p,e)<(state.sword?83:205)).sort((a,b)=>D(p,a)-D(p,b))[0];
+  angle=enemy?Math.atan2(enemy.y-p.y,enemy.x-p.x):Math.atan2(aim[1],aim[0]);
+  face(p,Math.cos(angle),Math.sin(angle));
+  cd=.48;
+  if(state.sword){swing=.44;hand*=-1;}
+  else shots.push({x:p.x,y:p.y,dx:Math.cos(angle)*347,dy:Math.sin(angle)*347,t:.64});
+}
+function strike(enemy,multiplier,talisman=false){
+ if(enemy.life<=0)return;
+ if(confused){confused=false;if(Math.random()<.5){tell('장산범의 목소리에 방향을 놓쳤어요.');return;}}
+ const guard=enemy.type==='bulgasari'&&!talisman?.5:1;
+ const charm=charmedUntil>clock?.65:1;
+ const damage=Math.max(1,Math.round((stats.atk+stats.mu/10)*multiplier*guard*charm));
+ const next=Math.max(0,enemy.life-damage);
+ if(enemy.type==='imugi'&&enemy.life>96&&next<96){
+  enemy.life=96;journey.imugiHp=96;save();tell('이무기가 물기둥을 일으켜요. 붉은 원 밖으로 대시하세요.');
+ }else enemy.life=next;
+ enemy.hit=.17;burst(enemy,6);pop(enemy,0,'−'+damage);
+ if(enemy.type==='imugi'){
+  journey.imugiHp=enemy.life;
+  if(enemy.life<=40&&!journey.imugiMercy){imugiChoice(enemy);return;}
+  if(enemy.life>0){save();return;}
+ }
+ if(enemy.life)return;
+ record.defeated[enemyKey(enemy.type,enemy.i)]=true;
+ record.beaten[enemy.type]=(record.beaten[enemy.type]||0)+1;
+ burst(enemy,21);
+ if(enemy.type==='imugi'){endImugi('fight');return;}
+ if(enemy.type==='horangi')finishJiri();
+ if(enemy.type==='jangnan_dokkaebi'&&Math.random()<.25){record.gold+=25;tell('도깨비가 숨긴 금화 25냥을 찾았어요.');}
+ record.drops.push({x:enemy.x,y:enemy.y,room:record.room,name:enemy.loot});
+ save();if(!paused)tell('전리품이 떨어졌어요. 가까이 가면 깨비가 주워요.');
+}
+function collect(drop) {
+  if(!record.drops.includes(drop))return;
+  record.drops.splice(record.drops.indexOf(drop),1);
+  if(drop.name!=='냥')addLoot(drop.name);
+  record.gold+=drop.name==='냥'?12:5;
+  burst(drop,9);pop(drop,1,drop.name+' +1');save();
+  tell(drop.name==='냥'?'산적의 엽전 12냥을 얻었어요.':drop.name+' 획득 · 5냥');
+}
+function receiveHit(enemy){
+ if(hurt>0||dash||jump>.11&&jump<.43)return;
+ hurt=1;
+ if(enemy.type==='jangsanbeom'){confused=true;tell('장산범의 목소리가 귓가에 울려요. 다음 공격의 방향이 흐트러질 수 있어요.');}
+ if(enemy.type==='gumiho'){charmedUntil=clock+5;tell('구미호에게 홀렸어요. 잠시 공격력이 낮아져요.');}
+ if(enemy.type==='mulgwisin'){
+  const dist=Math.max(1,D(p,enemy));advance(p,(enemy.x-p.x)*32/dist,(enemy.y-p.y)*32/dist);
+ }
+ const gearDefense=record.rewards.reduce((sum,item)=>sum+(item.stat?.def||0),0);
+ const defense=stats.def+gearDefense+record.hp/10+(enemy.type==='imugi'&&enemy.life<=96&&record.encounters.sangun?20:0);
+ const special=enemy.type==='dueoksini'?1.45:enemy.type==='imugi'&&enemy.radius>83?1.8:1;
+ const damage=Math.max(1,Math.round(enemy.attack*special*(isNight()?1.5:1)*100/(100+defense*5)));
+ record.hp=Math.max(0,record.hp-damage);burst(p,7);pop(p,0,'−'+damage);save();
+ if(!record.hp){
+  if(enemy.type==='sanjeok')record.gold=Math.max(0,record.gold-Math.min(20,Math.ceil(record.gold*.25)));
+  forceHome();
+ }
+}
+function freeStep(dt){
+  let x=stick[0]+!!(keys.d||keys.arrowright)-!!(keys.a||keys.arrowleft);
+  let y=stick[1]+!!(keys.s||keys.arrowdown)-!!(keys.w||keys.arrowup);
+  if(Math.hypot(x,y)>.1){click=null;guide=null;}
+  if(click){
+    if(D(p,click)<(click.r||5)){
+      const action=click.fn;click=null;
+      if(action){action();return true;}
+    }else{
+      const way=click.path;
+      while(way.length&&D(p,way.at(-1))<.1)way.pop();
+      const dest=way.at(-1);
+      if(dest){x=dest.x-p.x;y=dest.y-p.y;}else click=null;
+    }
+  }
+  const fromX=p.x,fromY=p.y,n=Math.hypot(x,y);
+  p.pace=n>.08?Math.min(1,(p.pace||0)+dt*6):0;
+  if(!dash&&n>.08)aim=[x/n,y/n];
+  if(n>.08||dash){
+    face(p,...aim);
+    const speed=dash?255:85*(.44+.56*p.pace);
+    const step=click&&!dash?Math.min(n,dt*speed):dt*speed;
+    if(click&&!dash){p.x+=aim[0]*step;p.y+=aim[1]*step;}
+    else advance(p,aim[0]*step,aim[1]*step);
+    if(click&&p.x===fromX&&p.y===fromY)click=null;
+  }
+  follow62(p.x-fromX,p.y-fromY,dt);
+  return false;
+}
+function update(dt) {
+  clock+=dt;
+  record.minute=Math.min(1439,record.minute+dt*8);
+  if(isNight()!==nightBefore){
+    nightBefore=isNight();
+    if(nightBefore)tell('해가 졌어요. 모닥불 곁에서 야영할 수 있어요.');
+  }
+  if(isNight()&&!nearCamp()){
+    nightDrain+=dt;
+    if(nightDrain>=4){
+      nightDrain=0;record.hp=Math.max(0,record.hp-(ROUTE_ID==='baekdu'?2:1));
+      if(!record.hp){forceHome();return;}
+    }
+  }else nightDrain=0;
+  for(const drop of [...record.drops]){
+    if(drop.room!==record.room||D(k,drop)>=150)continue;
+    const f=Math.min(1,dt*7);
+    drop.x+=(k.x-drop.x)*f;drop.y+=(k.y-drop.y)*f;
+    if(D(k,drop)<16)collect(drop);
+  }
+  for(const o of fx){o.x+=o.dx*dt;o.y+=o.dy*dt;o.dy+=85*dt;o.t-=dt;}
+  fx=fx.filter(o=>o.t>0);
+  for(const b of bubbles)b.age+=dt;
+  bubbles=bubbles.filter(b=>b.age<1);
+  const priorSwing=swing;
+  swing=Math.max(0,swing-dt);hurt-=dt;cd-=dt;
+  dash=Math.max(0,dash-dt);jump=Math.max(0,jump-dt);cool=Math.max(0,cool-dt);
+  if(priorSwing>.24&&swing<=.24){
+    for(const e of enemies)if(e.life>0&&D(p,e)<83&&
+        ((e.x-p.x)*Math.cos(angle)+(e.y-p.y)*Math.sin(angle)>-.1*D(p,e)||D(p,e)<28)){
+      strike(e,1);if(paused)return;
+    }
+  }
+  if(gathering61){
+    if(clock-gathering61.start>=.8)finishHarvest();
+    return;
+  }
+  if(freeStep(dt)||paused)return;
+  if(paused)return;
+  if(keys.z)shoot();
+  const gate=leaves().find(o=>D(p,o)<24);
+  if(gate){gate.fn();return;}
+  for(const projectile of shots){
+    projectile.x+=projectile.dx*dt;projectile.y+=projectile.dy*dt;projectile.t-=dt;
+    const e=enemies.find(e=>e.life>0&&D(projectile,e)<(e.max>=60?27:18));
+    if(e){projectile.t=0;strike(e,1/3);if(paused)return;}
+  }
+  shots=shots.filter(s=>s.t>0);
+  enemies=enemies.filter(e=>e.life>0);
+  for(const e of enemies){
+    e.hit-=dt;e.delay-=dt;
+    const distance=D(p,e), boss=['horangi','imugi','bulgasari','dueoksini'].includes(e.type), reach=boss?250:153;
+    if(e.engaged>0||distance<reach)e.engaged+=dt;
+    if(e.wind>0){
+      e.wind-=dt;
+      if(e.wind<=0){burst(e,24);if(distance<e.radius)receiveHit(e);}
+      if(paused)return;
+      continue;
+    }
+    if(distance<reach&&D(p,{x:e.start,y:e.base})<248){
+      if(boss&&distance<85&&e.delay<0){
+       e.attacks++;
+       const pillar=e.type==='imugi'&&e.life<=96&&e.life>40&&e.attacks%2===0;
+       e.radius=pillar?122:83;e.wind=pillar?1.04:.88;e.delay=3;
+       if(pillar)tell('물기둥이 올라오고 있어요. 붉은 원을 벗어나세요.');
+       continue;
+      }
+      if(distance>14&&e.hit<0){
+        const speed=(boss?36:e.type==='dokkaebibul'?39:42)*dt/distance;
+        advance(e,(p.x-e.x)*speed,(p.y-e.y)*speed);
+      }
+      if(distance<21)receiveHit(e);
+      if(paused)return;
+    }else{
+      const dist=Math.max(1,Math.hypot(e.start-e.x,e.base-e.y));
+      if(dist>20)advance(e,(e.start-e.x)/dist*dt*32,(e.base-e.y)/dist*dt*32);
+      else advance(e,Math.sin(clock+e.i)*dt*9,Math.cos(clock*.9+e.i)*dt*7);
+    }
+  }
+  refreshNear();
+}
+function fit(){
+  const r=C.getBoundingClientRect(),ratio=Math.min(devicePixelRatio,2);
+  C.width=Math.max(1,Math.round(r.width*ratio));C.height=Math.max(1,Math.round(r.height*ratio));
+  W=C.width/C.height*H;scale=C.height/H;
+  paint();
+}
+function camera(){
+  zoom=W<570?.75:followView?.93:5/9;
+  const viewWidth=W/zoom,viewHeight=H/zoom;
+  cam.x=viewWidth>MW?(MW-viewWidth)/2:clamp(p.x-viewWidth/2,0,MW-viewWidth);
+  cam.y=clamp(p.y-viewHeight*.65,0,MH-viewHeight);
+}
+const seasonalTone = {
+  '여름':{filter:'hue-rotate(13deg) saturate(1.11) brightness(.90)',wash:'#3476582c'},
+  '가을':{filter:'hue-rotate(-27deg) saturate(1.19) sepia(.12)',wash:'#b36b2e43'},
+  '겨울':{filter:'saturate(.23) brightness(1.30) contrast(.88)',wash:'#a9ccf269'}
+};
+function terrainFor(room) {
+  const file=ROAD_CAMP_FILE(room)||ROOMS[room].file;
+  const src=art.get(file)?.image;
+  const treatment=seasonalTone[season];
+  if(!src?.naturalWidth||!treatment)return src;
+  const key=file+':'+season;
+  if(terrainCache.has(key))return terrainCache.get(key);
+  // Colorize a drawable layer without sampling remote or local image pixels.
+  const terrain=document.createElement('canvas');
+  terrain.width=src.naturalWidth;terrain.height=src.naturalHeight;
+  const ctx=terrain.getContext('2d');
+  ctx.filter=treatment.filter;
+  ctx.drawImage(src,0,0);
+  ctx.filter='none';
+  ctx.globalCompositeOperation='soft-light';
+  ctx.fillStyle=treatment.wash;ctx.fillRect(0,0,terrain.width,terrain.height);
+  terrainCache.set(key,terrain);
+  return terrain;
+}
+function paintBackground(){
+  const terrain=terrainFor(record.room);
+  if(!terrain||(!terrain.naturalWidth&&!terrain.width)){rect(cam.x,cam.y,W/zoom,H/zoom,'#243e33');return;}
+  const mirrored=!!ROOMS[record.room].mirror;
+  const first=Math.floor(cam.x/MW),lastTile=Math.ceil((cam.x+W/zoom)/MW);
+  for(let i=first;i<lastTile;i++){
+    g.save();
+    const flip=!!(Math.abs(i)%2)!==mirrored;
+    g.translate(i*MW+(flip?MW:0),0);
+    if(flip)g.scale(-1,1);
+    g.drawImage(terrain,0,0,MW,MH);
+    g.restore();
+  }
+  if(isNight()){
+    rect(cam.x,cam.y,W/zoom,H/zoom,nearCamp()?'#19225252':'#12214b76');
+  }else if(!isNight()&&record.minute>970){
+    const tone=(record.minute-970)/660;
+    rect(cam.x,cam.y,W/zoom,H/zoom,'rgba(123,68,55,'+tone+')');
+  }
+}
+function weather(){
+  const dots=season==='겨울'?24:isNight()?19:9;
+  for(let i=0;i<dots;i++){
+    const u=clock*(season==='겨울'?17:10)+i*41, x=(i*113+u*.52+36*Math.sin(i+clock/4))%MW;
+    const y=(i*59+u*.96)%MH;
+    const glow=isNight()&&season==='여름';
+    g.globalAlpha=glow?.30+Math.sin(clock*2+i)*.23:.58;
+    g.fillStyle=season==='겨울'?'#effbff':season==='가을'?'#e9a450':glow?'#f8ffaa':'#f0b6c3';
+    g.beginPath();g.ellipse(x,y,glow?3:4,glow?3:2,clock*.2+i,0,T);g.fill();
+  }
+  g.globalAlpha=1;
+}
+function paintHero(actor) {
+  const hero=actor===p;
+  const jumpHeight=hero?Math.sin(jump/.52*Math.PI)*32:0;
+  shadow(actor.x,actor.y,hero?18:12);
+  g.save();
+  if(hero&&hurt>0&&hurt<.82&&Math.cos(clock*28)<0)g.globalAlpha=.6;
+  g.translate(actor.x,actor.y-jumpHeight);
+  if(hero&&swing>0){
+    const t=1-swing/.44,z=Math.sin(t*Math.PI);
+    g.translate(6*z*Math.cos(angle),5*z*Math.sin(angle)+3*z);
+    g.rotate(.15*z*Math.cos(angle));g.scale(1,1-.065*z);
+  }
+  pose62(actor,hero,hero?(age>=18?85:age>=14?81:77):49);
+  g.restore();
+}
+function shadow(x,y,r){
+  g.beginPath();g.fillStyle='#201d2664';g.ellipse(x,y,r,r*.29,0,0,T);g.fill();
+}
+function textOnMap(text,x,y,size=15,color='#fff0c8'){
+  g.font='bold '+size+'px "Busan Dandi","Malgun Gothic",sans-serif';
+  g.textAlign='center';g.lineJoin='round';g.lineWidth=3.2;
+  g.strokeStyle='#172326';g.strokeText(text,x,y);g.fillStyle=color;g.fillText(text,x,y);
+}
+function paintObject(o){
+  if(o===p||o===k){paintHero(o);return;}
+  const {x,y}=o;
+  if(o.life){
+    const h=o.height+(o.type==='eoduksini'?Math.min(20,4*Math.floor(o.engaged/10)):0);
+    shadow(x,y,h*.3);
+    if(o.wind>0){
+      g.beginPath();g.arc(x,y,o.radius||83,0,T);g.fillStyle='#e3524d66';g.fill();
+      g.strokeStyle='#ffac75';g.lineWidth=2;g.stroke();
+    }
+    if(o.hit>.06)g.filter='brightness(1.8)';
+    drawSprite(art.get(o.file)?.image,x,y-2-Math.sin(clock*4+o.i)*3,h);
+    g.filter='none';
+    if(D(p,o)<178||o.life<o.max){
+      rect(x-19,y-h-11,38,5,'#291b28');
+      rect(x-18,y-h-10,36*o.life/o.max,3,'#f27f63');
+      textOnMap(o.name,x,y-h-18,14);
+    }
+    return;
+  }
+  if(o.file){
+    shadow(x,y,o.h*.19);
+    drawSprite(art.get(o.file)?.image,x,y,o.h);
+  }else if(o.sprite!==undefined){
+    sprite(o.sprite,x,y,o.h);
+  }
+  if(o.kind==='camp'){
+    const glow=g.createRadialGradient(x,y-11,3,x,y-11,73);
+    glow.addColorStop(0,'#ffd48a90');glow.addColorStop(1,'#ffba4000');
+    g.fillStyle=glow;g.fillRect(x-73,y-84,146,146);
+  }
+  const close=D(p,o)<238||o.kind==='harvest'||o.kind==='camp'||o.kind==='story';
+  if(close)textOnMap(o.short||o.name,x,y-(o.h||8)-9,15,o.kind==='treasure'?'#ffe0a2':'#fff2d2');
+}
+function paint(){
+  if(!initialized)return;
+  camera();
+  g.setTransform(scale*zoom,0,0,scale*zoom,-cam.x*scale*zoom,-cam.y*scale*zoom);
+  g.imageSmoothingEnabled=true;
+  paintBackground();weather();
+  for(const o of [...worldObjects().filter(o=>o.kind!=='exit'),...guests(),p,k,...enemies.filter(e=>e.life>0)].sort((a,b)=>a.y-b.y))paintObject(o);
+  for(const s of shots){
+    g.beginPath();g.arc(s.x,s.y-22,5,0,T);g.fillStyle='#b6fbff';g.fill();
+  }
+  for(const o of fx){
+    g.globalAlpha=clamp(o.t*2,0,1);rect(o.x,o.y,3,3,'#ffdda5');
+  }
+  g.globalAlpha=1;
+  for(const b of bubbles){
+    g.globalAlpha=1-b.age;textOnMap(b.label,b.x,b.y-32*b.age,17,'#ffde8b');
+  }
+  g.globalAlpha=1;
+}
+function frame(time){
+  const dt=last?clamp((time-last)/1000,0,.04):0;
+  last=time;
+  if(!paused&&!record.lost&&!record.completed)update(dt);
+  if(!paused){paint();syncHUD();}
+  raf=requestAnimationFrame(frame);
+}
+
+const nearCamp=()=>['west','east'].includes(record.room)&&D(p,{x:ROOMS[record.room].point[0],y:ROOMS[record.room].point[1]})<165;
+let returning=false,audioWanted=false;
+const journey=record.journey;
+const rareVisits=record.rareVisits;
+
+function reward(id,kind='item',stat={}){
+  if(!record.rewards.some(x=>x.id===id))record.rewards.push({id,kind,stat:{...stat}});
+}
+function guests(){
+  if(ROUTE_ID==='baekdu'&&record.room==='spring'&&journey.sangun==='met')
+    return [{x:790,y:540,h:100,file:'sangun.webp',name:'산군',kind:'actor'}];
+  return [];
+}
+function worldObjects(){
+  const result=[];
+  const add=(name,x,y,kind,fn,fields={})=>result.push({name,short:name,x,y,kind,fn,h:15,r:70,...fields});
+  const room=record.room;
+  if(room==='gate')add('길 안내',718,512,'object',firstGuide);
+  if(['west','east'].includes(room)){
+    const [x,y]=ROOMS[room].point;
+    add('모닥불에서 야영',x,y,'camp',camp,{short:'야영터'});
+  }
+  if(room==='summit')add('유람 마무리',735,610,'object',summit);
+  if(room==='spring'||room==='square'||room==='forest'){
+    const key=record.day+':'+room;
+    if(!record.forage[key])add('약초 캐기',561,575,'harvest',()=>harvest('약초',key),{h:27,sprite:136});
+  }
+  for(const spec of ROUTE.packs.filter(x=>x[1]===room&&!record.bundles[x[0]])){
+    add('보물 보따리',spec[2],spec[3],'treasure',()=>openRouteBundle(spec),{sprite:72,h:36});
+  }
+  for(const drop of record.drops.filter(d=>d.room===room)){
+    add(drop.name,drop.x,drop.y,'drop',()=>collect(drop),{sprite:129,h:26,r:35});
+  }
+  for(const [spot,name,x,y,handler,visible] of routeInteractions()){
+    if(spot===room&&(!visible||visible()))add(name,x,y,'story',handler);
+  }
+  return result.concat(PaldoRelationships.objects());
+}
+function routeInteractions(){
+  switch(ROUTE_ID){
+   case 'goeul':return [
+    ['square','장터 어른에게 묻기',796,510,gMarket],
+    ['square','씨름 소리가 나는 공터',1032,560,wrestling],
+    ['summit','관아에 도장 전하기',907,530,gSeal]
+   ];
+   case 'jiri':return [
+    ['spring','계곡 물가 비녀',752,503,mountainSpirit],
+    ['woods','약초꾼의 붉은 끈',609,553,jTrace,()=>!journey.trail],
+    ['summit','범바위의 강휘',692,515,jTiger,()=>!journey.rescued&&!journey.hunt]
+   ];
+   case 'geumgang':return [
+    ['gate','첫째 풍경 그리기',901,525,()=>sketch('rocks'),()=>!journey.rocks],
+    ['spring','둘째 풍경 그리기',686,501,()=>sketch('water'),()=>!journey.water],
+    ['spring','연못의 울음소리',910,539,fairyAtPond],
+    ['woods','바위에 걸린 날개옷',806,650,recoverWings,()=>journey.wings==='looking'],
+    ['summit','셋째 풍경과 마지막 붓질',903,516,finishScroll,()=>!record.tales[ROUTE.storyId]]
+   ];
+   case 'pogu':return [
+    ['gate','어부의 등불 이야기',919,520,pListen],
+    ['spring','그물 걸린 포구 바위',782,522,turtleAtSea],
+    ['woods','부두 기름통',893,638,pOil,()=>!journey.oil],
+    ['summit','등불 밝히기',916,524,pBeacon,()=>!record.tales[ROUTE.storyId]]
+   ];
+   default:return [
+    ['spring','산군의 바위',815,525,sangunAtRock],
+    ['summit','천지 물결 살피기',736,498,startImugi,()=>!journey.imugiFight&&!record.encounters.imugi_end]
+   ];
+  }
+}
+function firstGuide(){
+ record.gateSeen=true;save();
+ kebi([ROUTE.intro,'해가 지면 모닥불에서 쉬시옵소서. 지도를 열면 유람길을 걸어갈 수 있사옵니다.'],[
+  ['길을 나서기',closePanel],['전체 지도',showMap,{alt:true}]
+ ]);
+}
+function openRouteBundle(spec){
+ const [id,room,x,y,name,type,value,attributes={},kind='acc',required=1]=spec;
+ const previous=record.bundles[id];
+ if(previous)return;
+ if(type==='guard'&&(record.beaten[value]||0)<required){
+   kebi(enemyArt[value][0]+'의 기운이 남은 보따리이옵니다. 지키는 자를 먼저 물리치시옵소서.',[['알겠어요',closePanel]]);
+   return;
+ }
+ record.bundles[id]=true;
+ if(type==='guard'||type==='item')reward(name,type==='item'?'item':kind,attributes);
+ else if(type==='supply')addLoot(name,value);
+ else addLoot(name);
+ const all=ROUTE.packs.every(item=>record.bundles[item[0]]);
+ if(all)reward(...ROUTE.complete);
+ save();refreshNear();burst({x,y},14);
+ const line=type==='empty'?'에헤헤, 속으셨사옵니다! 빈 보따리 대신 '+name+' 하나를 두었사옵니다.':name+'을 챙겼사옵니다.';
+ const cave=(ROUTE_ID==='baekdu'&&type==='guard')?'얼음 동굴의 바람이 잦아들었어요.':'';
+ kebi([line,cave,all?'이 길의 보따리를 모두 열어 '+ROUTE.complete[0]+'을 받았사옵니다.':''],[['챙기기',closePanel]]);
+}
+function dialogueTest(scene,title,opening,onSuccess,failure,portraitFile,passes=['great','good'],cancel=closePanel){
+ const form=node('form'), label=node('label','연화가 할 말'), input=node('textarea'), submit=node('button','말 건네기'), feedback=node('p','','error');
+ input.id='free-talk';label.htmlFor=input.id;input.maxLength=240;input.required=true;input.placeholder='하고 싶은 말을 쓰세요.';
+ submit.type='submit';feedback.setAttribute('role','status');form.append(label,input,submit,feedback);
+ form.onsubmit=async e=>{
+   e.preventDefault();
+   if(!input.value.trim())return;
+   submit.disabled=true;feedback.textContent='말의 뜻을 살피고 있어요.';
+   try{
+    const ruling=await window.AssiJudge.judge(scene,input.value,{age});
+    if(!form.isConnected)return;
+    if(passes.includes(ruling.tier)&&!ruling.banned)onSuccess();
+    else feedback.textContent=ruling.banned?'서로 해치지 않는 말로 다시 써 보세요.':failure;
+   }catch{if(form.isConnected)feedback.textContent='말을 다시 건네 보세요.';}
+   finally{submit.disabled=false;}
+ };
+ showPanel(title,opening,{form,voice:portraitFile,onClose:cancel,actions:[['잠시 뒤에',cancel,{alt:true}]]});input.focus();
+}
+function rareOpportunity(key,condition,hint,callback){
+ if(record.encounters[key]){kebi('이곳에 있던 인연은 이미 한 번 만나셨사옵니다.',[['돌아가기',closePanel]]);return;}
+ if(!condition){kebi(hint,[['알겠어요',closePanel]]);return;}
+ const keyDay=key+':'+record.day;
+ if(rareVisits[keyDay]===undefined){rareVisits[keyDay]=Math.random()<.10;save();}
+ if(!rareVisits[keyDay]){kebi('오늘은 인기척이 없사옵니다. 날이 바뀌면 다시 찾아와 보시지요.',[['돌아가기',closePanel]]);return;}
+ callback();
+}
+function meet(key){record.encounters[key]=true;save();}
+function storyDone(){record.tales[ROUTE.storyId]=true;save();}
+function gMarket(){
+ say('장터 어른',record.tales.goeul_seal?'도장을 찾아 주니 관아에서 내일 장을 다시 열겠다고 했소.':'원님의 도장을 실은 보따리가 참나무 샛길에서 사라졌소. 걸음을 멈춘 짐꾼이 도깨비 웃음소리를 들었다더군.',[
+  ['알겠어요',closePanel]
+ ]);
+}
+function gSeal(){
+ if(record.tales.goeul_seal){say('고을 원님','도장을 찾아 준 덕에 장터가 다시 열렸소. 그대로 잘 보관하겠소.',[['돌아가기',closePanel]]);return;}
+ if(!record.loot['고을 원님의 잃어버린 도장']){
+  say('관아 문지기','참나무 샛길의 보따리에서 도장을 찾으면 제게 알려 주시오.',[['돌아가기',closePanel]]);return;
+ }
+ takeLoot('고을 원님의 잃어버린 도장',1);reward('고을 원님의 감사','item',{fame:10});storyDone();
+ say('고을 원님','잃어버린 도장이 맞소. 그대 덕분에 장터의 약속을 지킬 수 있게 됐소. 명성 10을 얻었어요.',[['장터에 소식 전하기',closePanel]]);
+}
+function wrestling(){
+ rareOpportunity('ssireum',isNight()&&record.hp>=60,'밤이 깊고 체력이 60 이상이면 씨름 소리를 들을 수 있사옵니다.',()=>{
+  say('씨름 도깨비','“열 숨을 세는 동안 나를 밀어 보시오. 땅에 먼저 손을 대는 쪽이 지는 거요!”',[
+   ['한 판 시작',wrestleGame],['다음에 하기',closePanel,{alt:true}]
+  ],'jangnan_dokkaebi.webp');
+ });
+}
+function wrestleGame(){
+ const box=node('div','','wrestle'),meter=document.createElement('progress'),status=node('p','','wrestle-counter');
+ meter.max=28;meter.value=0;
+ const push=button('힘주기!',()=>{if(!finished){count++;meter.value=count;tick();}});
+ status.setAttribute('role','status');box.append(picture('jangnan_dokkaebi.webp'),meter,status,push);
+ let count=0,finished=false,deadline=performance.now()+10000,timer;
+ showPanel('도깨비 씨름','10초 안에 힘주기를 28번 눌러요.',{media:box,closable:false});
+ function tick(){
+   const left=Math.max(0,(deadline-performance.now())/1000);
+   status.textContent=left.toFixed(1)+'초 · '+count+' / 28';
+   if(count>=28||left<=0){
+     finished=true;clearInterval(timer);
+     const won=count>=28;
+     if(won)reward('도깨비 감투','acc',{mu:20});
+     meet('ssireum');
+     say('씨름 도깨비',won?'“이런, 내 무릎이 먼저 땅을 짚었네! 도깨비 감투를 가져가시오.”':'“이번 판은 내가 이겼네. 그래도 힘 한 번 좋았소!”',[
+       ['좋은 한 판이었어요',closePanel]
+     ],'jangnan_dokkaebi.webp');
+   }
+ }
+ timer=setInterval(tick,100);tick();push.focus();
+}
+function mountainSpirit(){
+ rareOpportunity('sansin',stats.ins>=30,'인성 30 이상인 날 물가를 살피면 산신령을 뵐 수 있사옵니다.',()=>{
+  dialogueTest('sansin_honest','산신령의 비녀','“물에 빠뜨린 비녀가 이 금비녀냐, 아니면 은비녀냐?”',()=>{
+    reward('금비녀','acc',{ins:20});reward('은비녀','acc');reward('나무 비녀','acc');meet('sansin');
+    say('산신령','“정직하게 말하였구나. 네 나무 비녀와 두 비녀를 모두 가져가거라.”',[['비녀 세 개 받기',closePanel]],'sansin.webp');
+  },'산신령은 물에 빠뜨린 물건 그대로 말하기를 기다리고 있어요.','sansin.webp');
+ });
+}
+function jTrace(){
+ journey.trail=true;save();
+ kebi('붉은 끈 너머로 발자국이 범바위까지 이어져 있사옵니다. 안개 속 목소리는 장산범일 수 있으니 소리를 좇지 마시옵소서.',[['범바위로 가보기',closePanel]]);
+}
+function jTiger(){
+ if(!journey.trail){kebi('솔고개에 붉은 끈이 묶여 있사옵니다. 어디로 이어지는지 먼저 살펴보시지요.',[['돌아가기',closePanel]]);return;}
+ if(!journey.kang){
+  journey.kang=true;save();
+  const part=age>=18?'강휘가 범의 앞을 막았어요. “연화 낭자, 무사하셔서 다행입니다. 길이 끝나면 다시 뵙지요.”':'무관이 범의 앞을 가로막았어요. 연화가 물러설 길을 마련하고는 말없이 걸어갔어요.';
+  showPanel('범바위의 무관',[part,'바위 뒤에서 약초꾼의 기침이 들렸어요. 범은 산등성이 한쪽을 지키고 있어요.'],{
+   voice:age>=18?'kang.webp':'',actions:[['약초꾼 쪽으로 간다',armTiger],['채비를 한다',closePanel,{alt:true}]]
+  });
+ }else armTiger();
+}
+function armTiger(){journey.hunt=true;save();closePanel();syncMonsters();}
+function finishJiri(){
+ journey.rescued=true;journey.hunt=false;storyDone();
+ say('지리산 약초꾼','“겁이 나 안개가 걷힐 때만 기다렸어요. 길을 열어 주셔서 이제 계곡으로 내려갈 수 있겠네요.”',[
+  ['안개가 걷힌 길을 바라본다',closePanel]
+ ]);
+}
+function sketch(key){
+ journey[key]=true;save();
+ kebi(key==='rocks'?'첫째 폭에 하얀 기암괴석을 담았사옵니다.':'둘째 폭에 잔잔한 물빛을 담았사옵니다.',[['붓을 내려놓기',closePanel]]);
+}
+function finishScroll(){
+ if(!journey.rocks||!journey.water){
+  kebi('기암 오르는 길과 연못에서 붓을 한 번씩 들어야 족자를 마칠 수 있사옵니다.',[['돌아가기',closePanel]]);return;
+ }
+ reward('금강산 삼경 족자','item',{gi:5});storyDone();
+ showPanel('금강산 세 폭','마지막 봉우리 선을 긋자 기암과 연못, 산마루를 담은 족자 한 폭이 완성됐어요.',{
+  media:makeScene('geumgang-3.webp',''),actions:[['족자를 접기',closePanel]]
+ });
+}
+function fairyAtPond(){
+ if(journey.wings==='looking'){say('연못의 선녀','검은 돌사당 앞의 낮은 바위에 흰 옷자락이 걸려 있었는지 살펴봐 줄래요?',[
+  ['날개옷을 찾으러 가기',closePanel]
+ ],'pond-fairy.webp');return;}
+ rareOpportunity('geumgang_fairy',stats.gi>=300,'기예가 300 이상인 날 연못의 물결에 비친 작은 빛을 찾을 수 있사옵니다.',()=>{
+  dialogueTest('geumgang_fairy','날개옷을 잃은 선녀','“옷을 잃어버려 하늘로 돌아가는 길을 잃었어요.”',()=>{
+   journey.wings='looking';save();
+   say('연못의 선녀','“같이 찾아주겠다는 말에 힘이 나요. 아까 돌사당 쪽에서 흰 옷자락이 나부꼈어요.”',[['돌사당 살피기',closePanel]],'pond-fairy.webp');
+  },'먼저 선녀의 마음을 알아주고 함께 찾자고 말해 볼까요.','pond-fairy.webp');
+ });
+}
+function recoverWings(){
+ if(journey.wings!=='looking')return;
+ journey.wings='returned';reward('선녀 날개옷','clothes',{mae:50});meet('geumgang_fairy');
+ showPanel('돌아온 날개옷','바위에 걸린 옷을 돌려주자 선녀가 다시 하늘을 바라봤어요. 고마움의 표시로 선녀의 날개옷 한 벌을 건넸어요.',{
+  voice:'pond-fairy.webp',media:makeScene('geumgang-1.webp',''),actions:[['인사하기',closePanel]]
+ });
+}
+function pListen(){
+ say('포구의 어부',record.tales.pogu_beacon?'등불을 보고 배들이 하나씩 돌아왔소. 오늘 밤은 안심했소.':'부두에 기름통을 두고 왔는데 왜구가 셋이나 거길 가로막았소. 기름을 망루에 가져가면 등불을 다시 켤 수 있을 것이오.',[
+  ['알겠어요',closePanel]
+ ]);
+}
+function pOil(){
+ if((record.beaten.waegu||0)<3){kebi('왜구 셋이 아직 기름통을 지키고 있사옵니다.',[['물러나기',closePanel]]);return;}
+ journey.oil=true;save();
+ kebi('기름통을 찾았사옵니다. 이제 곶마루 망루에 가져가면 되옵니다.',[['챙기기',closePanel]]);
+}
+function pBeacon(){
+ if(!journey.oil){kebi('부두에서 등잔용 기름을 가져와야 불을 밝힐 수 있사옵니다.',[['돌아가기',closePanel]]);return;}
+ reward('포구의 감사','item',{fame:8});storyDone();
+ showPanel('돌아오는 배의 등불','등잔에 작은 불씨를 옮기자 수평선에서 배 한 척이 불빛을 향해 돌아섰어요.',{
+  media:makeScene('pogu-3.webp',''),actions:[['부두의 불빛 보기',closePanel]]
+ });
+}
+function turtleAtSea(){
+ if(journey.turtle==='freed'&&!record.encounters.turtle){treatTurtle();return;}
+ rareOpportunity('turtle',stats.mae>=200&&stats.ui>=150,'매력 200과 의술 150 이상인 날 물가에 특별한 기척이 들릴 수 있사옵니다.',()=>{
+  say('용왕의 심부름꾼','그물에 엉킨 거북이 힘없이 고개를 들어요. 한쪽 발이 다쳤어요.',[
+   ['그물을 풀어 준다',()=>{journey.turtle='freed';save();treatTurtle();}]
+  ],'turtle.webp');
+ });
+}
+function treatTurtle(){
+ const herb=record.loot['약초']>0;
+ say('용왕의 심부름꾼',herb?'거북이 그물 밖으로 나왔어요. 들고 있는 약초로 다친 발을 돌볼 수 있어요.':'그물은 풀었어요. 약초를 구해 와서 다친 발을 돌봐 주세요.',[
+  ['약초 한 포기로 치료',()=>{if(!record.loot['약초'])return;takeLoot('약초',1);reward('용궁 산호 노리개','acc',{mae:30});meet('turtle');
+   say('용왕의 심부름꾼','“용왕께 이 친절을 전하리다.” 거북이 산호 노리개를 남기고 물속으로 헤엄쳤어요.',[['배웅하기',closePanel]],'turtle.webp');
+  },{disabled:!herb}],['잠시 뒤에',closePanel,{alt:true}]
+ ],'turtle.webp');
+}
+function sangunAtRock(){
+ rareOpportunity('sangun',stats.mu>=500&&stats.ins>=50,'무예 500과 인성 50 이상인 날에 산군을 만날 기회가 있사옵니다.',()=>{
+  dialogueTest('sangun_pass','산군의 바위','흰 호랑이가 산마루에서 묻습니다. “어찌하여 천지로 향하느냐?”',()=>{
+   journey.sangun='met';reward('산군의 수염','item');meet('sangun');
+   say('산군','“산을 해치러 온 길손이 아니구나. 천지의 물기둥이 거셀 때 이 수염을 지녀라.”',[
+    ['산군에게 인사하기',closePanel]
+   ],'sangun.webp');
+  },'산을 해치지 않는다는 마음을 공손하게 전해 보세요.','sangun.webp');
+ });
+}
+function startImugi(){
+ if(record.day<15){kebi('천지의 물결이 고요하옵니다. 물빛이 바뀌는 열닷새째에 돌아오시옵소서.',[['돌아가기',closePanel]]);return;}
+ if(!record.beaten.bulgasari){kebi('얼음 동굴을 지키는 불가사리부터 이겨야 천지의 길이 열리옵니다.',[['돌아가기',closePanel]]);return;}
+ showPanel('천지의 소용돌이',[
+   '호수 한가운데가 소용돌이쳤어요. 천 년을 기다린 이무기가 몸을 일으키자 먹구름 사이로 번개가 갈랐어요.',
+   '“여의주를 기다렸으나 내게 주어진 하늘은 한 번도 없었다.”'
+ ],{
+   media:cutScene('imugi-intro.webp','storm-shot'),actions:[['검을 들고 마주 선다',()=>{journey.imugiFight=true;save();closePanel();syncMonsters();}]]
+ });
+}
+function imugiChoice(enemy){
+ enemy.life=40;
+ journey.imugiMercy='asked';journey.imugiHp=enemy.life;save();
+ const revisit=()=>imugiChoice(enemy);
+ showPanel('이무기','“나도… 하늘에 오르고 싶었다…” 이무기의 몸이 물 위에 느리게 가라앉았어요.',{
+  voice:'imugi.webp',closable:false,actions:[
+   ['마음을 건넨다',()=>dialogueTest('imugi_heart','이무기에게 말 걸기','오래도록 홀로 기다린 이무기에게 어떤 말을 건넬까요?',()=>endImugi('heart'),'하늘을 기다린 마음에 답하고 어떻게 돕겠는지 말해 보세요.','imugi.webp',['great','good'],revisit)],
+   ['끝까지 싸운다',()=>{journey.imugiMercy='fight';save();closePanel();},{alt:true}]
+  ]
+ });
+}
+function cutScene(file,theme){
+ const shot=makeScene(file,'');shot.classList.add(theme);return shot;
+}
+function endImugi(way){
+ journey.imugiFight=false;journey.imugiMercy=way;journey.imugiHp=0;enemies=enemies.filter(e=>e.type!=='imugi');
+ record.encounters.imugi_end=way;
+ if(way==='heart'){
+   reward('용의 비늘');reward('여의주 빛 조각');
+ }else reward('여의주');
+ storyDone();
+ const image=way==='heart'?'dragon-rise.webp':'imugi-pearl.webp';
+ const words=way==='heart'?[
+  '연화는 건네받은 여의주를 다시 이무기에게 내밀었어요.',
+  '이무기의 이마에 뿔이 돋고 구름이 갈라졌어요. 하늘로 오른 청룡이 용의 비늘과 여의주의 빛 한 조각을 남겼어요.'
+ ]:['이무기가 호수로 가라앉으며 여의주 한 알을 토해 냈어요. 은은한 빛이 천지의 물결에 번졌어요.'];
+ showPanel(way==='heart'?'용이 된 이무기':'백두산 여의주',words,{
+  media:cutScene(image,way==='heart'?'rise-shot':'pearl-shot'),actions:[['열닷새 유람 마치기',finishTrip]]
+ });
+}
+function summit(){
+ if(record.day<TRIP_DAYS){kebi(TRIP_DAYS+'일째 다시 오면 유람길의 끝을 볼 수 있사옵니다.',[['길을 계속 걷기',closePanel]]);return;}
+ if(ROUTE_ID==='baekdu'&&!record.encounters.imugi_end){startImugi();return;}
+ finishTrip();
+}
+function finishTrip(){
+ if(record.lost)return;
+ record.completed=true;save();
+ try{
+  const list=savedClears();if(!list.includes(ROUTE_ID))list.push(ROUTE_ID);
+  localStorage.setItem('assi_paldo_clears',JSON.stringify(list));
+ }catch{}
+ showOutcome();
+}
+function showOutcome(){
+ const info=record.lost?[
+  '“아씨, 제 등에 업히시옵소서.” 깨비가 연화를 업고 마을로 내려왔어요.',
+  '챙겨 둔 전리품의 절반을 잃었어요. 남은 기록을 가지고 집으로 돌아가요.'
+ ]:[ROUTE.ending,
+  record.gold+'냥 · 보따리 '+Object.values(record.bundles).filter(Boolean).length+' / '+ROUTE.packs.length+
+   ' · '+(record.tales[ROUTE.storyId]?'이야기 완료':'이야기 미완료'),
+  record.rewards.length?'특별 보상 · '+record.rewards.map(r=>r.id).join(', '):''
+ ];
+ showPanel(record.lost?'깨비와 집으로':ROUTE.title+' 유람 완주',info,{
+   voice:'frame-4.png',closable:false,theme:'wide-panel',
+   media:record.lost?null:makeScene(ROOMS.summit.file,''),actions:returnActions()
+ });
+}
+function returnActions(){
+ const actions=[['집으로 돌아가기',home]];
+ if(solo){
+  actions.push(['유람길 목록',returnMap,{alt:true}],['기록 내보내기',downloadRecord,{alt:true}]);
+  if(record.completed||record.lost)actions.push(['새 유람 시작',confirmRestart,{alt:true}]);
+ }
+ return actions;
+}
+function confirmRestart(){
+ showPanel('이 유람 다시 시작','이번 유람의 소지품과 날짜가 초기화돼요. 완주 기록은 남아요.',{actions:[
+  ['새로 시작',()=>{try{localStorage.removeItem(storageKey);}catch{}location.reload();}],
+  ['취소',showOutcome,{alt:true}]
+ ]});
+}
+function returnMap(){save();location.href='../index.html?'+new URLSearchParams({age,season,affection:params.get('affection')||'75'});}
+
+function harvest(name,id) {
+  if(gathering61||record.forage[id])return;
+  click=null;guide=null;keys={};stick=[0,0];p.power=0;
+  gathering61={name,id,start:clock};
+  tell(name==='약초'?'약초를 캐고 있어요…':'도토리를 줍고 있어요…');
+}
+function finishHarvest() {
+  const harvest=gathering61;gathering61=null;
+  if(record.forage[harvest.id])return;
+  record.forage[harvest.id]=true;
+  const amount=harvest.name==='도토리'?3:1;
+  addLoot(harvest.name,amount);
+  burst(p,10);pop(p,1,harvest.name+' +'+amount);
+  tell(harvest.name+' '+amount+'개를 얻었어요.');save();syncHUD();refreshNear();
+}
+function makeScene(file,veil){
+  const scene=node('div','','story-image');
+  scene.setAttribute('aria-hidden','true');
+  scene.style.backgroundImage=(veil?veil+',':'')+'url("'+imgPath(file)+'")';
+  return scene;
+}
+function camp() {
+  if(record.lost||record.completed)return;
+  if(!isNight()){
+    kebi('아직 해가 떠 있사옵니다. 모닥불 옆에서 저녁까지 쉬시겠사옵니까?',[
+      ['저녁까지 쉬기',()=>{
+        record.minute=DUSK;nightBefore=true;nightDrain=0;
+        save();syncHUD();camp();
+      }],['조금 더 둘러보기',closePanel,{alt:true}]
+    ]);
+    return;
+  }
+  if(record.day===TRIP_DAYS){
+    kebi('유람의 마지막 밤이옵니다. 이제 마지막 목적지에 닿으면 유람을 마칠 수 있사옵니다.',[
+      ['마지막 목적지로 가기',()=>{closePanel();guide='summit';continueGuide();}],
+      ['쉬었다 가기',()=>{record.hp=Math.min(100,record.hp+20);save();syncHUD();closePanel();}]
+    ]);
+    return;
+  }
+  kebi('따뜻한 모닥불 곁에서 한숨 주무시옵소서. 날이 밝으면 다시 길을 가옵니다.',[
+    ['잠들기',sleep],['아직 둘러보기',closePanel,{alt:true}]
+  ]);
+}
+function sleep(){
+  if(!nearCamp()||!isNight()||record.day>=TRIP_DAYS)return;
+  record.day++;record.minute=DAWN;record.hp=Math.min(100,record.hp+25);
+  nightBefore=false;nightDrain=0;syncMonsters();save();syncHUD();closePanel();
+  tell(dayLabel(record.day)+' 아침이에요. 체력을 회복했어요.');
+  if(record.day===TRIP_DAYS)kebi('오늘이 마지막 날이옵니다. 지도에서 마지막 목적지를 찾아보시옵소서!',[
+    ['지도를 열기',showMap],['천천히 가기',closePanel,{alt:true}]
+  ]);
+}
+
+function forceHome(){
+  if(record.lost||record.completed)return;
+  record.hp=0;record.lost=true;
+  let toLose=Math.floor(Object.entries(record.loot).reduce((sum,[name,count])=>sum+(name==='부적'?0:count),0)/2);
+  for(const [name,count] of Object.entries(record.loot)){
+    if(name==='부적'||!toLose)continue;
+    const loss=Math.min(count,toLose);takeLoot(name,loss);toLose-=loss;
+  }
+  record.drops=[];save();
+  showOutcome();
+}
+function showSettings(){
+  if(record.completed||record.lost){showOutcome();return;}
+  showPanel('유람 설정',[
+    '방향키 또는 화면 터치로 이동해요. 조사 E · 공격 Z · 대시 스페이스 · 점프 Ctrl 또는 X · 전체 지도 M',
+    '숫자 1로 무기를 들고 3 또는 H로 약초를 먹어요. 부적이 있으면 4로 써요. 지도의 장소를 누르면 걸어서 길을 찾아가요.'
+  ],{actions:[
+    ...returnActions(),
+    [audioWanted?'배경음 끄기':'배경음 켜기',toggleMusic,{alt:true}],
+    ['돌아가기',closePanel,{alt:true}]
+  ]});
+}
+async function toggleMusic(){
+  const audio=$('bgm');
+  if(audioWanted){audio.pause();audioWanted=false;}
+  else{
+    try{await audio.play();audioWanted=true;}
+    catch{tell('본편 배경음 파일을 찾지 못했어요.');}
+  }
+  showSettings();
+}
+function downloadRecord(){
+  save();
+  const url=URL.createObjectURL(new Blob([JSON.stringify(payload(),null,2)],{type:'application/json;charset=utf-8'}));
+  const a=document.createElement('a');
+  a.href=url;a.download='' + ROUTE.title.replaceAll(' ','') + '_유람기록.json';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  tell('유람 기록을 내보냈어요.');
+}
+async function home(){
+  if(returning)return;
+  save();
+  if(typeof window.returnToYeonhwa!=='function'){downloadRecord();return;}
+  returning=true;
+  const dialog=$('panel'), actions=Array.from(dialog.querySelectorAll('button'));
+  for(const b of actions)b.disabled=true;
+  const message=node('p','','error');message.setAttribute('role','status');
+  dialog.querySelector('.error')?.remove();
+  dialog.append(message);
+  try{
+    await window.returnToYeonhwa(payload());
+    message.textContent='유람 기록을 본편에 보냈어요.';
+  }catch{
+    message.textContent='저장하지 못했어요. 다시 눌러 주세요.';
+    for(const b of actions)b.disabled=false;
+  }finally{returning=false;}
+}
+
+const ROAD_CAMP_FILE=room=>ROUTE_ID==='baekdu'&&['west','east'].includes(room)?'snow-camp.webp':null;
+
+function route40(dest,origin=p,precise=false){
+ let todo=[{x:origin.x,y:origin.y}],done=new Set,near=todo[0],target=dest.r?dest.r-6:6
+ for(let a of todo){
+ if(D(a,dest)<D(near,dest))near=a
+ if(D(a,dest)<Math.max(target,6.5)){near=a;break}
+ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
+ if(!i&&!j)continue
+ let x=a.x+9*i,y=a.y+9*j,id=(x|0)*2048+(y|0)
+ if(done.has(id)||!valid(x,y)||!valid(a.x,y)||!valid(x,a.y)||!valid((x+a.x)/2,(y+a.y)/2))continue
+ done.add(id);todo.push({x,y,prev:a})
+ }}
+ let list=[];while(near.prev){list.push({x:near.x,y:near.y});near=near.prev}
+ let src=origin,short=[]
+ for(let n=list.length-1;n>=0;){
+ let j=Math.max(0,n-13)
+ for(;j<n;j++){
+ let b=list[j],d=Math.ceil(D(src,b)/(precise?1:3)),free=true
+ for(let t=1;t<d;t++){if(!valid(src.x+(b.x-src.x)*t/d,src.y+(b.y-src.y)*t/d)){free=false;break}}
+ if(free)break}
+ src=list[j];short.push(src);n=j-1
+ }
+ list=short.reverse()
+ if(!list.length&&D(origin,dest)>(dest.r||6))return null
+ return {...dest,path:list}
+}
+function follow(x,y,stop=0){
+ let r=route40({x,y,r:stop});if(!r)return
+ if(!stop&&r.path.length)Object.assign(r,{x:r.path[0].x,y:r.path[0].y})
+ click=r
+}
+
+function advance(a,x,y){if(valid(a.x+x,a.y))a.x+=x;if(valid(a.x,a.y+y))a.y+=y}
+
+function burst(a,n){for(let i=0;i<n;i++){let u=Math.random()*T,v=25+Math.random()*69;fx.push({x:a.x,y:a.y-14,dx:Math.cos(u)*v,dy:Math.sin(u)*v-28,t:.3+Math.random()*.45})}}
+function face(a,x,y){if(Math.abs(x)+Math.abs(y)>.01)a.dir=Math.abs(x)>Math.abs(y)?x>0?1:3:y>0?0:2}
+
+const trace62=[]
+function reset62(){
+ trace62.length=0
+ for(let a of [p,k]){a.phase=0;a.power=0;a.pace=0}
+}
+function stride62(a,d,dt){
+ let m=zone?.8:1
+ if(d>.01){
+ a.phase=((a.phase||0)+d/(m*(a===p?49:35)))%1
+ a.power=Math.min(1,(a.power||0)+dt*10)
+ }else a.power=Math.max(0,(a.power||0)-dt*9)
+}
+function follow62(dx,dy,dt){
+ let d=Math.hypot(dx,dy)
+ stride62(p,d,dt)
+ if(d>.01)trace62.push({x:p.x,y:p.y})
+ let target=trace62[0]
+ if(target&&D(k,p)>110)while(trace62.length>10)target=trace62.shift()
+ let budget=(dash?238:Math.min(136,90+Math.max(0,D(k,p)-41)*1.2))*dt
+ let covered=0
+ while(trace62.length&&budget>0&&D(k,p)>(d?52:39)){
+ let a=trace62[0],dist=D(k,a)
+ if(dist<.1){trace62.shift();continue}
+ let step=Math.min(budget,dist)
+ face(k,a.x-k.x,a.y-k.y)
+ k.x+=(a.x-k.x)*step/dist;k.y+=(a.y-k.y)*step/dist
+ covered+=step;budget-=step;if(step===dist)trace62.shift()
+ }
+ if(trace62.length>80)trace62.splice(0,trace62.length-80)
+ if(d===0&&covered===0)trace62.length=0
+ stride62(k,covered,dt)
+}
+function pose62(a,hero,h){
+ let strength=a.power||0,phase=a.phase||0,dir=a.dir,s=hero?0:4,side=dir===1||dir===3
+ let u=phase*T,swingArm=Math.cos(u),rise=Math.sin(u)**2
+ if(strength<.1||(hero&&(jump>0||swing>0||isCuttingHerbs()))){
+  g.save()
+  if(hero&&isCuttingHerbs()){
+   const lean=Math.sin(clamp((clock-gathering61.start)/.8,0,1)*Math.PI)
+   g.translate(0,lean*2.7)
+   g.scale(1+lean*.018,1-lean*.055)
+  }
+  sprite(dir+s,0,0,h)
+  if(hero){
+   gear()
+   if(showHeldSickle())drawSickleOnFrame(dir,0,0,h)
+  }
+  g.restore()
+  return
+ }
+ let z=h/210,flip=dir===3?-1:1
+ g.save();g.scale(z*flip,z)
+ let lift=(3+rise*6)*strength
+ if(!side){
+ let frame=Math.abs(swingArm)<.51?dir+s:150+s+(dir===2?2:0)+(swingArm<0?1:0)
+   g.translate(3*swingArm,-rise*4)
+  g.rotate(-.022*swingArm)
+  sprite(frame,0,0,210)
+  if(hero&&showHeldSickle())drawSickleOnFrame(frame,0,0,210)
+ }else if(dash>0){
+   const frame=142+s+Math.floor((phase*4+.5)%4)
+  const x=hero?-10:-3
+  g.translate(0,-rise*8)
+  sprite(frame,x,0,210)
+  if(hero&&showHeldSickle())drawSickleOnFrame(frame,x,0,210)
+ }else{
+ let im=sprites[142+s]
+ function limb(j){
+ let time=(phase+j*.5)%1,front=time<.5
+ let f=front?time*2:(time-.5)*2
+ let foot=(front?1-2*f:-Math.cos(f*Math.PI))*33,up=front?0:Math.sin(f*Math.PI)*19
+ let y=-10-up,x=foot
+ g.save();g.lineJoin='round';g.lineCap='round'
+ let knee=x*.48+up*.69
+ for(let outline of [true,false]){
+ g.strokeStyle=outline?'#2d1928':j?'#fff1df':'#c9a699';g.lineWidth=outline?22:16
+ g.beginPath();g.moveTo(0,-50-lift);g.lineTo(knee,-27-up*.63);g.lineTo(x,y);g.stroke()
+ if(!hero){g.strokeStyle=outline?'#341d29':j?'#f4d8b9':'#ac806b';g.lineWidth=outline?34:28;g.beginPath();g.moveTo(0,-54-lift);g.lineTo(knee,-30-up*.65);g.lineTo(x*.89,y-12);g.stroke()}
+ }
+ g.translate(x,y);g.rotate(front?0:Math.cos(f*Math.PI)*.49)
+ g.fillStyle='#271b2a';g.beginPath();g.roundRect(-12,-4,33,14,6);g.fill();g.fillStyle=j?'#614052':'#423043';g.fillRect(-8,-2,24,6);g.fillStyle='#c39a82';g.fillRect(7,-2,7,2);g.restore()
+ }
+ limb(0);limb(1)
+ g.translate(0,-lift)
+ let w=210*im.width/im.height,offset=hero?-96:-66
+ function part(points){
+ g.beginPath();for(let [x,y] of points)g.lineTo(x,y);g.closePath();g.clip();g.drawImage(im,offset,-210,w,210)
+ }
+ g.save()
+ if(hero)part([[-120,-220],[120,-220],[120,-60],[57,-42],[34,-25],[9,-16],[-16,-18],[-37,-26],[-55,-42],[-29,-63],[3,-99],[1,-113],[-41,-118],[-82,-128],[-120,-127]])
+ else part([[-100,-220],[100,-220],[100,-80],[36,-51],[11,-35],[-22,-47],[-32,-58],[0,-95],[-7,-109],[-45,-109],[-100,-121]])
+ g.restore()
+ if(hero){
+ g.save()
+ g.translate(-37,-134);g.rotate(.045+.10*Math.sin(u*2-.55));g.translate(37,134)
+ part([[-52,-145],[-28,-133],[-75,-50],[-112,-55],[-112,-107]])
+ g.restore()
+ }
+ if(hero&&state.shield&&showHeldSickle())sprite(118,53,-70,45)
+ let ax=hero?-6:-12,ay=hero?-106:-105
+ g.save()
+ g.beginPath();g.moveTo(ax-9,ay-2);g.lineTo(ax+10,ay+1);g.lineTo(ax-4,ay+36);g.lineTo(ax-29,ay+53);g.closePath()
+ g.fillStyle=hero?'#342748':'#47203e';g.fill()
+ const armAngle=-.67+.59*swingArm
+ g.translate(ax,ay)
+ g.rotate(armAngle)
+ g.translate(-ax,-ay)
+ g.save()
+ part(hero?[[-12,-116],[1,-113],[9,-100],[-33,-64],[-47,-63],[-54,-78],[-39,-97]]:[[-12,-119],[1,-112],[3,-96],[-41,-65],[-59,-66],[-67,-87],[-42,-111]])
+ g.restore()
+ if(hero&&showHeldSickle()){
+  const [handX,handY]=sickleGrips[142]
+  const gripX=offset+handX*w/im.width
+  const gripY=-210+handY*210/im.height
+  drawSickleAtGrip(gripX,gripY,210*.31,.76+armAngle*.82,true)
+  redrawGrippingHand(im,offset,-210,w,210,gripX,gripY)
+ }
+ g.restore()
+ }g.restore()
+ if(hero){
+ g.save()
+ if(side&&dash<=0){g.translate(flip*(16+swingArm*1.1),-89*z-lift*z+20);g.rotate(flip*swingArm*.065)}
+ else g.translate(flip*2*swingArm,-lift*z)
+ gear(side&&dash<=0&&showHeldSickle());g.restore()
+ }
+}
+
+const FARM_PATH = [338, 453]
+
+function gear(shieldOnArm=false){
+ let side=p.dir===3?-1:1,t=1-Math.max(0,swing)/.44
+ if(state.shield&&!shieldOnArm)sprite(118,-side*14,-9,18)
+ if(showHeldSickle())return
+ if(!state.sword)return
+ let rest=side===1?.48:Math.PI-.48,theta=rest,reach=12
+ if(swing>0){
+ let start=angle-hand*1.13,end=angle+hand*1.27
+ let blend=(a,b,u)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*u
+ if(t<.24)theta=blend(rest,start,t/.24)
+ else if(t<.71){
+ let m=(t-.24)/.47;theta=start+(end-start)*m;reach+=7*Math.sin(m*Math.PI)
+ g.save();g.translate(0,-19);g.rotate(start);g.scale(1,hand)
+ for(let [radius,width,color] of [[58,10,'#6ddbeb77'],[56,5,'#c8ffffbf'],[56,2,'#fffef7']]){
+ g.beginPath()
+ for(let j=0;j<=42;j++){let a=2.4*m-Math.min(1.4,m*2.4)*(1-j/42);g.lineTo(radius*Math.cos(a),radius*Math.sin(a))}
+ for(let j=42;j>=0;j--){let a=2.4*m-Math.min(1.4,m*2.4)*(1-j/42),r=radius-width*Math.sin(Math.PI*j/42);g.lineTo(r*Math.cos(a),r*Math.sin(a))}
+ g.fillStyle=color;g.fill()}
+ g.restore()
+ }else theta=blend(end,rest,(t-.71)/.29)
+ }
+ g.save();g.translate(0,-20);g.rotate(theta);g.translate(reach,0)
+ g.fillStyle='#44273c';g.strokeStyle='#30253c';g.lineWidth=1.6
+ g.beginPath();g.moveTo(4,-2.5);g.lineTo(30,-2);g.lineTo(36,0);g.lineTo(30,2);g.lineTo(4,2.5);g.closePath();g.stroke();g.fillStyle='#97becd';g.fill()
+ rect(5,-2,25,1.85,'#fffef5');rect(-7,-2,12,4,'#402038');rect(-7,-1,10,1.6,'#c34543');rect(-8,-2,2,4,'#ffdc80')
+ rect(2,-5,4,10,'#6b3827');rect(3,-5,2,9,'#f9c960');rect(-3,-2,5,4,'#ffd1a4');g.restore()
+}
+
+async function init(){
+  const frameIds=[...Array.from({length:8},(_,i)=>i),72,118,129,136,...Array.from({length:16},(_,i)=>142+i)];
+  const frameLoads=frameIds.map(async i=>{sprites[i]=await asset('frame-'+i+'.png');});
+  const pictures=[...new Set(Object.values(ROOMS).map(room=>room.file)),...Object.values(monsterData).map(enemy=>enemy.file),...extras,...(ROUTE_ID==='baekdu'?['snow-camp.webp','imugi-pearl.webp']:[])];
+  await Promise.all([...frameLoads,...pictures.map(asset)]);
+  $('portrait').src=portrait;
+  $('place-name').textContent=ROUTE.title;
+  $('age-label').textContent=age+'세';
+  $('weapon-button').setAttribute('aria-label',weapon+' 들기');
+  $('weapon-button').firstElementChild.src=imgPath('frame-'+(state.sword?117:129)+'.png');
+  $('herb-button').setAttribute('aria-label','약초 먹기');
+  if(!valid(p.x,p.y)){[p.x,p.y]=ROOMS[record.room].point;}
+  Object.assign(k,{x:Math.max(26,p.x-45),y:p.y+12,dir:p.dir});
+  reset62();nightBefore=isNight();
+  await PaldoRelationships.start();
+  initialized=true;bindInput();fit();syncMonsters();syncWays();PaldoRelationships.visit();refreshNear();syncHUD();
+  window.addEventListener('resize',fit);
+  window.addEventListener('pagehide',save);
+  window.setInterval(()=>{if(!record.lost&&!record.completed)save();},4000);
+  $('loading').hidden=true;
+  paint();save();raf=requestAnimationFrame(frame);
+  if(lockMessage)showPanel('유람길 조건',lockMessage,{closable:false,actions:[['유람길 목록',returnMap]]});
+  else if(record.lost||record.completed)showOutcome();
+  else if(!record.hp)forceHome();
+  else if(!record.gateSeen)firstGuide();
+  else if(ROUTE_ID==='baekdu'&&journey.imugiMercy==='asked'&&enemies.some(e=>e.type==='imugi'))imugiChoice(enemies.find(e=>e.type==='imugi'));
+  else if(ROUTE_ID!=='baekdu'&&record.room==='summit'&&record.day===TRIP_DAYS)finishTrip();
+}
+init().catch(error=>{
+  console.error(error);
+  $('loading').querySelector('p').textContent='유람 그림을 불러오지 못했어요. 그림 폴더가 유람 파일 옆에 있는지 확인해 주세요.';
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>아씨일기 대사 판정 시험</title>
+<style>
+:root{font:16px/1.55 "Busan Dandi","Malgun Gothic",sans-serif;background:#ebe5d4;color:#233730}
+body{max-width:960px;margin:auto;padding:22px 16px}
+main{background:#fff9e9;border:1px solid #c9aa81;padding:clamp(14px,4vw,36px);border-radius:17px}
+h1{font-size:clamp(25px,5vw,42px);margin:0;color:#263a31}h2{font-size:1.3rem}
+form{display:grid;gap:8px;margin:21px 0}textarea,select,button{border-radius:8px;padding:9px 11px;min-height:44px;font:inherit;color:inherit;border:1px solid #8eaa9e;background:#fffefa}
+textarea{min-height:88px;resize:vertical}button{background:#2f5949;color:#fff8e6;border:0;cursor:pointer}button:disabled{opacity:.6}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:520px;text-align:left}
+td,th{border-bottom:1px solid #d2c3a5;padding:7px 6px}tr[data-pass="false"]{color:#8b2c2c}
+#grid{overflow:auto}#verdict{font-weight:bold;min-height:1.6em}.note{color:#4d6252}
+</style>
+<script defer src="data.js"></script><script defer src="assi-judge.js"></script><script defer src="test.js"></script>
+</head><body><main>
+<a href="../index.html">유람길 목록</a><h1>대사 판정 시험</h1>
+<p id="mode" aria-live="polite" class="note">모델을 확인하는 중이에요.</p>
+<form id="demo"><label for="scene">장면</label><select id="scene"></select>
+<p id="prompt"></p><label for="spoken">연화가 할 말</label><textarea id="spoken" required maxlength="600"></textarea>
+<label><input type="checkbox" id="keywords"> 낱말 판정으로 시험</label>
+<div class="actions"><button type="submit">대사 판정</button><button id="run" type="button">시험 문장 모두 실행</button></div>
+<output id="verdict" aria-live="polite"></output>
+</form>
+<h2>시험 문장 결과</h2>
+<div id="grid"><table><thead><tr><th>문장</th><th>의도</th><th>점수</th><th>판정</th><th>예상 일치</th></tr></thead><tbody id="results"></tbody></table></div>
+</main></body></html>

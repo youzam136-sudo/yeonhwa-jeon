@@ -1,0 +1,35 @@
+아씨일기 대사 판정 모듈
+
+모듈 열기
+• 팔도유람_실행.cmd로 유람 화면을 열고 대사 판정 시험을 선택합니다.
+• test.html에는 장면 13개와 비교용 한국어·영어 예시를 넣었습니다.
+• 모델을 준비한 뒤 개별 문장과 지정 시험 문장 11개를 판정할 수 있습니다.
+  낱말 판정으로 시험을 체크하면 두 방식의 결과를 확인할 수 있습니다.
+
+게임에 넣는 법
+1. judge/를 같은 폴더 구조로 둡니다.
+2. HTML에서 data.js 다음 assi-judge.js를 불러옵니다.
+   예를 들어 trip/ 안에서는 ../judge/data.js와 ../judge/assi-judge.js를 지정합니다.
+3. window.AssiJudge.init(onProgress)는 진행 비율을 0~1로 알리고, 준비되면 참을 반환합니다.
+4. await window.AssiJudge.judge(sceneId, text, {age: 18})로 판정합니다.
+   결과는 intent, score, tier, banned, mode를 포함합니다. 서찰 장면은 age가 18 미만이면 열지 않습니다.
+5. 모델을 읽지 못하거나 준비가 오래 걸리면 해당 판정은 낱말 모드로 이어집니다.
+   모드는 ai 또는 keyword로 확인할 수 있습니다.
+6. 판정은 게임의 대사 반응에만 쓰세요. 상대의 실제 성격이나 의도를 진단하는 도구는 아닙니다.
+
+파일과 용량
+양자화 ONNX는 약 113MiB, 런타임 파일은 약 37MiB입니다.
+• models/Xenova/multilingual-e5-small/에 양자화 모델, 토크나이저, 모델 설정이 들어 있습니다.
+• lib/에 Transformers.js 2.17.2 브라우저 런타임과 ONNX Runtime Web WASM이 들어 있습니다.
+• 실행 중 env.allowRemoteModels=false를 사용합니다. 페이지가 모델·벡터·WASM을 같은 로컬 주소에서 읽습니다.
+• scenes.json은 장면과 예문 원본입니다. data.js는 브라우저의 낱말 판정에 쓰는 같은 내용을 담고 있습니다.
+  각 의도에는 한국어 8개와 영어 3개의 예문이 들어 있어요. banned.json은 판정에 쓰는 어휘 목록입니다.
+• 설명과 출처는 모델 카드, E5-LICENSE.txt, Transformers-LICENSE.txt, ONNXRuntime-LICENSE.txt에서 확인할 수 있습니다.
+
+예문 변경과 벡터 다시 만들기
+1. scenes.json, banned.json, cases.json을 편집합니다.
+2. Node.js가 설치된 환경에서 judge 폴더에 들어가 npm install을 한 번 실행합니다.
+   이 단계는 벡터를 다시 만드는 개발 환경을 준비할 때만 필요합니다. 게임 실행에는 필요하지 않습니다.
+3. node build-vectors.mjs --check를 실행합니다.
+   동봉 모델을 써서 scenes.vec.json을 만들고 문장 비교 결과를 scenes.vec.json.report.json에 씁니다.
+   브라우저 낱말 판정 데이터인 data.js도 같은 내용으로 갱신합니다.

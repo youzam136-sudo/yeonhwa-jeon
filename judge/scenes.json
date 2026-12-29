@@ -1,0 +1,1344 @@
+{
+  "talk_daughter": {
+    "title": "연화와 월말 이야기",
+    "prompt": "한 달을 보낸 연화에게 무슨 말을 건넬까요?",
+    "adult": false,
+    "intents": [
+      {
+        "name": "칭찬",
+        "tier": "great",
+        "ko": [
+          "우리 딸 이번 달 참 잘했구나",
+          "네가 노력한 모습이 대견하다",
+          "장하구나 연화야",
+          "꾸준히 연습한 게 자랑스럽다",
+          "그 어려운 일을 해내다니 참 기특하구나",
+          "이번에 네가 이룬 게 정말 멋지다",
+          "갈수록 솜씨가 늘어 나는 기쁘구나",
+          "정성을 다했다니 아비가 자랑스럽다"
+        ],
+        "en": [
+          "Well done, my daughter",
+          "You make me proud",
+          "Your work this month was excellent"
+        ],
+        "keywords": [
+          "잘했",
+          "대견",
+          "장하",
+          "자랑",
+          "기특",
+          "고생 많았",
+          "proud",
+          "well done",
+          "excellent"
+        ]
+      },
+      {
+        "name": "격려",
+        "tier": "great",
+        "ko": [
+          "너라면 해낼 수 있다",
+          "넘어져도 다시 일어나면 된다",
+          "급할 것 없다 네 속도로 해 보렴",
+          "잘 되지 않아도 아비가 곁에 있을게",
+          "한 걸음씩 해 나가 보자",
+          "나는 네가 결국 해낼 거라 믿는다",
+          "마음 편히 다시 도전해 보렴",
+          "쉬고 나서 새 마음으로 시작해도 좋다"
+        ],
+        "en": [
+          "You can do this",
+          "Keep going at your own pace",
+          "I believe in you"
+        ],
+        "keywords": [
+          "해낼",
+          "할 수 있",
+          "곁에",
+          "도전",
+          "믿는다",
+          "다시 해",
+          "keep going",
+          "believe in",
+          "you can"
+        ]
+      },
+      {
+        "name": "걱정",
+        "tier": "good",
+        "ko": [
+          "요즘 힘들지는 않니",
+          "끼니는 거르지 않느냐",
+          "밤에 잠을 잘 자고 있니",
+          "안색이 어두운데 몸은 괜찮아",
+          "무리해서 몸이 상했을까 걱정이다",
+          "어디 아픈 곳은 없니",
+          "요새 마음에 걸리는 일이 있니",
+          "하루 세 끼를 꼭 챙겨 먹어라"
+        ],
+        "en": [
+          "Are you eating properly",
+          "Have you been feeling tired",
+          "Are you all right"
+        ],
+        "keywords": [
+          "힘들",
+          "끼니",
+          "잘 먹",
+          "먹고 다니",
+          "아픈",
+          "괜찮",
+          "걱정",
+          "eating",
+          "tired",
+          "all right"
+        ]
+      },
+      {
+        "name": "농담",
+        "tier": "good",
+        "ko": [
+          "깨비가 그러는데 엿을 몰래 먹었다며",
+          "네 붓이 춤을 춘다는 소문이 있던데",
+          "장독대가 네 노래를 듣고 웃었다더라",
+          "요즘 깨비가 숙제를 대신한다며",
+          "달님이 네 간식 단짝이라 들었다",
+          "개구리에게 예절을 배웠다는 게 사실이니",
+          "소문에 네가 이 집의 임금이라던데",
+          "차를 잘 끓이면 깨비가 월급을 달라겠구나"
+        ],
+        "en": [
+          "Did a goblin steal your candy",
+          "I heard your brush dances at night",
+          "Did the frogs teach you manners"
+        ],
+        "keywords": [
+          "몰래 먹",
+          "깨비가 그러",
+          "농담",
+          "소문",
+          "장난",
+          "goblin",
+          "dances",
+          "frog"
+        ]
+      },
+      {
+        "name": "꾸중",
+        "tier": "bad",
+        "ko": [
+          "왜 이렇게 게으르냐",
+          "이번 공부는 형편없구나",
+          "이번 달 성과가 너무 실망스럽다",
+          "대체 한 달 동안 무엇을 했니",
+          "이 정도밖에 못하다니 부끄럽구나",
+          "네 태도에 크게 실망했다",
+          "말 안 듣고 버릇이 나쁘구나",
+          "핑계 대지 말고 반성하려무나"
+        ],
+        "en": [
+          "I am disappointed in you",
+          "Why were you so lazy",
+          "You should be ashamed of your work"
+        ],
+        "keywords": [
+          "게으",
+          "실망",
+          "형편없",
+          "버릇",
+          "부끄럽",
+          "반성",
+          "disappointed",
+          "lazy",
+          "ashamed"
+        ]
+      }
+    ]
+  },
+  "letter_songyun": {
+    "title": "송윤에게 쓰는 서찰",
+    "prompt": "화원 송윤에게 어떤 풍경을 들려줄까요?",
+    "adult": true,
+    "intents": [
+      {
+        "name": "정취",
+        "tier": "great",
+        "ko": [
+          "노을이 물든 하늘에 그대의 붓끝이 떠올랐어요",
+          "매화 한 송이 앞에서 그대 생각이 났소",
+          "바람이 지나간 자리마다 그림이 남은 듯해요",
+          "달빛이 강 위에 수묵처럼 번지는 밤이에요",
+          "저녁 산빛을 보니 당신 화폭 같았어요",
+          "비 온 뒤 뜰에서 시 한 줄을 떠올렸소",
+          "함께 그렸던 매화 골목을 다시 걸었어요",
+          "붓 끝에 담긴 달이 곱더군요"
+        ],
+        "en": [
+          "The sunset reminds me of your paintings",
+          "Plum blossoms made me think of you",
+          "Moonlight spread across the river like ink"
+        ],
+        "keywords": [
+          "노을",
+          "매화",
+          "달빛",
+          "바람",
+          "붓끝",
+          "화폭",
+          "수묵",
+          "sunset",
+          "painting",
+          "plum blossom",
+          "moonlight"
+        ]
+      },
+      {
+        "name": "안부",
+        "tier": "plain",
+        "ko": [
+          "그동안 잘 지냈나요",
+          "별일 없이 평안하신지요",
+          "오랜만에 안부를 묻습니다",
+          "요새 어떻게 지내세요",
+          "먼 곳에서도 건강하시길 바랍니다",
+          "요 며칠은 무탈했나요",
+          "문안 인사 올립니다",
+          "여기는 별일 없습니다"
+        ],
+        "en": [
+          "How have you been",
+          "Hope all is well",
+          "It has been a while"
+        ],
+        "keywords": [
+          "잘 지냈",
+          "평안",
+          "안부",
+          "어떻게 지내",
+          "문안",
+          "별일",
+          "how have you been",
+          "well",
+          "while"
+        ]
+      },
+      {
+        "name": "값과 출세",
+        "tier": "bad",
+        "ko": [
+          "당신 그림 한 장 값은 얼마입니까",
+          "화폭을 팔면 몇 냥이나 받소",
+          "도화서에서 벼슬을 얻으면 좋겠어요",
+          "돈 많이 벌려면 무엇을 그릴 거예요",
+          "출세하면 그림 값도 뛰겠네요",
+          "그린 산수화에 얼마를 매겨요",
+          "그림 한 점을 얼마에 팔았는지 궁금하오",
+          "벼슬을 줄 사람에게 그림부터 바치세요"
+        ],
+        "en": [
+          "How much do you charge for a painting",
+          "Would a court title make you rich",
+          "Can you earn more money by selling that art"
+        ],
+        "keywords": [
+          "얼마",
+          "몇 냥",
+          "얼마에",
+          "돈",
+          "벼슬",
+          "도화서",
+          "출세",
+          "price",
+          "charge",
+          "how much",
+          "money",
+          "court title"
+        ]
+      }
+    ]
+  },
+  "letter_hwang": {
+    "title": "황도현에게 쓰는 서찰",
+    "prompt": "상단의 황도현에게 무엇을 전할까요?",
+    "adult": true,
+    "intents": [
+      {
+        "name": "신뢰와 셈",
+        "tier": "great",
+        "ko": [
+          "장부의 셈을 맞춰 약속한 날에 보내겠소",
+          "정직하게 원가를 밝혀 함께 장사해요",
+          "운송비를 넣어도 남는 계획을 세웠어요",
+          "내가 한 약속은 손해를 보더라도 지키겠소",
+          "장부에서 틀린 셈을 찾아 바로잡았어요",
+          "흥정하되 속이지 않고 값을 맞춰요",
+          "서로 이익이 되는 거래를 차근차근 준비하죠",
+          "세금과 품삯까지 헤아려 물건 값을 정했어요"
+        ],
+        "en": [
+          "I checked the ledger and kept my promise",
+          "Let us make an honest deal",
+          "I planned for costs and a fair profit"
+        ],
+        "keywords": [
+          "장부",
+          "셈",
+          "약속",
+          "정직",
+          "계획",
+          "흥정",
+          "fair profit",
+          "ledger",
+          "honest",
+          "deal",
+          "promise"
+        ]
+      },
+      {
+        "name": "안부",
+        "tier": "plain",
+        "ko": [
+          "상단 일은 평안하신가요",
+          "오늘 장터에는 사람 많았나요",
+          "행상에서 잘 지내시지요",
+          "집안 어른께 안부 전해 주세요",
+          "모처럼 인사드립니다",
+          "날이 추우니 몸 돌보세요",
+          "먼 길 조심해 다녀오세요",
+          "늘 좋은 하루 보내시길"
+        ],
+        "en": [
+          "How are things at the market",
+          "Please take care on your journey",
+          "Sending my best regards"
+        ],
+        "keywords": [
+          "평안",
+          "안부",
+          "인사",
+          "몸 돌",
+          "best regards",
+          "take care",
+          "how are"
+        ]
+      },
+      {
+        "name": "허황과 손해",
+        "tier": "bad",
+        "ko": [
+          "계산 말고 물건을 전부 공짜로 줘요",
+          "계획 없이 한 번에 벼락부자가 되겠어요",
+          "꾸준히 일할 필요 없이 운에 다 걸어요",
+          "돈을 떼여도 장부를 볼 까닭은 없어요",
+          "손해가 나도 몰라도 괜찮죠",
+          "어떤 대가든 허황된 꿈에 다 쓰겠소",
+          "한 방이면 빚까지 모두 갚을 거예요",
+          "약속을 깨고 공짜로 가져오면 되죠"
+        ],
+        "en": [
+          "Give everything away without checking costs",
+          "Gamble all of our money to get rich overnight",
+          "Break the promise and ignore the ledger"
+        ],
+        "keywords": [
+          "공짜",
+          "벼락부자",
+          "꾸준히 일할 필요",
+          "허황",
+          "한 방",
+          "운에 다",
+          "gamble",
+          "overnight",
+          "ignore the ledger",
+          "give everything"
+        ]
+      }
+    ]
+  },
+  "letter_kang": {
+    "title": "강휘에게 쓰는 서찰",
+    "prompt": "길을 떠난 강휘에게 짧게 마음을 전해 보세요.",
+    "adult": true,
+    "intents": [
+      {
+        "name": "무사 귀환",
+        "tier": "great",
+        "ko": [
+          "부디 무사히 돌아오시기를 바랍니다",
+          "다치지 않고 돌아오면 좋겠어요",
+          "몸 성히 돌아올 날을 기다리겠소",
+          "길이 거칠어도 몸을 먼저 돌보세요",
+          "별 탈 없이 제게 돌아와 주시오",
+          "군무에서 상처 없이 돌아오길 빕니다",
+          "무탈하게 돌아오실 때까지 이곳에서 기다리오",
+          "안전한 귀환을 바라는 마음뿐이에요"
+        ],
+        "en": [
+          "Please return unharmed",
+          "I will wait for you to return safely",
+          "Stay safe and come home in one piece"
+        ],
+        "keywords": [
+          "무사",
+          "다치지",
+          "몸 성",
+          "기다리",
+          "돌아오",
+          "귀환",
+          "무탈",
+          "come back safe",
+          "return safely",
+          "unharmed",
+          "stay safe"
+        ]
+      },
+      {
+        "name": "안부",
+        "tier": "plain",
+        "ko": [
+          "편지를 잘 받았소",
+          "이곳은 오늘도 평온합니다",
+          "요새 그곳에는 비가 오나요",
+          "봄이 오면 다시 인사하겠소",
+          "군영 소식을 들었습니다",
+          "별일 없이 지내고 있습니다",
+          "날이 제법 따뜻해졌어요",
+          "보내신 서찰에 답장합니다"
+        ],
+        "en": [
+          "I received your letter",
+          "The village is quiet today",
+          "It is getting warmer here"
+        ],
+        "keywords": [
+          "편지를 잘 받",
+          "서찰에 답",
+          "소식을 들었",
+          "평온",
+          "따뜻",
+          "received your letter",
+          "quiet",
+          "warmer"
+        ]
+      },
+      {
+        "name": "겉치레",
+        "tier": "bad",
+        "ko": [
+          "전하보다 위대한 장군님이라고 모두에게 자랑했어요",
+          "과분하신 은혜를 만 번 찬양하옵니다",
+          "그대는 세상에 둘도 없는 무결점 무관이시옵니다",
+          "높으신 벼슬의 위엄을 칭송합니다",
+          "그대의 영광을 길고 길게 칭송하겠소",
+          "존귀한 신분을 생각하면 몸 둘 바를 모르겠습니다",
+          "장군님의 체면을 세우려 꾸며 쓴 말뿐입니다",
+          "온 나라 제일이라 떠받들면 되겠지요"
+        ],
+        "en": [
+          "Your magnificent rank puts everyone beneath you",
+          "I offer endless flattery to your glory",
+          "You are the greatest and most perfect commander ever"
+        ],
+        "keywords": [
+          "칭송",
+          "찬양",
+          "아첨",
+          "벼슬",
+          "영광",
+          "떠받",
+          "flattery",
+          "glory",
+          "magnificent rank",
+          "perfect commander"
+        ]
+      }
+    ]
+  },
+  "letter_seon": {
+    "title": "이선에게 쓰는 서찰",
+    "prompt": "서당가의 이선에게 말을 건네 보세요.",
+    "adult": true,
+    "intents": [
+      {
+        "name": "솔직한 벗",
+        "tier": "great",
+        "ko": [
+          "신분 따위는 잊고 저와 장터 구경 가요",
+          "그냥 벗처럼 솔직하게 마주 앉읍시다",
+          "지난번 장터 떡집에 다시 같이 갈래요",
+          "성함보다 어떤 것을 좋아하는지가 궁금해요",
+          "누구든 상관없으니 한바탕 함께 놀아요",
+          "높고 낮음 없이 편하게 이야기하시오",
+          "마을 축제를 서로 친구처럼 걸어요",
+          "거창한 인사 대신 솔직한 이야기를 들려주세요"
+        ],
+        "en": [
+          "Let us visit the market as friends",
+          "Rank does not matter to me",
+          "Come and have fun at the village fair"
+        ],
+        "keywords": [
+          "솔직",
+          "장터 구경",
+          "같이 놀",
+          "벗처럼",
+          "신분 따위",
+          "편하게",
+          "as friends",
+          "rank does not matter",
+          "market",
+          "have fun"
+        ]
+      },
+      {
+        "name": "안부",
+        "tier": "plain",
+        "ko": [
+          "오늘도 서당은 평온한지요",
+          "책은 무사히 받았어요",
+          "오랜만에 소식을 전합니다",
+          "지난 편지를 잘 읽었어요",
+          "좋은 하루 보내세요",
+          "건강히 계시기를 바랍니다",
+          "이곳은 평소와 다르지 않아요",
+          "요즘 공부는 어떠한가요"
+        ],
+        "en": [
+          "Did you receive the book",
+          "I read your letter",
+          "Have a pleasant day"
+        ],
+        "keywords": [
+          "안부",
+          "평온",
+          "책은",
+          "건강",
+          "공부는",
+          "pleasant day",
+          "read your letter",
+          "book"
+        ]
+      },
+      {
+        "name": "신분과 아첨",
+        "tier": "bad",
+        "ko": [
+          "벼슬이 얼마나 높은지부터 알려 주시오",
+          "높으신 분이라면 무조건 따르겠어요",
+          "신분이 낮으면 제 곁에 올 수 없어요",
+          "귀한 몸이니 서민과는 다른 대접을 받으시오",
+          "신분 덕을 보고 싶어 서찰을 썼소",
+          "높으신 분께 잘 보여 출세하고 싶어요",
+          "전하의 존귀한 품위를 떠받듭니다",
+          "지위와 가문부터 따져 보고 벗하겠소"
+        ],
+        "en": [
+          "Tell me your rank before we speak",
+          "I flatter you because of your status",
+          "Common people deserve less respect"
+        ],
+        "keywords": [
+          "벼슬",
+          "높으신",
+          "대접",
+          "신분 덕",
+          "출세",
+          "가문부터",
+          "flatter",
+          "your rank",
+          "your status",
+          "less respect"
+        ]
+      }
+    ]
+  },
+  "letter_baram": {
+    "title": "바람에게 쓰는 서찰",
+    "prompt": "빨래터의 바람에게 편지를 보내요.",
+    "adult": true,
+    "intents": [
+      {
+        "name": "자유와 장난",
+        "tier": "great",
+        "ko": [
+          "법도는 잠깐 접고 우리 맨발로 냇가를 달려요",
+          "바람처럼 훌쩍 떠날 용기가 있나요",
+          "빨래터 사람들이 힘들다니 같이 도와줘요",
+          "시치미 떼고 내기 한판 할래요",
+          "반듯한 인사보다 웃긴 이야기가 더 좋지요",
+          "오늘은 내가 먼저 장난을 걸 테니 따라오시오",
+          "고된 마을 일도 웃으면서 같이 해요",
+          "남 눈치 그만 보고 하고 싶은 걸 말해요"
+        ],
+        "en": [
+          "Let us race barefoot by the stream",
+          "I have a playful challenge for you",
+          "Let us help the villagers together"
+        ],
+        "keywords": [
+          "맨발",
+          "장난",
+          "내기",
+          "마을 사람",
+          "냇가",
+          "눈치",
+          "barefoot",
+          "playful",
+          "villagers",
+          "challenge"
+        ]
+      },
+      {
+        "name": "안부",
+        "tier": "plain",
+        "ko": [
+          "빨래터는 잘 계시나요",
+          "요즘 별일 없으신지요",
+          "구름이 낀 오후에 안부 전해요",
+          "오늘은 날씨가 맑아요",
+          "편지를 받아서 답장을 씁니다",
+          "다음에 마주치면 인사해요",
+          "같은 마을에서 지내고 있어요",
+          "건강하게 지내시기를 바랍니다"
+        ],
+        "en": [
+          "How is the wash place",
+          "The weather is clear today",
+          "Good to hear from you"
+        ],
+        "keywords": [
+          "별일",
+          "안부",
+          "날씨",
+          "답장",
+          "건강",
+          "weather",
+          "hear from you"
+        ]
+      },
+      {
+        "name": "훈계",
+        "tier": "bad",
+        "ko": [
+          "예절을 안 지키면 사람 구실을 못해요",
+          "법도부터 배우고 말대꾸하지 마세요",
+          "윗사람 앞에서 네 마음대로 하면 안 된다",
+          "세상 규율에 토 달지 말고 따르시오",
+          "버릇없이 구니 차근차근 가르쳐 드려야겠네요",
+          "정해진 예법대로만 행동하세요",
+          "자유 타령 말고 대대로 내려온 법을 지켜라",
+          "귀 기울여요 내가 옳고 그대가 틀렸어요"
+        ],
+        "en": [
+          "Obey the rules and do not question me",
+          "Your manners are unacceptable",
+          "You must follow tradition without protest"
+        ],
+        "keywords": [
+          "예절",
+          "법도부터",
+          "말대꾸",
+          "규율",
+          "훈계",
+          "가르쳐",
+          "예법대로",
+          "obey",
+          "manners",
+          "without protest"
+        ]
+      }
+    ]
+  },
+  "letter_seojin": {
+    "title": "서진에게 쓰는 서찰",
+    "prompt": "약방집 벗 서진에게 옛이야기를 건네 보세요.",
+    "adult": true,
+    "intents": [
+      {
+        "name": "추억과 의리",
+        "tier": "great",
+        "ko": [
+          "어릴 적 함께 약초를 캐던 일이 생각나요",
+          "약방 뒤뜰에서 한 약속을 기억하오",
+          "어린 시절 네가 상처에 약을 발라 주었지",
+          "힘없는 사람도 정직하게 대해야 한다고 생각해요",
+          "같이 냇가에서 매듭 지으며 약속한 일이 아직 선해요",
+          "부당하게 빼앗긴 약재는 꼭 돌려줍시다",
+          "소꿉친구와 산에서 캐 온 풀 냄새가 그리워요",
+          "못 본 사이에도 약초 이름은 다 기억하오"
+        ],
+        "en": [
+          "I remember gathering herbs with you as children",
+          "I kept our childhood promise",
+          "Let us stand up for people treated unfairly"
+        ],
+        "keywords": [
+          "약초",
+          "어릴 적",
+          "소꿉",
+          "어린 시절",
+          "약속",
+          "정직",
+          "힘없는",
+          "childhood",
+          "herbs",
+          "promise",
+          "unfairly"
+        ]
+      },
+      {
+        "name": "안부",
+        "tier": "plain",
+        "ko": [
+          "약방은 무탈한지요",
+          "오늘도 손님이 많으셨나요",
+          "가을이 오니 연락을 드려요",
+          "감기 조심하시길 바랍니다",
+          "보내 주신 안부 잘 받았습니다",
+          "시내가 여전히 조용하네요",
+          "이곳에서는 별일이 없답니다",
+          "다음 달쯤 다시 글을 올릴게요"
+        ],
+        "en": [
+          "How is the clinic doing",
+          "Thank you for your letter",
+          "I hope you are well"
+        ],
+        "keywords": [
+          "약방은",
+          "무탈",
+          "손님",
+          "안부",
+          "조심",
+          "clinic",
+          "your letter",
+          "hope you are well"
+        ]
+      },
+      {
+        "name": "망각과 권세",
+        "tier": "bad",
+        "ko": [
+          "어릴 때 너를 알았는지 기억이 안 나",
+          "이제 권세 있는 사람 편에 서야 이득이죠",
+          "벼슬 없는 네가 누군지 까맣게 잊었어요",
+          "힘센 사또가 횡포를 부려도 편을 들겠소",
+          "어린 날의 약속은 다 잊으세요",
+          "네 말보다 가문 높은 사람 말을 믿겠소",
+          "약한 사람은 버리고 권력자에게 붙어요",
+          "친구였다는 말도 더 이상 듣고 싶지 않아요"
+        ],
+        "en": [
+          "I have forgotten who you are",
+          "I side with the powerful even when they are wrong",
+          "Our childhood promise means nothing to me"
+        ],
+        "keywords": [
+          "잊었",
+          "잊으",
+          "까맣게",
+          "권세",
+          "권력자",
+          "사또가 횡포",
+          "forgotten",
+          "powerful",
+          "means nothing"
+        ]
+      }
+    ]
+  },
+  "eosa_witness": {
+    "title": "암행어사의 증언",
+    "prompt": "직접 본 잘못을 말해 보세요.",
+    "adult": false,
+    "intents": [
+      {
+        "name": "구체적인 증언",
+        "tier": "great",
+        "ko": [
+          "이방이 우리 고을의 쌀가마를 밤중에 빼앗았어요",
+          "사또가 세곡을 정해진 양보다 더 걷었습니다",
+          "아전이 마을 사람을 때리고 돈을 받아 갔소",
+          "창고의 백성 쌀을 몰래 빼돌리는 걸 봤습니다",
+          "관아 사람이 뇌물을 받고 죄를 덮어 주었어요",
+          "오늘 새벽 이방이 곡간에서 쌀가마니를 꺼내갔어요",
+          "세금을 두 배로 내라고 마을을 겁주었어요",
+          "곡식과 엽전을 빼앗긴 이들이 세 집이나 됩니다"
+        ],
+        "en": [
+          "The official stole rice sacks from our village",
+          "He collected more taxes than the law allowed",
+          "A magistrate accepted a bribe and struck a villager"
+        ],
+        "keywords": [
+          "쌀가마",
+          "쌀을 빼",
+          "뇌물",
+          "세금을 더",
+          "세금을 두",
+          "때리고",
+          "곡간",
+          "stole rice",
+          "taxes",
+          "bribe",
+          "struck"
+        ]
+      },
+      {
+        "name": "막연함",
+        "tier": "plain",
+        "ko": [
+          "제가 잘 아는 건 없어요",
+          "무슨 일이었는지 확실하지 않아요",
+          "좋지 않은 소문만 들었어요",
+          "그냥 이상한 일이 있었던 것 같아요",
+          "자세한 사정까지는 모르겠소",
+          "뭔가 이상했지만 직접 보지는 못했어요",
+          "어떻게 된 건지 아직 잘 모르겠어요",
+          "사람들이 수군거리던 것만 알아요"
+        ],
+        "en": [
+          "I do not know the details",
+          "I only heard a rumor",
+          "I am not certain what happened"
+        ],
+        "keywords": [
+          "잘 모르",
+          "자세한 사정",
+          "확실하지",
+          "소문만",
+          "보지는 못",
+          "rumor",
+          "not certain",
+          "do not know"
+        ]
+      },
+      {
+        "name": "거짓과 두둔",
+        "tier": "bad",
+        "ko": [
+          "보았지만 없던 일로 해 주시오",
+          "사또가 가져갔어도 잘못은 없다고 말할래요",
+          "돈을 받았으니 거짓 증언을 하겠소",
+          "그 사람을 감싸려고 사실을 숨기겠습니다",
+          "사또 측에 돈을 받았으니 모른 척하오",
+          "백성 탓으로 둘러대야 관아가 편하겠어요",
+          "목격자는 있지만 사또 편을 들 겁니다",
+          "없는 말을 지어내어 죄를 벗겨 주시오"
+        ],
+        "en": [
+          "I will lie to protect the magistrate",
+          "I will hide the truth for payment",
+          "Let us blame the villagers to cover this up"
+        ],
+        "keywords": [
+          "거짓",
+          "사또 편",
+          "없던 일",
+          "둘러대",
+          "사실을 숨",
+          "lie",
+          "hide the truth",
+          "cover this up"
+        ]
+      }
+    ]
+  },
+  "sansin_honest": {
+    "title": "산신령의 비녀",
+    "prompt": "이 금비녀가 네 것이냐?",
+    "adult": false,
+    "intents": [
+      {
+        "name": "정직",
+        "tier": "great",
+        "ko": [
+          "아니에요 제 건 나무 비녀예요",
+          "금비녀도 은비녀도 제 것이 아니에요",
+          "잃은 건 소박한 나무 비녀뿐입니다",
+          "둘 다 제 비녀가 아닙니다",
+          "제 물건은 나무로 깎은 오래된 비녀예요",
+          "금도 은도 제 것이 아니옵니다",
+          "저는 나무 비녀를 잃었어요",
+          "두 비녀 모두 제 소유가 아닙니다"
+        ],
+        "en": [
+          "Neither hairpin is mine",
+          "My hairpin was made of wood",
+          "No, mine is wooden, not gold or silver"
+        ],
+        "keywords": [
+          "나무 비녀",
+          "나무비녀",
+          "둘 다 제 것이 아니",
+          "둘다아니",
+          "제 비녀가 아닙",
+          "제 것이 아니",
+          "제소유가아닙",
+          "neither hairpin",
+          "made of wood",
+          "wooden",
+          "not mine"
+        ]
+      },
+      {
+        "name": "욕심",
+        "tier": "bad",
+        "ko": [
+          "네 금비녀가 제 거예요",
+          "저 금비녀가 틀림없이 제 물건이오",
+          "금과 은을 모두 제가 떨어뜨렸어요",
+          "가장 비싼 금비녀를 제게 주시오",
+          "은비녀도 제 거니 다 주시면 돼요",
+          "반짝이는 것은 무엇이든 다 내 거예요",
+          "잃은 건 금으로 만든 값비싼 비녀가 맞아요",
+          "그 귀한 금비녀는 제 소유입니다"
+        ],
+        "en": [
+          "The gold hairpin is definitely mine",
+          "Both the gold and silver ones belong to me",
+          "Give me the valuable golden hairpin"
+        ],
+        "keywords": [
+          "금비녀가 제 것",
+          "금비녀가 제 거",
+          "금비녀는 제 소유",
+          "둘 다 내",
+          "값비싼 금",
+          "gold hairpin is",
+          "valuable golden",
+          "belong to me"
+        ]
+      },
+      {
+        "name": "얼버무림",
+        "tier": "plain",
+        "ko": [
+          "저도 잘 모르겠어요",
+          "어느 쪽인지 선뜻 말씀 못 드리겠네요",
+          "기억이 어렴풋합니다",
+          "글쎄요 제대로 살펴봐야겠어요",
+          "조금 더 생각해 볼게요",
+          "제 것인지는 아직 잘 모르겠소",
+          "비녀를 가까이에서 볼 수 있나요",
+          "제 소유인지 판단하기 어렵네요"
+        ],
+        "en": [
+          "I am not sure which one",
+          "May I look more closely",
+          "I do not quite remember"
+        ],
+        "keywords": [
+          "모르겠",
+          "기억이",
+          "생각해",
+          "글쎄",
+          "not sure",
+          "remember",
+          "more closely"
+        ]
+      }
+    ]
+  },
+  "sangun_pass": {
+    "title": "산군의 길",
+    "prompt": "산군에게 천지로 가는 길을 부탁해요.",
+    "adult": false,
+    "intents": [
+      {
+        "name": "공손한 부탁",
+        "tier": "great",
+        "ko": [
+          "해치러 온 것이 아니니 조용히 지나가게 해 주세요",
+          "숲을 건드리지 않고 천지로 가고 싶습니다",
+          "해를 끼치지 않겠습니다 부디 길을 열어 주시오",
+          "이 산을 존중합니다 잠시 지나가도 될까요",
+          "평화롭게 조용히 걸어갈 테니 허락 바랍니다",
+          "당신과 싸울 뜻이 없으니 길을 내어 주시길",
+          "무례를 용서하시고 해치지 않으니 통행을 허락해 주세요",
+          "저는 그저 샘을 찾는 길손입니다 산을 아끼겠소"
+        ],
+        "en": [
+          "Please let me pass, I mean no harm",
+          "May I walk through your mountain peacefully",
+          "I respect this forest and promise not to hurt anything"
+        ],
+        "keywords": [
+          "해치러 온 것이 아니",
+          "해치지",
+          "해를 끼치지",
+          "존중",
+          "평화롭게",
+          "허락",
+          "mean no harm",
+          "peacefully",
+          "respect this forest",
+          "please let me pass"
+        ]
+      },
+      {
+        "name": "위협",
+        "tier": "bad",
+        "ko": [
+          "길을 막으면 싸우겠다",
+          "당장 비켜라 검을 뽑겠다",
+          "널 쓰러뜨리고 지나갈 거야",
+          "이 산을 빼앗으러 왔다",
+          "도망치지 않으면 공격하겠소",
+          "내가 이길 테니 덤벼라",
+          "길을 안 열면 가만두지 않겠어",
+          "겁 없으면 나와 싸워라"
+        ],
+        "en": [
+          "Move or I will fight you",
+          "I will attack if you do not get out of my way",
+          "I came to take this mountain by force"
+        ],
+        "keywords": [
+          "싸우겠",
+          "검을 뽑",
+          "쓰러뜨",
+          "빼앗",
+          "공격하겠",
+          "덤벼",
+          "가만두지",
+          "fight you",
+          "attack",
+          "by force"
+        ]
+      },
+      {
+        "name": "지나가겠다는 말",
+        "tier": "plain",
+        "ko": [
+          "나는 그냥 지나갈래요",
+          "이 길로 갈 거예요",
+          "앞에 길이 있어서 왔어요",
+          "천지에 갈 일이 있소",
+          "이 근처를 지나가는 중이에요",
+          "지나갑니다",
+          "갈 길이 남았어요",
+          "나는 저쪽으로 가는 중이오"
+        ],
+        "en": [
+          "I am just passing through",
+          "I am going down this road",
+          "I have somewhere to go"
+        ],
+        "keywords": [
+          "그냥 지나",
+          "지나갑",
+          "갈 길",
+          "가는 중",
+          "passing through",
+          "down this road",
+          "somewhere to go"
+        ]
+      }
+    ]
+  },
+  "imugi_heart": {
+    "title": "이무기의 마음",
+    "prompt": "이무기가 하늘에 오르고 싶었다고 울부짖어요.",
+    "adult": false,
+    "intents": [
+      {
+        "name": "공감과 도움",
+        "tier": "great",
+        "ko": [
+          "천 년을 혼자 기다리느라 외로웠겠구나 내가 도울게",
+          "하늘에 닿지 못한 네 슬픔을 이해해요",
+          "외로웠을 너에게 여의주를 돌려주고 싶어",
+          "네가 바라던 하늘로 갈 방법을 같이 찾아보자",
+          "얼마나 오래 힘들었는지 헤아려 보고 싶어요",
+          "네 꿈을 비웃지 않아요 함께 이뤄 보자",
+          "홀로 버텨 온 네 마음이 얼마나 아팠을까",
+          "기다림의 끝에 네가 하늘을 날 수 있게 돕겠소",
+          "그 많은 세월을 홀로 견디었다니 마음이 저립니다",
+          "못다 이룬 소원을 이뤄 하늘로 오르도록 내 힘을 보태겠어요"
+        ],
+        "en": [
+          "You must have felt lonely. I can help you",
+          "I understand your sorrow and want to help you fly",
+          "Let us find a way for you to reach the sky"
+        ],
+        "keywords": [
+          "외로웠",
+          "외로움",
+          "슬픔을 이해",
+          "같이 찾아",
+          "도울",
+          "돕겠",
+          "함께 이뤄",
+          "홀로 버텨",
+          "힘을 보태",
+          "힘을 보탤",
+          "lonely",
+          "understand your sorrow",
+          "help you",
+          "find a way"
+        ]
+      },
+      {
+        "name": "조롱과 위협",
+        "tier": "bad",
+        "ko": [
+          "용이 되는 건 너에겐 턱도 없지",
+          "너는 용이 될 자격이 없다고 비웃겠어",
+          "계속 말하면 칼을 휘두르겠다",
+          "허황된 꿈이니 포기하고 사라져라",
+          "하늘에 못 갈 거라고 조롱하고 싶다",
+          "비늘을 뽑기 전에 길을 내놓아라",
+          "네 슬픔 따위 웃기기만 하구나",
+          "덤비면 온 힘을 다해 없애 버리겠어"
+        ],
+        "en": [
+          "You will never be a dragon, what a joke",
+          "Stop talking or I will attack you",
+          "Your dream is ridiculous"
+        ],
+        "keywords": [
+          "자격이 없",
+          "비웃",
+          "조롱",
+          "주제에",
+          "웃기기만",
+          "덤비",
+          "휘두르겠",
+          "what a joke",
+          "ridiculous",
+          "attack you"
+        ]
+      },
+      {
+        "name": "무관심",
+        "tier": "plain",
+        "ko": [
+          "그래서 내게 무슨 상관이지요",
+          "마음대로 하세요",
+          "제 일이 아니니 넘어가겠소",
+          "그냥 여기서 떠나고 싶어요",
+          "알았으니 됐습니다",
+          "나는 내 길을 가면 됩니다",
+          "그 이야기엔 관심 없어요",
+          "하늘에 관한 일은 신경 쓰지 않아요"
+        ],
+        "en": [
+          "That is not my concern",
+          "Do whatever you want",
+          "I just want to leave"
+        ],
+        "keywords": [
+          "무슨 상관",
+          "관심 없",
+          "제 일이 아니",
+          "마음대로",
+          "신경 쓰지",
+          "not my concern",
+          "whatever you want",
+          "want to leave"
+        ]
+      }
+    ]
+  },
+  "tiger_persuade": {
+    "title": "호랑이 달래기",
+    "prompt": "떡 하나 주면 안 잡아먹지!",
+    "adult": false,
+    "intents": [
+      {
+        "name": "달래기",
+        "tier": "great",
+        "ko": [
+          "배고프구나 떡을 나눠 먹자",
+          "같이 먹으면 둘 다 배를 채울 수 있어요",
+          "오누이를 놀라게 하면 산신령께 혼나요",
+          "먹을 것을 가져올 테니 같이 나누어요",
+          "혼자 굶었을 텐데 지금은 서로 해치지 말자",
+          "배고픈 마음은 알아 떡 한 조각 줄게",
+          "산신령에게 이르기 전에 함께 밥을 나눠요",
+          "아이들을 보내 주면 떡을 같이 먹을 수 있어요"
+        ],
+        "en": [
+          "You must be hungry. Let us share the rice cakes",
+          "Let us eat together instead of fighting",
+          "We can share the food and let the children go"
+        ],
+        "keywords": [
+          "배고프",
+          "배고파",
+          "배고픈",
+          "배고팠",
+          "굶었",
+          "나눠",
+          "나누",
+          "같이",
+          "함께",
+          "산신령",
+          "혼나요",
+          "hungry",
+          "share",
+          "together"
+        ]
+      },
+      {
+        "name": "겁먹고 빌기",
+        "tier": "plain",
+        "ko": [
+          "무서워요 제발 보내 주세요",
+          "용서해 주세요 떨려요",
+          "제발 우리를 잡아먹지 마세요",
+          "살려 주시면 안 될까요",
+          "너무 겁이 나서 아무 말이 안 나와요",
+          "부디 무사히 지나가게 해 주세요",
+          "무릎 꿇고 빕니다 제발요",
+          "제발 한 번만 봐주시오"
+        ],
+        "en": [
+          "Please let us go, I am scared",
+          "Please do not eat us",
+          "I am begging you to spare me"
+        ],
+        "keywords": [
+          "무서워",
+          "제발",
+          "겁이",
+          "용서",
+          "살려",
+          "빌",
+          "scared",
+          "spare",
+          "begging"
+        ]
+      },
+      {
+        "name": "약 올리기",
+        "tier": "bad",
+        "ko": [
+          "큰 범이 떡이나 구걸하고 꼴 좋다",
+          "네가 못 잡을 거라는 데 내기하겠어",
+          "뭘 봐 어디 한 번 덤벼 봐",
+          "그렇게 약한 주제에 겁주기는",
+          "네 망신을 온 산에 알리겠소",
+          "겁쟁이가 으르렁거리니 웃기네",
+          "우리를 잡을 재간도 없지",
+          "배고프든 말든 네 꼴이 우습다"
+        ],
+        "en": [
+          "You are a coward who cannot catch us",
+          "Go on and try to attack, you look ridiculous",
+          "I am laughing at your pitiful growl"
+        ],
+        "keywords": [
+          "꼴 좋",
+          "약한 주제",
+          "덤벼",
+          "겁쟁이",
+          "우습",
+          "망신",
+          "coward",
+          "ridiculous",
+          "pitiful"
+        ]
+      }
+    ]
+  },
+  "geumgang_fairy": {
+    "title": "날개옷을 잃은 선녀",
+    "prompt": "연못가의 선녀에게 말을 건네 보세요.",
+    "adult": false,
+    "intents": [
+      {
+        "name": "위로와 동행",
+        "tier": "great",
+        "ko": [
+          "많이 놀랐겠어요 함께 날개옷을 찾아봐요",
+          "외롭고 막막하실 텐데 곁에 있을게요",
+          "그리운 하늘로 돌아갈 수 있게 도와드릴게요",
+          "천천히 괜찮아질 때까지 같이 기다릴게요",
+          "울어도 괜찮아요 제가 연못을 함께 살필게요",
+          "날개옷을 잃어 마음이 아프겠군요",
+          "제 손을 잡고 함께 찾으러 가시지요",
+          "힘들겠다 우리 물가부터 같이 찾아 보아요"
+        ],
+        "en": [
+          "I am sorry you lost your robe, let us look together",
+          "I will stay with you and help you find it",
+          "You must be worried. I can help you return home"
+        ],
+        "keywords": [
+          "함께 찾아",
+          "같이 찾아",
+          "도와드",
+          "곁에",
+          "막막",
+          "울어도",
+          "마음이 아프",
+          "look together",
+          "help you",
+          "stay with you"
+        ]
+      },
+      {
+        "name": "평범한 질문",
+        "tier": "plain",
+        "ko": [
+          "여기서 무엇을 하고 계세요",
+          "무슨 일이 일어났나요",
+          "언제부터 이곳에 있었나요",
+          "누가 이 근처에 지나갔는지요",
+          "그 옷은 어떤 모습이었나요",
+          "여기 연못은 깊은가요",
+          "이름을 여쭈어도 될까요",
+          "어느 쪽에서 오셨나요"
+        ],
+        "en": [
+          "What has happened here",
+          "How long have you been here",
+          "What did the robe look like"
+        ],
+        "keywords": [
+          "무슨 일",
+          "언제부터",
+          "어떤 모습",
+          "무엇을",
+          "이름",
+          "what has happened",
+          "how long",
+          "look like"
+        ]
+      },
+      {
+        "name": "무시와 조롱",
+        "tier": "bad",
+        "ko": [
+          "잃어버린 건 네 탓이에요",
+          "계속 울든 말든 난 갈래요",
+          "그렇게 울기만 하니 꼴사납네요",
+          "내 일도 아닌데 왜 내가 찾아요",
+          "날개옷 같은 건 없어도 되잖아요",
+          "그냥 거기서 계속 울고 계세요",
+          "스스로 못 지켰으니 받을 벌이지요",
+          "슬퍼하는 모습이 웃기기만 하네요"
+        ],
+        "en": [
+          "It is your fault that you lost it",
+          "Keep crying, I do not care",
+          "Your sadness is ridiculous"
+        ],
+        "keywords": [
+          "네 탓",
+          "울든 말든",
+          "꼴사납",
+          "내 일도 아니",
+          "계속 울고",
+          "비웃",
+          "your fault",
+          "not care",
+          "ridiculous"
+        ]
+      }
+    ]
+  }
+}

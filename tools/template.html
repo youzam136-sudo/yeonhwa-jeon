@@ -1491,6 +1491,8 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
   </div>
 </div></div>
 
+<script src="judge/data.js"></script>
+<script src="judge/assi-judge.js"></script>
 <script>
 {
 const IMG = __IMAGES__;
@@ -1564,6 +1566,11 @@ S.name = S.name || "연화";
 if (!S.uid) S.uid = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function invFix(){ if (!S.inv) S.inv = {own:["봄"], wear:"봄", weapon:null, armor:null, bag:[]}; }
 function save(){ try { localStorage.setItem("yeonhwa_month", JSON.stringify(S)); } catch(e) {} }
+// 대사 판정 AI (judge/assi-judge.js). 모델을 못 쓰는 환경이면 null을 돌려주어 원래 낱말 판정을 그대로 쓴다.
+function aiJudgeOn(){ let v = null; try { v = localStorage.getItem("yh_ai_judge"); } catch(e) {} return v === "1" || (v == null && !matchMedia("(pointer:coarse)").matches); }
+function aiJudgeSet(on){ try { localStorage.setItem("yh_ai_judge", on ? "1" : "0"); } catch(e) {} if (on && window.AssiJudge) window.AssiJudge.init(); }
+async function aiRes(scene, text){ if (!window.AssiJudge || !text) return null;
+  try { const r = await window.AssiJudge.judge(scene, text, {age:S.age}); return r && (r.mode === "ai" || r.banned) ? r : null; } catch(e) { return null; } }
 
 const $ = id => document.getElementById(id);
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -1723,6 +1730,7 @@ $("pins").addEventListener("click", e => {
   if (p.budnae) return openBudnae();
   if (p.trip) return ask("유람", "뒷산 오솔길로 떠나시겠습니까?<br><small style=\"color:#8a7355\">이번 달 일정 대신 유람을 다녀옵니다.</small>", startTrip, "떠나기");
   if (p.say) return kkSay(...p.say);
+  if (p.need && p.ok() && pdRouteOf(p.n)) return pdOpen(pdRouteOf(p.n));
   if (p.need) return p.ok() ? kkSay("우쭐", `${p.n}(으)로 떠날 수 있사옵니다! 유람 화면은 다음에 만들 예정이옵니다.`)
     : kkSay("걱정", `${p.n}은(는) 아직 위험하옵니다. <b>${p.need}</b>이(가) 필요하옵니다.` + (p.need === "무기" ? " 대장간에서 목검이라도 사 오시지요." : ""));
   if (p.act) {
@@ -1939,7 +1947,8 @@ async function eosaEvent(p){
   if (!wit) { kkSay("우쭐", `암행어사 출두를 구경했사옵니다! 아씨가 "나쁜 사람은 꼭 벌을 받는구나" 하셨사옵니다. (인성 +5, 명성 +2)`); return renderStats(); }
   // 증인 이벤트 (서진과 인연이 깊을 때)
   await vnPlay(BG(PLACE_BG[p.n] || "bg_장터"), [st("서진", "…아씨. 아니, 연화야. 네가 그 자리에 있었지?", E), st("서진", "아전이 끝까지 발뺌하고 있어. 증인이 필요해. 네가 본 걸 말해 줄 수 있겠어?", E)]);
-  const said = await askWitness(), good = said && EOSA_KW.good.test(said) && !EOSA_KW.bad.test(said) && said.length >= 8, bad = !said || EOSA_KW.bad.test(said);
+  const said = await askWitness(); let good = said && EOSA_KW.good.test(said) && !EOSA_KW.bad.test(said) && said.length >= 8, bad = !said || EOSA_KW.bad.test(said);
+  { const a = said ? await aiRes("eosa_witness", said) : null; if (a) { good = !a.banned && a.tier === "great"; bad = a.banned || a.tier === "bad"; } }
   const d = good ? {aff: 3, fame: 12} : bad ? {aff: 0, fame: 0} : {aff: 1, fame: 5};
   R.aff = clamp((R.aff || 0) + d.aff, 0, 20); bump({fame: d.fame}); if (good) cnt("witness"); save();
   const out = good ? [st("me", said.replace(/</g, "&lt;"), E), st("", "동헌 마당이 술렁인다. 아전의 얼굴이 하얗게 질렸다.", E), st("서진", "…고맙다. 네 한마디가 이 고을을 살렸어. (아주 잠깐, 어릴 때처럼 웃는다)", E)]
@@ -2390,7 +2399,7 @@ function openTalk(){
     $("tOut").innerHTML = `${said ? `<p class="tme"><em>아버지</em>${said.replace(/</g, "&lt;")}</p>` : ""}<p class="dsay"><em>${nm}</em>${line}</p><p class="tfx"><b>${intent === "그냥" ? "평범한 대화" : intent}</b> · ${fx || "변화 없음"}${hint}</p><div class="tbtn"><button id="tEnd" class="on">새해를 맞는다</button></div>`;
     sfx(intent === "꾸중" ? "fail" : "success"); $("tEnd").onclick = done;
   };
-  $("tGo").onclick = () => { const s = $("tText").value.trim(); if (!s) { $("tText").focus(); return; } finish(talkIntent(s), s); };
+  $("tGo").onclick = () => { const s = $("tText").value.trim(); if (!s) { $("tText").focus(); return; } const bt = $("tGo"); bt.disabled = true; aiRes("talk_daughter", s).then(a => { bt.disabled = false; const ok = a && ["칭찬", "격려", "걱정", "농담", "꾸중"].includes(a.intent); finish(a && a.banned ? "꾸중" : ok ? a.intent : a && a.tier === "unknown" ? "그냥" : talkIntent(s), s); }); };
   $("tText").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("tGo").click(); } };
   $("tSkip").onclick = () => { const e = {ul: -3}; bump(e); S.scold = 0; mlog("talk", "쓰담");
     $("tIn").remove(); $("tOut").innerHTML = `<p class="dsay"><em>${nm}</em>${{어린: "헤헤… (아버지 손에 머리를 비빈다)", 사춘: "…(피하지는 않는다)", 어른: "(조용히 웃는다) 아버지 손은 여전히 따뜻하네요."}[talkBand()]}</p><p class="tfx">스트레스 −3</p><div class="tbtn"><button id="tEnd" class="on">새해를 맞는다</button></div>`; $("tEnd").onclick = done; };
@@ -2447,6 +2456,7 @@ function gameMenu(){ choose("메뉴", `${S.name} · ${S.age}살 · ${S.year}년�
   {t:"불러오기", s:"", f:() => slotMenu("load")},
   {t: SND.on ? "소리 끄기" : "소리 켜기", s: SND.on ? "배경음악·효과음 끄기" : "배경음악·효과음 다시 켜기", f:() => { toggleSound(); gameMenu(); }},
   {t: `소리 크기: ${VOL_N[SND.lv]}`, s:"누를 때마다 작게 → 보통 → 크게", f:() => { cycleVolume(); gameMenu(); }},
+  {t:`대사 판정: ${aiJudgeOn() ? "똑똑하게 (AI)" : "낱말로"}`, s: aiJudgeOn() ? "뜻이 비슷하면 알아들어요 · 처음 한 번 약 150MB를 받아요" : "정해진 낱말로 판정해요 · 데이터를 받지 않아요", f:() => { aiJudgeSet(!aiJudgeOn()); gameMenu(); }},
   {t:"타이틀로", s:"자동 저장됨", f:() => { save(); location.reload(); }},
   {t:"새로 시작", s:"처음부터", f:() => ask("새로 시작", "처음부터 다시 키우시겠습니까?<br><small style=\"color:#8a7355\">저장하지 않은 기록은 사라집니다.</small>", () => { startNew(); }, "새로 시작")},
   {t:"도전과제", s:`${ACH.filter(a => achGot()[a.id]).length} / ${ACH.length}`, f: openAch},
@@ -2467,6 +2477,8 @@ const ENDINGS = [
   {id:"이선", bg:"bg_중궁전", t:"세자빈 — 새장 밖에서 만난 사람", ok:() => S.rm && S.rm.seon && S.rm.seon.done, p:n => `궁 밖에서 처음 팽이를 돌리던 선비는 세자였다. ${n}${JO(n,"이","가")} 세자빈이 된 뒤, 궁에는 가끔 웃음소리가 담장을 넘었다고 한다.`},
   {id:"바람", bg:"bg_빨래터", t:"난봉꾼의 진심", ok:() => S.rm && S.rm.baram && S.rm.baram.done, p:n => `온 마을에 실없는 농을 던지던 난봉꾼은 칼과 농을 함께 내려놓았다. 산 너머 작은 마을, ${n}${JO(n,"이","가")} 빨래를 하면 그 곁에서 말없이 방망이를 대신 드는 사내가 있었다.`},
   {id:"서진", bg:"bg_약방", t:"소꿉친구의 약조", ok:() => S.rm && S.rm.seojin && S.rm.seojin.done, p:n => `약방 마당에서 감초를 나눠 씹던 두 아이는 끝내 한집에 살았다. 어사의 일을 마친 서진은 약방을 물려받았고, ${n}${JO(n,"은","는")} 그 곁에서 약첩을 쌌다.`},
+  {id:"여의주", bg:"bg_연화집", t:"여의주를 품은 아씨", ok:() => S.pd && S.pd.imugi === "fight", p:n => `백두산 천지에서 이무기를 물리친 ${n}, 품에 여의주를 안고 돌아왔다. 그 뒤로 한양에는 가뭄이 들지 않았고, 사람들은 그녀를 '비를 부르는 아씨'라 불렀다. 깨비는 여의주를 닦는 일을 제 몫이라 우겼다.`},
+  {id:"승천", bg:"bg_연화집", t:"용을 하늘로 보낸 아씨", ok:() => S.pd && S.pd.imugi === "heart", p:n => `${n}${JO(n,"은","는")} 칼 대신 말로 이무기의 마음을 열었다. 천 년 만에 하늘로 오른 청룡은 해마다 첫눈 내리는 밤이면 ${n}네 지붕 위를 한 바퀴 돌고 갔다.`},
   {id:"세자빈", bg:"bg_중궁전", t:"세자빈 간택", ok:() => (S.pal && S.pal.stage >= 4) && S.ye >= 300, p:n => `궁궐 사람들의 눈에 든 ${n}, 마침내 세자빈으로 간택되었다. 깨비는 대궐 담장 위에서 눈물을 훔쳤다는 소문이…`},
   {id:"예인", bg:"bg_잔칫집마당", t:"장안 제일의 예인", ok:() => (S.gibang || 0) >= 6 && S.gi >= 120, p:n => `${n}의 가야금 소리를 들으려 한양 양반들이 줄을 섰다. 사람들은 그녀를 '장안 제일의 예인'이라 불렀다.`},
   {k:"ui", bg:"bg_약방", t:"내의원 의녀", p:n => `${n}${JO(n,"은","는")} 내의원에 들어가 궁궐의 병자들을 돌보는 의녀가 되었다. 허의원은 "내 제자 중 으뜸"이라 자랑하고 다녔다.`},
@@ -2729,9 +2741,10 @@ function openLetters(tab = "write"){
   box.querySelectorAll(".ltabs button").forEach(b => b.onclick = () => openLetters(b.dataset.t));
   box.querySelectorAll(".lto button").forEach(b => b.onclick = () => { to = b.dataset.id; box.querySelectorAll(".lto button").forEach(x => x.classList.toggle("on", x === b)); $("lTip").textContent = LETTER[to].tip; $("lText").placeholder = `${LEADS[to].name}에게 하고 싶은 말을 적어 보시옵소서… (200자)`; });
   if ($("lText")) $("lText").oninput = e => $("lCnt").textContent = e.target.value.length;
-  if ($("lSend")) $("lSend").onclick = () => { const text = $("lText").value.trim(), gift = $("lGift").value;
+  if ($("lSend")) $("lSend").onclick = async () => { const text = $("lText").value.trim(), gift = $("lGift").value;
     if (text.length < 5) { sfx("fail", .5); $("lTip").innerHTML = "<b>조금 더 길게 적어 보시옵소서.</b>"; return; }
-    const j = judgeLetter(to, text, gift);
+    const j = judgeLetter(to, text, gift); if (text.length >= 5) { $("lSend").disabled = true; const a = await aiRes("letter_" + to, text); $("lSend").disabled = false;
+      if (a) { const up = {bad:"plain", plain:"good", good:"great", great:"great"}; j.tier = a.banned ? "bad" : a.tier === "unknown" ? "plain" : a.tier; if (gift && LETTER[to].gift.includes(gift) && !a.banned) j.tier = up[j.tier]; j.ai = a; } }
     st.box.push({to, me: true, text, gift, when: `${S.year}년차 ${S.month}월`}); st.sent = ym(); st.pending = {to, tier: j.tier, gift, ym: ym()};
     if (gift) { S.inv.own = S.inv.own.filter(x => x !== gift); }
     save(); sfx("success", .6); box.classList.remove("show");
@@ -4044,7 +4057,7 @@ function drawShop(){
   $("shopTryTag").innerHTML = cl ? (tryOn && tryOn !== I.wear ? `<b>입어 보는 중</b> ${CLOTHES.find(c => c.id === tryOn).name}` : `<b>입는 중</b> ${wearC().name}`) + `<br><small>${fxText(CLOTHES.find(c => c.id === (tryOn || I.wear))).join(" · ")}</small>`
     : `<b>무기</b> ${w ? w.name : "없음"} · <b>갑옷</b> ${a ? a.name : "없음"}<br><small>공격 ${atkPow()} · 방어 ${defPow()}</small>`;
   if (shopTab === "party") $("shopSay").innerHTML = `"설날, 단오 같은 명절이나 궁중 연회에는 격에 맞는 옷이 있어야지요."`; else $("shopSay").innerHTML = cl ? `"지금은 <b>${SEASON(S.month)}</b>이니, 철에 맞는 옷을 입으셔야지요."` : `"칼은 장난감이 아니오. 쓸 만한 놈으로 골라 보시오."`;
-  const list = cl ? CLOTHES.filter(c => c.cat === (shopTab === "party" ? "연회복" : "평상복") && (!c.gift || I.own.includes(c.id))) : GEAR;
+  const list = cl ? CLOTHES.filter(c => c.cat === (shopTab === "party" ? "연회복" : "평상복") && (!c.gift || I.own.includes(c.id))) : GEAR.filter(g => !g.gift || I.own.includes(g.id));
   $("shopGrid").innerHTML = list.map(it => {
     const own = I.own.includes(it.id), on = cl ? I.wear === it.id : I[it.slot] === it.id, young = it.age && S.age < it.age;
     const pic = cl ? `<img class="oc" src="${IMG[`o_${it.id}_${ageKey()}`] || IMG["it_" + it.id] || ""}" alt="">` : `<img class="og" src="${IMG["it_" + it.id]}" alt="">`;
@@ -4117,6 +4130,7 @@ function b38Save(){ try { const j = JSON.stringify(S); if (window.__b38fail) thr
 .b38c{display:block;margin:1em auto 0;min-height:2.6em;min-width:8em;padding:0 1.6em;font:inherit;font-size:.92em;color:#d9bf92;background:transparent;border:1px solid rgba(225,188,132,.4);border-radius:99px;cursor:pointer}.b38c:hover{color:#ffe9c2;border-color:#d8b27c}
 .b38it{margin:.8em 0 0;padding:.75em;border-radius:.7em;background:rgba(0,0,0,.25);border:1px solid rgba(225,188,132,.3)}
 .b38ih{display:flex;gap:.7em;align-items:center}.b38ih img{width:3.2em;height:3.2em;object-fit:contain;flex:none;filter:drop-shadow(0 2px 3px #0009)}
+.b38gl{width:2.6em;height:2.6em;flex:none;display:grid;place-items:center;margin:.3em;border-radius:50%;border:1px solid #d8b27c;background:radial-gradient(circle at 35% 30%,#8a2a40,#3a0f1e);color:#ffe9c2;font-size:1.15em;box-shadow:0 2px 4px #0008}
 .b38ih b{font-size:1.05em;color:#ffe9c2}.b38ih em{font-style:normal;color:#e8c27e;font-size:.85em;margin-left:.3em}.b38ih small{display:block;font-size:.8em;color:#cdb38b;line-height:1.5;margin-top:.15em}
 .b38a{min-height:3em;margin-top:.5em}.b38a[aria-disabled]{filter:grayscale(.6) brightness(.75);cursor:default;transform:none!important}
 .b38say{background:rgba(232,194,126,.12)!important;border:1px solid rgba(232,194,126,.35);padding:.6em .8em!important;border-radius:.5em;text-align:left!important}
@@ -4144,7 +4158,7 @@ function openBudnae(){
   invFix(); const t = b38(), a = t.active && t.trips[t.active];
   const rows = [a ? ["이어서 떠나기", `${a.lastDay ? a.lastDay + "일째까지 다녀온 여행을 이어 가요" : "떠났던 여행으로 다시 가요"} · 이번 달 일정 대신`, () => b38Go(t.active), "u_m_menu_travel"]
                   : ["떠나기", "이번 달 일정 대신 버드내로 30일 여행을 떠나요", () => b38Go(null), "u_m_menu_travel"],
-                ["버드내 보따리", "약초와 전리품을 쓰거나 팔아요", () => b38Bag(), "it_보따리"],
+                ["유람 보따리", "약초와 전리품을 쓰거나 팔아요", () => b38Bag(), "it_보따리"],
                 ["귀환 기록 불러오기", "독립 실행판에서 저장한 기록 파일을 반영해요", () => $("b38file").click(), "u_m_menu_settings"]];
   const bag = Object.entries(t.bag).filter(([, n]) => n > 0).map(([k, n]) => `${k} ${n}`).join(" · ");
   const tales = B38_TALES.filter(x => t.tales[x]);
@@ -4200,6 +4214,7 @@ function b38Apply(p){
   return res;
 }
 function b38Return(p, live){
+  if (p && p.version === 2) return pdReturn(p, live);
   const r = b38Apply(p);
   if (!r.ok) { if (live) { b38Msg(r.err); return Promise.reject(new Error("버드내 귀환 실패")); } b38Menu("귀환 기록", r.err, []); return Promise.resolve(false); }
   if (live) b38Close();
@@ -4263,14 +4278,15 @@ const B38_ITEMS = [
 ];
 function b38Bag(msg){
   invFix(); const t = b38();
+  for (const k in t.bag) if (t.bag[k] > 0 && !B38_ITEMS.find(x => x.k === k)) B38_ITEMS.push({k, d:"팔도 유람에서 얻은 물건.", acts:[b38Sell(k, 5)]});
   const box = document.querySelector("#b38menu .b38box"), items = B38_ITEMS.filter(it => (t.bag[it.k] || 0) > 0);
   const card = it => { const n = t.bag[it.k];
     const acts = it.acts.map((a, j) => { const need = a.need || {[it.k]:1}; const lack = Object.entries(need).find(([k, c]) => !b38Has(k, c)); const can = a.can ? a.can() : true;
       const off = !!lack || can !== true; const why = lack ? `${lack[0]} ${lack[1]}개가 필요해요` : can !== true ? can : "";
       return `<button class="b38b b38a" data-k="${it.k}" data-j="${j}" ${off ? `aria-disabled="true"` : ""}><span><b>${a.n}</b><small>${off ? why : a.sub}</small></span></button>`; }).join("");
-    return `<div class="b38it"><div class="b38ih"><img src="${IMG[it.img || "it_" + it.k] || ""}" alt=""><div><b>${it.k}</b> <em>${n}개</em><small>${it.d}</small></div></div>${acts}</div>`; };
-  box.innerHTML = `<img class="b38crest" src="${IMG.u_m_pop_crest || ""}" alt=""><button class="b38seal" aria-label="닫기"><img src="${IMG.u_m_pop_close || ""}" alt=""></button><h3>버드내 보따리</h3><img class="b38knot" src="${IMG.u_m_pop_divider_knot || ""}" alt="">` + (msg ? `<p class="b38say">${msg}</p>` : `<p>버드내에서 가져온 약초와 전리품이에요. 쓰거나 팔 수 있어요.</p>`)
-    + (items.length ? items.map(card).join("") : `<div class="b38info">아직 비어 있어요. 버드내에서 약초를 베고 괴물을 물리치면 생겨요.</div>`)
+    const pic = IMG[it.img || "it_" + it.k]; return `<div class="b38it"><div class="b38ih">${pic ? `<img src="${pic}" alt="">` : `<span class="b38gl">${it.k[0]}</span>`}<div><b>${it.k}</b> <em>${n}개</em><small>${it.d}</small></div></div>${acts}</div>`; };
+  box.innerHTML = `<img class="b38crest" src="${IMG.u_m_pop_crest || ""}" alt=""><button class="b38seal" aria-label="닫기"><img src="${IMG.u_m_pop_close || ""}" alt=""></button><h3>유람 보따리</h3><img class="b38knot" src="${IMG.u_m_pop_divider_knot || ""}" alt="">` + (msg ? `<p class="b38say">${msg}</p>` : `<p>버드내와 팔도 유람에서 가져온 약초와 전리품이에요. 쓰거나 팔 수 있어요.</p>`)
+    + (items.length ? items.map(card).join("") : `<div class="b38info">아직 비어 있어요. 유람에서 약초를 캐고 괴물을 물리치면 생겨요.</div>`)
     + `<p class="b38tip"><b>쓰임 정리</b> 약초는 달여 먹거나 보약으로 · 붉은 버섯은 의술 공부 · 도깨비불 조각은 깨비 선물 · 보랏빛 날개 3개는 나비 뒤꽂이 · 돌귀신의 심장은 무기 벼리기${(t.forge || 0) ? ` <b>(지금 공격 +${t.forge * 2})</b>` : ""}</p><button class="b38c">닫기</button>`;
   box.onclick = e => { const b = e.target.closest("button"); if (!b) return;
     if (b.classList.contains("b38c") || b.classList.contains("b38seal")) { $("b38menu").classList.remove("show"); return; }
@@ -4280,6 +4296,125 @@ function b38Bag(msg){
     const m = a.run(); save(); renderStats(); $("girl").src = ageImg(); sfx("success", .6); b38Bag(m); };
   $("b38menu").classList.add("show"); box.scrollTop = 0;
 }
+// ───── 팔도 유람 6길 (뒷산·고을 길·지리산·금강산·바닷가 포구·백두산) ─────
+// trip/<길>.html 을 버드내와 같은 여행 화면(iframe)에 열고, 돌아올 때 귀환 기록 버전 2를 정산한다.
+const PD_ROUTES = {dwitsan:{n:"뒷산 오솔길", to:"로", days:10, pin:"뒷산 오솔길"}, goeul:{n:"고을 길", to:"로", days:10, pin:"지방 고을 길"}, jiri:{n:"지리산", to:"으로", days:10, pin:"지리산"},
+  geumgang:{n:"금강산", to:"으로", days:10, pin:"금강산"}, pogu:{n:"바닷가 포구", to:"로", days:10, pin:"바닷가 포구"}, baekdu:{n:"백두산", to:"으로", days:15, pin:"백두산"}};
+const PD_FIVE = ["dwitsan", "goeul", "jiri", "geumgang", "pogu"];
+function pdRouteOf(pinName){ for (const k in PD_ROUTES) if (PD_ROUTES[k].pin === pinName) return k; return null; }
+function pd(){ S.pd = S.pd || {active:{}, trips:{}, cleared:{}, tales:{}, enc:{}, keep:{}}; for (const k of ["active", "trips", "cleared", "tales", "enc", "keep"]) S.pd[k] = S.pd[k] || {}; return S.pd; }
+// 유람에서 얻은 장신구·방어구는 원래 목록에 없으니, 모든 딸이 함께 쓰는 목록에 적어 두고 게임을 열 때마다 등록한다.
+function pdExtra(){ try { return JSON.parse(localStorage.getItem("yh_pd_extra")) || {acc:{}, gear:{}}; } catch(e) { return {acc:{}, gear:{}}; } }
+function pdRegister(){ const x = pdExtra();
+  for (const id in x.acc || {}) if (!ACC.find(a => a.id === id)) ACC.push({id, name:id, price:0, gift:true, fx:x.acc[id] || {}, tag:"팔도 유람의 보물", desc:"팔도 유람에서 얻은 귀한 장신구", ico:id[0]});
+  for (const id in x.gear || {}) if (!GEAR.find(g => g.id === id)) GEAR.push({id, name:id, slot:"armor", def:x.gear[id], price:0, age:10, gift:true, desc:"팔도 유람에서 얻은 방어구"}); }
+function pdRemember(kind, id, v){ const x = pdExtra(); x[kind] = x[kind] || {}; x[kind][id] = v; try { localStorage.setItem("yh_pd_extra", JSON.stringify(x)); } catch(e) {} pdRegister(); }
+try { pdRegister(); } catch(e) {}
+setTimeout(() => { try { if (aiJudgeOn() && window.AssiJudge) window.AssiJudge.init(); } catch(e) {} }, 10000);   // PC에서는 잠시 뒤 미리 받아 둔다
+const PD_STATK = ["hak", "ye", "gi", "ui", "mu", "sang", "mae", "ins", "fame", "hp", "ul"];
+const pdFx = st => { const o = {}; for (const k in st || {}) if (PD_STATK.includes(k) && +st[k]) o[k] = +st[k]; return o; };
+const pdFxText = o => Object.entries(o).map(([k, v]) => `${STAT_KO[k] || LABEL[k] || k} ${v > 0 ? "+" : ""}${v}`).join(", ");
+function pdGearNow(){ invFix(); const w = GEAR.find(g => g.id === S.inv.weapon), a = GEAR.find(g => g.id === S.inv.armor);
+  return {weapon:w ? w.name : "", atk:(w ? w.atk : 0) + ((S.t38 && S.t38.forge) || 0) * 2, def:(a ? a.def : 0) + ((wearC().fx || {}).def || 0)}; }
+function pdOpen(rid){
+  const R = PD_ROUTES[rid], t = pd(); invFix();
+  if (rid === "baekdu") { const left = PD_FIVE.filter(k => !t.cleared[k]).map(k => PD_ROUTES[k].n);
+    if (S.age < 18) return kkSay("걱정", "백두산은 너무 험하옵니다. 아씨가 <b>열여덟</b>이 되시면 그때 함께 가시지요.");
+    if (left.length) return kkSay("걱정", `백두산에 오르려면 먼저 다른 길을 모두 다녀와야 하옵니다. 남은 길: <b>${left.join(", ")}</b>`); }
+  const id = t.active[rid], a = id && t.trips[id];
+  const rows = [a ? ["이어서 떠나기", `${a.lastDay ? a.lastDay + "일째까지 다녀온 유람을 이어 가요" : "떠났던 유람으로 다시 가요"} · 이번 달 일정 대신`, () => pdGo(rid, id), "u_m_menu_travel"]
+                  : ["떠나기", `이번 달 일정 대신 ${R.n}${R.to} ${R.days}일 유람을 떠나요`, () => pdGo(rid, null), "u_m_menu_travel"],
+                ["유람 보따리", "약초와 전리품을 쓰거나 팔아요", () => b38Bag(), "it_보따리"],
+                ["귀환 기록 불러오기", "독립 실행판에서 저장한 기록 파일을 반영해요", () => $("b38file").click(), "u_m_menu_settings"]];
+  const done = Object.keys(PD_ROUTES).filter(k => t.cleared[k]).length, tales = Object.keys(t.tales).length, enc = Object.keys(t.enc).filter(k => !k.startsWith("bond_") && k !== "imugi_end").length;
+  const intro = {dwitsan:"도깨비불과 어둑시니, 호랑이에게 막힌 오누이가 있는 집 뒷산이옵니다.", goeul:"장터가 북적이는 고을 길이옵니다. 원님의 도장이 사라졌다지요.", jiri:"안개 낀 지리산이옵니다. 약초꾼이 길을 잃었다 하옵니다.",
+    geumgang:"기암과 연못, 봉우리가 그림 같은 금강산이옵니다.", pogu:"등불이 꺼져 배들이 길을 잃은 바닷가 포구이옵니다.", baekdu:"천 년을 기다린 이무기가 사는 백두산 천지이옵니다. 몹시 춥사옵니다."}[rid];
+  b38Menu(`${R.n} · ${R.days}일 유람`, `${intro}${t.cleared[rid] ? "<br><small>이미 한 번 완주한 길이에요. 또 가면 보따리와 괴물을 다시 만나요.</small>" : ""}<span class="b38info"><span><b>완주한 길</b>${done}/6</span><span><b>마친 설화</b>${tales}</span><span><b>신비한 만남</b>${enc}</span></span>`, rows);
+}
+function pdGo(rid, id){
+  const R = PD_ROUTES[rid], t = pd(), b = b38(); invFix();
+  if (!id) { id = S.uid + "-" + rid + "-" + Date.now().toString(36);
+    t.trips[id] = {id, route:rid, start:{money:S.money, year:S.year, month:S.month, age:S.age, at:Date.now()}, sync:{gold:S.money, loot:{}, rel:{}}, lastDay:0, done:false, lost:false, rew:{}}; t.active[rid] = id; }
+  const tr = t.trips[id]; tr.sync.gold = S.money; tr.sync.loot["부적"] = b.bag["부적"] || 0; tr.sync.loot["약초"] = b.bag["약초"] || 0; tr.go = (tr.go || 0) + 1;
+  const g = pdGearNow(), q = new URLSearchParams({trip:id, age:S.age, season:SEASON(S.month), gold:S.money, hp:S.hp, weapon:g.weapon, atk:g.atk, def:g.def,
+    mu:S.mu, mae:S.mae, ins:S.ins ?? 50, ui:S.ui, hak:S.hak, gi:S.gi, talisman:b.bag["부적"] || 0, herbs:b.bag["약초"] || 0, cleared:Object.keys(t.cleared).join(",")});
+  if (rid === "baekdu") q.set("unlocked", "1");
+  if (S.age >= 18) for (const lid of Object.keys(LEADS)) { const r = rmState(lid); const v = Math.round((r.aff || 0) * 5); q.set("aff_" + lid, v); if (tr.sync.rel[lid] == null) tr.sync.rel[lid] = v; }
+  if (!b38Save()) return b38Menu("떠나지 못했어요", "저장 공간이 가득 차서 유람 기록을 만들지 못했어요. 브라우저 저장 공간을 정리한 뒤 다시 시도해 주세요.", []);
+  const url = `trip/${rid}.html`, f = $("b38f"); f.title = R.n + " 유람";
+  clearInterval(window.__b38hook); let warned = false;
+  window.__b38hook = setInterval(() => { if (!$("b38").classList.contains("show")) return clearInterval(window.__b38hook);
+    try { const w = f.contentWindow; if (w && String(w.location.href).includes(url) && (!w.__b38fn || w.returnToYeonhwa !== w.__b38fn)) { w.__b38fn = w.returnToYeonhwa = p => pdReturn(p, true); } }
+    catch(e) { if (!warned) { warned = true; b38Msg("본편과 연결하지 못했어요. 유람에서 <b>기록 내보내기</b>로 파일을 받은 뒤, 닫고 <b>귀환 기록 불러오기</b>를 눌러 주세요."); } } }, 250);
+  f.src = url + "?" + q; b38Msg(""); $("b38").classList.add("show"); bgmTick(); try { f.focus(); } catch(e) {}
+}
+function pdApply(p){
+  if (!p || p.version !== 2 || !PD_ROUTES[p.route] || typeof p.tripId !== "string" || !p.tripId || !Number.isFinite(+p.day)) return {ok:false, err:"팔도 유람 귀환 기록이 아니에요."};
+  const t = pd(), b = b38(), claims = b38Claims(), R = PD_ROUTES[p.route];
+  if (claims[p.tripId] && claims[p.tripId] !== S.uid) return {ok:false, err:"다른 딸의 유람 기록이에요. 그 딸의 저장을 불러온 뒤 반영해 주세요."};
+  const snap = JSON.stringify(S), n = v => Math.max(0, Math.floor(+v || 0));
+  let tr = t.trips[p.tripId];
+  if (!tr) tr = t.trips[p.tripId] = {id:p.tripId, route:p.route, start:null, ext:true, sync:{gold:n(p.gold), loot:{}, rel:{}}, lastDay:0, done:false, lost:false, rew:{}};   // 독립판 기록: 금화는 정산하지 않음
+  if (tr.route !== p.route) return {ok:false, err:"다른 길의 기록이에요."};
+  const day = Math.max(1, Math.min(R.days, Math.floor(+p.day)));
+  if (day < tr.lastDay || (tr.done && !p.completed) || (tr.lost && !p.lost)) return {ok:false, err:`이 유람은 이미 <b>${tr.lastDay}일째</b>까지 반영됐어요. 그보다 앞선 기록은 반영하지 않아요.`};
+  const res = {route:p.route, day, gold:n(p.gold) - tr.sync.gold, loot:{}, rew:[], tales:[], enc:[], rel:[], month:false, done:false, lost:false, imugi:null};
+  S.money = Math.max(0, S.money + res.gold);
+  const L = p.loot && typeof p.loot === "object" ? p.loot : {};
+  for (const k of new Set([...Object.keys(L), ...Object.keys(tr.sync.loot)])) { const d = n(L[k]) - (tr.sync.loot[k] || 0); if (!d) continue;
+    b.bag[k] = Math.max(0, (b.bag[k] || 0) + d); res.loot[k] = d; }
+  if (day > tr.lastDay || (p.completed && !tr.done) || (p.lost && !tr.lost)) { res.month = true; S.hp = clamp(Math.round(+p.hp || 0), p.lost ? 10 : 0, 100); }
+  if (p.completed && !tr.done) { tr.done = true; res.done = true; t.cleared[p.route] = true; }
+  if (p.lost && !tr.lost) { tr.lost = true; res.lost = true; }
+  if ((tr.done || tr.lost) && t.active[p.route] === p.tripId) delete t.active[p.route];
+  invFix();
+  for (const rw of Array.isArray(p.rewards) ? p.rewards : []) { const id = String(rw && rw.id || ""); if (!id || tr.rew[id]) continue; tr.rew[id] = true;
+    const st = rw.stat || {}, fx = pdFx(st);
+    if (+st.def > 0) { pdRemember("gear", id, +st.def); if (!S.inv.own.includes(id)) S.inv.own.push(id); res.rew.push(`<b>${id}</b> (방어 +${st.def})`); continue; }
+    if (rw.kind === "acc" || rw.kind === "clothes") { pdRemember("acc", id, fx); if (!S.inv.own.includes(id)) S.inv.own.push(id); else b.bag[id] = (b.bag[id] || 0) + 1; }
+    else { t.keep[id] = (t.keep[id] || 0) + 1; }
+    if (+st.maxHp > 0) fx.hp = (fx.hp || 0) + st.maxHp * 2;
+    if (Object.keys(fx).length) bump(fx);
+    res.rew.push(`<b>${id}</b>${Object.keys(fx).length ? ` (${pdFxText(fx)})` : ""}`); }
+  for (const k in p.tales || {}) if (p.tales[k] && !t.tales[k]) { t.tales[k] = true; res.tales.push(k); }
+  for (const k in p.encounters || {}) { const v = p.encounters[k]; if (!v || t.enc[k]) continue; t.enc[k] = v; res.enc.push(k); if (k === "imugi_end") { t.imugi = v; res.imugi = v; } }
+  if (S.age >= 18 && p.relationships && typeof p.relationships === "object") for (const lid in p.relationships) { if (!LEADS[lid]) continue;
+    const r = p.relationships[lid] || {}, cur = Math.max(0, Math.min(100, +r.affinity || 0)), base = tr.sync.rel[lid] ?? Math.round((rmState(lid).aff || 0) * 5), d = cur - base; tr.sync.rel[lid] = cur;
+    const RS = rmState(lid); if (r.met) RS.met = true;
+    if (d) { RS.aff = clamp((RS.aff || 0) + d / 5, 0, 20); res.rel.push(`${LEADS[lid].name} 호감 ${d > 0 ? "+" : ""}${d}%`); } }
+  tr.sync.gold = n(p.gold); tr.sync.loot = Object.fromEntries(Object.entries(L).map(([k, v]) => [k, n(v)])); tr.lastDay = Math.max(tr.lastDay, day); tr.at = Date.now();
+  if (!b38Save()) { S = JSON.parse(snap); return {ok:false, save:true, err:"본편 저장에 실패했어요. 저장 공간이 가득 찼을 수 있어요.<br>유람은 그대로 남아 있으니, 잠시 뒤 설정의 <b>집으로 돌아가기</b>를 다시 눌러 주세요."}; }
+  claims[p.tripId] = S.uid; try { localStorage.setItem("yh_t38_claim", JSON.stringify(claims)); } catch(e) {}
+  res.ok = true; res.dup = !res.month && !res.gold && !Object.keys(res.loot).length && !res.rew.length && !res.tales.length && !res.enc.length && !res.rel.length;
+  return res;
+}
+function pdReturn(p, live){
+  const r = pdApply(p);
+  if (!r.ok) { if (live) { b38Msg(r.err); return Promise.reject(new Error("유람 귀환 실패")); } b38Menu("귀환 기록", r.err, []); return Promise.resolve(false); }
+  if (live) b38Close();
+  pdAfter(r); return Promise.resolve(true);
+}
+function pdAfter(r){
+  renderStats();
+  if (r.dup) return b38Menu("귀환 기록", "이미 반영된 기록이에요. 금화와 물건은 다시 받지 않았어요.", []);
+  const R = PD_ROUTES[r.route], got = [];
+  if (r.gold) got.push(`금화 ${r.gold > 0 ? "+" : ""}${r.gold}냥`);
+  for (const k in r.loot) if (r.loot[k] > 0) got.push(`${k} ${r.loot[k]}`);
+  got.push(...r.rew);
+  const head = r.lost ? `${R.n}에서 기운이 다해 깨비가 아씨를 업고 돌아왔사옵니다… <b>${r.day}일째</b>.` : `${R.n}에서 돌아왔사옵니다! <b>${r.day}일째</b>${r.done ? ` · ${R.days}일 유람을 마치셨사옵니다` : ""}.`;
+  const msg = head + (got.length ? ` 가져온 것: ${got.join(", ")}.` : "") + (r.tales.length ? ` 마친 설화 ${r.tales.length}개.` : "") + (r.rel.length ? ` ${r.rel.join(", ")}.` : "")
+    + (r.imugi === "heart" ? " 이무기가 용이 되어 하늘로 올랐사옵니다!" : r.imugi === "fight" ? " 이무기를 물리치고 여의주를 얻으셨사옵니다!" : "");
+  if (r.month) { if (r.done) S.ul = clamp(S.ul - 15, 0, 100); setView("home"); S.plan = [null, null, null, null]; endMonth(msg, false); renderStats(); renderPlan(); }
+  else { save(); kkSay("웃음", msg + " <small>(유람에서 하루도 지나지 않아 이번 달 일정은 그대로예요)</small>"); renderStats(); }
+}
+// 유람 전리품 쓰임 — 보따리에 함께 나온다
+const PD_SELL = {"반딧불 가루":3, "그림자 조각":5, "방망이 조각":8, "흰 털":10, "범 발톱":14, "여우 구슬":18, "귀신 머리카락":12, "젖은 비녀":12, "외국 물건":20, "쇠 비늘":22, "도토리":1, "호랑이 수염":15, "진주":15, "서역 유리구슬":25, "말린 전복 꾸러미":40, "희귀 약초 묶음":12};
+const PD_FOOD = {"진달래 화전":[15, 3, "진달래 꽃잎을 얹은 찹쌀 화전"], "엿 한 봉지":[8, 6, "고을 장터의 갱엿 한 봉지"], "천지 물":[18, 8, "백두산 천지에서 뜬 맑은 물"], "희귀 약초 묶음":[20, 4, "지리산 깊은 곳의 귀한 약초 묶음"]};
+for (const k in PD_FOOD) { const [hp, ul, d] = PD_FOOD[k]; B38_ITEMS.push({k, d, acts:[{n:"먹기", sub:`체력 +${hp} · 스트레스 −${ul}`, run:() => { b38Take(k); S.hp = clamp(S.hp + hp, 0, 100); S.ul = clamp(S.ul - ul, 0, 100); return `<b>${k}</b>${JO(k,"을","를")} 드셨사옵니다. (체력 +${hp}, 스트레스 −${ul})`; }}, ...(PD_SELL[k] ? [b38Sell(k, PD_SELL[k])] : [])]}); }
+B38_ITEMS.push({k:"용기 한 줌", d:"호랑이 앞에서도 물러서지 않았던 마음.", acts:[{n:"마음에 새기기", sub:"무예 +3", run:() => { b38Take("용기 한 줌"); S.mu = clamp(S.mu + 3, 0, MAX); return "고갯길의 그날을 떠올리니 다리에 힘이 들어가옵니다. (무예 +3)"; }}]});
+B38_ITEMS.push({k:"부적", d:"무당집 부적. 유람에 가져가면 괴물에게 세게 써요. 백두산 불가사리에게 특히 강해요.", acts:[]});
+for (const k in PD_SELL) if (!B38_ITEMS.find(x => x.k === k)) B38_ITEMS.push({k, d:"팔도 유람에서 얻은 전리품. 객주에 내다 팔 수 있어요.", acts:[b38Sell(k, PD_SELL[k])]});
+
 // ───── 팔도 유람 1단계: 뒷산 오솔길 ─────
 const FOES = {
   도깨비불: {img:"m_도깨비불", hp:14, atk:3, gold:3, item:"반딧불가루", line:"푸르스름한 불덩이가 둥실 떠올랐다!"},
