@@ -1491,6 +1491,24 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
   </div>
 </div></div>
 
+<script src="lang/en.js"></script>
+<script>
+// ───── 언어 층 (한국어가 기본, 다른 언어는 화면에 나온 글자를 번역표로 바꿔 끼운다) ─────
+(function(){
+  let L = "ko"; try { L = new URLSearchParams(location.search).get("lang") || localStorage.getItem("yh_lang") || "ko"; } catch(e) {}
+  const D = (window.I18N || {})[L]; window.YH_LANG = D ? L : "ko";
+  window.tr = s => { if (!D || !s) return s; const k = String(s).replace(/\s+/g, " ").trim(); return D[k] ? String(s).replace(String(s).trim(), D[k]) : s; };
+  if (!D) return;
+  document.documentElement.lang = L;
+  const fix = n => { if (n.nodeType === 3) { if (/[가-힣]/.test(n.nodeValue)) { const v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } return; }
+    if (n.nodeType !== 1 || n.tagName === "SCRIPT" || n.tagName === "STYLE") return;
+    for (const a of ["title", "placeholder", "aria-label"]) { const v = n.getAttribute(a); if (v && /[가-힣]/.test(v)) n.setAttribute(a, tr(v)); }
+    for (const c of n.childNodes) fix(c); };
+  const go = () => { fix(document.body); new MutationObserver(ms => { for (const m of ms) { if (m.type === "characterData") fix(m.target); else m.addedNodes.forEach(fix); } })
+    .observe(document.body, {childList:true, subtree:true, characterData:true}); document.title = tr(document.title); };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", go) : go();
+})();
+</script>
 <script src="judge/data.js"></script>
 <script src="judge/assi-judge.js"></script>
 <script src="trip/encounters.js"></script>
