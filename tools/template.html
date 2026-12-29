@@ -4096,14 +4096,32 @@ function b38Save(){ try { const j = JSON.stringify(S); if (window.__b38fail) thr
 #b38f{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 #b38x{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));width:38px;height:38px;border-radius:50%;border:1px solid #ffd59577;background:#2a1b2cb8;color:#ffefc9;font:16px/1 sans-serif;cursor:pointer;opacity:.55;z-index:3}#b38x:hover{opacity:1}
 #b38msg{position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);width:max-content;max-width:min(92vw,560px);background:#5a2030f2;color:#fff3e0;padding:12px 16px;border-radius:10px;font:15px/1.55 "Busan Dandi",serif;display:none;z-index:4;text-align:center;box-shadow:0 6px 24px #0007}#b38msg.on{display:block}
-#b38menu{position:fixed;inset:0;z-index:2100;display:none;place-items:center;background:#000a;padding:12px}#b38menu.show{display:grid}
-.b38box{width:min(100%,440px);max-height:88vh;overflow:auto;background:#f7efdf;color:#3a2a20;border:2px solid #8a6a4a;border-radius:14px;padding:20px 18px 14px;box-shadow:0 12px 40px #0008;font-family:"Busan Dandi",serif}
-.b38box h3{margin:0 0 8px;font-size:20px;color:#5a3424;font-weight:700}.b38box p{margin:0 0 6px;font-size:15px;line-height:1.65}
-.b38info{margin:10px 0 2px;padding:10px 12px;background:#efe3cc;border-radius:8px;font-size:14px;line-height:1.75}
-.b38b{display:block;width:100%;min-height:50px;margin:8px 0 0;padding:10px 14px;text-align:left;background:#fffaf0;border:1.5px solid #b08a5a;border-radius:10px;font:inherit;color:#3a2a20;cursor:pointer}
-.b38b b{display:block;font-size:16px}.b38b small{display:block;font-size:12.5px;color:#7a6048;margin-top:2px;line-height:1.4}.b38b:hover{background:#fff3dc}
-.b38c{display:block;margin:12px auto 0;min-height:42px;min-width:120px;background:transparent;border:0;color:#7a6048;font:inherit;font-size:15px;cursor:pointer}
-.b38it{margin:10px 0 0;padding:10px;border:1px solid #d8c4a0;border-radius:12px;background:#fbf5ea}.b38ih{display:flex;gap:10px;align-items:center}.b38ih img{width:52px;height:52px;object-fit:contain;flex:none}.b38ih b{font-size:16px}.b38ih em{font-style:normal;color:#8a5a2a;font-size:13px;margin-left:4px}.b38ih small{display:block;font-size:12.5px;color:#7a6048;line-height:1.45;margin-top:2px}.b38a{min-height:46px;margin-top:6px}.b38a[aria-disabled]{opacity:.55;background:#f2ebdd}.b38say{background:#fff3dc;border-left:3px solid #c08a4a;padding:8px 10px;border-radius:6px}.b38tip{margin-top:12px!important;font-size:12.5px!important;color:#7a6048;line-height:1.6!important}.b38gift{display:flex;gap:12px;align-items:center;margin:6px 0 4px}.b38gift img{width:88px;height:88px;object-fit:contain;flex:none}`;
+#b38menu{position:fixed;inset:0;z-index:2100;display:none;place-items:center;background:rgba(10,6,12,.62);backdrop-filter:blur(3px);padding:14px}#b38menu.show{display:grid}
+.b38box{position:relative;width:min(100%,460px);max-height:88vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#8a6a4a transparent;padding:2.6em 1.5em 1.3em;color:#f1dfbd;font-family:"Busan Dandi",serif;border-radius:1.2em;
+  background:radial-gradient(ellipse at 50% 0%,rgba(130,36,60,.45),transparent 62%),linear-gradient(180deg,rgba(58,19,36,.97),rgba(32,11,22,.98));
+  border:1px solid rgba(225,188,132,.85);box-shadow:inset 0 0 0 .38em rgba(32,11,22,.96),inset 0 0 0 calc(.38em + 1px) rgba(225,188,132,.38),0 1.4em 3em rgba(0,0,0,.55);animation:b38in .22s ease-out}
+@keyframes b38in{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.b38crest{position:absolute;left:50%;top:.55em;width:6.2em;transform:translateX(-50%);opacity:.95;pointer-events:none}
+.b38seal{position:absolute;right:.75em;top:.75em;width:2.4em;height:2.4em;padding:0;border:0;background:none;cursor:pointer}.b38seal img{width:100%;height:100%}
+.b38box h3{margin:.35em 0 .1em;text-align:center;font-size:1.45em;font-weight:700;letter-spacing:.14em;color:transparent;background:linear-gradient(180deg,#fff2cf,#e2b56c);-webkit-background-clip:text;background-clip:text}
+.b38knot{display:block;width:62%;max-width:220px;margin:.35em auto .9em;opacity:.85}
+.b38box p{margin:0 0 .4em;font-size:.95em;line-height:1.7;color:#ead7b2;text-align:center}
+.b38box p small{display:block;margin-top:.3em;color:#c8ae86;font-size:.86em}
+.b38info{display:flex;gap:.6em;margin:.9em 0 .4em;padding:.7em .8em;border-radius:.6em;background:rgba(0,0,0,.28);border:1px solid rgba(225,188,132,.28);font-size:.88em;line-height:1.6}
+.b38info>span{flex:1;text-align:center}.b38info b{display:block;color:#e8c27e;font-size:.85em;letter-spacing:.1em;margin-bottom:.15em}
+.b38b{display:flex;align-items:center;gap:.8em;width:100%;min-height:3.4em;margin:.6em 0 0;padding:.65em 1em;text-align:left;font:inherit;color:#ffe9c2;cursor:pointer;border-radius:.45em;
+  background:linear-gradient(180deg,rgba(120,30,48,.92),rgba(70,14,28,.95));border:1px solid #d8b27c;box-shadow:inset 0 0 0 3px rgba(40,8,18,.82),inset 0 0 0 4px rgba(216,178,124,.38),0 .4em 1em rgba(0,0,0,.3);transition:transform .15s,filter .15s}
+.b38b:hover{filter:brightness(1.15);transform:translateY(-1px)}.b38b:active{transform:translateY(1px)}
+.b38b .b38ic{width:2.3em;height:2.3em;flex:none;object-fit:contain;filter:drop-shadow(0 1px 2px #0008)}
+.b38b span{flex:1;min-width:0}.b38b b{display:block;font-size:1.06em;letter-spacing:.06em}.b38b small{display:block;font-size:.8em;color:#e3c99c;margin-top:.15em;line-height:1.45}
+.b38c{display:block;margin:1em auto 0;min-height:2.6em;min-width:8em;padding:0 1.6em;font:inherit;font-size:.92em;color:#d9bf92;background:transparent;border:1px solid rgba(225,188,132,.4);border-radius:99px;cursor:pointer}.b38c:hover{color:#ffe9c2;border-color:#d8b27c}
+.b38it{margin:.8em 0 0;padding:.75em;border-radius:.7em;background:rgba(0,0,0,.25);border:1px solid rgba(225,188,132,.3)}
+.b38ih{display:flex;gap:.7em;align-items:center}.b38ih img{width:3.2em;height:3.2em;object-fit:contain;flex:none;filter:drop-shadow(0 2px 3px #0009)}
+.b38ih b{font-size:1.05em;color:#ffe9c2}.b38ih em{font-style:normal;color:#e8c27e;font-size:.85em;margin-left:.3em}.b38ih small{display:block;font-size:.8em;color:#cdb38b;line-height:1.5;margin-top:.15em}
+.b38a{min-height:3em;margin-top:.5em}.b38a[aria-disabled]{filter:grayscale(.6) brightness(.75);cursor:default;transform:none!important}
+.b38say{background:rgba(232,194,126,.12)!important;border:1px solid rgba(232,194,126,.35);padding:.6em .8em!important;border-radius:.5em;text-align:left!important}
+.b38tip{margin-top:1em!important;font-size:.8em!important;color:#bfa57e!important;line-height:1.65!important;text-align:left!important}
+.b38gift{display:flex;gap:.8em;align-items:center;margin:.2em 0 .5em;text-align:left}.b38gift img{width:6em;height:6em;object-fit:contain;flex:none;filter:drop-shadow(0 3px 6px #000a)}`;
   document.head.append(st);
   const d = document.createElement("div"); d.id = "b38";
   d.innerHTML = `<iframe id="b38f" title="버드내 30일 여행" allow="fullscreen"></iframe><div id="b38msg" role="alert"></div><button id="b38x" aria-label="여행 화면 닫기" title="여행 화면 닫기">✕</button>`;
@@ -4115,7 +4133,8 @@ function b38Save(){ try { const j = JSON.stringify(S); if (window.__b38fail) thr
 })();
 function b38Menu(title, html, rows, closeText = "닫기"){
   const box = document.querySelector("#b38menu .b38box");
-  box.innerHTML = `<h3>${title}</h3><p>${html}</p>` + rows.map((r, i) => `<button class="b38b" data-i="${i}"><b>${r[0]}</b>${r[1] ? `<small>${r[1]}</small>` : ""}</button>`).join("") + (closeText ? `<button class="b38c">${closeText}</button>` : "");
+  box.innerHTML = `<img class="b38crest" src="${IMG.u_m_pop_crest || ""}" alt=""><button class="b38seal b38c0" aria-label="닫기"><img src="${IMG.u_m_pop_close || ""}" alt=""></button><h3>${title}</h3><img class="b38knot" src="${IMG.u_m_pop_divider_knot || ""}" alt=""><p>${html}</p>`
+    + rows.map((r, i) => `<button class="b38b" data-i="${i}">${r[3] && IMG[r[3]] ? `<img class="b38ic" src="${IMG[r[3]]}" alt="">` : ""}<span><b>${r[0]}</b>${r[1] ? `<small>${r[1]}</small>` : ""}</span></button>`).join("") + (closeText ? `<button class="b38c">${closeText}</button>` : "");
   box.onclick = e => { const b = e.target.closest("button"); if (!b) return; $("b38menu").classList.remove("show"); if (b.dataset.i != null) rows[+b.dataset.i][2](); else if (box._close) box._close(); };
   box._close = null; $("b38menu").classList.add("show"); return box;
 }
@@ -4123,13 +4142,14 @@ function b38Msg(t){ const m = $("b38msg"); m.innerHTML = t || ""; m.classList.to
 function b38Close(){ $("b38").classList.remove("show"); $("b38f").src = "about:blank"; b38Msg(""); bgmTick(); }
 function openBudnae(){
   invFix(); const t = b38(), a = t.active && t.trips[t.active];
-  const rows = [a ? ["이어서 떠나기", `${a.lastDay ? a.lastDay + "일째까지 다녀온 여행을 이어 가요" : "떠났던 여행으로 다시 가요"} · 이번 달 일정 대신 다녀와요`, () => b38Go(t.active)]
-                  : ["떠나기", "이번 달 일정 대신 버드내로 30일 여행을 떠나요", () => b38Go(null)],
-                ["버드내 보따리 열기", "약초와 전리품을 쓰거나 팔아요", () => b38Bag()],
-                ["귀환 기록 불러오기", "독립 실행판에서 저장한 귀환 기록 파일(JSON)을 반영해요", () => $("b38file").click()]];
+  const rows = [a ? ["이어서 떠나기", `${a.lastDay ? a.lastDay + "일째까지 다녀온 여행을 이어 가요" : "떠났던 여행으로 다시 가요"} · 이번 달 일정 대신`, () => b38Go(t.active), "u_m_menu_travel"]
+                  : ["떠나기", "이번 달 일정 대신 버드내로 30일 여행을 떠나요", () => b38Go(null), "u_m_menu_travel"],
+                ["버드내 보따리", "약초와 전리품을 쓰거나 팔아요", () => b38Bag(), "it_보따리"],
+                ["귀환 기록 불러오기", "독립 실행판에서 저장한 기록 파일을 반영해요", () => $("b38file").click(), "u_m_menu_settings"]];
   const bag = Object.entries(t.bag).filter(([, n]) => n > 0).map(([k, n]) => `${k} ${n}`).join(" · ");
   const tales = B38_TALES.filter(x => t.tales[x]);
-  b38Menu("버드내 · 30일 여행", `콩쥐, 선녀와 나무꾼, 까치, 두꺼비 이야기가 기다리는 버드내 마을이옵니다.<div class="b38info"><b>버드내 보따리</b> ${bag || "아직 비었음"}<br><b>마친 설화</b> ${tales.length ? tales.join(", ") : "아직 없음"}</div>`, rows);
+  const nBag = Object.values(t.bag).reduce((x, n) => x + (n > 0 ? n : 0), 0);
+  b38Menu("버드내 · 서른 날 여행", `콩쥐, 선녀와 나무꾼, 까치, 두꺼비 이야기가<br>기다리는 버드내 마을이옵니다.<span class="b38info"><span><b>보따리</b>${nBag ? nBag + "개" : "비었음"}</span><span><b>마친 설화</b>${tales.length}/4</span><span><b>무기 벼림</b>${(t.forge || 0) ? "+" + t.forge * 2 : "없음"}</span></span>`, rows);
 }
 function b38Go(id){
   const t = b38(); invFix();
@@ -4204,6 +4224,7 @@ function b38After(r){
   const box = b38Menu("꽃구름 한복", `<span class="b38gift"><img src="${IMG.it_꽃구름한복 || ""}" alt=""><span><b>깨비</b> 아씨께 드릴 선물을 곱게 싸 오셨사옵니다!<br><b>${S.name}</b> 와… 분홍 저고리에 꽃구름 치마! 정말 제 거예요?</span></span><small>옷장(상점 → 연회복)에 <b>꽃구름 한복</b>이 들어갔어요. 매월 매력 +2.</small>`,
     [["지금 갈아입기", "꽃구름 한복으로 갈아입어요", () => { S.inv.wear = "꽃구름한복"; $("girl").src = ageImg(); save(); finish(); }],
      ["옷장에 넣어 두기", "나중에 상점의 연회복 칸에서 입을 수 있어요", finish]], "");
+  box._close = finish;
   return box;
 }
 
@@ -4246,13 +4267,13 @@ function b38Bag(msg){
   const card = it => { const n = t.bag[it.k];
     const acts = it.acts.map((a, j) => { const need = a.need || {[it.k]:1}; const lack = Object.entries(need).find(([k, c]) => !b38Has(k, c)); const can = a.can ? a.can() : true;
       const off = !!lack || can !== true; const why = lack ? `${lack[0]} ${lack[1]}개가 필요해요` : can !== true ? can : "";
-      return `<button class="b38b b38a" data-k="${it.k}" data-j="${j}" ${off ? `aria-disabled="true"` : ""}><b>${a.n}</b><small>${off ? why : a.sub}</small></button>`; }).join("");
+      return `<button class="b38b b38a" data-k="${it.k}" data-j="${j}" ${off ? `aria-disabled="true"` : ""}><span><b>${a.n}</b><small>${off ? why : a.sub}</small></span></button>`; }).join("");
     return `<div class="b38it"><div class="b38ih"><img src="${IMG[it.img || "it_" + it.k] || ""}" alt=""><div><b>${it.k}</b> <em>${n}개</em><small>${it.d}</small></div></div>${acts}</div>`; };
-  box.innerHTML = `<h3>버드내 보따리</h3>` + (msg ? `<p class="b38say">${msg}</p>` : `<p>버드내에서 가져온 약초와 전리품이에요. 쓰거나 팔 수 있어요.</p>`)
+  box.innerHTML = `<img class="b38crest" src="${IMG.u_m_pop_crest || ""}" alt=""><button class="b38seal" aria-label="닫기"><img src="${IMG.u_m_pop_close || ""}" alt=""></button><h3>버드내 보따리</h3><img class="b38knot" src="${IMG.u_m_pop_divider_knot || ""}" alt="">` + (msg ? `<p class="b38say">${msg}</p>` : `<p>버드내에서 가져온 약초와 전리품이에요. 쓰거나 팔 수 있어요.</p>`)
     + (items.length ? items.map(card).join("") : `<div class="b38info">아직 비어 있어요. 버드내에서 약초를 베고 괴물을 물리치면 생겨요.</div>`)
     + `<p class="b38tip"><b>쓰임 정리</b> 약초는 달여 먹거나 보약으로 · 붉은 버섯은 의술 공부 · 도깨비불 조각은 깨비 선물 · 보랏빛 날개 3개는 나비 뒤꽂이 · 돌귀신의 심장은 무기 벼리기${(t.forge || 0) ? ` <b>(지금 공격 +${t.forge * 2})</b>` : ""}</p><button class="b38c">닫기</button>`;
   box.onclick = e => { const b = e.target.closest("button"); if (!b) return;
-    if (b.classList.contains("b38c")) { $("b38menu").classList.remove("show"); return; }
+    if (b.classList.contains("b38c") || b.classList.contains("b38seal")) { $("b38menu").classList.remove("show"); return; }
     const it = B38_ITEMS.find(x => x.k === b.dataset.k), a = it && it.acts[+b.dataset.j]; if (!a) return;
     const need = a.need || {[it.k]:1}; const lack = Object.entries(need).find(([k, c]) => !b38Has(k, c)); if (lack) return b38Bag(`${lack[0]} ${lack[1]}개가 필요하옵니다.`);
     const can = a.can ? a.can() : true; if (can !== true) return b38Bag(can);
