@@ -1322,6 +1322,7 @@ img.lk{width:1em;height:1em;vertical-align:-.15em;margin-right:.25em}
 
 /* 가로 화면: 16:9 틀 없이 창 전체를 채움 */
 @media (min-aspect-ratio:1001/1000){ html,body{height:100%;margin:0} .wrap{padding:0!important;min-height:100%} .stage{width:100vw!important;height:100vh;height:100dvh;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important} }
+@media (min-aspect-ratio:1001/1000){ .stage .play .scene{width:min(66%, calc((100vh - 6.5vw - 5vh) * 1.6))!important;width:min(66%, calc((100dvh - 6.5vw - 5vh) * 1.6))!important} }
 </style>
 </head>
 <body>
